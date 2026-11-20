@@ -78,8 +78,8 @@ describe("patch 26.21 rune source catalog", () => {
 
   it("distinguishes partial manual effects, unimplemented runes and the narrow Triple Tonic status", () => {
     const catalog = build();
-    expect(catalog.runes.filter((entry) => entry.combatStatus === "not-implemented")).toHaveLength(35);
-    expect(catalog.runes.filter((entry) => entry.combatStatus === "manual-effects").map((entry) => entry.id).sort((a, b) => a - b)).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8237, 8242, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111]);
+    expect(catalog.runes.filter((entry) => entry.combatStatus === "not-implemented")).toHaveLength(34);
+    expect(catalog.runes.filter((entry) => entry.combatStatus === "manual-effects").map((entry) => entry.id).sort((a, b) => a - b)).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8236, 8237, 8242, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111]);
     expect(catalog.runes.find((entry) => entry.id === 8401)).toMatchObject({ name: "Shield Bash", pathId: 8400, slot: 1, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8451)).toMatchObject({ name: "Overgrowth", pathId: 8400, slot: 3, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8453)).toMatchObject({ name: "Revitalize", pathId: 8400, slot: 3, combatStatus: "manual-effects" });
@@ -89,6 +89,7 @@ describe("patch 26.21 rune source catalog", () => {
     expect(catalog.runes.find((entry) => entry.id === 8463)).toMatchObject({ name: "Font of Life", pathId: 8400, slot: 1, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8126)).toMatchObject({ name: "Cheap Shot", pathId: 8100, slot: 1, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8139)).toMatchObject({ name: "Taste of Blood", pathId: 8100, slot: 1, combatStatus: "manual-effects" });
+    expect(catalog.runes.find((entry) => entry.id === 8236)).toMatchObject({ name: "Gathering Storm", pathId: 8200, slot: 3, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8237)).toMatchObject({ name: "Scorch", pathId: 8200, slot: 3, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8437)).toMatchObject({ name: "Grasp of the Undying", pathId: 8400, slot: 0, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8473)).toMatchObject({ name: "Bone Plating", pathId: 8400, slot: 2, combatStatus: "manual-effects" });

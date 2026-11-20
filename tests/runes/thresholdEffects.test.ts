@@ -13,6 +13,7 @@ import { fighter } from "../sim/kits";
 const rules: CombatRuneRules = {
   schema: 1, dataset: "16.21", patch: "26.21",
   conditioning: { armor: 8, magicResistance: 8, totalRatio: 0.03, unlockSeconds: 720 },
+  gatheringStorm: { intervalSeconds: 600, forceCoefficient: 4, adRatio: 0.6, apRatio: 1 },
   unflinching: { armor: 10, magicResistance: 10, linger: 2 },
   revitalize: { healShieldPower: 0.05, healthThreshold: 0.4, lowHealthIncrease: 0.1 },
   cheapShot: { modelLevel: 20, damage: 835 / 17, cooldown: 4 },

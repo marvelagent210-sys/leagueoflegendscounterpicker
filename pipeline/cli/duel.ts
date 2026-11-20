@@ -52,6 +52,7 @@ import { equipShards, type ShardSelection } from "../../runes/shards";
 import { equipRuneEffects, runeMatchupSpecs, type EquippedRuneEffects, type RuneEquipOptions } from "../../runes/effects";
 import { loadCombatRuneRules } from "../runes/effects";
 import { combatRuneOption, energizedChargesOption, legendPointsOption, matchSecondsOption, overgrowthDeathsOption } from "../runes/effectOptions";
+import { usesMatchClock } from "../../runes/equipOptions";
 
 function option(args: string[], flag: string): string | undefined {
   const index = args.indexOf(flag);
@@ -174,9 +175,9 @@ async function main(): Promise<void> {
   const enemyOvergrowthDeaths = overgrowthDeathsOption(args, "--enemy-overgrowth-deaths", enemyRunes);
   const matchSeconds = matchSecondsOption(args, [myRunes, enemyRunes]);
   const myRuneOptions = { legendPoints: myLegendPoints, energizedCharges: myEnergizedCharges, overgrowthDeaths: myOvergrowthDeaths,
-    matchSeconds: myRunes?.includes(8429) ? matchSeconds : undefined };
+    matchSeconds: usesMatchClock(myRunes) ? matchSeconds : undefined };
   const enemyRuneOptions = { legendPoints: enemyLegendPoints, energizedCharges: enemyEnergizedCharges, overgrowthDeaths: enemyOvergrowthDeaths,
-    matchSeconds: enemyRunes?.includes(8429) ? matchSeconds : undefined };
+    matchSeconds: usesMatchClock(enemyRunes) ? matchSeconds : undefined };
   const myShards = runeCatalog ? shardOption(args, "--shards", runeCatalog) : undefined;
   const enemyShards = runeCatalog ? shardOption(args, "--enemy-shards", runeCatalog) : undefined;
   if (withItems) for (const flag of ["--sweep", "--gold"]) if (args.includes(flag)) throw new Error(`${flag} is for the stat budget; it doesn't go with item builds or summoner spells`);

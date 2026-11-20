@@ -9,6 +9,7 @@ export interface CombatRuneRules {
   schema: 1;
   dataset: string;
   patch: string;
+  gatheringStorm: { intervalSeconds: number; forceCoefficient: number; adRatio: number; apRatio: number };
   conditioning: { armor: number; magicResistance: number; totalRatio: number; unlockSeconds: number };
   unflinching: { armor: number; magicResistance: number; linger: number };
   revitalize: { healShieldPower: number; healthThreshold: number; lowHealthIncrease: number };

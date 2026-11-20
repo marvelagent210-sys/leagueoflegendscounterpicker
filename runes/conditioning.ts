@@ -1,6 +1,7 @@
 import { toTicks } from "../engine/rules/time";
 import type { KitHooks } from "../engine/sim/spec";
 import type { CombatRuneRules } from "./effectRules";
+import { checkedMatchSeconds } from "./equipOptions";
 
 type Rules = CombatRuneRules["conditioning"];
 
@@ -10,13 +11,6 @@ export function checkedConditioningRules(value: unknown): Rules {
   if (![armor, magicResistance, totalRatio, unlockSeconds].every(amount => Number.isFinite(amount) && amount > 0)
     || totalRatio >= 1) throw new Error("Conditioning requires valid resistances, multiplier and unlock time");
   return { armor, magicResistance, totalRatio, unlockSeconds };
-}
-
-export function checkedMatchSeconds(value: unknown): number {
-  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
-    throw new Error("Conditioning requires an explicit finite nonnegative matchSeconds");
-  }
-  return value;
 }
 
 export function buildConditioning(input: Pick<CombatRuneRules, "conditioning">, elapsed: unknown): {

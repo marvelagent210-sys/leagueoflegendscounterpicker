@@ -154,7 +154,12 @@ export function equipShards(
           ctx.memory["rune-shards:ap"] = ap;
           ctx.memory["rune-shards:attackSpeed"] = attackSpeed;
           ctx.memory[INITIALIZED] = true;
-          if (adaptive) ctx.memory["rune-shards:adaptive-type"] = physical ? "Physical" : "Magic";
+          if (adaptive) {
+            ctx.memory["rune-shards:adaptive-type"] = physical ? "Physical" : "Magic";
+            // Keep exact purchases available even when another rune initializes after shards.
+            ctx.memory["rune-shards:purchased-ad"] = boughtAd;
+            ctx.memory["rune-shards:purchased-ap"] = boughtAp;
+          }
           permanent(ctx, "stat", "moveSpeedPercent", moveSpeed);
           permanent(ctx, "state", "tenacity", tenacity);
           permanent(ctx, "stat", "slowResist", slowResist);

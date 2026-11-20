@@ -3664,6 +3664,21 @@ The retained Armor example gives a different result for shielded Malphite.
 The source disagreement and exact live classification remain open.
 [Mechanics audit](docs/runes/MECHANICS_GAPS.md#conditioning-classification-timing-and-recursion)
 
+## Gathering Storm (20 November 2026)
+
+Rune 8236 brings the manual inventory to twenty-seven effects. The compiler
+retains 142 complete Wiki revisions and cross-checks the award interval,
+the adaptive conversion and both localized progressions. The selection audit
+accepts 15,674 of the 397,594 subsets of up to six runes, including 465
+with Gathering Storm. [Rune rules and example](docs/runes/README.md#gathering-storm)
+
+Native regressions cover pre-start awards, a two-sided scheduled damage
+boundary, in-place stat updates, resurrection, form transitions, build
+stat origins, stat shard equipment order and Kai’Sa’s item-only AP
+evolution. The model uses the documented adaptive formula for late awards
+and the champion preference on ties. Exact live conversion timing remains
+open. [Mechanics audit](docs/runes/MECHANICS_GAPS.md#gathering-storm-adaptive-eligibility-and-timing)
+
 ## Summoner spells (23 November 2026)
 
 The nine spells Summoner's Rift offers come from Data Dragon 16.21.1's classic

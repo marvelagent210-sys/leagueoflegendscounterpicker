@@ -709,7 +709,7 @@
         "sha256": "512c7bd971e25de8ac5cae0949fc225171bf47d53befda09783a31d587d475e2",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Gathering Storm|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = 3\n|description  = {{sbc|Passive:}} Gain increasing {{tip|adaptive Force}} every 10 minutes that grants a total of {{as|{{pp|(4*0.6)*x*(x-1);∞|0 to 70 for 8;∞|type=minutes|formula=2.4 * m * (m-1), where m = 1 + (1 per 10 minutes of game time)|changedisplay=true}} '''bonus''' Attack Damage}} or {{as|{{pp|4*x*(x-1);∞|0 to 70 for 8;∞|type=minutes|formula=4 * m * (m-1), where m = 1 + (1 per 10 minutes of game time)|changedisplay=true}} Ability Power}}.\n|description2 = {{sbc|Adaptive:}} Grants bonuses based on which stat you already have the most bonuses for. ''Defaults to the first listed.''\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8237,

@@ -541,13 +541,30 @@ research, not an in-game measurement. Next work needs explicit packet provenance
 and fixture ledgers for stable-health Zed/Last Stand and Illaoi/Last Stand,
 followed by threshold, cap, shield, true-damage and echo-recursion cases.
 
+## Gathering Storm: adaptive eligibility and timing
+
+The template specifies the unrounded ten-minute progression. Both retained
+patch 26.21 tooltips display rounded AD totals of 5, 14, 29, 48, 72 and 101
+through 60 minutes. The raw normal-mode client field `AdaptiveAD=6` disagrees
+with the 4.8 AD first award given by the formula. The article's 90- and
+100-minute AD cells display 240 and 288. The formulas on those same rows
+give 216 and 264. The duel uses the formula and retains all discrepancies
+in its source checks. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=4011483) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3980933)
+
+The rune template displays AD first and says to default to the first
+listed stat. The Adaptive force article prescribes the champion's recorded
+preference in a tie, which the duel uses. Type is checked against the raw
+eligible purchase pool at awards and form changes. The grant stays in a
+separate combat stat, so it cannot qualify for Kai’Sa’s Living Weapon.
+Live conversion timing around purchases and transforms, exact same-tick
+ordering, and alternative map timers require measurement. [Adaptive force](https://wiki.leagueoflegends.com/en-us/?oldid=4063874) · [Manual duel rules](README.md#gathering-storm)
+
 ## Conditioning: classification, timing and recursion
 
 [Conditioning template 3825864](https://wiki.leagueoflegends.com/en-us/?oldid=3825864)
 and the 16.21 client agree on 8 armor and 8 magic resistance after 12 minutes,
-then a 3% increase to total resistances. Level 20 does not establish elapsed game
-time. A future implementation needs an explicit game clock or a declared frozen
-pre-fight state, with threshold-crossing behavior stated.
+then a 3% increase to total resistances. The manual duel takes elapsed match time
+from the shared clock, including when the fight starts at level 20.
 
 The [full article 3980942](https://wiki.leagueoflegends.com/en-us/?oldid=3980942)
 says the increase to base resistance does not count as bonus resistance, without

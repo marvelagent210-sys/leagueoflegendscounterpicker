@@ -14,7 +14,7 @@ const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 const fixture = () => ({ catalog: structuredClone(originalCatalog), bundle: structuredClone(originalBundle), game: originalGame });
 type Fixture = ReturnType<typeof fixture>;
 const build = ({ catalog, bundle, game } = fixture()) => buildCombatRuneRules(catalog, bundle, game);
-const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8237, 8242, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111];
+const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8236, 8237, 8242, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111];
 const overgrowthPath = "Perks/Styles/Resolve/Overgrowth";
 const aftershockPath = "Perks/Styles/Resolve/Aftershock";
 const fontPath = "Perks/Styles/Resolve/FontOfLife";
@@ -24,6 +24,7 @@ const cheapShotPath = "Perks/Styles/Domination/CheapShot";
 const revitalizePath = "Perks/Styles/Resolve/Revitalize";
 const unflinchingPath = "Perks/Styles/Resolve/Unflinching";
 const conditioningPath = "Perks/Styles/Resolve/Conditioning";
+const stormPath = "Perks/Styles/Sorcery/GatheringStorm";
 const shieldBashPath = "Perks/Styles/Resolve/ShieldBash";
 const bonePath = "Perks/Styles/Resolve/BonePlating";
 const graspPath = "Perks/Styles/Resolve/GraspOfTheUndying";
@@ -93,6 +94,37 @@ function editGame(input: Fixture, change: (game: Game) => void): void {
   change(game);
   input.game = JSON.stringify(game);
 }
+
+describe("Gathering Storm source rules", () => {
+  it("uses the complete formula and records the contradictory late table entries", () => {
+    const rules = build();
+    expect(rules.gatheringStorm).toEqual({ intervalSeconds: 600, forceCoefficient: 4, adRatio: 0.6, apRatio: 1 });
+    expect(rules.evidence).toEqual(expect.arrayContaining([
+      expect.objectContaining({ title: "Gathering Storm", text: expect.stringContaining("360*0.6") }),
+      expect.objectContaining({ title: "Gathering Storm", text: expect.stringContaining("440*0.6") }),
+      expect.objectContaining({ title: "Adaptive force", text: expect.stringContaining("adaptive type''' of the champion") }),
+    ]));
+  });
+
+  it("requires both source formulas to express the same adaptive force curve", () => {
+    const input = fixture();
+    editDescription(input, "Gathering Storm", "formula=2.4", "formula=3");
+    expect(() => build(input)).toThrow(/Gathering Storm needs a consistent interval and adaptive scaling/);
+  });
+
+  it.each(["UpdateAfterMinutes", "AdaptiveAP", "AdaptiveAD"])("requires the reviewed raw %s", field => {
+    const input = fixture();
+    editGame(input, records => { records[stormPath]!.mScript.mSpellScriptData.mEffectAmount[field]! += 1; });
+    expect(() => build(input)).toThrow(new RegExp(`Gathering Storm Wiki/game ${field} disagree`));
+  });
+
+  it.each(["longDescription", "clientDescription"] as const)("requires the complete rounded progression in %s", field => {
+    const input = fixture();
+    const storm = input.catalog.runes.find(rune => rune.id === 8236)!;
+    storm[field] = storm[field].replace("168 AP or 101 AD", "168 AP or 126 AD");
+    expect(() => build(input)).toThrow(/Gathering Storm localized progression disagrees/);
+  });
+});
 
 describe("Conditioning source rules", () => {
   it("uses the normal-mode unlock and separately defined resistance amounts", () => {
@@ -613,10 +645,10 @@ describe("reviewed combat rune numeric rules", () => {
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.BonusPercentDamage).not.toBe(0.08);
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.EnemyHealthPercentageThreshold).not.toBe(0.6);
     expect(originalCatalog.runes.filter((rune) => selected.includes(rune.id)).map((rune) => rune.combatStatus))
-      .toEqual(Array(26).fill("manual-effects"));
+      .toEqual(Array(27).fill("manual-effects"));
   });
 
-  it("binds all 140 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
+  it("binds all 142 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
     expect(originalBundle.pages.map((page) => [page.title, page.revid])).toEqual([
       ["Absorb Life", 3980915],
       ["Champion ability", 4086204],
@@ -758,7 +790,11 @@ describe("reviewed combat rune numeric rules", () => {
       ["Template:Data Poppy/Steadfast Presence", 4051176],
       ["Template:Data Malphite/Thunderclap", 4091409],
       ["Template:Data Rammus/Defensive Ball Curl", 4088354],
+      ["Template:Rune data Gathering Storm", 4011483],
+      ["Gathering Storm", 3980933],
     ]);
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 140))))
+      .toBe("4c66b5ff234990444e78b1d27012e18b51db5fa572ce070f428ebdbb50db1812");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 134))))
       .toBe("bec9de39a9491aa70e28de3ceff96f2a4ad323c5d5e6b3f8edbf9def0c0f3802");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 132))))
@@ -799,7 +835,7 @@ describe("reviewed combat rune numeric rules", () => {
     expect(originalBundle.gameData).toEqual({ url: COMBAT_RUNE_GAME_URL, sha256: sha(originalGame) });
     expect(sha(originalGame)).toBe("f0212502bb1180c0920a1be7074af8de2e6d4cefe3fc51f2a0ca9e08116a2c9f");
     const evidence = build().evidence;
-    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(140);
+    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(142);
     for (const excerpt of evidence) {
       const source = originalBundle.pages.find((page) => page.title === excerpt.title)!;
       expect(excerpt.revid).toBe(source.revid);
@@ -940,11 +976,11 @@ describe("exact source identity and completeness", () => {
 
   it("rejects missing, duplicate, extra, unknown, empty and wrongly hashed sources", () => {
     const missing = fixture(); missing.bundle.pages.pop();
-    expect(() => build(missing)).toThrow(/all 140 complete/);
+    expect(() => build(missing)).toThrow(/all 142 complete/);
     const duplicate = fixture(); duplicate.bundle.pages[1] = structuredClone(duplicate.bundle.pages[0]!);
     expect(() => build(duplicate)).toThrow(/duplicate Wiki source/);
     const extra = fixture(); extra.bundle.pages.push(structuredClone(extra.bundle.pages[0]!));
-    expect(() => build(extra)).toThrow(/all 140 complete/);
+    expect(() => build(extra)).toThrow(/all 142 complete/);
     const unknown = fixture(); unknown.bundle.pages[0]!.title = "Unreviewed rule";
     expect(() => build(unknown)).toThrow(/unexpected Wiki source title/);
     const empty = fixture(); editWiki(empty, "Damage", () => "");
@@ -980,7 +1016,7 @@ describe("exact source identity and completeness", () => {
     const game = fixture();
     const retained = new Set([...gamePaths, ...fleetClientPaths, tempoPath, ...tempoBolts, conquerorPath,
       triumphMissilePath, presenceMissilePath, graspPath, graspHealMissile, bonePath, shieldBashPath, overgrowthPath,
-      aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath, revitalizePath, unflinchingPath, conditioningPath]);
+      aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath, revitalizePath, unflinchingPath, conditioningPath, stormPath]);
     editGame(game, (records) => {
       for (const key of Object.keys(records)) if (!retained.has(key)) delete records[key];
     });

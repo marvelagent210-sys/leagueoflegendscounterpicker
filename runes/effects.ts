@@ -17,13 +17,14 @@ import { checkedScorchRules } from "./scorch";
 import { checkedCheapShotRules } from "./cheapShot";
 import { checkedRevitalizeRules } from "./revitalize";
 import { checkedUnflinchingRules } from "./unflinching";
-import { checkedConditioningRules, checkedMatchSeconds } from "./conditioning";
+import { checkedConditioningRules } from "./conditioning";
+import { checkedGatheringStormRules } from "./gatheringStorm";
 import { buildRuneEffect } from "./effectRuntime";
 import { checkedFleetFootworkRules, checkedEnergizedCharges } from "./fleetFootwork";
 import { checkedPressTheAttackRules } from "./pressTheAttack";
 import { outgoingRuneHooks } from "./outgoingAmplifiers";
 import { validateRunePage } from "./pages";
-import type { RuneEquipOptions } from "./equipOptions";
+import { checkedMatchSeconds, MATCH_CLOCK_RUNES, usesMatchClock, type RuneEquipOptions } from "./equipOptions";
 export type { RuneEquipOptions } from "./equipOptions";
 
 /** Initial effect inventory. An absent effect must never be treated as an inactive rune. */
@@ -143,6 +144,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
   const revitalize = checkedRevitalizeRules(value.revitalize);
   const unflinching = checkedUnflinchingRules(value.unflinching);
   const conditioning = checkedConditioningRules(value.conditioning);
+  const gatheringStorm = checkedGatheringStormRules(value.gatheringStorm);
   const fleetFootwork = checkedFleetFootworkRules(value.fleetFootwork);
   const pressTheAttack = checkedPressTheAttackRules(value.pressTheAttack);
   const groups = {
@@ -210,7 +212,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
     coupDeGrace: { ...value.coupDeGrace }, cutDown: { ...value.cutDown },
     lastStand: { ...value.lastStand }, secondWind: { ...value.secondWind },
     absorbLife: { ...value.absorbLife },
-    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning,
+    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm,
     presenceOfMind: { ...value.presenceOfMind },
     triumph: { ...value.triumph },
     legendAlacrity: { ...value.legendAlacrity },
@@ -247,10 +249,10 @@ function checkedOptions(selection: readonly number[], value: RuneEquipOptions | 
   } else if (value.overgrowthDeaths !== undefined) {
     throw new Error("overgrowthDeaths requires selecting Overgrowth (8451) on the same fighter");
   }
-  if (selection.includes(8429)) {
+  if (usesMatchClock(selection)) {
     result.matchSeconds = checkedMatchSeconds(value.matchSeconds);
   } else if (value.matchSeconds !== undefined) {
-    throw new Error("matchSeconds requires selecting Conditioning (8429) on the same fighter");
+    throw new Error(`matchSeconds requires selecting ${MATCH_CLOCK_RUNES} on the same fighter`);
   }
   return result;
 }

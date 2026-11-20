@@ -1,5 +1,6 @@
 import type { RuneCatalog } from "../../runes/catalog";
 import { validateCombatRuneSelection } from "../../runes/effects";
+import { MATCH_CLOCK_RUNES, usesMatchClock } from "../../runes/equipOptions";
 
 /** Explicit partial selections; a missing flag keeps the ordinary duel unchanged. */
 export function combatRuneOption(args: readonly string[], flag: string, catalog: RuneCatalog): number[] | undefined {
@@ -68,17 +69,17 @@ export function overgrowthDeathsOption(args: readonly string[], flag: string, se
   return deaths;
 }
 
-/** Conditioning uses a single declared match clock for both duelists. */
+/** Both duelists use one declared elapsed match time. */
 export function matchSecondsOption(args: readonly string[], selections: readonly (readonly number[] | undefined)[]): number | undefined {
   const flag = "--match-seconds";
-  const conditioning = selections.some(selection => selection?.includes(8429));
+  const timedRune = selections.some(usesMatchClock);
   const positions = args.flatMap((value, index) => value === flag ? [index] : []);
   if (positions.length > 1) throw new Error(`${flag} must be given once`);
   if (positions.length === 0) {
-    if (conditioning) throw new Error(`Conditioning (8429) requires ${flag} for elapsed match time`);
+    if (timedRune) throw new Error(`A match-clock rune requires ${flag} for elapsed match time (${MATCH_CLOCK_RUNES})`);
     return undefined;
   }
-  if (!conditioning) throw new Error(`${flag} requires Conditioning (8429) on either side`);
+  if (!timedRune) throw new Error(`${flag} requires ${MATCH_CLOCK_RUNES} on either side`);
   const value = args[positions[0]! + 1]?.trim();
   const elapsed = Number(value);
   if (!value || !/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(value) || !Number.isFinite(elapsed)) {

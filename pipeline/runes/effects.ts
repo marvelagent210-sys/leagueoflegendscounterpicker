@@ -719,8 +719,19 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2026-10-20T23:34:20Z",
     sha256: "32211d6e7ebb6ec732292258a03cc538148e2aeea06b7a8e84a9c1a276ba8980",
   },
+  "Template:Rune data Gathering Storm": {
+    revid: 4011483,
+    timestamp: "2026-04-22T10:07:16Z",
+    sha256: "512c7bd971e25de8ac5cae0949fc225171bf47d53befda09783a31d587d475e2",
+  },
+  "Gathering Storm": {
+    revid: 3980933,
+    timestamp: "2026-01-02T12:47:30Z",
+    sha256: "416d90618d59fb4f9991bd8c059488c1d5f2a98c24c7637a7d65ac927a2589c6",
+  },
 };
 const RUNE_SOURCES = [
+  { id: 8236, name: "Gathering Storm", path: 8200, slot: 3, game: "Perks/Styles/Sorcery/GatheringStorm" },
   { id: 8429, name: "Conditioning", path: 8400, slot: 2, game: "Perks/Styles/Resolve/Conditioning" },
   { id: 8242, name: "Unflinching", path: 8400, slot: 3, game: "Perks/Styles/Resolve/Unflinching" },
   { id: 8453, name: "Revitalize", path: 8400, slot: 3, game: "Perks/Styles/Resolve/Revitalize" },
@@ -1275,14 +1286,47 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   const [conqHeal, conqRangedHeal] = matchNumbers("Conqueror healing", conqStatRow, /\{\{tip\|heal\}\} for \{\{rd\|(\d+)%\|(\d+)%\}\}/);
   const adaptiveSource = pages.get("Adaptive force")!;
   const conversion = adaptiveSource.content.split("\n").filter(line => line.includes("point of Adaptive Force provides"));
-  requireThat(conversion.length === 1, "Conqueror requires the exact adaptive force conversion");
+  requireThat(conversion.length === 1, "The exact adaptive force conversion is required");
   quote(adaptiveSource, conversion[0]!);
-  const [conqAD, conqAP] = matchNumbers("Conqueror adaptive force conversion", conversion[0]!,
+  const [adaptiveAD, adaptiveAP] = matchNumbers("Adaptive force conversion", conversion[0]!,
     /adaptiveAdRatio\|([\d.]+).*adaptiveApRatio\|([\d.]+)/);
+
+  const storm = description("Gathering Storm");
+  const [stormMinutes, stormAD, stormADMinutes, stormAP, stormAPMinutes] = matchNumbers("Gathering Storm interval and total", storm.text,
+    /every (\d+) minutes.*formula=([\d.]+) \* m \* \(m-1\), where m = 1 \+ \(1 per (\d+) minutes of game time\).*formula=([\d.]+) \* m \* \(m-1\), where m = 1 \+ \(1 per (\d+) minutes of game time\)/);
+  const stormCoefficient = stormAP! / adaptiveAP!;
+  requireThat(stormMinutes === 10 && stormADMinutes === stormMinutes && stormAPMinutes === stormMinutes
+    && stormCoefficient > 0 && stormAD === stormCoefficient * adaptiveAD!, "Gathering Storm needs a consistent interval and adaptive scaling");
+  quote(storm.page, "Grants bonuses based on which stat you already have the most bonuses for. ''Defaults to the first listed.''");
+  quote(adaptiveSource, "the stat granted depends on the [[File:Rune_shard_Adaptive_Force.png|16px]] '''adaptive type''' of the champion");
+  quote(adaptiveSource, "Attack damage and ability power granted by '''item''' [[passive]] effects <u>do</u> contribute");
+  quote(adaptiveSource, "Attack damage and ability power granted by '''champion''' [[passive]] effects <u>do not</u> contribute");
+  const stormNotes = pages.get("Gathering Storm")!;
+  quote(stormNotes, "Each stack grants {{as|8 ability power}} or {{as|{{fd|4.8}} attack damage}} (Adaptive).");
+  quote(stormNotes, "This stacks with no upper limit");
+  quote(stormNotes, "| 240 || {{g|{{#expr:{{#var:ad}}*360*0.6}}}}");
+  quote(stormNotes, "| 288 || {{g|{{#expr:{{#var:ad}}*440*0.6}}}}");
+  const stormClient = client("Gathering Storm");
+  agree("Gathering Storm", stormClient, "UpdateAfterMinutes", stormMinutes);
+  agree("Gathering Storm", stormClient, "AdaptiveAP", 2 * stormAP!);
+  // The frozen AD field disagrees with the formula and both localized progressions.
+  agree("Gathering Storm", stormClient, "AdaptiveAD", 6);
+  const stormRune = catalog.runes.find(rune => rune.id === 8236)!;
+  for (const tooltip of [stormRune.longDescription, stormRune.clientDescription]) {
+    requireThat(typeof tooltip === "string", "Gathering Storm localized progression is required");
+    const rows = [...tooltip.matchAll(/<i>(\d+) min<\/i>:\s*\+\s*(\d+) AP or (\d+) AD/g)];
+    requireThat(rows.length === 6 && rows.every(([, minutes, ap, ad], index) => {
+      const step = index + 1;
+      const force = stormCoefficient * step * (step + 1);
+      return Number(minutes) === step * stormMinutes && Number(ap) === force * adaptiveAP!
+        && Number(ad) === Math.round(force * adaptiveAD!);
+    }), "Gathering Storm localized progression disagrees with the adaptive formula");
+  }
+
   requireThat(conqCap === 12 && conqMelee === 2 && conqRanged === 1 && conqSpell === 2
     && conqLevel === TOP_LANE_MAX_LEVEL && conqStart === 1 && conqGrowth === 17 && conqMin! > 0 && conqMax! > conqMin!
     && conqCooldown! > 0 && conqCooldown! < conqDuration! && conqHeal! >= conqRangedHeal! && conqRangedHeal! > 0
-    && conqAD === 0.6 && conqAP === 1, "Conqueror needs consistent stack, adaptive force and healing values");
+    && adaptiveAD === 0.6 && adaptiveAP === 1, "Conqueror needs consistent stack, adaptive force and healing values");
   const conqClient = client("Conqueror");
   for (const [key, value] of Object.entries({ MinAdaptivePerStack: conqMin!, MaxAdaptivePerStack: conqMax!,
     MaxStacks: conqCap, BuffDuration: conqDuration!, TimeUntilNextStackFromSameSpell: conqCooldown!,
@@ -2019,6 +2063,8 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    gatheringStorm: { intervalSeconds: 60 * stormMinutes, forceCoefficient: stormCoefficient,
+      adRatio: adaptiveAD, apRatio: adaptiveAP },
     conditioning: { armor: conditioningArmor!, magicResistance: conditioningMr!, totalRatio: conditioningPct! / 100,
       unlockSeconds: 60 * conditioningMinutes! },
     unflinching: { armor: unflinchingArmor!, magicResistance: unflinchingMr!, linger: unflinchingLinger! },
@@ -2045,7 +2091,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
       meleeHealth: graspMeleeHealth!, rangedHealth: graspRangedHealth!, healDelay: graspHealDelay },
     conqueror: { modelLevel: 20, maxStacks: conqCap, stackDuration: conqDuration!, castCooldown: conqCooldown!,
       meleeBasicStacks: conqMelee, rangedBasicStacks: conqRanged, spellStacks: conqSpell,
-      adaptiveForcePerStack: conqForce, adaptiveADRatio: conqAD, adaptiveAPRatio: conqAP,
+      adaptiveForcePerStack: conqForce, adaptiveADRatio: adaptiveAD, adaptiveAPRatio: adaptiveAP,
       meleeHealingRatio: conqHeal! / 100, rangedHealingRatio: conqRangedHeal! / 100 },
     lethalTempo: { modelLevel: 20, maxStacks: tempoCap, stackDuration: tempoDuration!, decayInterval: tempoDecay!,
       attackSpeedPerStack: tempoAS! / 100, rangedAttackSpeedRatio: tempoRangedAS!, boltDamage: tempoBoltDamage,

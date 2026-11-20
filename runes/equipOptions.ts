@@ -5,6 +5,19 @@ export interface RuneEquipOptions {
   energizedCharges?: number;
   /** Qualifying deaths already absorbed by Overgrowth before the duel. */
   overgrowthDeaths?: number;
-  /** Elapsed match time at duel start for Conditioning. */
+  /** Elapsed match time at duel start for Gathering Storm and Conditioning. */
   matchSeconds?: number;
+}
+
+export const MATCH_CLOCK_RUNES = "Gathering Storm (8236) or Conditioning (8429)";
+
+export function usesMatchClock(selection: readonly number[] | undefined): boolean {
+  return selection?.some(id => id === 8236 || id === 8429) ?? false;
+}
+
+export function checkedMatchSeconds(value: unknown): number {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+    throw new Error("A match-clock rune requires an explicit finite nonnegative matchSeconds");
+  }
+  return value;
 }
