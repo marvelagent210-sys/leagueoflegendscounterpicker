@@ -33,7 +33,8 @@ const malphite: KitModule = {
     kit.assume("Unstoppable Force's dash speed (1500 + 100% movement speed) uses Malphite's base movement speed.");
 
     const graniteShield = (unit: Unit) => unit.statuses.find((s) => s.kind === "shield" && s.key === "shield" && s.source === unit.side && s.value > 0);
-    const armor = (ctx: HookContext) => ctx.buff("thunderclap", "armorPercent", graniteShield(ctx.self) ? armorShielded : armorShare, 1e9);
+    const thunderclapShare = (unit: Unit) => graniteShield(unit) ? armorShielded : armorShare;
+    const armor = (ctx: HookContext) => ctx.buff("thunderclap", "armorPercent", thunderclapShare(ctx.self), 1e9);
     const granite = (ctx: HookContext) => {
       ctx.self.statuses = ctx.self.statuses.filter((s) => !(s.kind === "shield" && s.key === "shield" && s.source === ctx.self.side));
       ctx.apply({ type: "shield", amount: { base: shieldShare * maxHp(ctx.self) }, duration: 1e9 }, true);
@@ -47,6 +48,7 @@ const malphite: KitModule = {
     };
 
     return {
+      statConversions: { conditioningResistance: { armor: { statusKey: "buff:thunderclap", share: thunderclapShare } } },
       budget: {
         // Thunderclap's passive: more armor for each point, as long as Granite Shield holds.
         totalResistanceMultipliers: { armor: 1 + armorShare },

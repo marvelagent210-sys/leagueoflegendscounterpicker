@@ -2,8 +2,8 @@
 
 The source catalog and page validator describe the current rune system. Explicit
 manual-duel options and browser plain-stat duels apply all seven stat shards.
-Manual plain-stat duels also support twenty-five partial combat effects, including
-Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
+Manual plain-stat duels also support twenty-six partial combat effects, including
+Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
 The Grasp refresh recalculated all 14,878 pairings per default matrix and
 reproduced both previous results. [Grasp refresh audit](../../ACCURACY.md#grasp-of-the-undying-19-november-2026)
 The Conqueror refresh recalculated all 14,878 pairings per default matrix
@@ -119,7 +119,7 @@ npm run duel -- Kled Braum --dataset 16.21 --gold 0 --combat-runes 8437,8473 --e
 npm run duel -- Camille Malphite --dataset 16.21 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
 ```
 
-Each combat-rune flag takes comma-separated rune IDs for that side. These twenty-five effects are
+Each combat-rune flag takes comma-separated rune IDs for that side. These twenty-six effects are
 supported as partial manual selections:
 
 | Rune | ID | Implemented rule |
@@ -136,6 +136,7 @@ supported as partial manual selections:
 | Unflinching | 8242 | Accepted hostile champion control grants 10 bonus armor and 10 bonus magic resistance after the triggering contact. The grant lingers for two seconds after the last eligible impairment ends. |
 | Last Stand | 8299 | Increased damage to the enemy champion while the owner is strictly below 60% health: rises linearly from the 5% lower endpoint toward 11% as health falls to 30%, then stays at 11%. Exactly 60% health receives no increase. |
 | Shield Bash | 8401 | A qualifying champion on-hit deals `560/17` adaptive damage at level 20 plus 2.5% of bonus health and 15% of the strongest eligible shield's peak. Each shield remains eligible for two seconds after it ends. |
+| Conditioning | 8429 | At 720 seconds of declared match time, grants 8 bonus armor and 8 bonus magic resistance, then increases total resistances by 3%. |
 | Grasp of the Undying | 8437 | Damage starts a four-stack timer. A qualified champion on-hit consumes the primed charge for magic damage, a delayed heal and permanent bonus health. Ranged applications use 40% effectiveness. |
 | Aftershock | 8439 | A qualifying champion immobilization grants 45 plus 75% of each bonus resistance for 2.5 seconds, with independent caps. A 350-unit magic shockwave follows. The cooldown is 20 seconds. |
 | Second Wind | 8444 | Positive hostile champion or owned-pet damage to the champion body's health enables ten seconds of bonus regeneration. The model regenerates 0.2% of current missing health at each half-second pulse. |
@@ -157,7 +158,8 @@ Precision's first lesser row, so select at most one of `8009`, `9111` and `9101`
 Choose at most one keystone per fighter. Press the Attack, Lethal Tempo,
 Fleet Footwork and Conqueror can accompany one first-row choice, one Legend
 and one of the three damage runes. Shield Bash and Font of Life share
-Resolve's first lesser row. Either choice can accompany Second Wind or Bone Plating.
+Resolve's first lesser row. Either choice can accompany one of Conditioning,
+Second Wind or Bone Plating in Resolve's second lesser row.
 Overgrowth, Revitalize and Unflinching share the final Resolve row. Pick at most one. Select up to two Resolve lesser
 rows with a Precision keystone. All three lesser rows fit a primary Resolve
 page. Grasp and Aftershock each require Resolve primary and can accompany up to two Precision
@@ -184,11 +186,14 @@ plain-stat allocation remains its no-rune reference; it does not optimize
 purchases for the selected effects. These explicit selections are not applied to precomputed
 rankings and do not add combat-rune controls to the browser.
 
-The offline compiler checks **134 complete Wiki revisions** in
+The offline compiler checks **140 complete Wiki revisions** in
 `data/16.21/rune-combat-sources.json` and the complete versioned CommunityDragon
 `perks.cdtb.bin.json`, retained as `data/16.21/rune-game-perks.json`. It checks
-full-content hashes, exact revisions and excerpts, binds the twenty-five templates to
+full-content hashes, exact revisions and excerpts, binds the twenty-six templates to
 the catalog, and cross-checks numeric rules against frozen normal-mode fields.
+Conditioning adds its article, template, the Recursion article and three
+champion ability revisions. The compiler checks the two flat values, unlock
+time and multiplier against the client and retains both stacking examples.
 Unflinching adds its article and template. The compiler checks both resistance
 endpoints, the linger and the source's simultaneous-damage rule.
 Revitalize adds its article and template plus the Fey Feathers and Thick Skin
@@ -263,8 +268,31 @@ Compatibility limits remain explicit:
 
 Full pages, the remaining keystones and historical-state effects, champion-specific
 substitutions, item compatibility, separate amplifier packets and automatic rune
-selection require further implementation and validation. These twenty-five catalog entries use
+selection require further implementation and validation. These twenty-six catalog entries use
 `manual-effects` to identify the partial manual interface.
+
+### Conditioning
+
+Select `8429` in a manual plain-stat duel and declare the elapsed match time
+with `--match-seconds`. The flag supplies one match clock for both sides. At
+720 seconds, Conditioning grants 8 flat bonus armor and 8 flat bonus magic
+resistance and increases total resistances by 3%. A duel starting at or after
+720 seconds begins with the benefit. A duel that crosses 720 seconds activates
+it before the first combat event on the eligible tick. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3825864) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3980942)
+
+For mitigation and bonus-only penetration, the model keeps the multiplier's
+base-origin share in the non-bonus portion. It applies a separate total
+multiplier over ordinary bonus resistance. Poppy's health threshold and
+Malphite's Granite Shield affect the reciprocal formula at the moment the
+engine reads their stats. Rammus's active resistance bonuses use ordinary
+multiplicative stacking. Ornn's Living Forge multiplies the rune's flat
+bonus. Published sources differ on the passive recursion and the exact
+classification of the base-origin share still needs live verification.
+[Recursion](https://wiki.leagueoflegends.com/en-us/?oldid=4060420) · [Armor worked example](https://wiki.leagueoflegends.com/en-us/?oldid=4073057) · [Mechanics audit](MECHANICS_GAPS.md#conditioning-classification-timing-and-recursion)
+
+```bash
+npm run duel -- Poppy Malphite --dataset 16.21 --gold 0 --combat-runes 8429 --enemy-combat-runes 8429 --match-seconds 719.5 --log brawl
+```
 
 ### Unflinching
 
@@ -1289,8 +1317,7 @@ as supported. Rune-specific category eligibility still needs direct evidence or
 controlled measurement.
 
 The [mechanics gap audit](MECHANICS_GAPS.md) records remaining packet-order,
-resistance-classification, crowd-control-phase and stat-origin work. In
-particular, Conditioning remains unimplemented. The three
+resistance-classification, crowd-control-phase and stat-origin work. The three
 Legends' supported point-state and kill progression, and Bloodline's direct-health
 proof limits, are described above; they do not resolve every progression category
 or attack-speed source.

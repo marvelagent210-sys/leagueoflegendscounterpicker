@@ -196,6 +196,8 @@ export interface Unit {
   healthMultiplier?: number;
   /** Flat resistance supplied by the active hostile-control window. */
   controlResistance?: Readonly<{ armor: number; mr: number }>;
+  /** Permanent resistance modifiers once Conditioning unlocks on this body. */
+  conditioning?: Readonly<{ armor: number; mr: number; totalRatio: number }>;
   resource: number;
   statuses: Status[];
   /** Immutable last observations. A world branch replaces the list when its shields change. */

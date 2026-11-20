@@ -569,8 +569,14 @@ Poppy's health threshold, Malphite's shield state and Rammus W can change the
 relevant multipliers during combat. A start-only snapshot misses those changes;
 a compensating per-tick flat grant can be stale inside synchronous effects.
 Ornn also needs source-qualified rune stats before innate initialization.
-Conditioning remains unimplemented until resistance classes, ordering and
-pair-specific recursion are supported and verified.
+The manual model now uses one declared match clock and begins the permanent
+grant before the first combat event at the eligible tick. It keeps the rune's
+base-origin share outside bonus-only penetration and evaluates the selected
+reciprocal model against Poppy's current health and Malphite's current shield.
+The general resistance examples supply the ordinary multiplicative case.
+Live bonus-resistance classification, recursion and item composition remain
+open. Malphite's retained ability revision includes an editor note about the
+recursion claim's age. [Thunderclap](https://wiki.leagueoflegends.com/en-us/?oldid=4091409) · [Manual duel rules](README.md#conditioning)
 
 ## Unflinching: damage and crowd-control phases
 

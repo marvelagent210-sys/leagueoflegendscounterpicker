@@ -9,6 +9,7 @@ export interface CombatRuneRules {
   schema: 1;
   dataset: string;
   patch: string;
+  conditioning: { armor: number; magicResistance: number; totalRatio: number; unlockSeconds: number };
   unflinching: { armor: number; magicResistance: number; linger: number };
   revitalize: { healShieldPower: number; healthThreshold: number; lowHealthIncrease: number };
   cheapShot: { modelLevel: 20; damage: number; cooldown: number };

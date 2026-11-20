@@ -112,7 +112,7 @@ export function ccTypes(unit: Unit): Set<CCType> {
 }
 
 type StatConversions = NonNullable<FighterSpec["statConversions"]>;
-type DerivedStatusInput = Pick<Status, "kind" | "key" | "value" | "source" | "ability" | "tenacityGroup" | "bypassSlowImmune" | "requiresShield" | "whileCC" | "slowStackGroup">;
+type DerivedStatusInput = Pick<Status, "kind" | "key" | "value" | "source" | "ability" | "memoKey" | "tenacityGroup" | "bypassSlowImmune" | "requiresShield" | "whileCC" | "slowStackGroup">;
 
 interface DerivedCache {
   base: BaseStats;
@@ -120,6 +120,8 @@ interface DerivedCache {
   conversions: StatConversions | undefined;
   healthMultiplier: number | undefined;
   controlResistance: Unit["controlResistance"];
+  conditioning: Unit["conditioning"];
+  conditioningHp: number | undefined;
   statuses: DerivedStatusInput[];
   value: Derived;
 }
@@ -132,8 +134,11 @@ function sameDerivedInputs(unit: Unit, previous: DerivedCache): boolean {
   // enumerate every base, bought and conversion stat when their interfaces expand.
   const { base, bonus, statConversions } = unit.spec;
   const old = previous.base;
+  const conditioning = statConversions?.conditioningResistance;
   if (unit.healthMultiplier !== previous.healthMultiplier
       || unit.controlResistance !== previous.controlResistance
+      || unit.conditioning !== previous.conditioning
+      || (unit.conditioning && (conditioning?.armor || conditioning?.mr) && unit.hp !== previous.conditioningHp)
       || base.hp !== old.hp || base.ad !== old.ad || base.armor !== old.armor || base.mr !== old.mr
       || base.resource !== old.resource || base.moveSpeed !== old.moveSpeed
       || base.critDamageModifier !== old.critDamageModifier
@@ -158,7 +163,8 @@ function sameDerivedInputs(unit: Unit, previous: DerivedCache): boolean {
         || statConversions.moveSpeedBonusEffectiveness !== conversions.moveSpeedBonusEffectiveness
         || statConversions.totalMoveSpeedOverride !== conversions.totalMoveSpeedOverride
         || statConversions.minimumMoveSpeed !== conversions.minimumMoveSpeed
-        || statConversions.fixedAttackSpeed !== conversions.fixedAttackSpeed) return false;
+        || statConversions.fixedAttackSpeed !== conversions.fixedAttackSpeed
+        || statConversions.conditioningResistance !== conversions.conditioningResistance) return false;
     const multiplier = statConversions.attackDamageMultiplier, before = conversions.attackDamageMultiplier;
     if (multiplier && before) {
       if (multiplier.base !== before.base || multiplier.critChance !== before.critChance || multiplier.bonusAttackSpeed !== before.bonusAttackSpeed) return false;
@@ -170,6 +176,7 @@ function sameDerivedInputs(unit: Unit, previous: DerivedCache): boolean {
     const before = previous.statuses[index]!;
     if (status.kind !== before.kind || status.key !== before.key || status.value !== before.value
         || status.source !== before.source || status.ability !== before.ability
+        || (unit.conditioning && status.memoKey !== before.memoKey)
         || status.tenacityGroup !== before.tenacityGroup
         || status.bypassSlowImmune !== before.bypassSlowImmune
         || status.slowStackGroup !== before.slowStackGroup
@@ -207,14 +214,17 @@ export function derive(unit: Unit): Derived {
   }
   const value = computeDerived(unit);
   settled?.set(unit, value);
+  const conditioning = unit.spec.statConversions?.conditioningResistance;
   cache.set(unit, {
     base: { ...unit.spec.base, attackSpeed: { ...unit.spec.base.attackSpeed } },
     bonus: unit.spec.bonus ? { ...unit.spec.bonus } : undefined,
     healthMultiplier: unit.healthMultiplier,
     controlResistance: unit.controlResistance,
+    conditioning: unit.conditioning,
+    conditioningHp: unit.conditioning && (conditioning?.armor || conditioning?.mr) ? unit.hp : undefined,
     conversions: unit.spec.statConversions ? { ...unit.spec.statConversions, ...(unit.spec.statConversions.attackDamageMultiplier ? { attackDamageMultiplier: { ...unit.spec.statConversions.attackDamageMultiplier } } : {}) } : undefined,
-    statuses: unit.statuses.map(({ kind, key, value, source, ability, tenacityGroup, bypassSlowImmune, requiresShield, whileCC, slowStackGroup }) =>
-      ({ kind, key, value, source, ability, tenacityGroup, bypassSlowImmune, requiresShield, whileCC, slowStackGroup })),
+    statuses: unit.statuses.map(({ kind, key, value, source, ability, memoKey, tenacityGroup, bypassSlowImmune, requiresShield, whileCC, slowStackGroup }) =>
+      ({ kind, key, value, source, ability, memoKey, tenacityGroup, bypassSlowImmune, requiresShield, whileCC, slowStackGroup })),
     value,
   });
   return value;
@@ -241,6 +251,26 @@ function effectiveSlows(statuses: Status[], slowImmune: boolean): number[] {
 /** Bought percentage penetration: each point a separate 1% source, stacking multiplicatively. */
 export function boughtPenetration(points: number): number {
   return 1 - 0.99 ** points;
+}
+
+function conditionedResistance(
+  unit: Unit, stat: "armor" | "mr", base: number, bonus: number, percent: number, statuses: readonly Status[], maxHp: number,
+): Derived["armor"] {
+  const rune = unit.conditioning!;
+  const profile = unit.spec.statConversions?.conditioningResistance;
+  const recursion = profile?.[stat];
+  const liveShare = recursion?.share(unit, maxHp) ?? 0;
+  if (recursion) {
+    // Read the passive synchronously and replace its existing per-tick representation.
+    const passive = statuses.find(status => status.kind === "stat" && status.memoKey === recursion.statusKey);
+    percent += liveShare - (passive?.value ?? 0);
+  }
+  const flat = rune[stat] * (profile?.flatBonusMultiplier ?? 1);
+  const increased = 1 + rune.totalRatio;
+  const total = (base + bonus + flat) * (1 + percent) * increased / (1 - liveShare * rune.totalRatio);
+  // The base-origin increase participates in mitigation outside the bonus-resistance portion.
+  const nonBonus = base * increased;
+  return { base: nonBonus, bonus: total - nonBonus };
 }
 
 function computeDerived(unit: Unit): Derived {
@@ -276,6 +306,8 @@ function computeDerived(unit: Unit): Derived {
   // "Increases total armor by 16%": a share of the total, gained as bonus armor.
   const armorBonus = (bonus.armor ?? 0) + sum(st, "armor") + (unit.controlResistance?.armor ?? 0);
   const mrBonus = (bonus.mr ?? 0) + sum(st, "MR") + (unit.controlResistance?.mr ?? 0);
+  const armorPercent = sum(st, "armorPercent");
+  const mrPercent = sum(st, "mrPercent");
   const speedEffectiveness = conversion?.moveSpeedBonusEffectiveness;
   let flatSpeedBonus = sum(st, "moveSpeedFlat");
   const percentSpeedBonuses = list(st, "stat", "moveSpeedPercent");
@@ -319,8 +351,10 @@ function computeDerived(unit: Unit): Derived {
     bonusAd,
     ad: unconvertedAD + convertedAD,
     ap,
-    armor: { base: base.armor, bonus: armorBonus + (base.armor + armorBonus) * sum(st, "armorPercent") },
-    mr: { base: base.mr, bonus: mrBonus + (base.mr + mrBonus) * sum(st, "mrPercent") },
+    armor: unit.conditioning ? conditionedResistance(unit, "armor", base.armor, armorBonus, armorPercent, st, maxHp)
+      : { base: base.armor, bonus: armorBonus + (base.armor + armorBonus) * armorPercent },
+    mr: unit.conditioning ? conditionedResistance(unit, "mr", base.mr, mrBonus, mrPercent, st, maxHp)
+      : { base: base.mr, bonus: mrBonus + (base.mr + mrBonus) * mrPercent },
     bonusAttackSpeed,
     attackSpeed: capAttackSpeed(rawAttackSpeed, Math.max(ATTACK_SPEED_CAP, ...list(st, "stat", "attackSpeedCap"))),
     critChance,

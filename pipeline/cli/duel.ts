@@ -51,7 +51,7 @@ import { reviewAdaptiveItemBuild, type AdaptiveItemEligibility } from "../runes/
 import { equipShards, type ShardSelection } from "../../runes/shards";
 import { equipRuneEffects, runeMatchupSpecs, type EquippedRuneEffects, type RuneEquipOptions } from "../../runes/effects";
 import { loadCombatRuneRules } from "../runes/effects";
-import { combatRuneOption, energizedChargesOption, legendPointsOption, overgrowthDeathsOption } from "../runes/effectOptions";
+import { combatRuneOption, energizedChargesOption, legendPointsOption, matchSecondsOption, overgrowthDeathsOption } from "../runes/effectOptions";
 
 function option(args: string[], flag: string): string | undefined {
   const index = args.indexOf(flag);
@@ -130,7 +130,7 @@ function equip(you: FighterSpec, enemy: FighterSpec, gold: number, prices: StatP
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
-  const valued = new Set(["--gold", "--log", "--dataset", "--items", "--enemy-items", "--item-option", "--format", "--spells", "--enemy-spells", "--shards", "--enemy-shards", "--combat-runes", "--enemy-combat-runes", "--legend-points", "--enemy-legend-points", "--energized-charges", "--enemy-energized-charges", "--overgrowth-deaths", "--enemy-overgrowth-deaths"]);
+  const valued = new Set(["--gold", "--log", "--dataset", "--items", "--enemy-items", "--item-option", "--format", "--spells", "--enemy-spells", "--shards", "--enemy-shards", "--combat-runes", "--enemy-combat-runes", "--legend-points", "--enemy-legend-points", "--energized-charges", "--enemy-energized-charges", "--overgrowth-deaths", "--enemy-overgrowth-deaths", "--match-seconds"]);
   const switches = new Set(["--search", "--unstacked", "--sweep"]);
   for (let index = 0; index < args.length; index++) {
     const arg = args[index]!;
@@ -172,8 +172,11 @@ async function main(): Promise<void> {
   const enemyEnergizedCharges = energizedChargesOption(args, "--enemy-energized-charges", enemyRunes);
   const myOvergrowthDeaths = overgrowthDeathsOption(args, "--overgrowth-deaths", myRunes);
   const enemyOvergrowthDeaths = overgrowthDeathsOption(args, "--enemy-overgrowth-deaths", enemyRunes);
-  const myRuneOptions = { legendPoints: myLegendPoints, energizedCharges: myEnergizedCharges, overgrowthDeaths: myOvergrowthDeaths };
-  const enemyRuneOptions = { legendPoints: enemyLegendPoints, energizedCharges: enemyEnergizedCharges, overgrowthDeaths: enemyOvergrowthDeaths };
+  const matchSeconds = matchSecondsOption(args, [myRunes, enemyRunes]);
+  const myRuneOptions = { legendPoints: myLegendPoints, energizedCharges: myEnergizedCharges, overgrowthDeaths: myOvergrowthDeaths,
+    matchSeconds: myRunes?.includes(8429) ? matchSeconds : undefined };
+  const enemyRuneOptions = { legendPoints: enemyLegendPoints, energizedCharges: enemyEnergizedCharges, overgrowthDeaths: enemyOvergrowthDeaths,
+    matchSeconds: enemyRunes?.includes(8429) ? matchSeconds : undefined };
   const myShards = runeCatalog ? shardOption(args, "--shards", runeCatalog) : undefined;
   const enemyShards = runeCatalog ? shardOption(args, "--enemy-shards", runeCatalog) : undefined;
   if (withItems) for (const flag of ["--sweep", "--gold"]) if (args.includes(flag)) throw new Error(`${flag} is for the stat budget; it doesn't go with item builds or summoner spells`);
@@ -233,6 +236,7 @@ async function main(): Promise<void> {
     for (const [name, selection] of [[you.name, myRunes], [enemy.name, enemyRunes]] as const) {
       if (selection) console.log(`${name} combat runes (partial selection): ${selection.map((id) => `${runeCatalog.runes.find((rune) => rune.id === id)!.name} (${id})`).join(", ")}`);
     }
+    if (matchSeconds !== undefined) console.log(`Starting match time ${matchSeconds} seconds`);
     if (combatRules) {
       for (const [name, points, selection] of [[you.name, myLegendPoints, myRunes], [enemy.name, enemyLegendPoints, enemyRunes]] as const) {
         if (points === undefined) continue;

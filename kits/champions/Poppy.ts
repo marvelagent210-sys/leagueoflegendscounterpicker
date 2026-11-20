@@ -5,6 +5,7 @@ import { type Behavior, defaultBehavior } from "../../engine/sim/behavior";
 import { directionTo } from "../../engine/sim/combat";
 import { derive } from "../../engine/sim/derived";
 import { type Effect, cooldownKeyOf } from "../../engine/sim/spec";
+import type { Unit } from "../../engine/sim/state";
 import { areaAt, fieldAt, maxHp, ticks } from "./util";
 
 const poppy: KitModule = {
@@ -26,6 +27,7 @@ const poppy: KitModule = {
     // Stubborn to a Fault: 16% more armor and magic resistance, 32% below 40% health.
     const stubborn = w.quoted("Poppy increases her total armor and total magic resistance by 16%", 0) / 100;
     const doubledBelow = w.quoted("doubled to 32% while she is below 40% maximum health", 1) / 100;
+    const stubbornShare = (self: Unit, maximum: number) => self.hp < doubledBelow * maximum ? 2 * stubborn : stubborn;
     const auraSeconds = w.quoted("creates an aura around herself for 2 seconds", 0);
     const hammerField = q.quoted("The impact creates a field for 1 second", 0);
     const hammerLength = q.field("range", "Forward range");
@@ -51,6 +53,10 @@ const poppy: KitModule = {
     };
 
     return {
+      statConversions: { conditioningResistance: {
+        armor: { statusKey: "buff:stubbornArmor", share: stubbornShare },
+        mr: { statusKey: "buff:stubbornMR", share: stubbornShare },
+      } },
       budget: {
         // Stubborn to a Fault: more armor and magic resistance for each point.
         totalResistanceMultipliers: { armor: 1 + stubborn, mr: 1 + stubborn },
@@ -60,9 +66,9 @@ const poppy: KitModule = {
       },
       hooks: {
         onTick(ctx) {
-          const low = ctx.self.hp < doubledBelow * maxHp(ctx.self);
-          ctx.buff("stubbornArmor", "armorPercent", low ? 2 * stubborn : stubborn, 1e9);
-          ctx.buff("stubbornMR", "mrPercent", low ? 2 * stubborn : stubborn, 1e9);
+          const share = stubbornShare(ctx.self, maxHp(ctx.self));
+          ctx.buff("stubbornArmor", "armorPercent", share, 1e9);
+          ctx.buff("stubbornMR", "mrPercent", share, 1e9);
           // The buckler lands near the enemy: next to it, Poppy picks it up for a shield.
           const lands = Number(ctx.memory.bucklerLands ?? -1);
           if (lands > 0 && ctx.tick >= lands) {

@@ -3648,6 +3648,22 @@ as actual kit effects. Exact live timing, neutral and clone attribution
 and item interactions still need measurements.
 [Open mechanics questions](docs/runes/MECHANICS_GAPS.md#unflinching-damage-and-crowd-control-phases)
 
+## Conditioning (20 November 2026)
+
+Rune 8429 is the twenty-sixth partial manual effect. The compiler retains
+140 complete Wiki revisions and checks the normal-mode 12-minute unlock,
+8 armor, 8 magic resistance and 3% total increase. The selection audit accepts
+15,209 of 313,912 subsets of up to six runes, including 3,138 with Conditioning.
+[Rune rules and example](docs/runes/README.md#conditioning)
+
+Explicit elapsed match time determines activation. Tests exercise native
+damage on the unlock tick, the non-bonus classification of base-origin gains,
+Aftershock and Unflinching, and the actual Poppy, Malphite, Rammus and Ornn
+mechanics. The model applies a reciprocal formula to Poppy and Malphite.
+The retained Armor example gives a different result for shielded Malphite.
+The source disagreement and exact live classification remain open.
+[Mechanics audit](docs/runes/MECHANICS_GAPS.md#conditioning-classification-timing-and-recursion)
+
 ## Summoner spells (23 November 2026)
 
 The nine spells Summoner's Rift offers come from Data Dragon 16.21.1's classic

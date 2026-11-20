@@ -67,3 +67,22 @@ export function overgrowthDeathsOption(args: readonly string[], flag: string, se
   if (!Number.isSafeInteger(deaths)) throw new Error(`${flag} requires a nonnegative safe integer`);
   return deaths;
 }
+
+/** Conditioning uses a single declared match clock for both duelists. */
+export function matchSecondsOption(args: readonly string[], selections: readonly (readonly number[] | undefined)[]): number | undefined {
+  const flag = "--match-seconds";
+  const conditioning = selections.some(selection => selection?.includes(8429));
+  const positions = args.flatMap((value, index) => value === flag ? [index] : []);
+  if (positions.length > 1) throw new Error(`${flag} must be given once`);
+  if (positions.length === 0) {
+    if (conditioning) throw new Error(`Conditioning (8429) requires ${flag} for elapsed match time`);
+    return undefined;
+  }
+  if (!conditioning) throw new Error(`${flag} requires Conditioning (8429) on either side`);
+  const value = args[positions[0]! + 1]?.trim();
+  const elapsed = Number(value);
+  if (!value || !/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(value) || !Number.isFinite(elapsed)) {
+    throw new Error(`${flag} requires finite nonnegative decimal seconds`);
+  }
+  return elapsed;
+}

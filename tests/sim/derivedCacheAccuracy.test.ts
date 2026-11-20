@@ -15,8 +15,8 @@ const bonus: Required<BonusStats> = {
   critChance: 0.2, abilityHaste: 40, basicAbilityHaste: 0, ultimateAbilityHaste: 0, summonerSpellHaste: 0, lethality: 10, magicPen: 10,
   armorPenPoints: 10, magicPenPoints: 10,
 };
-// The final movement override has separate add/mutate/remove coverage in batch9CombatContracts.
-const conversions: Required<Omit<NonNullable<FighterSpec["statConversions"]>, "totalMoveSpeedOverride" | "apToManaPercent" | "minimumMoveSpeed" | "directBonusHealthMultiplier" | "directBonusHealthToAD">> = {
+// The movement override and Conditioning rely on dedicated combat coverage.
+const conversions: Required<Omit<NonNullable<FighterSpec["statConversions"]>, "totalMoveSpeedOverride" | "apToManaPercent" | "minimumMoveSpeed" | "directBonusHealthMultiplier" | "directBonusHealthToAD" | "conditioningResistance">> = {
   healthToAP: 0.03333, apToHealth: 1.6, moveSpeedBonusEffectiveness: 1.4,
   attackDamageMultiplier: { base: 0, critChance: 0, bonusAttackSpeed: 0 }, fixedAttackSpeed: false,
 };

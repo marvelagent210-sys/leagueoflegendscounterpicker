@@ -689,8 +689,39 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2026-08-23T18:44:37Z",
     sha256: "518c9805c373febc942d3f8bf2afebac4cf68673fb7dcd7bbb04ec20a8c9efe4",
   },
+  "Template:Rune data Conditioning": {
+    revid: 3825864,
+    timestamp: "2024-11-27T23:35:44Z",
+    sha256: "063e3a352086ebae810285fd0ddb09118d6b5dff628d4eea83289c2253ca14fb",
+  },
+  "Conditioning": {
+    revid: 3980942,
+    timestamp: "2026-01-02T12:59:45Z",
+    sha256: "2ecc131d65c4a27dc12e4efc11de83270bd8d787e910e4d1e7596ce1c10d9ad0",
+  },
+  "Recursion": {
+    revid: 4060420,
+    timestamp: "2026-09-09T22:48:33Z",
+    sha256: "47576d4af9f5fdd0a8fa33505752f380616b4481b947dd87183964114dfaafd2",
+  },
+  "Template:Data Poppy/Steadfast Presence": {
+    revid: 4051176,
+    timestamp: "2026-08-11T20:34:04Z",
+    sha256: "188dfbdc793f73dde2c8a2434b46137106e144c496b5012d5b8419b12f6c4f4e",
+  },
+  "Template:Data Malphite/Thunderclap": {
+    revid: 4091409,
+    timestamp: "2026-10-30T15:25:24Z",
+    sha256: "4aae6056963e13bf060ef49c0009370a69949d7e90d82b4e280738cc6f3a8ae8",
+  },
+  "Template:Data Rammus/Defensive Ball Curl": {
+    revid: 4088354,
+    timestamp: "2026-10-20T23:34:20Z",
+    sha256: "32211d6e7ebb6ec732292258a03cc538148e2aeea06b7a8e84a9c1a276ba8980",
+  },
 };
 const RUNE_SOURCES = [
+  { id: 8429, name: "Conditioning", path: 8400, slot: 2, game: "Perks/Styles/Resolve/Conditioning" },
   { id: 8242, name: "Unflinching", path: 8400, slot: 3, game: "Perks/Styles/Resolve/Unflinching" },
   { id: 8453, name: "Revitalize", path: 8400, slot: 3, game: "Perks/Styles/Resolve/Revitalize" },
   { id: 8126, name: "Cheap Shot", path: 8100, slot: 1, game: "Perks/Styles/Domination/CheapShot" },
@@ -817,6 +848,32 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     requireThat(typeof actual === "number" && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-6,
       `${name} Wiki/game ${key} disagree`);
   };
+
+  const conditioning = description("Conditioning");
+  const [conditioningMinutes] = matchNumbers("Conditioning activation time", conditioning.text, /After (\d+) minutes/);
+  const [conditioningArmor, conditioningMr] = matchNumbers("Conditioning flat resistances", conditioning.text,
+    /\{\{as\|(\d+) '''bonus''' armor\}\}\}\} and \{\{sti\|mr\|\{\{as\|(\d+) '''bonus''' magic resistance\}\}\}\}/);
+  const [conditioningPct] = matchNumbers("Conditioning total resistances", conditioning.text,
+    /\{\{as\|'''total''' armor\}\} and \{\{as\|'''total''' magic resistance\}\} are increased by (\d+)%/);
+  const conditioningAmounts = client("Conditioning");
+  for (const [field, value] of Object.entries({ ArmorBase: conditioningArmor!, MRBase: conditioningMr!,
+    MinutesRequired: conditioningMinutes!, ExtraResist: conditioningPct! / 100 })) agree("Conditioning", conditioningAmounts, field, value);
+  const conditioningNotes = pages.get("Conditioning")!;
+  quote(conditioningNotes, "The 3% increased '''base''' armor and magic resistance do not count as '''bonus''' armor/magic resistance");
+  quote(conditioningNotes, "unable to be determined whether the 3% bonus to base resistance stats counts as '''base''' armor/magic resistance or not");
+  quote(conditioningNotes, "stacks with an instance of [[recursion]]");
+  const recursion = pages.get("Recursion")!;
+  quote(recursion, "<math>(1 - A \\times B)</math>");
+  quote(recursion, "{{cai|Steadfast Presence|Poppy}} / {{cai|Thunderclap|Malphite}} and {{ri|Conditioning}}");
+  quote(recursion, "or if the stat is gained on cast");
+  quote(pages.get("Template:Data Poppy/Steadfast Presence")!, "by 16%, doubled to 32% while she is {{as|below 40% '''maximum''' health}}");
+  const thunderclap = pages.get("Template:Data Malphite/Thunderclap")!;
+  quote(thunderclap, "tripled while ''{{ai|Granite Shield|Malphite}}'' is active");
+  quote(thunderclap, "stacks [[recursion|recursively]] with {{ri|Conditioning}}.<!--this last one may be outdated-->");
+  quote(pages.get("Armor")!, "(1+ {{ri|Conditioning|{{fd|0.03}}}} ){{times}} (1 + {{ai|Thunderclap|Malphite|0.90}}) = {{fd|2.3484}}");
+  quote(pages.get("Magic resistance")!, "(1 + {{ri|Conditioning|{{fd|0.03}}}}) {{times}} (1 + {{ai|Defensive Ball Curl|Rammus|0.60}})= {{fd|1.9776}}");
+  quote(pages.get("Template:Data Rammus/Defensive Ball Curl")!, "combined with the total resists (excluding the stats from {{bi|Mountainous Vigor}}) multiplied by the ability's percentage total resistances increase");
+  quote(pages.get("Template:Data Ornn/Living Forge")!, "'''Ornn''' gains increased {{sti|{{as|'''bonus''' health}}}}, {{sti|{{as|'''bonus''' armor}}}}, and {{sti|{{as|'''bonus''' magic resistance}}}} from all sources");
 
   const unflinching = description("Unflinching");
   quote(unflinching.page, "While afflicted with {{tip|crowd control}} sourced from enemy {{tip|champion|champions}}");
@@ -1962,6 +2019,8 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    conditioning: { armor: conditioningArmor!, magicResistance: conditioningMr!, totalRatio: conditioningPct! / 100,
+      unlockSeconds: 60 * conditioningMinutes! },
     unflinching: { armor: unflinchingArmor!, magicResistance: unflinchingMr!, linger: unflinchingLinger! },
     revitalize: { healShieldPower: revitalizePower! / 100, healthThreshold: revitalizeThreshold! / 100,
       lowHealthIncrease: revitalizeIncrease! / 100 },

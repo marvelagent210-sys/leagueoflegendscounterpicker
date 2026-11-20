@@ -5,4 +5,6 @@ export interface RuneEquipOptions {
   energizedCharges?: number;
   /** Qualifying deaths already absorbed by Overgrowth before the duel. */
   overgrowthDeaths?: number;
+  /** Elapsed match time at duel start for Conditioning. */
+  matchSeconds?: number;
 }

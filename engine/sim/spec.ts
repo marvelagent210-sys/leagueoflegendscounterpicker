@@ -1036,6 +1036,8 @@ export interface KitHooks {
   healthEffectMultiplier?(ctx: HealthEffectContext): number;
   /** Once, before the first tick. */
   onStart?(ctx: HookContext): void;
+  /** Native clock updates before any combat event at this tick. */
+  onTickStart?(ctx: HookContext): void;
   /** After a successful form switch and its health adjustment. */
   onFormChanged?(ctx: HookContext): void;
   onTick?(ctx: HookContext): void;
@@ -1284,6 +1286,12 @@ export interface BudgetCalibration {
   schedule?: ReadonlyArray<ReadonlyArray<{ at: number; ability: string }>>;
 }
 
+/** Live share for a specific champion passive that recursively interacts with Conditioning. */
+export interface ConditioningRecursion {
+  readonly statusKey: string;
+  readonly share: (unit: Unit, maxHealth: number) => number;
+}
+
 export interface FighterSpec {
   /** Target metadata of a real pet contact view; ordinary fighters are champions. */
   targetClass?: PetSpec["targetClass"];
@@ -1314,6 +1322,8 @@ export interface FighterSpec {
     attackDamageMultiplier?: { base: number; critChance: number; bonusAttackSpeed: number };
     /** Only base and growth attack speed affect attacks; bonus AS remains available to formulas. */
     fixedAttackSpeed?: boolean;
+    /** Reviewed champion interactions with Conditioning's source-qualified resistance. */
+    conditioningResistance?: Readonly<{ armor?: ConditioningRecursion; mr?: ConditioningRecursion; flatBonusMultiplier?: number }>;
   };
   base: BaseStats;
   bonus?: BonusStats;

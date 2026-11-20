@@ -478,6 +478,7 @@ function checkEnd(world: World): void {
 /** Runs one tick; returns the skillshots the fight should split on. */
 export function step(world: World, behaviors: [Behavior, Behavior]): PendingSplit[] {
   const splits: PendingSplit[] = [];
+  for (const unit of world.units) unit.spec.hooks?.onTickStart?.(hookContext(world, unit));
   advanceLifecycles(world);
   const sides = order(world);
   // Incoming effects at t must not see protection that ended at t. DoTs intentionally

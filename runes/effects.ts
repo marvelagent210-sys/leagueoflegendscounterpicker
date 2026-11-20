@@ -17,6 +17,7 @@ import { checkedScorchRules } from "./scorch";
 import { checkedCheapShotRules } from "./cheapShot";
 import { checkedRevitalizeRules } from "./revitalize";
 import { checkedUnflinchingRules } from "./unflinching";
+import { checkedConditioningRules, checkedMatchSeconds } from "./conditioning";
 import { buildRuneEffect } from "./effectRuntime";
 import { checkedFleetFootworkRules, checkedEnergizedCharges } from "./fleetFootwork";
 import { checkedPressTheAttackRules } from "./pressTheAttack";
@@ -141,6 +142,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
   const cheapShot = checkedCheapShotRules(value.cheapShot);
   const revitalize = checkedRevitalizeRules(value.revitalize);
   const unflinching = checkedUnflinchingRules(value.unflinching);
+  const conditioning = checkedConditioningRules(value.conditioning);
   const fleetFootwork = checkedFleetFootworkRules(value.fleetFootwork);
   const pressTheAttack = checkedPressTheAttackRules(value.pressTheAttack);
   const groups = {
@@ -208,7 +210,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
     coupDeGrace: { ...value.coupDeGrace }, cutDown: { ...value.cutDown },
     lastStand: { ...value.lastStand }, secondWind: { ...value.secondWind },
     absorbLife: { ...value.absorbLife },
-    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching,
+    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning,
     presenceOfMind: { ...value.presenceOfMind },
     triumph: { ...value.triumph },
     legendAlacrity: { ...value.legendAlacrity },
@@ -220,8 +222,8 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
 
 function checkedOptions(selection: readonly number[], value: RuneEquipOptions | undefined): RuneEquipOptions {
   if (value === undefined) value = {};
-  if (!record(value) || Object.keys(value).some(key => key !== "legendPoints" && key !== "energizedCharges" && key !== "overgrowthDeaths")) {
-    throw new Error("Invalid combat-rune options: expected declared legendPoints, energizedCharges or overgrowthDeaths");
+  if (!record(value) || Object.keys(value).some(key => !["legendPoints", "energizedCharges", "overgrowthDeaths", "matchSeconds"].includes(key))) {
+    throw new Error("Invalid combat-rune options: expected declared legendPoints, energizedCharges, overgrowthDeaths or matchSeconds");
   }
   const points = value.legendPoints;
   const legend = selection.includes(9104) ? "Legend: Alacrity" : selection.includes(9105) ? "Legend: Haste"
@@ -244,6 +246,11 @@ function checkedOptions(selection: readonly number[], value: RuneEquipOptions | 
     result.overgrowthDeaths = checkedOvergrowthDeaths(value.overgrowthDeaths);
   } else if (value.overgrowthDeaths !== undefined) {
     throw new Error("overgrowthDeaths requires selecting Overgrowth (8451) on the same fighter");
+  }
+  if (selection.includes(8429)) {
+    result.matchSeconds = checkedMatchSeconds(value.matchSeconds);
+  } else if (value.matchSeconds !== undefined) {
+    throw new Error("matchSeconds requires selecting Conditioning (8429) on the same fighter");
   }
   return result;
 }
