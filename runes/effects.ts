@@ -16,6 +16,7 @@ import { checkedTasteOfBloodRules } from "./tasteOfBlood";
 import { checkedScorchRules } from "./scorch";
 import { checkedCheapShotRules } from "./cheapShot";
 import { checkedRevitalizeRules } from "./revitalize";
+import { checkedUnflinchingRules } from "./unflinching";
 import { buildRuneEffect } from "./effectRuntime";
 import { checkedFleetFootworkRules, checkedEnergizedCharges } from "./fleetFootwork";
 import { checkedPressTheAttackRules } from "./pressTheAttack";
@@ -139,6 +140,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
   const scorch = checkedScorchRules(value.scorch);
   const cheapShot = checkedCheapShotRules(value.cheapShot);
   const revitalize = checkedRevitalizeRules(value.revitalize);
+  const unflinching = checkedUnflinchingRules(value.unflinching);
   const fleetFootwork = checkedFleetFootworkRules(value.fleetFootwork);
   const pressTheAttack = checkedPressTheAttackRules(value.pressTheAttack);
   const groups = {
@@ -206,7 +208,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
     coupDeGrace: { ...value.coupDeGrace }, cutDown: { ...value.cutDown },
     lastStand: { ...value.lastStand }, secondWind: { ...value.secondWind },
     absorbLife: { ...value.absorbLife },
-    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize,
+    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching,
     presenceOfMind: { ...value.presenceOfMind },
     triumph: { ...value.triumph },
     legendAlacrity: { ...value.legendAlacrity },

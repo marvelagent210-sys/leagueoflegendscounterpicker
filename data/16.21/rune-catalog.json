@@ -747,7 +747,7 @@
         "sha256": "2de8704b788ca75740cd0ab0081e75b25d23fbd60ba7904f8034ca5c4a8c9c10",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Unflinching|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Resolve\n|slot         = 3\n|description  = {{sbc|Passive:}} While afflicted with {{tip|crowd control}} sourced from enemy {{tip|champion|champions}}, gain {{as|{{#vardefineecho:armorunflinching|10}} '''bonus''' armor}} and {{as|{{#vardefineecho:mrunflinching|10}} '''bonus''' magic resistance}}, lingering for 2 seconds after the impairment ends.\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8275,

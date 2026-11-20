@@ -1026,6 +1026,11 @@ export interface HealthEffectContext {
   readonly kind: HealthEffectKind;
 }
 
+export interface HostileControlApplication {
+  readonly cc: CCType;
+  readonly strength: number;
+}
+
 export interface KitHooks {
   /** A pure multiplier for a grant by or to this fighter, sampled before application. */
   healthEffectMultiplier?(ctx: HealthEffectContext): number;
@@ -1089,6 +1094,8 @@ export interface KitHooks {
   onChannelInterrupt?(ctx: HookContext & { ability: AbilitySpec; reason: "cc" | "recast" | "cast" | "move" | "attack" | "resurrection" | "death"; cc?: CCType }): void;
   onCCAttempt?(ctx: HookContext & { cc: CCType; source: Unit; ability?: string }): void;
   onCCApplied?(ctx: HookContext & { cc: CCType; source: Unit; ability?: string }): void;
+  /** Settled control on this body and any accepted applications in the incoming packet. */
+  onHostileControlUpdated?(ctx: { readonly world: World; readonly self: Unit; readonly applications?: readonly HostileControlApplication[] }): void;
   /** Accepted channel disruption, including kit-owned mobile channels without an Action. */
   onDisrupted?(ctx: HookContext & { source: Unit; ability?: string }): void;
   /** An enemy champion received hostile immobilization, after its own accepted-CC callback. */

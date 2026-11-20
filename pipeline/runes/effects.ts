@@ -679,8 +679,19 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2026-05-21T19:49:09Z",
     sha256: "cefe9100c2669fe80e619bcfe16fac53c7104c8ae1bdd2c01f9c6fb79404c924",
   },
+  "Template:Rune data Unflinching": {
+    revid: 3958701,
+    timestamp: "2025-10-10T09:32:20Z",
+    sha256: "2de8704b788ca75740cd0ab0081e75b25d23fbd60ba7904f8034ca5c4a8c9c10",
+  },
+  "Unflinching": {
+    revid: 4053306,
+    timestamp: "2026-08-23T18:44:37Z",
+    sha256: "518c9805c373febc942d3f8bf2afebac4cf68673fb7dcd7bbb04ec20a8c9efe4",
+  },
 };
 const RUNE_SOURCES = [
+  { id: 8242, name: "Unflinching", path: 8400, slot: 3, game: "Perks/Styles/Resolve/Unflinching" },
   { id: 8453, name: "Revitalize", path: 8400, slot: 3, game: "Perks/Styles/Resolve/Revitalize" },
   { id: 8126, name: "Cheap Shot", path: 8100, slot: 1, game: "Perks/Styles/Domination/CheapShot" },
   { id: 8237, name: "Scorch", path: 8200, slot: 3, game: "Perks/Styles/Sorcery/Scorch" },
@@ -806,6 +817,21 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     requireThat(typeof actual === "number" && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-6,
       `${name} Wiki/game ${key} disagree`);
   };
+
+  const unflinching = description("Unflinching");
+  quote(unflinching.page, "While afflicted with {{tip|crowd control}} sourced from enemy {{tip|champion|champions}}");
+  const [unflinchingArmor, unflinchingMr, unflinchingLinger] = matchNumbers("Unflinching armor, magic resistance and linger", unflinching.text,
+    /\{\{#vardefineecho:armorunflinching\|(\d+)\}\} '''bonus''' armor\}\} and \{\{as\|\{\{#vardefineecho:mrunflinching\|(\d+)\}\} '''bonus''' magic resistance\}\}, lingering for ([\d.]+) seconds after the impairment ends/);
+  const unflinchingAmounts = client("Unflinching");
+  for (const field of ["ResistMin", "ResistMax"]) {
+    agree("Unflinching", unflinchingAmounts, field, unflinchingArmor!);
+    agree("Unflinching", unflinchingAmounts, field, unflinchingMr!);
+  }
+  agree("Unflinching", unflinchingAmounts, "Duration", unflinchingLinger!);
+  const unflinchingNotes = pages.get("Unflinching")!;
+  quote(unflinchingNotes, "triggers from all forms of crowd control, except for {{tip|kinematics}} and {{tip|disrupt|disruption}}");
+  quote(unflinchingNotes, "For effects that deal damage and apply crowd control simultaneously, '''Unflinching''' will activate after taking the damage and thus the user will not benefit from the increased resistances against that damage instance.");
+  quote(unflinchingNotes, "Bonus resistances changed to 10 at all levels");
 
   const revitalize = description("Revitalize");
   const [revitalizePower] = matchNumbers("Revitalize heal and shield power", revitalize.text,
@@ -1936,6 +1962,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    unflinching: { armor: unflinchingArmor!, magicResistance: unflinchingMr!, linger: unflinchingLinger! },
     revitalize: { healShieldPower: revitalizePower! / 100, healthThreshold: revitalizeThreshold! / 100,
       lowHealthIncrease: revitalizeIncrease! / 100 },
     cheapShot: { modelLevel: 20, damage: (cheapMin! * cheapSteps + (cheapMax! - cheapMin!) * (cheapLevel - 1)) / cheapSteps, cooldown: cheapCooldown! },

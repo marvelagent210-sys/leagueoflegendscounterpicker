@@ -2,8 +2,8 @@
 
 The source catalog and page validator describe the current rune system. Explicit
 manual-duel options and browser plain-stat duels apply all seven stat shards.
-Manual plain-stat duels also support twenty-four partial combat effects, including
-Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
+Manual plain-stat duels also support twenty-five partial combat effects, including
+Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
 The Grasp refresh recalculated all 14,878 pairings per default matrix and
 reproduced both previous results. [Grasp refresh audit](../../ACCURACY.md#grasp-of-the-undying-19-november-2026)
 The Conqueror refresh recalculated all 14,878 pairings per default matrix
@@ -119,7 +119,7 @@ npm run duel -- Kled Braum --dataset 16.21 --gold 0 --combat-runes 8437,8473 --e
 npm run duel -- Camille Malphite --dataset 16.21 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
 ```
 
-Each combat-rune flag takes comma-separated rune IDs for that side. These twenty-four effects are
+Each combat-rune flag takes comma-separated rune IDs for that side. These twenty-five effects are
 supported as partial manual selections:
 
 | Rune | ID | Implemented rule |
@@ -133,6 +133,7 @@ supported as partial manual selections:
 | Cheap Shot | 8126 | Qualifying damage against an impaired champion deals a separate `835/17` true damage at level 20. It has a four-second cooldown and observes control timing and cast identity. |
 | Taste of Blood | 8139 | Positive champion damage heals the injured owner for `728/17` plus 10% of bonus AD and 5% of AP at level 20. It has a 20-second cooldown. |
 | Scorch | 8237 | Qualifying ability damage starts a ten-second cooldown and schedules one magic burn of `720/17` at level 20 one second later. Azir's soldier attack and Bel'Veth's Royal Maelstrom scale the burn. |
+| Unflinching | 8242 | Accepted hostile champion control grants 10 bonus armor and 10 bonus magic resistance after the triggering contact. The grant lingers for two seconds after the last eligible impairment ends. |
 | Last Stand | 8299 | Increased damage to the enemy champion while the owner is strictly below 60% health: rises linearly from the 5% lower endpoint toward 11% as health falls to 30%, then stays at 11%. Exactly 60% health receives no increase. |
 | Shield Bash | 8401 | A qualifying champion on-hit deals `560/17` adaptive damage at level 20 plus 2.5% of bonus health and 15% of the strongest eligible shield's peak. Each shield remains eligible for two seconds after it ends. |
 | Grasp of the Undying | 8437 | Damage starts a four-stack timer. A qualified champion on-hit consumes the primed charge for magic damage, a delayed heal and permanent bonus health. Ranged applications use 40% effectiveness. |
@@ -157,7 +158,7 @@ Choose at most one keystone per fighter. Press the Attack, Lethal Tempo,
 Fleet Footwork and Conqueror can accompany one first-row choice, one Legend
 and one of the three damage runes. Shield Bash and Font of Life share
 Resolve's first lesser row. Either choice can accompany Second Wind or Bone Plating.
-Overgrowth and Revitalize share the final Resolve row. Pick at most one. Select up to two Resolve lesser
+Overgrowth, Revitalize and Unflinching share the final Resolve row. Pick at most one. Select up to two Resolve lesser
 rows with a Precision keystone. All three lesser rows fit a primary Resolve
 page. Grasp and Aftershock each require Resolve primary and can accompany up to two Precision
 lesser runes from different rows. Only the explicitly named effects
@@ -183,11 +184,13 @@ plain-stat allocation remains its no-rune reference; it does not optimize
 purchases for the selected effects. These explicit selections are not applied to precomputed
 rankings and do not add combat-rune controls to the browser.
 
-The offline compiler checks **132 complete Wiki revisions** in
+The offline compiler checks **134 complete Wiki revisions** in
 `data/16.21/rune-combat-sources.json` and the complete versioned CommunityDragon
 `perks.cdtb.bin.json`, retained as `data/16.21/rune-game-perks.json`. It checks
-full-content hashes, exact revisions and excerpts, binds the twenty-four templates to
+full-content hashes, exact revisions and excerpts, binds the twenty-five templates to
 the catalog, and cross-checks numeric rules against frozen normal-mode fields.
+Unflinching adds its article and template. The compiler checks both resistance
+endpoints, the linger and the source's simultaneous-damage rule.
 Revitalize adds its article and template plus the Fey Feathers and Thick Skin
 revisions. The compiler checks heal and shield power, the cutoff and the low-health amount.
 Cheap Shot adds its complete article and template and checks three named
@@ -260,8 +263,28 @@ Compatibility limits remain explicit:
 
 Full pages, the remaining keystones and historical-state effects, champion-specific
 substitutions, item compatibility, separate amplifier packets and automatic rune
-selection require further implementation and validation. These twenty-four catalog entries use
+selection require further implementation and validation. These twenty-five catalog entries use
 `manual-effects` to identify the partial manual interface.
+
+### Unflinching
+
+Select `8242` to grant 10 bonus armor and 10 bonus magic resistance during
+eligible hostile champion control and for two seconds after its actual end.
+The grant starts after damage associated with the same native contact. A
+separate contact later in the same simulation tick can use the new resistance.
+An existing grant continues to protect against later triggering hits, and
+overlapping control shares a single window. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3958701) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4053306)
+
+The model follows actual status expiry, tenacity, cleanse, sleep wake-up and
+other observed early releases. Kinematics and channel disruption leave the
+window alone. Native combat summons can use champion owner credit. Nocturne's
+Paranoia and Zyra's composite Vine Lasher slow participate through their
+actual kit-owned states. The flat bonuses enter the usual bonus-resistance
+and penetration rules. [Paranoia](https://wiki.leagueoflegends.com/en-us/?oldid=4064858) · [Vine Lasher](https://wiki.leagueoflegends.com/en-us/?oldid=4002566) · [Open mechanics questions](MECHANICS_GAPS.md#unflinching-damage-and-crowd-control-phases)
+
+```bash
+npm run duel -- Pantheon Renekton --dataset 16.21 --gold 0 --combat-runes 8242 --enemy-combat-runes 8242 --log brawl
+```
 
 ### Revitalize
 
@@ -1267,7 +1290,7 @@ controlled measurement.
 
 The [mechanics gap audit](MECHANICS_GAPS.md) records remaining packet-order,
 resistance-classification, crowd-control-phase and stat-origin work. In
-particular, Conditioning and Unflinching remain unimplemented. The three
+particular, Conditioning remains unimplemented. The three
 Legends' supported point-state and kill progression, and Bloodline's direct-health
 proof limits, are described above; they do not resolve every progression category
 or attack-speed source.

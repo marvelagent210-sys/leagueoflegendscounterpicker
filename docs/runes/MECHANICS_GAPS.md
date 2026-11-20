@@ -581,12 +581,17 @@ hostile champion crowd control and for two seconds afterward. The article
 includes all crowd control except kinematics/disruption, and explicitly puts
 simultaneous damage before activation of the resistance buff.
 
-Installing the buff immediately in `onCCApplied` can incorrectly reduce damage
-that follows in the same ability payload. Deferring a whole tick can wrongly
-omit resistance against other same-tick packets. The two-second tail must also
-follow actual cleanse or early termination rather than the originally scheduled
-expiry. A source-qualified event-phase contract and CC-removal notification are
-needed. Unflinching remains unimplemented.
+The manual model settles accepted control at the end of each native spell,
+attack, trap, summon or scheduled contact. The next separate contact can use
+the grant in the same tick. The model tracks the latest active eligible
+impairment and starts the two-second linger at natural expiry or observed
+early termination. Native resurrection entry resets the current window.
+
+Live timing of child damage, custom kit callbacks and successive impacts
+still needs measurement. The source-qualified manual scope covers champion
+bodies and ordinary champion-owned combat summons. Clone, neutral and
+multiplayer attribution and item composition need separate validation.
+[Manual duel rules](README.md#unflinching)
 
 ## Legend runes and Garen attack-speed eligibility
 

@@ -119,6 +119,7 @@ interface DerivedCache {
   bonus: BonusStats | undefined;
   conversions: StatConversions | undefined;
   healthMultiplier: number | undefined;
+  controlResistance: Unit["controlResistance"];
   statuses: DerivedStatusInput[];
   value: Derived;
 }
@@ -132,6 +133,7 @@ function sameDerivedInputs(unit: Unit, previous: DerivedCache): boolean {
   const { base, bonus, statConversions } = unit.spec;
   const old = previous.base;
   if (unit.healthMultiplier !== previous.healthMultiplier
+      || unit.controlResistance !== previous.controlResistance
       || base.hp !== old.hp || base.ad !== old.ad || base.armor !== old.armor || base.mr !== old.mr
       || base.resource !== old.resource || base.moveSpeed !== old.moveSpeed
       || base.critDamageModifier !== old.critDamageModifier
@@ -209,6 +211,7 @@ export function derive(unit: Unit): Derived {
     base: { ...unit.spec.base, attackSpeed: { ...unit.spec.base.attackSpeed } },
     bonus: unit.spec.bonus ? { ...unit.spec.bonus } : undefined,
     healthMultiplier: unit.healthMultiplier,
+    controlResistance: unit.controlResistance,
     conversions: unit.spec.statConversions ? { ...unit.spec.statConversions, ...(unit.spec.statConversions.attackDamageMultiplier ? { attackDamageMultiplier: { ...unit.spec.statConversions.attackDamageMultiplier } } : {}) } : undefined,
     statuses: unit.statuses.map(({ kind, key, value, source, ability, tenacityGroup, bypassSlowImmune, requiresShield, whileCC, slowStackGroup }) =>
       ({ kind, key, value, source, ability, tenacityGroup, bypassSlowImmune, requiresShield, whileCC, slowStackGroup })),
@@ -271,8 +274,8 @@ function computeDerived(unit: Unit): Derived {
     : (base.attackSpeed.base + base.attackSpeed.ratio * bonusAttackSpeed) * Math.max(0, 1 + sum(st, "attackSpeedMultiplier")) * attackSpeedSlowFactor(st);
   const slowImmune = hasState(unit, "slowImmune");
   // "Increases total armor by 16%": a share of the total, gained as bonus armor.
-  const armorBonus = (bonus.armor ?? 0) + sum(st, "armor");
-  const mrBonus = (bonus.mr ?? 0) + sum(st, "MR");
+  const armorBonus = (bonus.armor ?? 0) + sum(st, "armor") + (unit.controlResistance?.armor ?? 0);
+  const mrBonus = (bonus.mr ?? 0) + sum(st, "MR") + (unit.controlResistance?.mr ?? 0);
   const speedEffectiveness = conversion?.moveSpeedBonusEffectiveness;
   let flatSpeedBonus = sum(st, "moveSpeedFlat");
   const percentSpeedBonuses = list(st, "stat", "moveSpeedPercent");

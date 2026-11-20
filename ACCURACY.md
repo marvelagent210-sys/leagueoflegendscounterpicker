@@ -3632,6 +3632,22 @@ exceptions, including Rakan's Fey Feathers, Hwei's continuing pool, Kled's
 charge increments, Tahm Kench's Thick Skin and Kindred's shared heal.
 Shield growth and overflow timing still require live measurements. [Open mechanics questions](docs/runes/MECHANICS_GAPS.md#revitalize)
 
+## Unflinching (20 November 2026)
+
+Rune 8242 is the twenty-fifth partial manual effect. The compiler retains
+134 complete Wiki revisions and checks the frozen client resistance values
+and two-second linger. The exhaustive selection check accepts 12,071 of
+245,506 subsets of up to six runes, including 2,495 with Unflinching.
+[Rune rules and example](docs/runes/README.md#unflinching)
+
+Native verification covers both orders of damage and control within a
+contact, an independent impact in the same tick, immunity, tenacity,
+overlap, early removal, owned-summon control and Aftershock's bonus-resistance
+snapshot. Nocturne's nearsight and Zyra's composite plant slow are verified
+as actual kit effects. Exact live timing, neutral and clone attribution
+and item interactions still need measurements.
+[Open mechanics questions](docs/runes/MECHANICS_GAPS.md#unflinching-damage-and-crowd-control-phases)
+
 ## Summoner spells (23 November 2026)
 
 The nine spells Summoner's Rift offers come from Data Dragon 16.21.1's classic

@@ -1,5 +1,5 @@
 /** Pet attack actors: incoming hooks see the attacking pet, without lending it owner actions. */
-import { applyEffect, attackHit, consumeSpellShield, inStasis, isUntargetable, log, observeOwnedPetBasicHit } from "./combat";
+import { applyEffect, attackHit, consumeSpellShield, inStasis, isUntargetable, log, observeOwnedPetBasicHit, withCrowdControlContact } from "./combat";
 import { withCastInstance } from "./castInstance";
 import { evaluate, hasState } from "./derived";
 import { petFormulaTarget } from "./petTarget";
@@ -61,8 +61,8 @@ export function petCombatHit(world: World, pet: Pet, target: Unit | Pet, effects
       }
     }
   };
-  if (castInstance === undefined) deliver();
-  else withCastInstance(world, actor, castInstance, deliver);
+  if (castInstance === undefined) withCrowdControlContact(world, victim, deliver);
+  else withCastInstance(world, actor, castInstance, () => withCrowdControlContact(world, victim, deliver));
   owner.totals.damageDealt += actor.totals.damageDealt;
   if (targetPet) targetPet.statuses = victim.statuses;
   if (attackLike && connected) observeOwnedPetBasicHit(world, pet, victim, blocked, targetPet);

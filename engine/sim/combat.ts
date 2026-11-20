@@ -26,7 +26,7 @@ import { healthProtection } from "./healthProtection";
 import { channelIn, clearChannel } from "./channelState";
 import { cancelTargetCast } from "./actions";
 import { currentCastInstance, currentCastUsesBasicDamage, markBasicDamageCast } from "./castInstance";
-import type { DamageControlSnapshot, HealthEffectKind, HealthShieldSnapshot, ObservedDamageKind, ResolvedDamageSnapshot } from "./spec";
+import type { DamageControlSnapshot, HealthEffectKind, HealthShieldSnapshot, HostileControlApplication, ObservedDamageKind, ResolvedDamageSnapshot } from "./spec";
 import { type AbilitySpec, type ActualMovement, type AttackSplit, type BasicAttackLaunchedSnapshot, type BuffStat, type CombatActivitySnapshot, type CombatIdentity, type DamageReport, type Effect, type HookContext, type MovementSnapshot, type PetDamageCategory, type ResolvedOnHitSnapshot, cooldownKeyOf } from "./spec";
 import { type Action, type AttackHitOptions, type Pet, type Side, type Status, type Unit, type World, other } from "./state";
 
@@ -36,6 +36,51 @@ export function log(world: World, side: Side, text: string): void {
 
 export function addStatus(unit: Unit, status: Status): void {
   unit.statuses.push(status);
+}
+
+const controlContacts = new WeakMap<Unit, HostileControlApplication[]>();
+
+/** Settle newly accepted control after all damage in the same contact. */
+export function withCrowdControlContact<T>(world: World, target: Unit, deliver: () => T): T {
+  if (!target.spec.hooks?.onHostileControlUpdated || controlContacts.has(target)) return deliver();
+  updateHostileControl(world, target);
+  const applications: HostileControlApplication[] = [];
+  controlContacts.set(target, applications);
+  try { return deliver(); }
+  finally {
+    controlContacts.delete(target);
+    target.spec.hooks?.onHostileControlUpdated?.({ world, self: target, applications });
+  }
+}
+
+/** Synchronize natural expiry and early removals from the recipient's actual status list. */
+export function updateHostileControl(world: World, target: Unit, application?: HostileControlApplication): void {
+  const update = target.spec.hooks?.onHostileControlUpdated;
+  if (!update) return;
+  const contact = controlContacts.get(target);
+  if (contact) {
+    if (application) contact.push(application);
+    return;
+  }
+  update({ world, self: target, ...(application ? { applications: [application] } : {}) });
+}
+
+const realChampion = (unit: Unit) => unit.petId === undefined && unit.spec.unitClass !== "clone"
+  && (unit.spec.targetClass === undefined || unit.spec.targetClass === "champion");
+
+function recordHostileControl(world: World, source: Unit, target: Unit, cc: CCType, strength: number, status?: Status): void {
+  if (!target.spec.hooks?.onHostileControlUpdated || source.side === target.side
+    || target !== world.units[target.side] || !realChampion(target)) return;
+  const owner = world.units[source.side];
+  if (!realChampion(owner) || source.spec.unitClass === "clone" || (source !== owner && source.petId === undefined)) return;
+  if (status) status.hostileChampionControl = true;
+  updateHostileControl(world, target, { cc, strength });
+}
+
+/** A kit can supply control after resolving its own sourced defenses and lifetime. */
+export function addCrowdControlStatus(world: World, source: Unit, target: Unit, status: Status & { kind: "cc"; key: CCType }): void {
+  addStatus(target, status);
+  recordHostileControl(world, source, target, status.key, status.value, status);
 }
 
 type MovementObservation = { target: Unit; targetPet?: Pet; movement: ActualMovement; snapshot?: MovementSnapshot };
@@ -133,7 +178,7 @@ function withBlackShieldPacket(world: World, target: Unit, apply: () => void): v
   const protectedPacket = hasBlackShield(world, target);
   if (protectedPacket) blackShieldPackets.push({ world, target });
   negatePackets.push({ world, target, negated: false });
-  try { apply(); } finally { negatePackets.pop(); if (protectedPacket) blackShieldPackets.pop(); }
+  try { withCrowdControlContact(world, target, apply); } finally { negatePackets.pop(); if (protectedPacket) blackShieldPackets.pop(); }
 }
 
 function negateImmobilization(world: World, target: Unit): boolean {
@@ -412,6 +457,7 @@ export function observeOwnedPetAttack(world: World, pet: Pet, target: Unit, targ
 
 /** Deals one hit of damage; returns the health removed. */
 export function dealDamage(world: World, source: Unit, target: Unit, raw: number, type: DamageType, ctx: DamageContext = {}): number {
+  if (target.spec.hooks?.onHostileControlUpdated) updateHostileControl(world, target);
   if (ctx.originX === undefined) return resolveDamage(world, source, target, raw, type, ctx);
   return withDamageOrigin(world, source, ctx.originX, () => resolveDamage(world, source, target, raw, type, ctx));
 }
@@ -569,6 +615,7 @@ function resolveDamage(world: World, source: Unit, target: Unit, raw: number, ty
   // Sleep ends on any hit above 10 damage after mitigation, except damage over time.
   if (!ctx.persistent && resolvedDamage > 10 && target.statuses.some((st) => st.kind === "cc" && st.key === "sleep")) {
     target.statuses = target.statuses.filter((st) => st.kind !== "cc" || st.key !== "sleep");
+    updateHostileControl(world, target);
     log(world, target.side, "wakes up");
   }
   const floor = Math.max(stateStatus(target, "minimumHealth")?.value ?? 0, healthProtection(world, target).minimumHealth);
@@ -696,6 +743,7 @@ export function beginResurrection(world: World, unit: Unit, options: { duration:
   const observer = world.units[other(unit.side)];
   observer.spec.hooks?.onTargetResurrection?.({ ...hookContext(world, observer, undefined, unit), target: unit });
   log(world, unit.side, "begins attackable resurrection");
+  unit.spec.hooks?.onHostileControlUpdated?.({ world, self: unit });
   return true;
 }
 
@@ -717,6 +765,7 @@ export function beginDeathDefied(world: World, unit: Unit, options: { duration: 
   // Direct statuses retain already-launched inbound projectiles; they expire normally.
   for (const key of ["untargetable", "invulnerable", "ccImmune", "noAttacks", ...(!options.allowMovement ? ["noMovement" as const] : [])] as const) addStatus(unit, { kind: "state", key, source: unit.side, startTick: world.tick, endTick, value: 0, ability: "engine:deathDefied" });
   log(world, unit.side, options.allowMovement ? "continues moving after death" : "continues casting after death");
+  unit.spec.hooks?.onHostileControlUpdated?.({ world, self: unit });
   return true;
 }
 
@@ -731,6 +780,7 @@ export function immediateDisplace(world: World, source: Unit, target: Unit, delt
   target.x += terrainLimit(world, target, delta, false);
   notifyActualMovement(world, target, from, { kind: "forced", startTick: world.tick, endTick: world.tick, ended: true, ...(ability ? { ability } : {}) });
   notifyCCApplied(world, source, target, "airborne", ability);
+  recordHostileControl(world, source, target, "airborne", 0);
   return true;
 }
 
@@ -883,16 +933,18 @@ export function applyCC(world: World, source: Unit, target: Unit, type: CCType, 
     && world.units[source.side].spec.observeDamageControl ? currentCastInstance(world, source) : undefined;
   // Topping up crowd control that is still on (a field's slow, pulse after pulse) isn't logged again.
   const ongoing = target.statuses.some((s) => s.kind === "cc" && s.key === type && s.source === source.side && s.value === strength && s.endTick > world.tick);
-  addStatus(target, { kind: "cc", key: type, source: source.side, startTick: world.tick, endTick: world.tick + ticks, value: strength,
+  const status: Status = { kind: "cc", key: type, source: source.side, startTick: world.tick, endTick: world.tick + ticks, value: strength,
     ...(controlCastInstance === undefined ? {} : { controlCastInstance,
       ...(currentCastUsesBasicDamage(world, source) ? { controlFromBasic: true } : {}) }),
     ...(sticky ? { sticky } : {}), ...(ability ? { ability } : {}), ...(bypassSlowImmune ? { bypassSlowImmune: true } : {}),
-    ...(slowStackGroup ? { slowStackGroup } : {}), ...(type === "fear" && fearOriginX !== undefined ? { fearOriginX } : {}), ...(whileCC ? { whileCC } : {}) });
+    ...(slowStackGroup ? { slowStackGroup } : {}), ...(type === "fear" && fearOriginX !== undefined ? { fearOriginX } : {}), ...(whileCC ? { whileCC } : {}) };
+  addStatus(target, status);
   const shown = type === "nearsight" ? ` to ${Math.round(strength)} units` : strength ? ` ${Math.round(strength * 100)}%` : "";
   if (!ongoing) log(world, source.side, `inflicts ${type}${shown} for ${(ticks / 30).toFixed(2)} s`);
   interrupt(world, target, type);
   notifyCCApplied(world, source, target, type, ability);
   notifyCombatActivity(world, activity);
+  recordHostileControl(world, source, target, type, strength, status);
   return true;
 }
 
@@ -1174,6 +1226,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
       const removedCC = target.statuses.some((s) => s.kind === "cc" && removable(s));
       target.statuses = target.statuses.filter((s) => !((s.kind === "cc" || (s.kind === "state" && s.cleanseWithCC && effect.types === undefined)) && removable(s)));
       if (target.statuses.length < before) {
+        if (removedCC) updateHostileControl(world, target);
         if (removedCC && !target.statuses.some((s) => s.kind === "cc" && s.key === "airborne")) endForcedMovement(world, target);
         log(world, target.side, "cleanses crowd control");
       }
@@ -1311,8 +1364,12 @@ function reportParry(world: World, source: Unit, target: Unit, effects: Effect[]
 
 /** An ability's effects reaching the enemy, after spell shields, parries, dodges and blocks. */
 export function abilityHit(world: World, caster: Unit, target: Unit, ability: AbilitySpec, effects: Effect[], scale = 1, originX?: number, petDamageCategory?: PetDamageCategory): void {
-  if (originX === undefined) return resolveAbilityHit(world, caster, target, ability, effects, scale, petDamageCategory);
-  return withDamageOrigin(world, caster, originX, () => resolveAbilityHit(world, caster, target, ability, effects, scale, petDamageCategory));
+  const observesControl = target.spec.hooks?.onHostileControlUpdated;
+  if (originX === undefined && !observesControl) return resolveAbilityHit(world, caster, target, ability, effects, scale, petDamageCategory);
+  const apply = () => resolveAbilityHit(world, caster, target, ability, effects, scale, petDamageCategory);
+  const contact = observesControl ? () => withCrowdControlContact(world, target, apply) : apply;
+  if (originX === undefined) return contact();
+  return withDamageOrigin(world, caster, originX, contact);
 }
 function resolveAbilityHit(world: World, caster: Unit, target: Unit, ability: AbilitySpec, effects: Effect[], scale: number, petDamageCategory?: PetDamageCategory): void {
   if (!target.alive || effects.length === 0) return;

@@ -5,7 +5,7 @@
 import { toTicks } from "../rules/time";
 import { cooldownAfterHaste } from "../rules/timing";
 import type { CCType } from "../rules/crowdControl";
-import { abilityHit, abilityHitPet, applyEffect, attackHit, canSee, canTarget, contactGap, directionTo, edgeDistance, hookContext, isUntargetable, log, notifyActualMovement, notifyBasicAttackLaunched, notifyDashEnd } from "./combat";
+import { abilityHit, abilityHitPet, applyEffect, attackHit, canSee, canTarget, contactGap, directionTo, edgeDistance, hookContext, isUntargetable, log, notifyActualMovement, notifyBasicAttackLaunched, notifyDashEnd, withCrowdControlContact } from "./combat";
 import { canAttack, canCastUnderCC, derive, evaluate, hasState } from "./derived";
 import { healthProtection } from "./healthProtection";
 import { abilityOf, allAbilities } from "./forms";
@@ -1460,11 +1460,13 @@ function advanceZone(world: World, zone: Zone, keep: Zone[]): void {
   if (zone.kind === "trap") {
     if (world.tick >= zone.endTick) return;
     if (world.tick >= zone.startTick && Math.abs(target.x - zone.x) <= zone.radius + (zone.centered ? 0 : target.spec.base.radius) + EPSILON && target.alive && !isUntargetable(target, owner)) {
-      owner.spec.hooks?.onZoneTrigger?.({ ...hookContext(world, owner), zone });
-      log(world, target.side, "steps on a trap");
-      const ability = abilityOf(owner, zone.ability);
-      if (ability) abilityHit(world, owner, target, ability, zone.onHit ?? [], zone.scale ?? 1, zone.x);
-      else for (const effect of zone.onHit ?? []) applyEffect(world, owner, target, effect, { scale: 1 });
+      withCrowdControlContact(world, target, () => {
+        owner.spec.hooks?.onZoneTrigger?.({ ...hookContext(world, owner), zone });
+        log(world, target.side, "steps on a trap");
+        const ability = abilityOf(owner, zone.ability);
+        if (ability) abilityHit(world, owner, target, ability, zone.onHit ?? [], zone.scale ?? 1, zone.x);
+        else for (const effect of zone.onHit ?? []) applyEffect(world, owner, target, effect, { scale: 1 });
+      });
       return;
     }
   } else if (zone.kind === "delayedArea" && world.tick >= zone.endTick) {

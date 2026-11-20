@@ -43,7 +43,7 @@ import {
   startCast,
 } from "./actions";
 import { type Behavior, type Command, defaultBehavior, disciplined, perceive, traitsOf } from "./behavior";
-import { applyEffect, contactGap, dealDamage, directionTo, edgeDistance, endForcedMovement, heal, hookContext, log, notifyActualMovement, observeHealthShields } from "./combat";
+import { applyEffect, contactGap, dealDamage, directionTo, edgeDistance, endForcedMovement, heal, hookContext, log, notifyActualMovement, observeHealthShields, updateHostileControl, withCrowdControlContact } from "./combat";
 import { canMove, ccTypes, derive, hasState } from "./derived";
 import { abilityOf } from "./forms";
 import { withCastInstance } from "./castInstance";
@@ -165,7 +165,9 @@ function landScheduled(world: World, owner: Unit, entry: Scheduled): void {
   const target = world.units[entry.target];
   if (!target.alive) return;
   const ability = abilityOf(owner, entry.ability);
-  for (const effect of entry.effects) applyEffect(world, owner, target, effect, { scale: entry.scale, ...(ability ? { ability } : {}) });
+  withCrowdControlContact(world, target, () => {
+    for (const effect of entry.effects) applyEffect(world, owner, target, effect, { scale: entry.scale, ...(ability ? { ability } : {}) });
+  });
 }
 
 /** Kit hooks, damage over time and regeneration. */
@@ -197,6 +199,7 @@ function expire(world: World, unit: Unit, keepFinalDot = false): void {
     // Losing bonus maximum health doesn't take current health with it, but caps it.
     unit.hp = Math.min(unit.hp, derive(unit).maxHp);
   }
+  if (keepFinalDot && unit.spec.hooks?.onHostileControlUpdated) updateHostileControl(world, unit);
   if (unit.forced && unit.forced.endTick <= world.tick) endForcedMovement(world, unit);
   expireChains(world, unit);
   releaseCooldowns(world, unit);
@@ -498,6 +501,7 @@ export function step(world: World, behaviors: [Behavior, Behavior]): PendingSpli
   for (const side of sides) cancelOutOfRange(world, world.units[side]);
   for (const unit of world.units) {
     if (unit.spec.hooks?.onHealthShieldChanged) observeHealthShields(world, unit);
+    if (unit.spec.hooks?.onHostileControlUpdated) updateHostileControl(world, unit);
   }
   checkEnd(world);
   if (!world.result) world.tick += 1;

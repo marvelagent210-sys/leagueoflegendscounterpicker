@@ -21,6 +21,8 @@ export interface Status {
   /** Cast identity of an accepted CC when the caster observes its damage control. */
   controlCastInstance?: number;
   controlFromBasic?: true;
+  /** Accepted control from the enemy champion or an owned combat summon. */
+  hostileChampionControl?: true;
   /** Strength: slow fraction, stat amount, minimum health, shield amount, ... */
   value: number;
   charges?: number;
@@ -192,6 +194,8 @@ export interface Unit {
   hp: number;
   /** Persistent multiplier for both base and bonus health, installed on the real body. */
   healthMultiplier?: number;
+  /** Flat resistance supplied by the active hostile-control window. */
+  controlResistance?: Readonly<{ armor: number; mr: number }>;
   resource: number;
   statuses: Status[];
   /** Immutable last observations. A world branch replaces the list when its shields change. */

@@ -11,7 +11,7 @@ Status: milestones 1 to 4 of 8 are done, milestone 5 is built and waiting for re
 - waves 1 and 2: 49 top laners, plus all 124 other champions in nineteen expansion batches, with source-backed mechanics tests;
 - the web app: picker, matchup, kit and settings pages, with a private Codespaces preview;
 - items: the item catalog, every item's effects, duels with fixed or searched builds, and the build matrix, which plays the build search for every pairing and which the app shows once built.
-- runes with a source-backed catalog, structural page validation and all seven stat shards in manual duels and browser plain-stat duels. Twenty-four partial combat effects are available in manual plain-stat duels, including Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Grasp of the Undying and all four Precision keystones. Full rune effects and page search remain in progress. [Rune rules and examples](docs/runes/README.md)
+- runes with a source-backed catalog, structural page validation and all seven stat shards in manual duels and browser plain-stat duels. Twenty-five partial combat effects are available in manual plain-stat duels, including Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Grasp of the Undying and all four Precision keystones. Full rune effects and page search remain in progress. [Rune rules and examples](docs/runes/README.md)
 
 Every champion has a kit, so between any two the ranking comes from simulated duels under the displayed settings and kit assumptions. Beside it, the ledger estimates how the abilities interact without playing the fight out. The app labels these bases **Simulated** and **Interaction estimate**; neither certifies every mechanic or decision. See [PLAN.md](PLAN.md) for the plan and progress.
 
@@ -91,6 +91,8 @@ Scorch (`8237`) schedules one magic burn one second after qualifying ability dam
 Cheap Shot (`8126`) adds a separate true-damage proc when a qualifying hit lands on an impaired champion. The model checks the control's timing and cast identity, including Ashe's Frost Shot sequence. [Cheap Shot rules and example](docs/runes/README.md#cheap-shot)
 
 Revitalize (`8453`) increases eligible healing and shielding, with a separate bonus for recipients below 40% health. Life steal uses only the low-health bonus. [Revitalize rules and example](docs/runes/README.md#revitalize)
+
+Unflinching (`8242`) grants 10 bonus armor and magic resistance after a hostile champion control hit and keeps the grant for two seconds after the control ends. [Unflinching rules and example](docs/runes/README.md#unflinching)
 
 `.github/workflows/pages.yml` runs the type checks, tests and build on every pull request. On each push to main it also publishes the app to GitHub Pages. Pages must be turned on once, with "GitHub Actions" as the source (Settings → Pages).
 
