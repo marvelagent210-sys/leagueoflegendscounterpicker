@@ -9,6 +9,7 @@ export interface CombatRuneRules {
   schema: 1;
   dataset: string;
   patch: string;
+  revitalize: { healShieldPower: number; healthThreshold: number; lowHealthIncrease: number };
   cheapShot: { modelLevel: 20; damage: number; cooldown: number };
   scorch: { modelLevel: 20; damage: number; delay: number; cooldown: number };
   tasteOfBlood: { modelLevel: 20; heal: number; bonusAdRatio: number; apRatio: number; cooldown: number };

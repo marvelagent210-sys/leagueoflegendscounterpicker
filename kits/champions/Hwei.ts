@@ -382,7 +382,8 @@ const hwei: KitModule = {
           shield = b.target.statuses.at(-1)!;
           shield.memoKey = `hwei:pool:${m.id}`;
         } else {
-          shield.value = Math.min(cap, shield.value + increment);
+          const multiplier = shield.shieldMultiplier ?? 1;
+          shield.value = Math.min(cap * multiplier, shield.value + increment * multiplier);
           shield.endTick = ctx.tick + ticks(wwbuff);
         }
         sync(b);

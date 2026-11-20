@@ -217,7 +217,7 @@ const xin: KitModule = {
             const d = derive(ctx.self);
             // Legacy W healing scales with healing increase twice (life-steal scaling
             // and received healing); Determination's separate W damage has neither.
-            heal(ctx.world, ctx.self, ctx.mitigated * d.lifeSteal * wSteal * (1 + d.healingIncrease));
+            heal(ctx.world, ctx.self, ctx.mitigated * d.lifeSteal * wSteal * (1 + d.healingIncrease), false, false, { kind: "vamp" });
           }
         },
       },

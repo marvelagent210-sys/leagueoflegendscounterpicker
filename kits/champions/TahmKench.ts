@@ -14,6 +14,7 @@ const tahmKench: KitModule = {
     const q = kit.ability("Tongue Lash");
     const w = kit.ability("Abyssal Dive");
     const e = kit.ability("Thick Skin");
+    e.quote("Thick Skin shield value and grey health percentage heal are both boosted by effects that increase heal and shield power");
     const r = kit.ability("Devour");
     const spit = kit.ability("Regurgitate");
 

@@ -23,6 +23,7 @@ import { buildFontOfLife } from "./fontOfLife";
 import { buildTasteOfBlood } from "./tasteOfBlood";
 import { buildScorch } from "./scorch";
 import { buildCheapShot } from "./cheapShot";
+import { buildRevitalize } from "./revitalize";
 import type { RuneEquipOptions } from "./equipOptions";
 
 export interface RuneEffectBuild {
@@ -47,6 +48,7 @@ export function buildRuneEffect(id: number, _form: FighterSpec, rules: CombatRun
   if (id === 8437) return buildGrasp(rules);
   if (id === 8439) return buildAftershock(_form, rules);
   if (id === 8451) return buildOvergrowth(rules, options.overgrowthDeaths);
+  if (id === 8453) return buildRevitalize(rules);
   if (id === 8463) return buildFontOfLife(_form, rules);
   if (id === 8473) return buildBonePlating(rules);
   if (id === 8021) {

@@ -3617,6 +3617,21 @@ damage callbacks and delivers its proc after the accepted hit. Smolder's
 burn carries its source-backed proc tag and Bel'Veth's slashes can use
 the full rune value. [Open mechanics questions](docs/runes/MECHANICS_GAPS.md#cheap-shot)
 
+## Revitalize (20 November 2026)
+
+Rune 8453 is the twenty-fourth partial manual combat effect. The compiler
+retains 132 complete Wiki revisions and checks three normal-mode client values.
+The selection audit accepts 9,576 of the 190,051 subsets of up to six combat
+runes, including 2,495 containing Revitalize. It shares Resolve's final row
+with Overgrowth. [Rune rules and sources](docs/runes/README.md#revitalize)
+
+Native fixtures exercise the strict 40% boundary, ordinary healing, vamp,
+typed shields, the self and incoming composition rules, and Shield Bash's
+adjusted shield peak. They exercise actual champion abilities and their
+exceptions, including Rakan's Fey Feathers, Hwei's continuing pool, Kled's
+charge increments, Tahm Kench's Thick Skin and Kindred's shared heal.
+Shield growth and overflow timing still require live measurements. [Open mechanics questions](docs/runes/MECHANICS_GAPS.md#revitalize)
+
 ## Summoner spells (23 November 2026)
 
 The nine spells Summoner's Rift offers come from Data Dragon 16.21.1's classic

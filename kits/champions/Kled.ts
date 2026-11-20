@@ -3,7 +3,7 @@ import type { KitModule } from "../../engine/kits/compile";
 import { abilityHasteFor } from "../../engine/sim/cooldowns";
 import { cooldownAfterHaste } from "../../engine/rules/timing";
 import { type Behavior, defaultBehavior } from "../../engine/sim/behavior";
-import { inStasis } from "../../engine/sim/combat";
+import { healthEffectMultiplier, inStasis } from "../../engine/sim/combat";
 import { derive, evaluate } from "../../engine/sim/derived";
 import type { AbilitySpec, HookContext } from "../../engine/sim/spec";
 import type { Unit } from "../../engine/sim/state";
@@ -381,7 +381,7 @@ const kled: KitModule = {
               const grown = Number(ctx.memory.shieldSteps ?? 0);
               if (grown < shieldSteps && ctx.tick >= Number(ctx.memory.shieldNext)) {
                 const shield = self.statuses.find((s) => s.kind === "shield" && s.key === "R" && s.source === self.side);
-                if (shield) shield.value += evaluate(shieldStep, self, self);
+                if (shield) shield.value += evaluate(shieldStep, self, self) * healthEffectMultiplier(ctx.world, self, self, "shield");
                 ctx.memory.shieldSteps = grown + 1;
                 ctx.memory.shieldNext = Number(ctx.memory.shieldNext) + ticks(shieldEvery);
               }

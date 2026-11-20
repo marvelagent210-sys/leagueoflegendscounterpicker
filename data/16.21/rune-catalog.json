@@ -1165,7 +1165,7 @@
         "sha256": "7b3651b2733853e3dfc1afec2fb908078fa5840f46cfc2c1d122c7b8277517c0",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Revitalize|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Resolve\n|slot         = 3\n|description  = {{sbc|Passive:}} Grants {{sti|heal and shield power|5% [[Heal and shield power]]}}.\n|description2 = Outgoing {{tip|heal|healing}} and outgoing {{tip|shield|shielding}} are increased by 10% on targets {{as|below 40% of their '''maximum''' health}}.\n|description3 = Incoming healing, incoming shielding, self-healing and self-shielding are increased by 10% while '''you''' are {{as|below 40% of your '''maximum''' health}}.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8463,

@@ -26,7 +26,7 @@ import { healthProtection } from "./healthProtection";
 import { channelIn, clearChannel } from "./channelState";
 import { cancelTargetCast } from "./actions";
 import { currentCastInstance, currentCastUsesBasicDamage, markBasicDamageCast } from "./castInstance";
-import type { DamageControlSnapshot, HealthShieldSnapshot, ObservedDamageKind, ResolvedDamageSnapshot } from "./spec";
+import type { DamageControlSnapshot, HealthEffectKind, HealthShieldSnapshot, ObservedDamageKind, ResolvedDamageSnapshot } from "./spec";
 import { type AbilitySpec, type ActualMovement, type AttackSplit, type BasicAttackLaunchedSnapshot, type BuffStat, type CombatActivitySnapshot, type CombatIdentity, type DamageReport, type Effect, type HookContext, type MovementSnapshot, type PetDamageCategory, type ResolvedOnHitSnapshot, cooldownKeyOf } from "./spec";
 import { type Action, type AttackHitOptions, type Pet, type Side, type Status, type Unit, type World, other } from "./state";
 
@@ -734,6 +734,14 @@ export function immediateDisplace(world: World, source: Unit, target: Unit, delt
   return true;
 }
 
+/** A self grant visits its modifier once. Separate source and recipient modifiers multiply. */
+export function healthEffectMultiplier(world: World, source: Unit, target: Unit, kind: HealthEffectKind): number {
+  const outgoing = source.spec.hooks?.healthEffectMultiplier;
+  const incoming = source === target ? undefined : target.spec.hooks?.healthEffectMultiplier;
+  return (outgoing?.({ world, self: source, source, target, kind }) ?? 1)
+    * (incoming?.({ world, self: target, source, target, kind }) ?? 1);
+}
+
 /**
  * Heals a unit; Grievous Wounds cuts healing and health regeneration alike. A unit brought to
  * 0 health this tick is dying and can't be healed back. Units under "noHealing" (Glory in
@@ -741,7 +749,8 @@ export function immediateDisplace(world: World, source: Unit, target: Unit, delt
  * healer's (`healer`, the healed unit by default): it doesn't strengthen regeneration, life steal
  * or omnivamp, and it multiplies the other modifiers.
  */
-export function heal(world: World, unit: Unit, amount: number, regeneration = false, lifesteal = false, healer: Unit = unit): void {
+export function heal(world: World, unit: Unit, amount: number, regeneration = false, lifesteal = false,
+  attribution: Unit | { source?: Unit; kind?: "heal" | "vamp" } = unit): void {
   const pet = unit.petId === undefined ? undefined : world.pets.find((candidate) => candidate.id === unit.petId);
   if (unit.petId !== undefined && !pet) return;
   if (pet) unit.hp = pet.hp;
@@ -753,7 +762,10 @@ export function heal(world: World, unit: Unit, amount: number, regeneration = fa
   const cap = stateStatus(unit, "healthCap");
   const absoluteCap = stateStatus(unit, "healthCapAbsolute");
   const most = Math.min(d.maxHp, cap ? cap.value * d.maxHp : Infinity, absoluteCap?.value ?? Infinity);
-  const power = regeneration || lifesteal ? 0 : derive(healer).healShieldPower;
+  const healer = "spec" in attribution ? attribution : attribution.source ?? unit;
+  const kind = ("spec" in attribution ? undefined : attribution.kind) ?? (lifesteal ? "vamp" : "heal");
+  if (!regeneration) amount *= healthEffectMultiplier(world, healer, unit, kind);
+  const power = regeneration || kind === "vamp" ? 0 : derive(healer).healShieldPower;
   const healed = Math.min(most - unit.hp, healingReceived(amount * (1 + power) * (1 + d.healingIncrease), grievous));
   if (healed <= 0) return;
   unit.hp += healed;
@@ -1058,14 +1070,17 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
     }
     case "displace":
       return displace(world, caster, target, effect, ctx.ability?.key);
-    case "shield":
+    case "shield": {
+      const multiplier = (1 + derive(caster).healShieldPower)
+        * (effect.ignoreHealthEffectModifiers ? 1 : healthEffectMultiplier(world, caster, target, "shield"));
       addStatus(target, {
         kind: "shield",
         key: ctx.ability?.key ?? "shield",
         source: caster.side,
         startTick: tick,
         endTick: tick + toTicks(effect.duration),
-        value: evaluate(effect.amount, caster, formulaTarget) * (1 + derive(caster).healShieldPower),
+        value: evaluate(effect.amount, caster, formulaTarget) * multiplier,
+        ...(multiplier === 1 ? {} : { shieldMultiplier: multiplier }),
         shieldType: effect.shieldType ?? "normal",
         ...(effect.priority ? { priority: true } : {}),
         ...(effect.blackShield ? { blackShield: true } : {}),
@@ -1073,6 +1088,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
       });
       observeHealthShields(world, target);
       return;
+    }
     case "heal":
       heal(world, target, evaluate(effect.amount, caster, formulaTarget) * ctx.scale, false, false, caster);
       return;

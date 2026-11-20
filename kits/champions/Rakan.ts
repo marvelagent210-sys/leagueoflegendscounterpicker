@@ -23,6 +23,7 @@ const rakan: KitModule = {
     const p = kit.ability("I"), q = kit.ability("Q"), w = kit.ability("W"), e = kit.ability("E"), r = kit.ability("R");
     const pShield = { base: p.levelValue("Innate: Periodically"), ratios: { AP: p.quoted("(+ 95% AP)") / 100 } }, pCD = p.cooldown(), pRestore = p.quoted("out of combat for 5 seconds"), pRefund = p.quoted("cooldown by 1 second");
     p.quote("lasts until broken"); p.quote("even if the ability is blocked by a spell shield or Riposte"); p.quote("even if the attack is blocked, dodged, or misses due to blind");
+    p.quote("In either case, there is no bonus shielding received");
     const pObject = "Characters/Rakan/Spells/RakanPassiveAbility/RakanPassive";
     p.gameQuote('"name":"HitCooldown","values":[1.0,1.0,1.0,1.0,1.0,1.0,1.0]', pObject);
     p.gameQuote('"mLevel1Value":40.0,"mInitialBonusPerLevel":-1.5,"mBreakpoints":[{"mLevel":19,"mBonusPerLevelAtAndAfter":-0.875,"__type":"Breakpoint"}]', pObject);
@@ -62,7 +63,7 @@ const rakan: KitModule = {
     const shield = (self: Unit) => self.statuses.find(status => status.kind === "shield" && status.memoKey === P && status.value > 0);
     const newShield = (ctx: HookContext) => {
       ctx.self.statuses = ctx.self.statuses.filter(status => status.memoKey !== P);
-      applyEffect(ctx.world,ctx.self,ctx.self,{type:"shield",amount:pShield,duration:ctx.world.settings.maxSeconds+1},{scale:1});
+      applyEffect(ctx.world,ctx.self,ctx.self,{type:"shield",amount:pShield,duration:ctx.world.settings.maxSeconds+1,ignoreHealthEffectModifiers:true},{scale:1});
       ctx.self.statuses.at(-1)!.memoKey=P; delete ctx.memory[READY];
     };
     const refund = (ctx: HookContext, target: Unit, scale = 1) => {

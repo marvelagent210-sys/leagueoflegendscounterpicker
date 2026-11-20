@@ -61,7 +61,7 @@ const malphite: KitModule = {
         onTick(ctx) {
           const up = graniteShield(ctx.self);
           const ready = Number(ctx.memory.graniteReady ?? -1);
-          if (ready >= 0 && ctx.tick >= ready && (!up || up.value < shieldShare * maxHp(ctx.self))) granite(ctx);
+          if (ready >= 0 && ctx.tick >= ready && (!up || up.value < shieldShare * maxHp(ctx.self) * (up.shieldMultiplier ?? 1))) granite(ctx);
           // Thunderclap's passive: bonus armor, tripled while Granite Shield holds.
           armor(ctx);
           if (ctx.memory.charging && !(ctx.self.action?.kind === "dash" && ctx.self.action.ability === "R")) endCharge(ctx);

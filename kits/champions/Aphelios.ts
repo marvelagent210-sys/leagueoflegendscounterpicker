@@ -6,7 +6,7 @@ import { cooldownAfterHaste } from "../../engine/rules/timing";
 import { ATTACK_SPEED_CAP } from "../../engine/stats";
 import { canCast, inReach } from "../../engine/sim/actions";
 import { defaultBehavior, react, type Behavior } from "../../engine/sim/behavior";
-import { abilityHit, abilityHitPet, applyEffect, attackHit, canTarget, directionTo, heal, hookContext, isUntargetable } from "../../engine/sim/combat";
+import { abilityHit, abilityHitPet, applyEffect, attackHit, canTarget, directionTo, heal, healthEffectMultiplier, hookContext, isUntargetable } from "../../engine/sim/combat";
 import { healthProtection } from "../../engine/sim/healthProtection";
 import { derive, evaluate, hasState } from "../../engine/sim/derived";
 import { nearestPetTarget, petEffects, spawnPet } from "../../engine/sim/pets";
@@ -89,12 +89,15 @@ const aphelios: KitModule = {
     const allTargets = (ctx: HookContext) => [ctx.world.units[1 - ctx.self.side]!, ...ctx.world.pets.filter((z) => z.owner !== ctx.self.side).map((z) => petFormulaTarget(z, ctx.self, ctx.tick))];
     const shieldHeal = (ctx: HookContext, amount: number) => {
       if (!ctx.self.alive || ctx.self.hp <= 0 || hasState(ctx.self, "noHealing") || healthProtection(ctx.world, ctx.self).preventHealing) return;
-      const d = derive(ctx.self), actual = healingReceived(amount * (1 + d.healingIncrease), ctx.self.statuses.some((s) => s.kind === "grievousWounds"));
+      const d = derive(ctx.self), multiplier = healthEffectMultiplier(ctx.world, ctx.self, ctx.self, "heal");
+      const actual = healingReceived(amount * multiplier * (1 + d.healingIncrease), ctx.self.statuses.some((s) => s.kind === "grievousWounds"));
       const excess = Math.max(0, actual - Math.max(0, d.maxHp - ctx.self.hp)); heal(ctx.world, ctx.self, amount);
       if (excess <= 0) return;
       const previous = ctx.self.statuses.find((s) => s.kind === "shield" && s.memoKey === "aph:severumShield")?.value ?? 0;
       ctx.self.statuses = ctx.self.statuses.filter((s) => s.memoKey !== "aph:severumShield");
-      ctx.apply({ type: "shield", amount: { base: Math.min(sevShieldBase + sevShieldRatio * d.maxHp, previous + excess) }, duration: sevShieldSeconds }, true);
+      // The existing layer already includes its grant's multiplier.
+      const shieldMultiplier = healthEffectMultiplier(ctx.world, ctx.self, ctx.self, "shield");
+      ctx.apply({ type: "shield", amount: { base: Math.min(sevShieldBase + sevShieldRatio * d.maxHp, previous / shieldMultiplier + excess) }, duration: sevShieldSeconds }, true);
       const status = ctx.self.statuses.at(-1); if (status?.kind === "shield") status.memoKey = "aph:severumShield";
     };
     const sync = (ctx: HookContext) => {

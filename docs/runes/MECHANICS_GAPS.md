@@ -8,6 +8,22 @@ The Bloodline follow-up began on 8 November; its genuine full refresh and
 checkpoint audit completed on 10 November. The mechanics proof limits below
 remain in force.
 
+## Revitalize
+
+The pinned sources distinguish self and outgoing heal and shield power from the
+conditional increase on low-health recipients. The model applies the documented
+shield recursion and the separate rule for vamp. It samples current health before
+each fresh application. The timing of live effects that cross the threshold in
+the same tick still needs measurement. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3825912) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3997189) · [Healing modifiers](https://wiki.leagueoflegends.com/en-us/?oldid=4021803)
+
+Hwei's continuing pool uses its first grant's factor through replenishment.
+Kled's distinct charge increments each use the current factor. A fresh Granite
+Shield uses the current factor after the native damage cooldown. Fey Feathers
+keeps its source cap. Severum and Nilah use eligible healing to calculate overflow,
+then apply shield power to the newly granted portion. Live replenishment, overflow
+and replacement order still need confirmation, as do summoned recipients, team
+heals and item interactions. [Fey Feathers](https://wiki.leagueoflegends.com/en-us/?oldid=4016025) · [Pool of Reflection](https://wiki.leagueoflegends.com/en-us/?oldid=3992645) · [Chaaaaaaaarge!!!](https://wiki.leagueoflegends.com/en-us/?oldid=4070347) · [Severum](https://wiki.leagueoflegends.com/en-us/?oldid=4064839) · [Manual duel rules](README.md#revitalize)
+
 ## Cheap Shot
 
 The template and client support the level curve and four-second cooldown.

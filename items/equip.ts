@@ -237,6 +237,9 @@ export function composeHooks(kit: KitHooks | undefined, extra: KitHooks[], first
       continue;
     }
     switch (name) {
+      case "healthEffectMultiplier":
+        composed[name] = (ctx) => [...before, ...(own ? [own] : []), ...after].reduce((scale, fn) => scale * Number(fn(ctx)), 1);
+        break;
       case "modifyDamageBeforeShields":
       case "modifyAcceptedDamageBeforeShields":
       case "modifyDamageAfterShields":

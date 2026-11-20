@@ -254,7 +254,9 @@ export type Effect =
    * `distance` units from where it was (Fling), over terrain too.
    */
   | { type: "displace"; direction: "away" | "toward"; distance: number; duration: number; airborneDuration?: number; to?: number; wallStun?: number; wallEffects?: Effect[]; over?: boolean; interruptUncancellable?: boolean; originX?: number; stopAtWall?: boolean; ignoreUnitCollision?: boolean }
-  | { type: "shield"; amount: Formula; duration: number; shieldType?: ShieldType; priority?: boolean; blackShield?: boolean; firstDamageBypass?: number }
+  | { type: "shield"; amount: Formula; duration: number; shieldType?: ShieldType; priority?: boolean; blackShield?: boolean; firstDamageBypass?: number;
+      /** Reviewed exception to the native health-effect multipliers. */
+      ignoreHealthEffectModifiers?: true }
   | { type: "heal"; amount: Formula }
   /**
    * `value`: hit points for minimumHealth, a fraction for damageReduction and tenacity, a
@@ -1014,7 +1016,19 @@ export interface CombatActivitySnapshot {
   readonly cc?: CCType;
 }
 
+export type HealthEffectKind = "heal" | "vamp" | "shield";
+
+export interface HealthEffectContext {
+  readonly world: World;
+  readonly self: Unit;
+  readonly source: Unit;
+  readonly target: Unit;
+  readonly kind: HealthEffectKind;
+}
+
 export interface KitHooks {
+  /** A pure multiplier for a grant by or to this fighter, sampled before application. */
+  healthEffectMultiplier?(ctx: HealthEffectContext): number;
   /** Once, before the first tick. */
   onStart?(ctx: HookContext): void;
   /** After a successful form switch and its health adjustment. */

@@ -27,6 +27,8 @@ export interface Status {
   shieldType?: ShieldType;
   /** Stable across copied worlds, assigned only for an observed health shield. */
   shieldInstance?: number;
+  /** Applied scale of this shield grant, used when the original layer grows. */
+  shieldMultiplier?: number;
   priority?: boolean;
   /** One incoming packet's HP damage that precedes a newly triggered shield. */
   firstDamageBypass?: number;

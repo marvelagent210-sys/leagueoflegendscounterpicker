@@ -659,8 +659,29 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2026-05-29T16:28:17Z",
     sha256: "8e40041283249c5dbf9545ed0ab37b71aca024a9dfd38af2387f289b7c876fd7",
   },
+  "Template:Rune data Revitalize": {
+    revid: 3825912,
+    timestamp: "2024-11-27T23:39:10Z",
+    sha256: "7b3651b2733853e3dfc1afec2fb908078fa5840f46cfc2c1d122c7b8277517c0",
+  },
+  "Revitalize": {
+    revid: 3997189,
+    timestamp: "2026-03-06T23:50:37Z",
+    sha256: "22788e4e3ffefd5abc8f0fa35a413f1bf43674ee475b2bd56708ed837f2c44ec",
+  },
+  "Template:Data Rakan/Fey Feathers": {
+    revid: 4016025,
+    timestamp: "2026-05-08T17:35:55Z",
+    sha256: "d3ae1374cdd088815c08f8c9cb44ec2de231c6e4b03e98b7732ddf71ff4e4e0e",
+  },
+  "Template:Data Tahm Kench/Thick Skin": {
+    revid: 4021898,
+    timestamp: "2026-05-21T19:49:09Z",
+    sha256: "cefe9100c2669fe80e619bcfe16fac53c7104c8ae1bdd2c01f9c6fb79404c924",
+  },
 };
 const RUNE_SOURCES = [
+  { id: 8453, name: "Revitalize", path: 8400, slot: 3, game: "Perks/Styles/Resolve/Revitalize" },
   { id: 8126, name: "Cheap Shot", path: 8100, slot: 1, game: "Perks/Styles/Domination/CheapShot" },
   { id: 8237, name: "Scorch", path: 8200, slot: 3, game: "Perks/Styles/Sorcery/Scorch" },
   { id: 8139, name: "Taste of Blood", path: 8100, slot: 1, game: "Perks/Styles/Domination/TasteOfBlood" },
@@ -785,6 +806,50 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     requireThat(typeof actual === "number" && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-6,
       `${name} Wiki/game ${key} disagree`);
   };
+
+  const revitalize = description("Revitalize");
+  const [revitalizePower] = matchNumbers("Revitalize heal and shield power", revitalize.text,
+    /Grants \{\{sti\|heal and shield power\|(\d+)% \[\[Heal and shield power\]\]\}\}/);
+  const outgoing = "Outgoing {{tip|heal|healing}} and outgoing {{tip|shield|shielding}}";
+  const incoming = "Incoming healing, incoming shielding, self-healing and self-shielding";
+  for (const prefix of [outgoing, incoming]) {
+    const row = revitalize.page.content.split("\n").find(line => line.includes(prefix));
+    requireThat(row !== undefined, `Revitalize needs the ${prefix} description`);
+    quote(revitalize.page, row);
+  }
+  const [revitalizeIncrease, revitalizeThreshold] = matchNumbers("Revitalize outgoing threshold", revitalize.page.content,
+    /are increased by (\d+)% on targets \{\{as\|below (\d+)% of their '''maximum''' health\}\}/);
+  const [incomingIncrease, incomingThreshold] = matchNumbers("Revitalize incoming threshold", revitalize.page.content,
+    /are increased by (\d+)% while '''you''' are \{\{as\|below (\d+)% of your '''maximum''' health\}\}/);
+  requireThat(incomingIncrease === revitalizeIncrease && incomingThreshold === revitalizeThreshold,
+    "Revitalize incoming and outgoing amounts differ");
+  const revitalizeAmounts = client("Revitalize");
+  agree("Revitalize", revitalizeAmounts, "HealShieldPower", revitalizePower! / 100);
+  agree("Revitalize", revitalizeAmounts, "HealthCutOff", revitalizeThreshold!);
+  agree("Revitalize", revitalizeAmounts, "ExtraAmp", revitalizeIncrease!);
+  const revitalizeNotes = pages.get("Revitalize")!;
+  for (const excerpt of [
+    "bonus 10% {{tip|stacks multiplicatively}} with {{sti|Heal Power}}, but it has an instance of [[recursion]] when stacking with {{sti|Shield Power}}",
+    "{{ap|(0.05+1.05*0.1)*100}}",
+    "{{ap|(0.05+1.05*0.1+1.05*0.1*0.05)*100}}",
+    "with the affected ally's '''Revitalize''' (10%)",
+    "also amps Magic Shields",
+  ]) quote(revitalizeNotes, excerpt);
+  const healingModifiers = pages.get("Template:Healing modifiers")!;
+  for (const excerpt of [
+    "{{tt|*|the 10% healing increase}}",
+    "| {{stil|Health regeneration}} || {{a|No}} || {{a|Yes}} || {{a|No}}",
+    "| {{stil|Life steal}} || {{a|No}} || {{tt|{{a|Yes}}*|does not actually amplify healing from this stat, but directly multiplies its value instead}}",
+    "| {{tip|Omnivamp}} || {{a|No}} || {{tt|{{a|Yes}}*|does not actually amplify healing from this stat, but directly multiplies its value instead}}",
+    "| {{tip|Drain|Drain effects}} || {{a|Yes}} || {{a|Yes}} || {{a|Yes}}",
+    "| Incoming heals || {{a|No}} || {{a|Yes}} || {{a|Yes}}",
+    "| Incoming shields || {{a|No}} || {{a|Yes}} || {{a|Yes}}",
+  ]) quote(healingModifiers, excerpt);
+  quote(pages.get("Heal and shield power")!, "increases the effectiveness of self and outgoing [[Healing|heal]]s and [[shield]]s");
+  quote(pages.get("Template:Data Rakan/Fey Feathers")!,
+    "{{ri|Revitalize}} will record bonus shielding when a new shield is created, but not when it regenerates. In either case, there is no bonus shielding received.");
+  quote(pages.get("Template:Data Tahm Kench/Thick Skin")!,
+    "''Thick Skin'' shield value and ''grey health'' percentage heal are both boosted by effects that increase heal and shield power.");
 
   const cheap = description("Cheap Shot");
   quote(cheap.page, "Non-{{tip|proc damage|proc}} damage sources deal");
@@ -1871,6 +1936,8 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    revitalize: { healShieldPower: revitalizePower! / 100, healthThreshold: revitalizeThreshold! / 100,
+      lowHealthIncrease: revitalizeIncrease! / 100 },
     cheapShot: { modelLevel: 20, damage: (cheapMin! * cheapSteps + (cheapMax! - cheapMin!) * (cheapLevel - 1)) / cheapSteps, cooldown: cheapCooldown! },
     scorch: { modelLevel: 20, damage: (scorchMin! * scorchSteps + (scorchMax! - scorchMin!) * (scorchLevel - 1)) / scorchSteps,
       delay: scorchDelay!, cooldown: scorchCooldown! },
