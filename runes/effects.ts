@@ -20,6 +20,7 @@ import { checkedUnflinchingRules } from "./unflinching";
 import { checkedConditioningRules } from "./conditioning";
 import { checkedGatheringStormRules } from "./gatheringStorm";
 import { checkedAbsoluteFocusRules } from "./absoluteFocus";
+import { checkedTranscendenceRules } from "./transcendence";
 import { buildRuneEffect } from "./effectRuntime";
 import { checkedFleetFootworkRules, checkedEnergizedCharges } from "./fleetFootwork";
 import { checkedPressTheAttackRules } from "./pressTheAttack";
@@ -147,6 +148,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
   const conditioning = checkedConditioningRules(value.conditioning);
   const gatheringStorm = checkedGatheringStormRules(value.gatheringStorm);
   const absoluteFocus = checkedAbsoluteFocusRules(value.absoluteFocus);
+  const transcendence = checkedTranscendenceRules(value.transcendence);
   const fleetFootwork = checkedFleetFootworkRules(value.fleetFootwork);
   const pressTheAttack = checkedPressTheAttackRules(value.pressTheAttack);
   const groups = {
@@ -214,7 +216,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
     coupDeGrace: { ...value.coupDeGrace }, cutDown: { ...value.cutDown },
     lastStand: { ...value.lastStand }, secondWind: { ...value.secondWind },
     absorbLife: { ...value.absorbLife },
-    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus,
+    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus, transcendence,
     presenceOfMind: { ...value.presenceOfMind },
     triumph: { ...value.triumph },
     legendAlacrity: { ...value.legendAlacrity },

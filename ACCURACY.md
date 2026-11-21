@@ -3694,6 +3694,20 @@ feedback from repeatedly toggling eligibility. Tests check the grant
 with Gathering Storm and Kai’Sa's item-only evolution budget. Exact live
 feedback and event order still need measurement. [Mechanics audit](docs/runes/MECHANICS_GAPS.md#absolute-focus-health-threshold-and-timing)
 
+## Transcendence (21 November 2026)
+
+Rune 8210 is the twenty-ninth partial manual effect. The offline source
+bundle contains 146 complete Wiki revisions. The compiler checks both
+haste milestones and the 20% current basic cooldown rule. The selection
+audit accepts 18,464 of 621,616 subsets within six runes, including 1,395
+with Transcendence. [Rune rules](docs/runes/README.md#transcendence)
+
+Native tests cover global and specialized haste, the remaining-tick
+cut, shared aliases across forms, Udyr’s R, Master Yi’s Highlander
+ordering, owned summon kills and protected resurrection. Finite static
+basic timers qualify for the direct cut in the model. The live scope
+of recharge and held clocks remains open. [Mechanics audit](docs/runes/MECHANICS_GAPS.md#transcendence-timer-scope-and-kill-credit)
+
 ## Summoner spells (23 November 2026)
 
 The nine spells Summoner's Rift offers come from Data Dragon 16.21.1's classic

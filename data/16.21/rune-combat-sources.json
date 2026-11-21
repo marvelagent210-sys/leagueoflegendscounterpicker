@@ -1074,6 +1074,22 @@
       "timestamp": "2024-11-14T13:14:37Z",
       "content": "{{rune header|Absolute Focus}}\n\n\n\n\n== Patch History ==\n{{Scroll box|content=\n;[[V9.2]]\n* Bonus attack damage reduced to {{pp|1.8 to 18}} from {{pp|3 to 24}}.\n* Ability power reduced to {{pp|3 to 30}} from {{pp|5 to 40}}.\n\n;[[V8.15]]\n* {{sbc|Bug Fix:}} Fixed a bug where champions falling under 70% health during their attack animation would have the attacks canceled and reset.\n\n;[[V8.7]]\n* Tooltip now read the adaptive stats granted at level 1.\n\n;[[V7.22]] Added\n* [[File:Sorcery icon.png|20px|link=Sorcery]] [[Sorcery]] Slot 2 rune.\n** {{sbc|Passive:}} Gain {{adaptive|5 to 40}} while above {{as|70% of your '''maximum''' health}}.\n** {{sbc|Adaptive:}} Grants bonuses based on which stat you already have the most bonuses for. ''Defaults to the first listed.''\n}}\n\n{{Rune footer}}\n\n[[de:Absoluter Fokus]]\n[[ru:Полная сосредоточенность (Руна)]]",
       "sha256": "cf66415679a78c251adcf7b55eca64e547fbfea48aaf83ce9100a635ad359231"
+    },
+    {
+      "title": "Template:Rune data Transcendence",
+      "pageid": 1334782,
+      "revid": 3825921,
+      "timestamp": "2024-11-27T23:39:41Z",
+      "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Transcendence|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = 2\n|description  = {{sbc|Passive:}} Gain '''bonuses''' upon reaching the following levels:\n* Level 5: + 5 [[ability haste]].\n* Level 8: + 5 [[ability haste]].\n* Level 11: Scoring a {{tip|takedown}} against an enemy {{tip|champion}} reduces the '''current''' cooldowns of your basic [[champion ability|abilities]] by 20%.\n|range        = \n|cooldown     = \n}}",
+      "sha256": "a0d710c34868e53e173cd732ccc5b194cec69b0006e7d8cdfcca7e3cf3192898"
+    },
+    {
+      "title": "Transcendence",
+      "pageid": 1337610,
+      "revid": 3813921,
+      "timestamp": "2024-11-14T13:17:18Z",
+      "content": "{{rune header|Transcendence}}\n\n== Strategy ==\n* '''Transcendence''' will only grant bonuses at level 5, 8 and 11, meaning that this rune is really only effective in the mid-to-late-game.\n\n<!--\n== Map-Specific Differences ==\n{{map changes|Transcendence}}-->\n\n\n\n== Patch History ==\n{{Scroll box|content=\n;[[V10.23]]\n* {{sbc|New Effect:}} Gain bonuses upon reaching the following levels:\n** Level 5: 5 ability haste.\n** Level 8: 5 ability haste.\n** Level 11: On champion {{tip|takedown|takedowns}}, reduce the remaining cooldown of your basic abilities by 20%.\n* {{sbc|Old Effect:}}\n** Gain 10% cooldown reduction at level 10.\n** Additionally, you gain either {{as|{{fd|1.2}} '''bonus''' Attack Damage}} or {{as|2 Ability Power}} (Adaptive) for every 1% cooldown reduction in excess of the cap.\n\n;[[V7.22]] Added\n* [[File:Sorcery icon.png|20px|link=Sorcery]] [[Sorcery]] Slot 2 rune.\n** {{sbc|Passive:}} Gain 10% cooldown reduction at level 10.\n** Additionally, you gain either {{as|2 Ability Power}} or {{as|{{fd|1.2}} '''bonus''' Attack Damage}} (Adaptive) for every 1% cooldown reduction in excess of the cap.\n** {{sbc|Adaptive:}} Grants bonuses based on which stat you already have the most bonuses for. ''Defaults to the first listed.''\n}}\n{{Rune footer}}\n\n[[de:Überlegenheit]]\n[[ru:Превосходство (Руна)]]",
+      "sha256": "0b6333e826b44ad6c4ab591f558590a59e3a46a9f3badec6816755dd9606005a"
     }
   ],
   "gameData": {

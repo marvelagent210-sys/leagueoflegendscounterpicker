@@ -541,6 +541,30 @@ research, not an in-game measurement. Next work needs explicit packet provenance
 and fixture ledgers for stable-health Zed/Last Stand and Illaoi/Last Stand,
 followed by threshold, cap, shield, true-damage and echo-recursion cases.
 
+## Transcendence timer scope and kill credit
+
+The frozen sources agree on 5 global ability haste at each of levels
+5 and 8, then a 20% reduction to current basic ability cooldowns on
+enemy champion takedowns from level 11. The client stores the haste
+fields as 0.05 each. The localized schedules and the Wiki's haste example
+confirm the 10 ability haste total used for level 20. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3825921) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3813921) · [Haste](https://wiki.leagueoflegends.com/en-us/?oldid=4070414)
+
+The cooldown article distinguishes direct changes from the ability haste
+rules for static timers and calls recharge a separate clock. The duel
+applies the explicit cut to finite, running basic timers including static
+ones. Engine charge recovery, held cooldowns and unrelated kit clocks
+keep their native behavior. The exact live eligibility of these clocks
+and tick rounding remain open. [Cooldown rules](https://wiki.leagueoflegends.com/en-us/?oldid=4050188)
+
+Native kill credit captures the victim before callbacks. The rune uses
+that credit and applies its cut after the kit's `onKill` handler. Later
+hit effects read the reduced timer. Master Yi's
+Highlander adjustment is delivered through a later hit callback, so
+each cut rounds independently in native order. Protected resurrection
+entry, clone kills and the associated duplicate notifications leave the
+refund inactive. The live ordering and team-assist paths still need
+measurement. [Takedown](https://wiki.leagueoflegends.com/en-us/?oldid=4081718) · [Manual duel rules](README.md#transcendence)
+
 ## Absolute Focus: health threshold and timing
 
 The template's level-20 curve yields `564/17` adaptive force. The two

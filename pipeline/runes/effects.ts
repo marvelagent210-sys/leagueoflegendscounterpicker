@@ -739,8 +739,19 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2024-11-14T13:14:37Z",
     sha256: "cf66415679a78c251adcf7b55eca64e547fbfea48aaf83ce9100a635ad359231",
   },
+  "Template:Rune data Transcendence": {
+    revid: 3825921,
+    timestamp: "2024-11-27T23:39:41Z",
+    sha256: "a0d710c34868e53e173cd732ccc5b194cec69b0006e7d8cdfcca7e3cf3192898",
+  },
+  "Transcendence": {
+    revid: 3813921,
+    timestamp: "2024-11-14T13:17:18Z",
+    sha256: "0b6333e826b44ad6c4ab591f558590a59e3a46a9f3badec6816755dd9606005a",
+  },
 };
 const RUNE_SOURCES = [
+  { id: 8210, name: "Transcendence", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/Transcendence" },
   { id: 8233, name: "Absolute Focus", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/AbsoluteFocus" },
   { id: 8236, name: "Gathering Storm", path: 8200, slot: 3, game: "Perks/Styles/Sorcery/GatheringStorm" },
   { id: 8429, name: "Conditioning", path: 8400, slot: 2, game: "Perks/Styles/Resolve/Conditioning" },
@@ -870,6 +881,30 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     requireThat(typeof actual === "number" && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-6,
       `${name} Wiki/game ${key} disagree`);
   };
+
+  const transcendenceTemplate = description("Transcendence").page;
+  const [firstLevel, firstHaste, secondLevel, secondHaste, killLevel, reduction] = matchNumbers("Transcendence level bonuses", transcendenceTemplate.content,
+    /\* Level (\d+): \+ (\d+) \[\[ability haste\]\]\.\n\* Level (\d+): \+ (\d+) \[\[ability haste\]\]\.\n\* Level (\d+): Scoring a \{\{tip\|takedown\}\} against an enemy \{\{tip\|champion\}\} reduces the '''current''' cooldowns of your basic \[\[champion ability\|abilities\]\] by (\d+)%\./);
+  requireThat(firstLevel === 5 && secondLevel === 8 && killLevel === 11 && TOP_LANE_MAX_LEVEL >= killLevel
+    && firstHaste! > 0 && secondHaste! > 0 && reduction! > 0 && reduction! < 100, "Transcendence needs the reviewed level bonuses");
+  const transcendenceAmounts = client("Transcendence");
+  for (const [field, amount] of Object.entries({
+    LevelToTurnOn: firstLevel, LevelToTurnOn2: secondLevel, LevelToTurnOn3: killLevel,
+    HasteBonus1: firstHaste! / 100, HasteBonus2: secondHaste! / 100, KillCooldownRefund: reduction! / 100,
+  })) agree("Transcendence", transcendenceAmounts, field, amount);
+  const transcendenceRune = catalog.runes.find(rune => rune.id === 8210)!;
+  for (const tooltip of [transcendenceRune.longDescription, transcendenceRune.clientDescription]) {
+    requireThat(typeof tooltip === "string", "Transcendence localized level bonuses are required");
+    const text = tooltip.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const expected = `Level ${firstLevel}: +${firstHaste} Ability Haste Level ${secondLevel}: +${secondHaste} Ability Haste Level ${killLevel}: On Champion takedown, reduce the remaining cooldown of basic abilities by ${reduction}%.`;
+    requireThat(text.includes(expected), "Transcendence localized level bonuses disagree with the source");
+  }
+  for (const line of transcendenceTemplate.content.split("\n").filter(line => line.startsWith("* Level "))) quote(transcendenceTemplate, line);
+  quote(pages.get("Transcendence")!, "** Level 11: On champion {{tip|takedown|takedowns}}, reduce the remaining cooldown of your basic abilities by 20%.");
+  quote(pages.get("Haste")!, "{{ri|Transcendence|10}}");
+  quote(pages.get("Cooldown")!, "''Static Cooldowns'' are cooldowns that can not be reduced by any means of ability haste, unless it has a way to reduce itself or by an associated effect.");
+  quote(pages.get("Cooldown")!, "''Recharge'' is not technically a cooldown but is usually affected by ability haste.");
+  quote(pages.get("Takedown")!, "either a [[kill]] or an [[assist]] is acceptable");
 
   const conditioning = description("Conditioning");
   const [conditioningMinutes] = matchNumbers("Conditioning activation time", conditioning.text, /After (\d+) minutes/);
@@ -2102,6 +2137,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    transcendence: { modelLevel: TOP_LANE_MAX_LEVEL, abilityHaste: firstHaste! + secondHaste!, remainingCooldownRatio: reduction! / 100 },
     absoluteFocus: { modelLevel: TOP_LANE_MAX_LEVEL, healthThreshold: focusThreshold,
       adaptiveForce: focusMin! + (focusMax! - focusMin!) * (TOP_LANE_MAX_LEVEL - focusStart) / focusSteps,
       adRatio: adaptiveAD, apRatio: adaptiveAP },

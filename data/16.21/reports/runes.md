@@ -42,7 +42,7 @@ This inventory does not add rune effects to the counter picker. Existing duel re
 | Sorcery | 1 | Axiom Arcanist | 8224 | Not implemented | [3948848](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Axiom_Arcanist?oldid=3948848) |
 | Sorcery | 1 | Manaflow Band | 8226 | Not implemented | [4058510](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Manaflow_Band?oldid=4058510) |
 | Sorcery | 1 | Nimbus Cloak | 8275 | Not implemented | [4023241](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Nimbus_Cloak?oldid=4023241) |
-| Sorcery | 2 | Transcendence | 8210 | Not implemented | [3825921](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Transcendence?oldid=3825921) |
+| Sorcery | 2 | Transcendence | 8210 | Explicit partial manual selection | [3825921](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Transcendence?oldid=3825921) |
 | Sorcery | 2 | Celerity | 8234 | Not implemented | [3825860](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Celerity?oldid=3825860) |
 | Sorcery | 2 | Absolute Focus | 8233 | Explicit partial manual selection | [3986945](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Absolute_Focus?oldid=3986945) |
 | Sorcery | 3 | Scorch | 8237 | Explicit partial manual selection | [3985169](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Scorch?oldid=3985169) |
