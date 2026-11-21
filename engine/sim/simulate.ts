@@ -50,7 +50,7 @@ import { withCastInstance } from "./castInstance";
 import { advancePets, expirePetHealth, petEffects } from "./pets";
 import { advanceLifecycles } from "./lifecycle";
 import { aroundFactor, expireTerrain, terrainLimit } from "./terrain";
-import type { FighterSpec } from "./spec";
+import type { FighterSpec, KitHooks } from "./spec";
 import { DEFAULT_SETTINGS, type Action, type LogEntry, type Mode, type Scheduled, type Side, type SimSettings, type Unit, type World, cloneWorld, newUnit, other } from "./state";
 
 export interface FightSetup {
@@ -125,10 +125,20 @@ export function createWorld(setup: FightSetup): World {
   for (const unit of units) {
     for (const effect of unit.spec.start ?? []) applyEffect(world, unit, unit, effect, { scale: 1 });
   }
-  for (const unit of units) unit.spec.hooks?.onStart?.(hookContext(world, unit));
+  for (const unit of units) {
+    const hooks = unit.spec.hooks;
+    if (!hooks?.onStart) continue;
+    const context: Parameters<NonNullable<KitHooks["onStart"]>>[0] = hookContext(world, unit);
+    context.startingHealthShare = setup.hp?.[unit.side] ?? 1;
+    hooks.onStart(context);
+  }
   units.forEach((unit, i) => {
     const directCaps = unit.statuses.filter(status => status.kind === "state" && status.key === "maximumHealthGainCap");
     unit.hp = Math.min(derive(unit).maxHp * (setup.hp?.[i] ?? 1), ...directCaps.map(status => status.value));
+    if (unit.absoluteFocus?.startingEligible !== undefined) {
+      const { healthThreshold, bonusAd, ap } = unit.absoluteFocus;
+      unit.absoluteFocus = Object.freeze({ healthThreshold, bonusAd, ap });
+    }
     // Innate mana conversion establishes the full pool once, after setup. Later
     // changes affect the cap without refunding mana spent during the fight.
     if (unit.spec.resourceType === "Mana" && unit.spec.statConversions?.apToManaPercent !== undefined

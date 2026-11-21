@@ -729,8 +729,19 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2026-01-02T12:47:30Z",
     sha256: "416d90618d59fb4f9991bd8c059488c1d5f2a98c24c7637a7d65ac927a2589c6",
   },
+  "Template:Rune data Absolute Focus": {
+    revid: 3986945,
+    timestamp: "2026-01-23T16:32:14Z",
+    sha256: "e96a35bf7d013dd9c74be55c3e192da93cff7e89c407d5235095d7a036d34eb2",
+  },
+  "Absolute Focus": {
+    revid: 3813854,
+    timestamp: "2024-11-14T13:14:37Z",
+    sha256: "cf66415679a78c251adcf7b55eca64e547fbfea48aaf83ce9100a635ad359231",
+  },
 };
 const RUNE_SOURCES = [
+  { id: 8233, name: "Absolute Focus", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/AbsoluteFocus" },
   { id: 8236, name: "Gathering Storm", path: 8200, slot: 3, game: "Perks/Styles/Sorcery/GatheringStorm" },
   { id: 8429, name: "Conditioning", path: 8400, slot: 2, game: "Perks/Styles/Resolve/Conditioning" },
   { id: 8242, name: "Unflinching", path: 8400, slot: 3, game: "Perks/Styles/Resolve/Unflinching" },
@@ -1290,6 +1301,34 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   quote(adaptiveSource, conversion[0]!);
   const [adaptiveAD, adaptiveAP] = matchNumbers("Adaptive force conversion", conversion[0]!,
     /adaptiveAdRatio\|([\d.]+).*adaptiveApRatio\|([\d.]+)/);
+
+  const focus = description("Absolute Focus");
+  const [focusMin, focusMax, focusSteps, focusStart, focusLevel, focusThresholdPct] = matchNumbers("Absolute Focus level and health threshold", focus.text,
+    /\{\{adaptive\|(\d+) \+ \((\d+)-\1\)\/(\d+)\*\(x-(\d+)\)\|(\d+)\}\} while above \{\{as\|(\d+)% of your '''maximum''' health\}\}/);
+  requireThat(focusThresholdPct === 70 && focusLevel === TOP_LANE_MAX_LEVEL && focusStart === 1 && focusSteps === 17
+    && focusMin! > 0 && focusMax! > focusMin!, "Absolute Focus needs the reviewed level curve and strict health threshold");
+  const focusThreshold = focusThresholdPct / 100;
+  const focusAmounts = client("Absolute Focus");
+  agree("Absolute Focus", focusAmounts, "HealthPercent", focusThreshold);
+  agree("Absolute Focus", focusAmounts, "MinAdaptive", focusMin!);
+  agree("Absolute Focus", focusAmounts, "MaxAdaptive", focusMax!);
+  const focusCalculations = record(clientData("Absolute Focus").mCalculations, "Absolute Focus client calculations");
+  const focusParts = record(focusCalculations.AdaptiveForceCalc, "Absolute Focus AdaptiveForceCalc").mFormulaParts;
+  requireThat(Array.isArray(focusParts) && focusParts.length === 1, "Absolute Focus needs one level interpolation");
+  const focusCurve = record(focusParts[0], "Absolute Focus level interpolation");
+  requireThat(focusCurve.__type === "ByCharLevelInterpolationCalculationPart" && focusCurve.mStartValue === focusMin
+    && focusCurve.mEndValue === focusMax, "Absolute Focus client level interpolation changed");
+  const focusRune = catalog.runes.find(rune => rune.id === 8233)!;
+  for (const tooltip of [focusRune.longDescription, focusRune.clientDescription]) {
+    requireThat(typeof tooltip === "string", "Absolute Focus localized curve is required");
+    const [threshold, maximumAD, maximumAP, minimumAD, minimumAP] = matchNumbers("Absolute Focus localized endpoints", tooltip,
+      /While above (\d+)% health.*up to (\d+) Attack Damage or (\d+) Ability Power.*Grants ([\d.]+) Attack Damage or (\d+) Ability Power at level 1/);
+    requireThat(threshold === focusThresholdPct && maximumAD === focusMax! * adaptiveAD! && maximumAP === focusMax! * adaptiveAP!
+      && minimumAD === Number((focusMin! * adaptiveAD!).toFixed(1)) && minimumAP === focusMin! * adaptiveAP!,
+    "Absolute Focus localized endpoints disagree with its adaptive force curve");
+  }
+  quote(focus.page, "Grants bonuses based on which stat you already have the most bonuses for. ''Defaults to the first listed.''");
+  quote(pages.get("Absolute Focus")!, "Fixed a bug where champions falling under 70% health during their attack animation would have the attacks canceled and reset.");
 
   const storm = description("Gathering Storm");
   const [stormMinutes, stormAD, stormADMinutes, stormAP, stormAPMinutes] = matchNumbers("Gathering Storm interval and total", storm.text,
@@ -2063,6 +2102,9 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    absoluteFocus: { modelLevel: TOP_LANE_MAX_LEVEL, healthThreshold: focusThreshold,
+      adaptiveForce: focusMin! + (focusMax! - focusMin!) * (TOP_LANE_MAX_LEVEL - focusStart) / focusSteps,
+      adRatio: adaptiveAD, apRatio: adaptiveAP },
     gatheringStorm: { intervalSeconds: 60 * stormMinutes, forceCoefficient: stormCoefficient,
       adRatio: adaptiveAD, apRatio: adaptiveAP },
     conditioning: { armor: conditioningArmor!, magicResistance: conditioningMr!, totalRatio: conditioningPct! / 100,

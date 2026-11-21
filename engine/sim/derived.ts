@@ -122,6 +122,8 @@ interface DerivedCache {
   controlResistance: Unit["controlResistance"];
   conditioning: Unit["conditioning"];
   conditioningHp: number | undefined;
+  absoluteFocus: Unit["absoluteFocus"];
+  absoluteFocusHp: number | undefined;
   statuses: DerivedStatusInput[];
   value: Derived;
 }
@@ -139,6 +141,8 @@ function sameDerivedInputs(unit: Unit, previous: DerivedCache): boolean {
       || unit.controlResistance !== previous.controlResistance
       || unit.conditioning !== previous.conditioning
       || (unit.conditioning && (conditioning?.armor || conditioning?.mr) && unit.hp !== previous.conditioningHp)
+      || unit.absoluteFocus !== previous.absoluteFocus
+      || (unit.absoluteFocus && unit.hp !== previous.absoluteFocusHp)
       || base.hp !== old.hp || base.ad !== old.ad || base.armor !== old.armor || base.mr !== old.mr
       || base.resource !== old.resource || base.moveSpeed !== old.moveSpeed
       || base.critDamageModifier !== old.critDamageModifier
@@ -222,6 +226,8 @@ export function derive(unit: Unit): Derived {
     controlResistance: unit.controlResistance,
     conditioning: unit.conditioning,
     conditioningHp: unit.conditioning && (conditioning?.armor || conditioning?.mr) ? unit.hp : undefined,
+    absoluteFocus: unit.absoluteFocus,
+    absoluteFocusHp: unit.absoluteFocus ? unit.hp : undefined,
     conversions: unit.spec.statConversions ? { ...unit.spec.statConversions, ...(unit.spec.statConversions.attackDamageMultiplier ? { attackDamageMultiplier: { ...unit.spec.statConversions.attackDamageMultiplier } } : {}) } : undefined,
     statuses: unit.statuses.map(({ kind, key, value, source, ability, memoKey, tenacityGroup, bypassSlowImmune, requiresShield, whileCC, slowStackGroup }) =>
       ({ kind, key, value, source, ability, memoKey, tenacityGroup, bypassSlowImmune, requiresShield, whileCC, slowStackGroup })),
@@ -280,7 +286,8 @@ function computeDerived(unit: Unit): Derived {
   // Both conversions read the unconverted stats; their outputs never feed one another.
   const healthBuffs = sum(st, "health");
   const externalBonusHp = (bonus.hp ?? 0) + healthBuffs;
-  const externalAP = (bonus.ap ?? 0) + sum(st, "AP");
+  let externalAP = (bonus.ap ?? 0) + sum(st, "AP");
+  let rawBonusAd = (bonus.ad ?? 0) + sum(st, "AD");
   const apMultiplier = list(st, "stat", "APMultiplier").reduce((factor, bonus) => factor * (1 + bonus), 1);
   const conversion = unit.spec.statConversions;
   // Pyke converts health gains into AD before they can change either health pool.
@@ -288,10 +295,22 @@ function computeDerived(unit: Unit): Derived {
   const unscaledMaxHp = conversion?.apToHealth === undefined
     ? base.hp + (bonus.hp ?? 0) + healthBuffs
     : base.hp + externalBonusHp + externalAP * apMultiplier * conversion.apToHealth;
-  const maxHp = unscaledMaxHp * healthMultiplier;
+  let maxHp = unscaledMaxHp * healthMultiplier;
+  const focus = unit.absoluteFocus;
+  if (focus) {
+    // Crimson Pact can raise the maximum without raising current health. Use
+    // the maximum with the grant for a stable strict threshold in that case.
+    const withFocus = focus.ap && conversion?.apToHealth !== undefined
+      ? (base.hp + externalBonusHp + (externalAP + focus.ap) * apMultiplier * conversion.apToHealth) * healthMultiplier
+      : maxHp;
+    if (focus.startingEligible ?? (unit.hp > withFocus * focus.healthThreshold)) {
+      externalAP += focus.ap;
+      rawBonusAd += focus.bonusAd;
+      maxHp = withFocus;
+    }
+  }
   const baseHp = base.hp * healthMultiplier;
   const ap = (conversion?.healthToAP === undefined ? externalAP : externalAP + (externalBonusHp * healthMultiplier) * conversion.healthToAP) * apMultiplier;
-  const rawBonusAd = (bonus.ad ?? 0) + sum(st, "AD");
   const totalADReduction = Math.max(0, sum(st, "totalADReduction"));
   const bonusAttackSpeed = base.attackSpeed.bonus + (bonus.attackSpeed ?? 0) + sum(st, "attackSpeed");
   const critChance = Math.min(1, Math.max(0, (bonus.critChance ?? 0) + sum(st, "critChance")));

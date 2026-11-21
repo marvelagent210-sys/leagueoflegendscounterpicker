@@ -3679,6 +3679,21 @@ evolution. The model uses the documented adaptive formula for late awards
 and the champion preference on ties. Exact live conversion timing remains
 open. [Mechanics audit](docs/runes/MECHANICS_GAPS.md#gathering-storm-adaptive-eligibility-and-timing)
 
+## Absolute Focus (21 November 2026)
+
+Rune 8233 is the twenty-eighth partial manual effect. The compiler retains
+144 complete Wiki revisions and checks the strict health threshold,
+normal client interpolation and both localized tooltips. The selection
+audit accepts 17,069 of 499,178 subsets within six runes, including 1,395
+with Absolute Focus. [Rune rules](docs/runes/README.md#absolute-focus)
+
+Native regressions cover starting health, damage and healing within a
+tick, health costs, maximum-health changes, ongoing attacks, form swaps,
+and adaptive stat origins. Vladimir's prospective maximum prevents AP
+feedback from repeatedly toggling eligibility. Tests check the grant
+with Gathering Storm and Kai’Sa's item-only evolution budget. Exact live
+feedback and event order still need measurement. [Mechanics audit](docs/runes/MECHANICS_GAPS.md#absolute-focus-health-threshold-and-timing)
+
 ## Summoner spells (23 November 2026)
 
 The nine spells Summoner's Rift offers come from Data Dragon 16.21.1's classic

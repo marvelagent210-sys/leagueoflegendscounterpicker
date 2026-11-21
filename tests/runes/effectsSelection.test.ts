@@ -20,6 +20,7 @@ const rules: CombatRuneRules = {
   schema: 1, dataset: "16.21", patch: "26.21",
   conditioning: { armor: 8, magicResistance: 8, totalRatio: 0.03, unlockSeconds: 720 },
   gatheringStorm: { intervalSeconds: 600, forceCoefficient: 4, adRatio: 0.6, apRatio: 1 },
+  absoluteFocus: { modelLevel: 20, healthThreshold: 0.7, adaptiveForce: 564 / 17, adRatio: 0.6, apRatio: 1 },
   unflinching: { armor: 10, magicResistance: 10, linger: 2 },
   revitalize: { healShieldPower: 0.05, healthThreshold: 0.4, lowHealthIncrease: 0.1 },
   cheapShot: { modelLevel: 20, damage: 835 / 17, cooldown: 4 },
@@ -78,8 +79,8 @@ describe("explicit partial combat-rune selections", () => {
     expect(selected).toEqual([8444, 8014]);
   });
 
-  it("accepts precisely 15,674 of the 397,594 subsets within the six-rune limit", () => {
-    expect(FIRST_COMBAT_RUNE_IDS).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8236, 8237, 8242, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111]);
+  it("accepts precisely 17,069 of the 499,178 subsets within the six-rune limit", () => {
+    expect(FIRST_COMBAT_RUNE_IDS).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8233, 8236, 8237, 8242, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111]);
     let accepted = 0;
     let withGrasp = 0;
     let withBone = 0;
@@ -95,13 +96,14 @@ describe("explicit partial combat-rune selections", () => {
     let withTaste = 0;
     let withScorch = 0;
     let withGatheringStorm = 0;
+    let withAbsoluteFocus = 0;
     const selections: number[][] = [[]];
     for (const id of FIRST_COMBAT_RUNE_IDS) {
       for (const prefix of selections.slice()) {
         if (prefix.length < 6) selections.push([...prefix, id]);
       }
     }
-    expect(selections).toHaveLength(397594);
+    expect(selections).toHaveLength(499178);
     for (const selected of selections) {
       const amps = selected.filter((id) => id === 8014 || id === 8017 || id === 8299);
       const legends = selected.filter((id) => id === 9103 || id === 9104 || id === 9105);
@@ -120,13 +122,14 @@ describe("explicit partial combat-rune selections", () => {
       const taste = selected.includes(8139);
       const scorch = selected.includes(8237);
       const storm = selected.includes(8236);
+      const focus = selected.includes(8233);
       const resolveRowTwo = [bone, selected.includes(8444), conditioning].filter(Boolean).length;
       const resolveRowThree = [overgrowth, revitalize, unflinching].filter(Boolean).length;
       const needsPrimaryResolve = grasp || aftershock || ((shield || font) && resolveRowTwo && resolveRowThree);
       const rows = [amps.length, legends.length, precisionRowOne.length, keystones.length];
       const hasResolve = grasp || aftershock || shield || font || resolveRowTwo || resolveRowThree;
       const hasPrecision = rows.some(count => count > 0);
-      const paths = [hasResolve, hasPrecision, cheap || taste, scorch || storm].filter(Boolean).length;
+      const paths = [hasResolve, hasPrecision, cheap || taste, scorch || storm || focus].filter(Boolean).length;
       const compatible = paths <= 2 && rows.every(count => count <= 1)
         && !(grasp && aftershock) && !(shield && font) && resolveRowTwo <= 1
         && resolveRowThree <= 1 && !(cheap && taste) && !(scorch && storm)
@@ -158,22 +161,24 @@ describe("explicit partial combat-rune selections", () => {
       if (taste) withTaste++;
       if (scorch) withScorch++;
       if (storm) withGatheringStorm++;
+      if (focus) withAbsoluteFocus++;
     }
-    expect(accepted).toBe(15674);
-    expect(withGrasp).toBe(1968);
-    expect(withBone).toBe(3174);
-    expect(withShieldBash).toBe(3949);
-    expect(withBoth).toBe(775);
-    expect(withOvergrowth).toBe(3174);
-    expect(withRevitalize).toBe(3174);
-    expect(withUnflinching).toBe(3174);
-    expect(withConditioning).toBe(3174);
-    expect(withAftershock).toBe(1968);
-    expect(withFont).toBe(3949);
-    expect(withCheapShot).toBe(465);
-    expect(withTaste).toBe(465);
-    expect(withScorch).toBe(465);
-    expect(withGatheringStorm).toBe(465);
+    expect(accepted).toBe(17069);
+    expect(withGrasp).toBe(2112);
+    expect(withBone).toBe(3282);
+    expect(withShieldBash).toBe(4093);
+    expect(withBoth).toBe(811);
+    expect(withOvergrowth).toBe(3282);
+    expect(withRevitalize).toBe(3282);
+    expect(withUnflinching).toBe(3282);
+    expect(withConditioning).toBe(3282);
+    expect(withAftershock).toBe(2112);
+    expect(withFont).toBe(4093);
+    expect(withCheapShot).toBe(468);
+    expect(withTaste).toBe(468);
+    expect(withScorch).toBe(930);
+    expect(withGatheringStorm).toBe(930);
+    expect(withAbsoluteFocus).toBe(1395);
   }, 75_000);
 
   it("makes Grasp primary Resolve with at most two Precision lesser rows", () => {

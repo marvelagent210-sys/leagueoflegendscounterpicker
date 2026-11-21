@@ -198,6 +198,8 @@ export interface Unit {
   controlResistance?: Readonly<{ armor: number; mr: number }>;
   /** Permanent resistance modifiers once Conditioning unlocks on this body. */
   conditioning?: Readonly<{ armor: number; mr: number; totalRatio: number }>;
+  /** Potential Absolute Focus grant. Starting eligibility applies only while sizing the initial pool. */
+  absoluteFocus?: Readonly<{ healthThreshold: number; bonusAd: number; ap: number; startingEligible?: boolean }>;
   resource: number;
   statuses: Status[];
   /** Immutable last observations. A world branch replaces the list when its shields change. */

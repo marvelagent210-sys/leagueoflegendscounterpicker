@@ -11,7 +11,7 @@ Status: milestones 1 to 4 of 8 are done, milestone 5 is built and waiting for re
 - waves 1 and 2: 49 top laners, plus all 124 other champions in nineteen expansion batches, with source-backed mechanics tests;
 - the web app: picker, matchup, kit and settings pages, with a private Codespaces preview;
 - items: the item catalog, every item's effects, duels with fixed or searched builds, and the build matrix, which plays the build search for every pairing and which the app shows once built.
-- runes with a source-backed catalog, structural page validation and all seven stat shards in manual duels and browser plain-stat duels. Twenty-seven partial combat effects are available in manual plain-stat duels, including Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Grasp of the Undying and all four Precision keystones. Full rune effects and page search remain in progress. [Rune rules and examples](docs/runes/README.md)
+- runes with a source-backed catalog, structural page validation and all seven stat shards in manual duels and browser plain-stat duels. Twenty-eight partial combat effects are available in manual plain-stat duels, including Absolute Focus, Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Grasp of the Undying and all four Precision keystones. Full rune effects and page search remain in progress. [Rune rules and examples](docs/runes/README.md)
 
 Every champion has a kit, so between any two the ranking comes from simulated duels under the displayed settings and kit assumptions. Beside it, the ledger estimates how the abilities interact without playing the fight out. The app labels these bases **Simulated** and **Interaction estimate**; neither certifies every mechanic or decision. See [PLAN.md](PLAN.md) for the plan and progress.
 
@@ -97,6 +97,8 @@ Unflinching (`8242`) grants 10 bonus armor and magic resistance after a hostile 
 Conditioning (`8429`) uses `--match-seconds` to unlock at 12 minutes. It grants 8 armor and magic resistance and increases total resistances by 3%. [Conditioning rules and example](docs/runes/README.md#conditioning)
 
 Gathering Storm (`8236`) uses the same match clock. At 10, 20 and 30 minutes it grants 4.8, 14.4 and 28.8 bonus AD or 8, 24 and 48 AP. [Gathering Storm rules and example](docs/runes/README.md#gathering-storm)
+
+Absolute Focus (`8233`) grants about 19.91 bonus AD or 33.18 AP at level 20 while health is strictly above 70%. [Absolute Focus rules and example](docs/runes/README.md#absolute-focus)
 
 `.github/workflows/pages.yml` runs the type checks, tests and build on every pull request. On each push to main it also publishes the app to GitHub Pages. Pages must be turned on once, with "GitHub Actions" as the source (Settings → Pages).
 

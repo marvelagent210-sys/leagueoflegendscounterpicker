@@ -671,7 +671,7 @@
         "sha256": "e96a35bf7d013dd9c74be55c3e192da93cff7e89c407d5235095d7a036d34eb2",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Absolute Focus|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = 2\n|description  = {{sbc|Passive:}} Gain {{adaptive|3 + (30-3)/17*(x-1)|20}} while above {{as|70% of your '''maximum''' health}}.\n|description2 = {{sbc|Adaptive:}} Grants bonuses based on which stat you already have the most bonuses for. ''Defaults to the first listed.''\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8234,

@@ -9,6 +9,7 @@ export interface CombatRuneRules {
   schema: 1;
   dataset: string;
   patch: string;
+  absoluteFocus: { modelLevel: 20; healthThreshold: number; adaptiveForce: number; adRatio: number; apRatio: number };
   gatheringStorm: { intervalSeconds: number; forceCoefficient: number; adRatio: number; apRatio: number };
   conditioning: { armor: number; magicResistance: number; totalRatio: number; unlockSeconds: number };
   unflinching: { armor: number; magicResistance: number; linger: number };

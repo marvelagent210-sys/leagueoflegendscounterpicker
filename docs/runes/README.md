@@ -2,8 +2,8 @@
 
 The source catalog and page validator describe the current rune system. Explicit
 manual-duel options and browser plain-stat duels apply all seven stat shards.
-Manual plain-stat duels also support twenty-seven partial combat effects, including
-Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
+Manual plain-stat duels also support twenty-eight partial combat effects, including
+Absolute Focus, Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
 The Grasp refresh recalculated all 14,878 pairings per default matrix and
 reproduced both previous results. [Grasp refresh audit](../../ACCURACY.md#grasp-of-the-undying-19-november-2026)
 The Conqueror refresh recalculated all 14,878 pairings per default matrix
@@ -119,7 +119,7 @@ npm run duel -- Kled Braum --dataset 16.21 --gold 0 --combat-runes 8437,8473 --e
 npm run duel -- Camille Malphite --dataset 16.21 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
 ```
 
-Each combat-rune flag takes comma-separated rune IDs for that side. These twenty-seven effects are
+Each combat-rune flag takes comma-separated rune IDs for that side. These twenty-eight effects are
 supported as partial manual selections:
 
 | Rune | ID | Implemented rule |
@@ -132,6 +132,7 @@ supported as partial manual selections:
 | Cut Down | 8017 | 8% increased damage to the enemy champion while its health is strictly above 60%. |
 | Cheap Shot | 8126 | Qualifying damage against an impaired champion deals a separate `835/17` true damage at level 20. It has a four-second cooldown and observes control timing and cast identity. |
 | Taste of Blood | 8139 | Positive champion damage heals the injured owner for `728/17` plus 10% of bonus AD and 5% of AP at level 20. It has a 20-second cooldown. |
+| Absolute Focus | 8233 | Grants `564/17` adaptive force at level 20 while current health is strictly above 70%. The health check follows native damage, healing and health costs. |
 | Gathering Storm | 8236 | The shared declared match clock awards increasing adaptive force every ten minutes. The total is `4 × n × (n + 1)` for `n` completed intervals. |
 | Scorch | 8237 | Qualifying ability damage starts a ten-second cooldown and schedules one magic burn of `720/17` at level 20 one second later. Azir's soldier attack and Bel'Veth's Royal Maelstrom scale the burn. |
 | Unflinching | 8242 | Accepted hostile champion control grants 10 bonus armor and 10 bonus magic resistance after the triggering contact. The grant lingers for two seconds after the last eligible impairment ends. |
@@ -187,11 +188,13 @@ plain-stat allocation remains its no-rune reference; it does not optimize
 purchases for the selected effects. These explicit selections are not applied to precomputed
 rankings and do not add combat-rune controls to the browser.
 
-The offline compiler checks **142 complete Wiki revisions** in
+The offline compiler checks **144 complete Wiki revisions** in
 `data/16.21/rune-combat-sources.json` and the complete versioned CommunityDragon
 `perks.cdtb.bin.json`, retained as `data/16.21/rune-game-perks.json`. It checks
-full-content hashes, exact revisions and excerpts, binds the twenty-seven templates to
+full-content hashes, exact revisions and excerpts, binds the twenty-eight templates to
 the catalog, and cross-checks numeric rules against frozen normal-mode fields.
+Absolute Focus adds its article and template. The compiler checks the strict
+threshold, level curve, localized endpoints and client interpolation.
 Gathering Storm adds its article and template. The compiler checks the award
 interval, the adaptive conversion, and the complete progression in both
 retained client tooltips through 60 minutes.
@@ -272,8 +275,27 @@ Compatibility limits remain explicit:
 
 Full pages, the remaining keystones and historical-state effects, champion-specific
 substitutions, item compatibility, separate amplifier packets and automatic rune
-selection require further implementation and validation. These twenty-seven catalog entries use
+selection require further implementation and validation. These twenty-eight catalog entries use
 `manual-effects` to identify the partial manual interface.
+
+### Absolute Focus
+
+Select `8233` in a manual plain-stat duel. Above 70% health, the level-20
+grant is `1692/85` bonus AD or `564/17` AP. Eligible purchases determine the
+type, with the champion's adaptive preference on ties. The health check
+uses the declared starting share during setup. During combat it uses
+current health and responds to damage, healing, health costs and maximum
+health changes within the same tick. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3986945) · [Adaptive force](https://wiki.leagueoflegends.com/en-us/?oldid=4063874)
+
+Vladimir's AP increases his maximum health through Crimson Pact. The
+threshold uses his maximum health with the prospective grant so a new
+award cannot immediately invalidate itself. The AP conversion supplies
+zero healing. Live threshold feedback and the precise server sampling
+of ongoing attacks and spells still need measurement. [Crimson Pact](https://wiki.leagueoflegends.com/en-us/?oldid=4073468) · [Mechanics audit](MECHANICS_GAPS.md#absolute-focus-health-threshold-and-timing)
+
+```bash
+npm run duel -- Darius Vladimir --dataset 16.21 --gold 0 --combat-runes 8233 --enemy-combat-runes 8233 --log brawl
+```
 
 ### Gathering Storm
 

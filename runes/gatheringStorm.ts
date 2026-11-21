@@ -1,6 +1,7 @@
 import { toTicks } from "../engine/rules/time";
 import type { FighterSpec, HookContext } from "../engine/sim/spec";
 import type { Status } from "../engine/sim/state";
+import { purchasedAdaptiveType } from "./adaptiveForce";
 import type { CombatRuneRules } from "./effectRules";
 import type { RuneEffectBuild } from "./effectRuntime";
 import { checkedMatchSeconds } from "./equipOptions";
@@ -43,15 +44,8 @@ export function buildGatheringStorm(form: FighterSpec, input: Pick<CombatRuneRul
     world.units[self.side] === self && self.petId === undefined && self.spec.unitClass !== "clone";
   const active = ({ self }: HookContext) => self.statuses.find(status => status.memoKey === GRANT);
 
-  function setStats({ self, memory }: HookContext, status: Status, force: number): void {
-    const ad = memory["rune-shards:purchased-ad"] ?? self.spec.bonus?.ad ?? 0;
-    const ap = memory["rune-shards:purchased-ap"] ?? self.spec.bonus?.ap ?? 0;
-    const tie = self.spec.adaptiveType;
-    if (typeof ad !== "number" || !Number.isFinite(ad) || typeof ap !== "number" || !Number.isFinite(ap)
-      || (tie !== "Physical" && tie !== "Magic")) {
-      throw new Error("Gathering Storm needs finite plain-stat purchases and an explicit adaptive force tie type");
-    }
-    const physical = ad > ap || (ad === ap && tie === "Physical");
+  function setStats({ self }: HookContext, status: Status, force: number): void {
+    const physical = purchasedAdaptiveType(self, LABEL) === "Physical";
     status.key = physical ? "AD" : "AP";
     status.value = force * (physical ? adRatio : apRatio);
   }

@@ -27,6 +27,7 @@ import { buildRevitalize } from "./revitalize";
 import { buildUnflinching } from "./unflinching";
 import { buildConditioning } from "./conditioning";
 import { buildGatheringStorm } from "./gatheringStorm";
+import { buildAbsoluteFocus } from "./absoluteFocus";
 import type { RuneEquipOptions } from "./equipOptions";
 
 export interface RuneEffectBuild {
@@ -46,6 +47,7 @@ export function buildRuneEffect(id: number, _form: FighterSpec, rules: CombatRun
   if (id === 8010) return buildConqueror(_form, rules);
   if (id === 8126) return buildCheapShot(_form, rules);
   if (id === 8139) return buildTasteOfBlood(rules);
+  if (id === 8233) return buildAbsoluteFocus(_form, rules);
   if (id === 8236) return buildGatheringStorm(_form, rules, options.matchSeconds);
   if (id === 8237) return buildScorch(rules);
   if (id === 8242) return buildUnflinching(rules);

@@ -541,6 +541,30 @@ research, not an in-game measurement. Next work needs explicit packet provenance
 and fixture ledgers for stable-health Zed/Last Stand and Illaoi/Last Stand,
 followed by threshold, cap, shield, true-damage and echo-recursion cases.
 
+## Absolute Focus: health threshold and timing
+
+The template's level-20 curve yields `564/17` adaptive force. The two
+client tooltips advertise 18 bonus AD or 30 AP at the 18-level endpoint.
+The reviewed template extends its interpolation for the level-20
+duel. The compiler checks the client's float32 threshold and normalizes
+it to the template's strict 70% boundary. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3986945) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3813854)
+
+The article records a fix for attacks canceled or reset when the
+owner crosses below 70% during their windup. The native model leaves
+an ongoing attack intact and uses the engine's ordinary stat sampling
+for its damage. An effect earlier on the same tick can change stats read
+by a later effect. The exact live sample at launch or impact still
+needs measurement. [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3813854)
+
+Crimson Pact turns the AP into maximum health without raising current
+health in combat. For Vladimir the duel requires current health to
+exceed 70% of the maximum he would have with the prospective grant. This
+keeps eligibility stable when the rune increases that maximum. Live
+behavior in the interval between the two thresholds remains open.
+Kai’Sa receives the combat bonus through derived stats and calculates
+Living Weapon eligibility from its separate item and growth inputs.
+[Crimson Pact](https://wiki.leagueoflegends.com/en-us/?oldid=4073468) · [Manual duel rules](README.md#absolute-focus)
+
 ## Gathering Storm: adaptive eligibility and timing
 
 The template specifies the unrounded ten-minute progression. Both retained

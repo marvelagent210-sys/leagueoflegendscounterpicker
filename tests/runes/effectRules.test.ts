@@ -14,7 +14,7 @@ const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 const fixture = () => ({ catalog: structuredClone(originalCatalog), bundle: structuredClone(originalBundle), game: originalGame });
 type Fixture = ReturnType<typeof fixture>;
 const build = ({ catalog, bundle, game } = fixture()) => buildCombatRuneRules(catalog, bundle, game);
-const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8236, 8237, 8242, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111];
+const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8233, 8236, 8237, 8242, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111];
 const overgrowthPath = "Perks/Styles/Resolve/Overgrowth";
 const aftershockPath = "Perks/Styles/Resolve/Aftershock";
 const fontPath = "Perks/Styles/Resolve/FontOfLife";
@@ -25,6 +25,7 @@ const revitalizePath = "Perks/Styles/Resolve/Revitalize";
 const unflinchingPath = "Perks/Styles/Resolve/Unflinching";
 const conditioningPath = "Perks/Styles/Resolve/Conditioning";
 const stormPath = "Perks/Styles/Sorcery/GatheringStorm";
+const focusPath = "Perks/Styles/Sorcery/AbsoluteFocus";
 const shieldBashPath = "Perks/Styles/Resolve/ShieldBash";
 const bonePath = "Perks/Styles/Resolve/BonePlating";
 const graspPath = "Perks/Styles/Resolve/GraspOfTheUndying";
@@ -69,7 +70,11 @@ interface GamePerk {
   mScript: { mSpellScriptName?: string; mSpellScriptData: {
     mEffectAmount: Record<string, number>;
     __type?: string;
-    mCalculations?: { HealAmount: HealCalculation; RegenAmount?: LevelTableCalculation };
+    mCalculations?: {
+      HealAmount: HealCalculation;
+      RegenAmount?: LevelTableCalculation;
+      AdaptiveForceCalc?: { mFormulaParts: { __type: string; mStartValue: number; mEndValue: number }[] };
+    };
     mEffectAmountGameMode?: Record<string, { __type: string; mEffectAmountPerMode: Record<string, number> }>;
   } };
 }
@@ -94,6 +99,38 @@ function editGame(input: Fixture, change: (game: Game) => void): void {
   change(game);
   input.game = JSON.stringify(game);
 }
+
+describe("Absolute Focus source rules", () => {
+  it("uses the strict source threshold and the explicit extended level-20 formula", () => {
+    const rules = build();
+    expect(rules.absoluteFocus).toMatchObject({ modelLevel: 20, healthThreshold: 0.7, adRatio: 0.6, apRatio: 1 });
+    expect(rules.absoluteFocus.adaptiveForce).toBeCloseTo(564 / 17, 12);
+    expect(rules.evidence).toEqual(expect.arrayContaining([
+      expect.objectContaining({ title: "Absolute Focus", text: expect.stringContaining("attack animation") }),
+    ]));
+  });
+
+  it.each(["HealthPercent", "MinAdaptive", "MaxAdaptive"])("rejects a changed raw %s", field => {
+    const input = fixture();
+    editGame(input, records => { records[focusPath]!.mScript.mSpellScriptData.mEffectAmount[field]! += 0.1; });
+    expect(() => build(input)).toThrow(new RegExp(`Absolute Focus Wiki/game ${field} disagree`));
+  });
+
+  it("requires the reviewed client interpolation", () => {
+    const input = fixture();
+    editGame(input, records => {
+      records[focusPath]!.mScript.mSpellScriptData.mCalculations!.AdaptiveForceCalc!.mFormulaParts[0]!.mEndValue = 33;
+    });
+    expect(() => build(input)).toThrow(/Absolute Focus client level interpolation changed/);
+  });
+
+  it.each(["longDescription", "clientDescription"] as const)("checks the retained %s display endpoints", field => {
+    const input = fixture();
+    const focus = input.catalog.runes.find(rune => rune.id === 8233)!;
+    focus[field] = focus[field].replace("18 Attack Damage or 30 Ability Power", "20 Attack Damage or 33 Ability Power");
+    expect(() => build(input)).toThrow(/Absolute Focus localized endpoints disagree/);
+  });
+});
 
 describe("Gathering Storm source rules", () => {
   it("uses the complete formula and records the contradictory late table entries", () => {
@@ -645,10 +682,10 @@ describe("reviewed combat rune numeric rules", () => {
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.BonusPercentDamage).not.toBe(0.08);
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.EnemyHealthPercentageThreshold).not.toBe(0.6);
     expect(originalCatalog.runes.filter((rune) => selected.includes(rune.id)).map((rune) => rune.combatStatus))
-      .toEqual(Array(27).fill("manual-effects"));
+      .toEqual(Array(28).fill("manual-effects"));
   });
 
-  it("binds all 142 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
+  it("binds all 144 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
     expect(originalBundle.pages.map((page) => [page.title, page.revid])).toEqual([
       ["Absorb Life", 3980915],
       ["Champion ability", 4086204],
@@ -792,7 +829,11 @@ describe("reviewed combat rune numeric rules", () => {
       ["Template:Data Rammus/Defensive Ball Curl", 4088354],
       ["Template:Rune data Gathering Storm", 4011483],
       ["Gathering Storm", 3980933],
+      ["Template:Rune data Absolute Focus", 3986945],
+      ["Absolute Focus", 3813854],
     ]);
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 142))))
+      .toBe("a200e6653fb45d65ff9f7b613266477324be402ed56d78a387258a95e96651d2");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 140))))
       .toBe("4c66b5ff234990444e78b1d27012e18b51db5fa572ce070f428ebdbb50db1812");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 134))))
@@ -835,7 +876,7 @@ describe("reviewed combat rune numeric rules", () => {
     expect(originalBundle.gameData).toEqual({ url: COMBAT_RUNE_GAME_URL, sha256: sha(originalGame) });
     expect(sha(originalGame)).toBe("f0212502bb1180c0920a1be7074af8de2e6d4cefe3fc51f2a0ca9e08116a2c9f");
     const evidence = build().evidence;
-    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(142);
+    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(144);
     for (const excerpt of evidence) {
       const source = originalBundle.pages.find((page) => page.title === excerpt.title)!;
       expect(excerpt.revid).toBe(source.revid);
@@ -976,11 +1017,11 @@ describe("exact source identity and completeness", () => {
 
   it("rejects missing, duplicate, extra, unknown, empty and wrongly hashed sources", () => {
     const missing = fixture(); missing.bundle.pages.pop();
-    expect(() => build(missing)).toThrow(/all 142 complete/);
+    expect(() => build(missing)).toThrow(/all 144 complete/);
     const duplicate = fixture(); duplicate.bundle.pages[1] = structuredClone(duplicate.bundle.pages[0]!);
     expect(() => build(duplicate)).toThrow(/duplicate Wiki source/);
     const extra = fixture(); extra.bundle.pages.push(structuredClone(extra.bundle.pages[0]!));
-    expect(() => build(extra)).toThrow(/all 142 complete/);
+    expect(() => build(extra)).toThrow(/all 144 complete/);
     const unknown = fixture(); unknown.bundle.pages[0]!.title = "Unreviewed rule";
     expect(() => build(unknown)).toThrow(/unexpected Wiki source title/);
     const empty = fixture(); editWiki(empty, "Damage", () => "");
@@ -1016,7 +1057,7 @@ describe("exact source identity and completeness", () => {
     const game = fixture();
     const retained = new Set([...gamePaths, ...fleetClientPaths, tempoPath, ...tempoBolts, conquerorPath,
       triumphMissilePath, presenceMissilePath, graspPath, graspHealMissile, bonePath, shieldBashPath, overgrowthPath,
-      aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath, revitalizePath, unflinchingPath, conditioningPath, stormPath]);
+      aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath, revitalizePath, unflinchingPath, conditioningPath, stormPath, focusPath]);
     editGame(game, (records) => {
       for (const key of Object.keys(records)) if (!retained.has(key)) delete records[key];
     });

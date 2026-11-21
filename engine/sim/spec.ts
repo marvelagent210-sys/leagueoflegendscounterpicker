@@ -1034,8 +1034,8 @@ export interface HostileControlApplication {
 export interface KitHooks {
   /** A pure multiplier for a grant by or to this fighter, sampled before application. */
   healthEffectMultiplier?(ctx: HealthEffectContext): number;
-  /** Once, before the first tick. */
-  onStart?(ctx: HookContext): void;
+  /** Once, before the first tick. World initialization supplies the declared starting health share. */
+  onStart?(ctx: HookContext & { startingHealthShare?: number }): void;
   /** Native clock updates before any combat event at this tick. */
   onTickStart?(ctx: HookContext): void;
   /** After a successful form switch and its health adjustment. */
