@@ -250,7 +250,11 @@ describe("Manaflow history input", () => {
     expect(() => equip(dummy(), 10, 5.1)).toThrow(/0 to 5/);
   });
 
-  it("reports the sourced replacement for a champion without mana", () => {
-    expect(() => equip(kit("Vladimir").spec)).toThrow(/replaced by Axiom Arcanist for Vladimir/);
+  it("applies the sourced replacement for a champion without mana and rejects its obsolete history", () => {
+    const spec = kit("Vladimir").spec;
+    const equipped = equipRuneEffects(spec, [ID], catalog, rules);
+    expect(equipped.selection).toEqual([8224]);
+    expect(equipped.assumptions).toContain("Vladimir substitutes Axiom Arcanist for Manaflow Band.");
+    expect(() => equip(spec)).toThrow(/replaced by Axiom Arcanist for Vladimir/);
   });
 });

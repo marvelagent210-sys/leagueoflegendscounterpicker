@@ -236,8 +236,8 @@ async function main(): Promise<void> {
     console.log("");
   }
   if (hasRuneEffects && runeCatalog) {
-    for (const [name, selection] of [[you.name, myRunes], [enemy.name, enemyRunes]] as const) {
-      if (selection) console.log(`${name} combat runes (partial selection): ${selection.map((id) => `${runeCatalog.runes.find((rune) => rune.id === id)!.name} (${id})`).join(", ")}`);
+    for (const [name, selection] of [[you.name, mineRunes.selection], [enemy.name, theirRunes.selection]] as const) {
+      if (selection.length > 0) console.log(`${name} combat runes (partial selection): ${selection.map((id) => `${runeCatalog.runes.find((rune) => rune.id === id)!.name} (${id})`).join(", ")}`);
     }
     if (matchSeconds !== undefined) console.log(`Starting match time ${matchSeconds} seconds`);
     if (myManaflowHistory) console.log(`${you.name} starts Manaflow Band with ${myManaflowHistory.stacks} stacks and ${myManaflowHistory.timerSeconds} seconds on its timer`);

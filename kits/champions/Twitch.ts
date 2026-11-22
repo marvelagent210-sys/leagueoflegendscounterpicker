@@ -3,7 +3,7 @@ import type { KitModule } from "../../engine/kits/compile";
 import { ATTACK_SPEED_CAP } from "../../engine/stats";
 import { canCast, EPSILON, resolveSkillshot } from "../../engine/sim/actions";
 import { defaultBehavior, type Behavior } from "../../engine/sim/behavior";
-import { abilityHit, abilityHitPet, applyEffect, canSee, directionTo, inStasis, isUntargetable } from "../../engine/sim/combat";
+import { abilityEffectMultiplier, abilityHit, abilityHitPet, applyEffect, canSee, directionTo, inStasis, isUntargetable } from "../../engine/sim/combat";
 import { derive, evaluate } from "../../engine/sim/derived";
 import { petFormulaTarget } from "../../engine/sim/petTarget";
 import type { AbilitySpec, Effect, HookContext } from "../../engine/sim/spec";
@@ -139,7 +139,10 @@ const twitch: KitModule = {
         },
         onAttackBeforeDamage(ctx) {
           // The declared victim can be a later contact after another unit intercepts.
-          if (ctx.attack.attackTag?.startsWith("twitch:spray:")) ctx.attack.pressTheAttack = ctx.attack.attackTag.startsWith(`twitch:spray:${identity(ctx.enemy)}:`);
+          if (!ctx.attack.attackTag?.startsWith("twitch:spray:")) return;
+          ctx.attack.pressTheAttack = ctx.attack.attackTag.startsWith(`twitch:spray:${identity(ctx.enemy)}:`);
+          const output = abilityEffectMultiplier(ctx.self, ctx.enemy, { type: "damage" }, bolt);
+          if (output !== 1) ctx.attack.baseDamageScale = (ctx.attack.baseDamageScale ?? 1) * output;
         },
         onAttackHit(ctx) { poison(ctx, ctx.scale); },
         onAttackPetHit(ctx) { poison(ctx, ctx.scale); },
@@ -155,7 +158,12 @@ const twitch: KitModule = {
           ctx.world.zones.push({ id: ctx.world.nextId++, owner: ctx.self.side, kind: "field", seenTick: ctx.zone.seenTick, x: ctx.zone.x, radius: wRadius, startTick: ctx.tick, endTick: ctx.tick + ticks(wSeconds) + 1, ability: "Wfield", onHit: contamination, interval: ticks(1), nextTick: ctx.tick + ticks(1) });
           ctx.world.zones.push({ id: ctx.world.nextId++, owner: ctx.self.side, kind: "field", seenTick: ctx.zone.seenTick, x: ctx.zone.x, radius: wRadius, startTick: ctx.tick, endTick: ctx.tick + ticks(wSeconds) + 1, ability: "Wslow", onHit: slowPacket.onHit, interval: 1, nextTick: ctx.tick });
         },
-        onMissileContact(ctx) { if (ctx.missile.attack?.attackTag?.startsWith("twitch:spray:")) { const contacts = (ctx.missile.hitTargets?.length ?? 0) + (ctx.missile.hitPets?.length ?? 0); ctx.missile.attack.baseDamageScale = Math.max(.6, 1 - .1 * contacts); } },
+        onMissileContact(ctx) {
+          const attack = ctx.missile.attack;
+          if (!attack?.attackTag?.startsWith("twitch:spray:")) return;
+          const contacts = (ctx.missile.hitTargets?.length ?? 0) + (ctx.missile.hitPets?.length ?? 0);
+          attack.baseDamageScale = Math.max(.6, 1 - .1 * contacts);
+        },
         onKill(ctx) { if (!ctx.pet && stacks(ctx.victim as Unit, ctx.tick) > 0) { ctx.self.cooldownReady.Q = ctx.tick; delete ctx.self.pendingRefunds.Q; if (ctx.self.cooldownHeld.Q) ctx.self.pendingRefunds.Q = { seconds: 0, fraction: 1 }; } },
       },
     };

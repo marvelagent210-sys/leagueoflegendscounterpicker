@@ -19,6 +19,7 @@ const rules: CombatRuneRules = {
   absoluteFocus: { modelLevel: 20, healthThreshold: 0.7, adaptiveForce: 564 / 17, adRatio: 0.6, apRatio: 1 },
   transcendence: { modelLevel: 20, abilityHaste: 10, remainingCooldownRatio: 0.2 },
   manaflowBand: { manaPerStack: 25, maxMana: 250, cooldown: 15, restoreRatio: 0.01, restoreInterval: 5 },
+  axiomArcanist: { amplification: 0.12, areaDamageAmplification: 0.08, remainingCooldownRatio: 0.07 },
   unflinching: { armor: 10, magicResistance: 10, linger: 2 },
   revitalize: { healShieldPower: 0.05, healthThreshold: 0.4, lowHealthIncrease: 0.1 },
   cheapShot: { modelLevel: 20, damage: 835 / 17, cooldown: 4 },

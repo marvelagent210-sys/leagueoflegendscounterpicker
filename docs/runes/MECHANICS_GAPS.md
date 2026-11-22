@@ -541,6 +541,33 @@ research, not an in-game measurement. Next work needs explicit packet provenance
 and fixture ledgers for stable-health Zed/Last Stand and Illaoi/Last Stand,
 followed by threshold, cap, shield, true-damage and echo-recursion cases.
 
+## Axiom Arcanist ultimate output and timers
+
+The frozen client and template agree on 12% ultimate amplification,
+8% for area damage and a 7% cut to the current ultimate cooldown. Area
+damage uses the spell's source classification even in a duel against
+one opponent. Known mixed spells use their packet's class, such as
+Nether Grasp's single-target tether and its area effect Null Zone.
+[Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3948848) · [Area effects](https://wiki.leagueoflegends.com/en-us/?oldid=4056271) · [Nether Grasp](https://wiki.leagueoflegends.com/en-us/?oldid=4015186)
+
+The simulator keeps ordinary self-healing at its native amount and
+uses the documented Maximum Dosage regeneration exception for Dr. Mundo.
+Twitch's ultimate multiplier enters the bolt's native piercing falloff.
+The damage estimate and delivered packet share the same source check.
+Reviewed cases include Karma's empowered impact and rupture, Blitzcrank's
+passive lightning and Udyr's awakened shield and storm.
+[Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4050881)
+
+Cooldown cuts use native champion-body kill credit and a finite current
+timer. A charged ultimate cuts the next recharge rather than its
+intercast lockout. Recast windows keep their existing schedule. Sion's
+Glory in Death left no refund in the pinned source. Further checks cover
+held and multi-stage timers, assists, summoning-spell attribution for
+standalone pet attacks, exact lifesteal ordering, and special or
+untagged ultimate damage. The current implementation leaves those
+unclassified output packets at their native amount.
+[Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4050881)
+
 ## Manaflow Band mana and debuff timing
 
 The template and frozen client agree on 25 maximum mana every 15

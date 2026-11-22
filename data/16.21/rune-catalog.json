@@ -576,7 +576,7 @@
         "sha256": "9eaf3b15f2246891146eb99bc056e2661c1e9ba62841ab48d8f6e91528b2ed6a",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Axiom Arcanist|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = 2025 Annual Cycle\n|path         = Sorcery\n|slot         = 1\n|description  = {{sbc|Passive:}} Your ultimate has 12% increased damage (reduced to 8% for [[area of effect]] abilities), {{tip|heal|healing}} and {{tip|shield|shielding}}.\n|description2 = Scoring an enemy champion {{tip|takedown}} reduces your ultimate ability's '''current''' cooldown by 7%.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8226,

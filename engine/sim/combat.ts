@@ -26,7 +26,7 @@ import { healthProtection } from "./healthProtection";
 import { channelIn, clearChannel } from "./channelState";
 import { cancelTargetCast } from "./actions";
 import { currentCastInstance, currentCastUsesBasicDamage, markBasicDamageCast } from "./castInstance";
-import type { DamageControlSnapshot, HealthEffectKind, HealthShieldSnapshot, HostileControlApplication, ObservedDamageKind, ResolvedDamageSnapshot } from "./spec";
+import type { AbilityOutputEffect, DamageControlSnapshot, HealthEffectKind, HealthShieldSnapshot, HostileControlApplication, ObservedDamageKind, ResolvedDamageSnapshot } from "./spec";
 import { type AbilitySpec, type ActualMovement, type AttackSplit, type BasicAttackLaunchedSnapshot, type BuffStat, type CombatActivitySnapshot, type CombatIdentity, type DamageReport, type Effect, type HookContext, type MovementSnapshot, type PetDamageCategory, type ResolvedOnHitSnapshot, cooldownKeyOf } from "./spec";
 import { type Action, type AttackHitOptions, type Pet, type Side, type Status, type Unit, type World, other } from "./state";
 
@@ -1027,6 +1027,8 @@ export interface HitContext {
   originX?: number;
   petDamageCategory?: PetDamageCategory;
   ability?: AbilitySpec;
+  /** Spell attribution for amount modifiers when the legacy pet contact has no named packet. */
+  outputAbility?: AbilitySpec;
   attack?: boolean;
   /** Share of damage that counts, for skillshots resolved by expected value. */
   scale: number;
@@ -1064,11 +1066,16 @@ function dropTargeting(world: World, unit: Unit, missiles = true): void {
   }
 }
 
+export function abilityEffectMultiplier(source: Unit, target: Unit, effect: AbilityOutputEffect, ability?: AbilitySpec): number {
+  const modifier = source.spec.hooks?.abilityEffectMultiplier;
+  return ability && modifier ? modifier({ source, target, ability, effect }) : 1;
+}
+
 export function applyEffect(world: World, caster: Unit, target: Unit, effect: Effect, ctx: HitContext): boolean | void {
   if (target.petId !== undefined && effect.type !== "damage") {
     const pet = world.pets.find((candidate) => candidate.id === target.petId);
     if (!pet) return false;
-    const applied = petEffects(world, caster, pet, [effect], ctx.attack ? "basic" : "singleTarget", ctx.ability?.key, ctx.scale, ctx.originX);
+    const applied = petEffects(world, caster, pet, [effect], ctx.attack ? "basic" : "singleTarget", ctx.ability?.key, ctx.scale, ctx.originX, ctx.outputAbility ?? ctx.ability);
     target.hp = pet.hp;
     target.alive = pet.hp > 0;
     target.statuses = pet.statuses ?? [];
@@ -1076,11 +1083,12 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
   }
   const tick = world.tick;
   const formulaTarget = ctx.formulaTarget ?? target;
+  const outputAbility = ctx.outputAbility ?? ctx.ability;
   switch (effect.type) {
     case "damage": {
       const d = derive(caster);
       const amount = Math.max(effect.amountFor?.(caster, formulaTarget) ?? evaluate(effect.amount, caster, formulaTarget, ctx.critChance), effect.minimum ? evaluate(effect.minimum, caster, formulaTarget, ctx.critChance) : 0);
-      dealDamage(world, caster, target, amount * ctx.scale, effect.damageType, {
+      dealDamage(world, caster, target, amount * ctx.scale * abilityEffectMultiplier(caster, target, effect, outputAbility), effect.damageType, {
         ...(ctx.originX !== undefined ? { originX: ctx.originX } : {}),
         ...(effect.canCrit ? { crit: { chance: ctx.critChance ?? d.critChance, multiplier: effect.critMultiplier ?? d.critDamage } } : {}),
         ...(ctx.attack || ctx.ability?.flags?.basicDamage ? { attack: true } : {}),
@@ -1135,7 +1143,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
       return displace(world, caster, target, effect, ctx.ability?.key);
     case "shield": {
       const multiplier = (1 + derive(caster).healShieldPower)
-        * (effect.ignoreHealthEffectModifiers ? 1 : healthEffectMultiplier(world, caster, target, "shield"));
+        * (effect.ignoreHealthEffectModifiers ? 1 : healthEffectMultiplier(world, caster, target, "shield") * abilityEffectMultiplier(caster, target, effect, outputAbility));
       addStatus(target, {
         kind: "shield",
         key: ctx.ability?.key ?? "shield",
@@ -1153,7 +1161,8 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
       return;
     }
     case "heal":
-      heal(world, target, evaluate(effect.amount, caster, formulaTarget) * ctx.scale, false, false, caster);
+      heal(world, target, evaluate(effect.amount, caster, formulaTarget) * ctx.scale * abilityEffectMultiplier(caster, target, effect, outputAbility),
+        effect.regeneration === true, false, caster);
       return;
     case "state":
       addStatus(target, {
@@ -1211,7 +1220,8 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
       if (old) target.statuses = target.statuses.filter((st) => st !== old);
       const first = old?.dot && old.dot.nextTick >= tick ? old.dot.nextTick : tick + intervalTicks;
       const castInstance = currentCastInstance(world, caster);
-      const perHit = (evaluate(effect.total, caster, formulaTarget) * ctx.scale) / hits;
+      const perHit = (evaluate(effect.total, caster, formulaTarget) * ctx.scale
+        * abilityEffectMultiplier(caster, target, effect, outputAbility)) / hits;
       addStatus(target, {
         kind: "dot",
         key,
@@ -1477,7 +1487,7 @@ function falloffShare(world: World, target: Unit, falloff: NonNullable<AbilitySp
 export function abilityHitPet(world: World, caster: Unit, pet: Pet, ability: AbilitySpec, effects: Effect[], category: PetDamageCategory = "singleTarget", scale = 1, originX?: number): void {
   if (!world.pets.includes(pet) || pet.spec.untargetable) return;
   const target = petFormulaTarget(pet, caster, world.tick);
-  if (!ability.flags?.petContactHooks) { petEffects(world, caster, pet, effects, category, ability.key, scale, originX); return; }
+  if (!ability.flags?.petContactHooks) { petEffects(world, caster, pet, effects, category, ability.key, scale, originX, ability); return; }
   // Hooks may use either the actual summon or this contact view. Share their memory
   // during the packet so a direct pet update is not replaced by the older view.
   pet.memory = target.memory;

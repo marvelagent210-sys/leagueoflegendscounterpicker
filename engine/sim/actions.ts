@@ -1061,7 +1061,7 @@ function completeOneCast(world: World, unit: Unit, ability: AbilitySpec, castSta
       unit.spec.hooks?.onBlinkEnd?.({ ...hookContext(world, unit, ability), ability });
       if (delivery.hitRadius !== undefined) {
         if ((delivery.hitCentered ? Math.abs(unit.x - enemy.x) : edgeDistance(unit, enemy)) <= delivery.hitRadius + EPSILON) abilityHit(world, unit, enemy, ability, onHit);
-        areaOnPets(world, unit, unit.x - delivery.hitRadius, unit.x + delivery.hitRadius, onHit);
+        areaOnPets(world, unit, unit.x - delivery.hitRadius, unit.x + delivery.hitRadius, onHit, 1, undefined, ability);
       }
       break;
     }
@@ -1099,7 +1099,7 @@ function channelInterval(ability: AbilitySpec, pulseCount?: number): number {
 
 /** Explicit pet-contact hooks retain actual defenses and target-local kit state. */
 function abilityAreaOnPets(world: World, owner: Unit, ability: AbilitySpec, from: number, to: number, effects: Effect[], scale = 1, originX?: number): void {
-  if (!ability.flags?.petContactHooks) { areaOnPets(world, owner, from, to, effects, scale, originX); return; }
+  if (!ability.flags?.petContactHooks) { areaOnPets(world, owner, from, to, effects, scale, originX, ability); return; }
   const lo = Math.min(from, to), hi = Math.max(from, to);
   for (const pet of [...world.pets]) {
     if (pet.owner === owner.side || pet.spec.hitPoints || pet.spec.untargetable || pet.x + pet.spec.radius < lo - EPSILON || pet.x - pet.spec.radius > hi + EPSILON) continue;
@@ -1280,7 +1280,7 @@ function advanceChannel(world: World, unit: Unit): void {
   const inRange = channel.range === undefined || Math.abs(unit.x - enemy.x) - enemy.spec.base.radius <= channel.range + EPSILON;
   // Pulses with a reach around the caster hit the enemy's pets in it too.
   const onPets = (effects: Effect[]) => {
-    if (channel.range !== undefined) areaOnPets(world, unit, unit.x - channel.range, unit.x + channel.range, effects);
+    if (channel.range !== undefined) areaOnPets(world, unit, unit.x - channel.range, unit.x + channel.range, effects, 1, undefined, ability);
   };
   // Pulses that spell shields let through (Apotheosis) hit as an ability without the flag.
   const pulse = channel.pulsesPassSpellShields ? { ...ability, flags: { ...ability.flags, spellShield: false } } : ability;
@@ -1338,9 +1338,9 @@ function pulseField(world: World, zone: Zone, owner: Unit, target: Unit): void {
       for (const pet of [...world.pets]) {
         if (pet.owner === owner.side || pet.spec.hitPoints || pet.spec.untargetable || Math.abs(pet.x - zone.x) > zone.radius + (zone.centered ? 0 : pet.spec.radius) + EPSILON) continue;
         if (ability.flags?.petContactHooks) abilityHitPet(world, owner, pet, ability, zone.onHit, "area", zone.scale ?? 1, zone.x);
-        else petEffects(world, owner, pet, zone.onHit, "area", ability.key, zone.scale ?? 1, zone.x);
+        else petEffects(world, owner, pet, zone.onHit, "area", ability.key, zone.scale ?? 1, zone.x, ability);
       }
-    } else areaOnPets(world, owner, zone.x - zone.radius, zone.x + zone.radius, zone.onHit);
+    } else areaOnPets(world, owner, zone.x - zone.radius, zone.x + zone.radius, zone.onHit, 1, undefined, ability);
   }
   if (zone.onOwner?.length && Math.abs(owner.x - zone.x) <= zone.radius + EPSILON) {
     for (const effect of zone.onOwner) applyEffect(world, owner, owner, effect, { scale: 1, ...(ability ? { ability } : {}) });

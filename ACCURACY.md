@@ -3723,6 +3723,22 @@ independent world branches. The normal duel reports the Axiom Arcanist
 replacement for manaless champions. The exact live expenditure and
 additional debuff tags remain open. [Mechanics audit](docs/runes/MECHANICS_GAPS.md#manaflow-band-mana-and-debuff-timing)
 
+## Axiom Arcanist (22 November 2026)
+
+The thirty-first partial manual rune effect applies 12% to eligible
+ultimate output and 8% to area damage. It uses a 7% remaining-time
+refund on native champion kills. The compiler verifies 151 complete
+Wiki revisions and cross-checks the patch client. The selection audit
+accepts 23,658 of 942,649 sets of up to six runes, including 2,597 sets
+with Axiom Arcanist. [Rune rules](docs/runes/README.md#axiom-arcanist)
+
+Native tests cover mixed damage classifications, pet contact, damage
+forecasts, ordinary self-heals, Maximum Dosage, Twitch's piercing bolts,
+and Karma's delayed rupture. The manual duel resolves Manaflow Band's
+substitution for manaless champions. The standard matrices use a shared
+engine input that requires a genuine refresh for this change.
+[Mechanics audit](docs/runes/MECHANICS_GAPS.md#axiom-arcanist-ultimate-output-and-timers)
+
 ## Summoner spells (23 November 2026)
 
 The nine spells Summoner's Rift offers come from Data Dragon 16.21.1's classic

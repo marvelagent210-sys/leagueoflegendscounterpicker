@@ -22,6 +22,7 @@ import { checkedGatheringStormRules } from "./gatheringStorm";
 import { checkedAbsoluteFocusRules } from "./absoluteFocus";
 import { checkedTranscendenceRules } from "./transcendence";
 import { checkedManaflowHistory, checkedManaflowRules } from "./manaflowBand";
+import { checkedAxiomRules } from "./axiomArcanist";
 import { buildRuneEffect } from "./effectRuntime";
 import { checkedFleetFootworkRules, checkedEnergizedCharges } from "./fleetFootwork";
 import { checkedPressTheAttackRules } from "./pressTheAttack";
@@ -45,6 +46,7 @@ export interface EquippedRuneEffects {
 
 const EQUIPPED = Symbol("combat-rune-equipment");
 const OPPOSITION = Symbol("combat-rune-opposition");
+const AXIOM_SUBSTITUTIONS = new Set(["Elise", "Jayce", "Nidalee", "Zoe"]);
 type RuneSpec = FighterSpec & { [EQUIPPED]?: true; [OPPOSITION]?: true };
 
 const positiveId = (value: unknown): value is number =>
@@ -151,6 +153,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
   const absoluteFocus = checkedAbsoluteFocusRules(value.absoluteFocus);
   const transcendence = checkedTranscendenceRules(value.transcendence);
   const manaflowBand = checkedManaflowRules(value.manaflowBand);
+  const axiomArcanist = checkedAxiomRules(value.axiomArcanist);
   const fleetFootwork = checkedFleetFootworkRules(value.fleetFootwork);
   const pressTheAttack = checkedPressTheAttackRules(value.pressTheAttack);
   const groups = {
@@ -218,7 +221,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
     coupDeGrace: { ...value.coupDeGrace }, cutDown: { ...value.cutDown },
     lastStand: { ...value.lastStand }, secondWind: { ...value.secondWind },
     absorbLife: { ...value.absorbLife },
-    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus, transcendence, manaflowBand,
+    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus, transcendence, manaflowBand, axiomArcanist,
     presenceOfMind: { ...value.presenceOfMind },
     triumph: { ...value.triumph },
     legendAlacrity: { ...value.legendAlacrity },
@@ -289,9 +292,14 @@ export function equipRuneEffects(
   sourceRules: CombatRuneRules,
   sourceOptions?: RuneEquipOptions,
 ): EquippedRuneEffects {
-  const selection = validateCombatRuneSelection(catalog, value);
-  if (selection.includes(8226) && spec.resourceType !== "Mana") {
-    throw new Error(`Manaflow Band is replaced by Axiom Arcanist for ${spec.name}. Axiom Arcanist is unavailable in manual duels.`);
+  const requested = validateCombatRuneSelection(catalog, value);
+  const substitute = requested.includes(8226) && spec.resourceType !== "Mana";
+  const selection = substitute ? requested.map(id => id === 8226 ? 8224 : id).sort((a, b) => a - b) : requested;
+  if (selection.includes(8224) && AXIOM_SUBSTITUTIONS.has(spec.championId ?? spec.id)) {
+    throw new Error(`Axiom Arcanist is replaced by Nimbus Cloak for ${spec.name}. Nimbus Cloak is unavailable in manual duels.`);
+  }
+  if (substitute && sourceOptions?.manaflowHistory !== undefined) {
+    throw new Error(`Manaflow Band is replaced by Axiom Arcanist for ${spec.name}. Omit the Manaflow starting history for this fighter.`);
   }
   const options = checkedOptions(selection, sourceOptions);
   if (selection.length === 0) return { spec, selection, enemyHooks: [], evidence: [], assumptions: [] };
@@ -303,6 +311,7 @@ export function equipRuneEffects(
     "Rune benefits are equipped only on the actual champion body. Owned pets can trigger their owner's effects. Health-threshold amplifiers and Second Wind do not apply to pet or clone recipients.",
     "The plain-stat allocation remains its no-rune reference; actual fights and variant comparisons include the selected effects. Rune-aware allocation and build search remain unfinished.",
   ]);
+  if (substitute) assumptions.add(`${spec.name} substitutes Axiom Arcanist for Manaflow Band.`);
   const equipped = mapCurrentForms(spec, (form): RuneSpec => {
     const definitions = selection.map((id) => buildRuneEffect(id, form, rules, options));
     for (const definition of definitions) for (const assumption of definition.assumptions) assumptions.add(assumption);

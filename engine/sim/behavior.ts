@@ -21,7 +21,7 @@ import { effectiveResist, mitigate } from "../rules/damage";
 import { absorbWithShields, averageCritFactor, type Shield } from "../rules/defense";
 import { toTicks } from "../rules/time";
 import { EPSILON, attackRange, attackTiming, canCast, canStartAttack, canStartAttackOnPet, empowerStatus, heldInPlace, heldUntil, inAttackRange, inReach, missileArrivalTicks, targetRange } from "./actions";
-import { canTarget, contactGap, edgeDistance, isUntargetable } from "./combat";
+import { abilityEffectMultiplier, canTarget, contactGap, edgeDistance, isUntargetable } from "./combat";
 import { canAttack, canMove, ccTypes, derive, evaluate } from "./derived";
 import { abilityOf } from "./forms";
 import { hitChance } from "./hitModel";
@@ -183,16 +183,17 @@ function reactive(ability: AbilitySpec, traits: Traits): boolean {
 // ---------------------------------------------------------------------------------------
 // Perception
 
-function damageOf(effects: Effect[], caster: Unit, target: Unit, scale = 1, attackCritChance?: number): number {
+function damageOf(effects: Effect[], caster: Unit, target: Unit, scale = 1, attackCritChance?: number, ability?: AbilitySpec): number {
   let total = 0;
   for (const e of effects) {
     if (e.type === "damage") {
       const raw = Math.max(e.amountFor?.(caster, target) ?? evaluate(e.amount, caster, target), e.minimum ? evaluate(e.minimum, caster, target) : 0);
       // Attack snapshots also govern their critical on-hits. Ability forecasts retain
       // their existing estimates; only attackThreat supplies a critical chance here.
-      total += raw * (e.canCrit && attackCritChance !== undefined ? averageCritFactor(attackCritChance, e.critMultiplier ?? derive(caster).critDamage) : 1);
+      total += raw * abilityEffectMultiplier(caster, target, e, ability)
+        * (e.canCrit && attackCritChance !== undefined ? averageCritFactor(attackCritChance, e.critMultiplier ?? derive(caster).critDamage) : 1);
     }
-    else if (e.type === "dot") total += evaluate(e.total, caster, target);
+    else if (e.type === "dot") total += evaluate(e.total, caster, target) * abilityEffectMultiplier(caster, target, e, ability);
   }
   return total * scale;
 }
@@ -212,7 +213,8 @@ function abilityThreat(ability: AbilitySpec, eta: number, caster: Unit, target: 
     spellShieldable: ability.flags?.spellShield !== false,
     immobilizes: effects.some(immobilizing),
     cc: effects.some((e) => e.type === "cc" || e.type === "displace"),
-    damage: damageOf(effects, caster, target, scale) + (main && ability.estimate ? ability.estimate(caster, target) * scale : 0),
+    damage: damageOf(effects, caster, target, scale, undefined, ability)
+      + (main && ability.estimate ? ability.estimate(caster, target) * scale : 0),
   };
 }
 
@@ -381,7 +383,7 @@ export function perceive(world: World, side: Side): View {
 }
 
 /** Damage after the target's resistances and the caster's penetration, for deciding whether a hit kills. */
-export function expectedDamage(effects: Effect[], caster: Unit, target: Unit, afterShields = false): number {
+export function expectedDamage(effects: Effect[], caster: Unit, target: Unit, afterShields = false, ability?: AbilitySpec): number {
   const c = derive(caster);
   const t = derive(target);
   const resistance = {
@@ -401,6 +403,7 @@ export function expectedDamage(effects: Effect[], caster: Unit, target: Unit, af
     if (e.type === "damage") {
       if (e.minimum) raw = Math.max(raw, evaluate(e.minimum, caster, target));
     }
+    raw *= abilityEffectMultiplier(caster, target, e, ability);
     const typed = e.damageType === "physical" ? t.physicalReduction : e.damageType === "magic" ? t.magicReduction : [];
     const modifiers = { dealt: c.damageDealt, received: [...t.damageReduction, ...typed] };
     const critical = e.type === "damage" && e.canCrit;
@@ -681,11 +684,11 @@ function offense(view: View, options: OffenseOptions, only?: (ability: AbilitySp
       Math.abs(self.x - enemy.x) <= targetRange(d, self, enemy) + FINISH_STEP * derive(self).moveSpeed;
     if (!ready && !step) continue;
     const kills = threshold
-      ? enemy.hp <= evaluate(threshold, self, enemy) + expectedDamage(ability.onHit ?? [], self, enemy, true)
-      : expectedDamage(enemyEffects(ability), self, enemy, true) >= enemy.hp;
+      ? enemy.hp <= evaluate(threshold, self, enemy) + expectedDamage(ability.onHit ?? [], self, enemy, true, ability)
+      : expectedDamage(enemyEffects(ability), self, enemy, true, ability) >= enemy.hp;
     // Low on health and behind, a finisher that won't kill is cast for its damage rather than held to the end.
     const share = self.hp / derive(self).maxHp;
-    const lastStand = ready && !threshold && share <= LAST_STAND && share < enemy.hp / derive(enemy).maxHp && expectedDamage(enemyEffects(ability), self, enemy, true) > 0;
+    const lastStand = ready && !threshold && share <= LAST_STAND && share < enemy.hp / derive(enemy).maxHp && expectedDamage(enemyEffects(ability), self, enemy, true, ability) > 0;
     if (!kills && !lastStand) continue;
     if (ready) return { kind: "cast", ability: ability.key };
     closeIn = true;

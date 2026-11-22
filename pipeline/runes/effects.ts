@@ -759,8 +759,24 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2026-09-03T22:37:51Z",
     sha256: "de4b152df1bee0545d8175291bbfcc4e5b69e266a090f6b3e0e43581ffd2c931",
   },
+  "Template:Rune data Axiom Arcanist": {
+    revid: 3948848,
+    timestamp: "2025-08-20T05:39:40Z",
+    sha256: "9eaf3b15f2246891146eb99bc056e2661c1e9ba62841ab48d8f6e91528b2ed6a",
+  },
+  "Axiom Arcanist": {
+    revid: 4050881,
+    timestamp: "2026-08-10T01:52:58Z",
+    sha256: "0f2c87e0afa1f7b8536f42e174dbdd79449c06bbf3ba772ebeb7d5072ca9b86d",
+  },
+  "Area of effect": {
+    revid: 4056271,
+    timestamp: "2026-08-24T23:04:13Z",
+    sha256: "076791f315e85027fe482366174fd5f01f095061397ee7459283c9519240dce4",
+  },
 };
 const RUNE_SOURCES = [
+  { id: 8224, name: "Axiom Arcanist", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/NullifyingOrb" },
   { id: 8226, name: "Manaflow Band", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/ManaflowBand" },
   { id: 8210, name: "Transcendence", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/Transcendence" },
   { id: 8233, name: "Absolute Focus", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/AbsoluteFocus" },
@@ -892,6 +908,44 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     requireThat(typeof actual === "number" && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-6,
       `${name} Wiki/game ${key} disagree`);
   };
+
+  const axiom = description("Axiom Arcanist");
+  const [axiomAmp, axiomAreaAmp] = matchNumbers("Axiom Arcanist output", axiom.text,
+    /ultimate has (\d+)% increased damage \(reduced to (\d+)% for \[\[area of effect\]\] abilities\), \{\{tip\|heal\|healing\}\} and \{\{tip\|shield\|shielding\}\}/);
+  const [axiomRefund] = matchNumbers("Axiom Arcanist cooldown", axiom.page.content,
+    /^\|description2\s*= Scoring an enemy champion \{\{tip\|takedown\}\} reduces your ultimate ability's '''current''' cooldown by (\d+)%\.$/m);
+  requireThat(axiomAreaAmp! > 0 && axiomAreaAmp! <= axiomAmp! && axiomAmp! < 100
+    && axiomRefund! > 0 && axiomRefund! < 100, "Axiom Arcanist needs valid output and current cooldown ratios");
+  const axiomAmounts = client("Axiom Arcanist");
+  agree("Axiom Arcanist", axiomAmounts, "DamageAmp", axiomAmp! / 100);
+  agree("Axiom Arcanist", axiomAmounts, "AOEAmp", axiomAreaAmp! / 100);
+  agree("Axiom Arcanist", axiomAmounts, "UltimateRefundBase", axiomRefund!);
+  const axiomRune = catalog.runes.find(rune => rune.id === 8224)!;
+  for (const tooltip of [axiomRune.longDescription, axiomRune.clientDescription]) {
+    requireThat(typeof tooltip === "string", "Axiom Arcanist localized values are required");
+    const text = tooltip.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const expected = `Your Ultimate has ${axiomAmp}% increased damage, healing, and shielding. (AoE damage is reduced to a ${axiomAreaAmp}% increase) Scoring a takedown on an enemy champion reduces your Ultimate's current cooldown by ${axiomRefund}%.`;
+    requireThat(text.includes(expected), "Axiom Arcanist localized values disagree with the source");
+  }
+  quote(axiom.page, axiom.page.content.split("\n").find(line => line.startsWith("|description2"))!);
+  const axiomNotes = pages.get("Axiom Arcanist")!;
+  for (const excerpt of [
+    "On {{ci|Elise}}, {{ci|Jayce}}, {{ci|Nidalee}} and {{ci|Zoe}}, '''Axiom Arcanist''' is exchanged with {{ri|Nimbus Cloak}}.",
+    "will affect the damaging passive effects of the user's ultimate ability.",
+    "will <u>not</u> amplify {{tip|healing|self-healing}} effects.",
+    "will</u> amplify the healing via {{as|{{sti|life steal}}}}",
+    "regeneration granted by {{cai|Maximum Dosage|Dr. Mundo}} specifically.",
+    "empowered abilities of {{cai|R|Heimerdinger}}",
+    "and {{cai|R|Karma}}",
+    "{{ci|Sion}} does not benefit from '''Axiom Arcanist's''' cooldown refund during {{ai|Glory in Death|Sion}}.",
+    "bolts are special-cased to benefit from '''Axiom Arcanist''' as {{tip|area of effect}} damage.",
+    "On {{ci|Udyr}}, '''Axiom Arcanist''' will affect all ''{{ai|Bridge Between|Udyr|Awakened}}'' abilities respectively.",
+    "The cooldown of ''Awakened Spirit'' however will not be refunded when he scores a takedown.",
+    "Now properly refunds the cooldown of Ultimate abilities that have recasts or charges.",
+    "No longer modifies the user's ultimate ability cooldown to {{fd|0.5}} seconds if triggered while the remaining cooldown was less than that.",
+    "pets]] summoned from the user's ultimate ability (except {{cai|R|Illaoi}}",
+  ]) quote(axiomNotes, excerpt);
+  quote(pages.get("Area of effect")!, "Area of effects often affect multiple units, but may also be designated for a single unit.");
 
   const manaflow = description("Manaflow Band");
   const [manaPerStack, manaCap] = matchNumbers("Manaflow Band mana grant and cap", manaflow.text,
@@ -2179,6 +2233,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    axiomArcanist: { amplification: axiomAmp! / 100, areaDamageAmplification: axiomAreaAmp! / 100, remainingCooldownRatio: axiomRefund! / 100 },
     manaflowBand: { manaPerStack: manaPerStack!, maxMana: manaCap!, cooldown: manaflowCooldown!,
       restoreRatio: restorePct! / 100, restoreInterval: restoreInterval! },
     transcendence: { modelLevel: TOP_LANE_MAX_LEVEL, abilityHaste: firstHaste! + secondHaste!, remainingCooldownRatio: reduction! / 100 },

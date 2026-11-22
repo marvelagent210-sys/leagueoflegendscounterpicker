@@ -6,6 +6,7 @@
 import type { CCType } from "../rules/crowdControl";
 import type { DamageType } from "../rules/damage";
 import type { ShieldType } from "../rules/defense";
+import type { AbilityRecord } from "../abilities";
 import type { Behavior } from "./behavior";
 import type { Action, Aim, AttackHitOptions, Missile, Pet, Side, Status, Unit, World, Zone } from "./state";
 import type { PendingSplit } from "./actions";
@@ -257,7 +258,7 @@ export type Effect =
   | { type: "shield"; amount: Formula; duration: number; shieldType?: ShieldType; priority?: boolean; blackShield?: boolean; firstDamageBypass?: number;
       /** Reviewed exception to the native health-effect multipliers. */
       ignoreHealthEffectModifiers?: true }
-  | { type: "heal"; amount: Formula }
+  | { type: "heal"; amount: Formula; regeneration?: true }
   /**
    * `value`: hit points for minimumHealth, a fraction for damageReduction and tenacity, a
    * radius for projectileBlock, antiDash and untargetableFar. `effects`: what the state does
@@ -329,6 +330,13 @@ export type Effect =
   | { type: "attach"; offset: number; duration: number }
   /** The target reappears `distance` units away from its enemy, or toward it (Grand Starfall's landing). */
   | { type: "reposition"; direction: "away" | "toward"; distance: number };
+
+/** Source information used by ability output modifiers, including attack bolts. */
+export interface AbilityOutputEffect {
+  readonly type: "damage" | "dot" | "heal" | "shield";
+  readonly label?: string;
+  readonly regeneration?: true;
+}
 
 export type Delivery =
   /** Effects on the caster only (onSelf). */
@@ -1033,6 +1041,8 @@ export interface HostileControlApplication {
 }
 
 export interface KitHooks {
+  /** Pure multiplier for an explicitly attributed spell output. Used by resolution and forecasts. */
+  abilityEffectMultiplier?(ctx: { source: Unit; target: Unit; ability: AbilitySpec; effect: AbilityOutputEffect }): number;
   /** A pure multiplier for a grant by or to this fighter, sampled before application. */
   healthEffectMultiplier?(ctx: HealthEffectContext): number;
   /** Once, before the first tick. World initialization supplies the declared starting health share. */
@@ -1303,6 +1313,8 @@ export interface FighterSpec {
   structureClass?: PetSpec["structureClass"];
   /** Pinned targeting classes keyed by exact summoned-unit name. */
   petTargetClasses?: Record<string, NonNullable<PetSpec["targetClass"]>>;
+  /** Data Dragon champion identity, independent of the active form's ID. */
+  championId?: string;
   id: string;
   name: string;
   resourceType?: string;
@@ -1332,6 +1344,8 @@ export interface FighterSpec {
   bonus?: BonusStats;
   attack: AttackSpec;
   abilities: AbilitySpec[];
+  /** Reviewed source classifications keyed by spell name, shared across this kit's forms. */
+  sourceSpells?: Readonly<Record<string, { readonly kind: AbilityRecord["kind"]; readonly spellEffects?: string }>>;
   hooks?: KitHooks;
   /** Include active control from before damage callbacks in this fighter's outgoing observations. */
   observeDamageControl?: true;
