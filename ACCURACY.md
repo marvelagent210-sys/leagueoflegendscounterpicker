@@ -3708,6 +3708,21 @@ ordering, owned summon kills and protected resurrection. Finite static
 basic timers qualify for the direct cut in the model. The live scope
 of recharge and held clocks remains open. [Mechanics audit](docs/runes/MECHANICS_GAPS.md#transcendence-timer-scope-and-kill-credit)
 
+## Manaflow Band (22 November 2026)
+
+Rune 8226 is the thirtieth partial manual effect. The compiler retains
+148 complete Wiki revisions and checks the mana grant, cap, stack
+cooldown and recovery against the client. The selection audit accepts
+21,061 of 768,212 subsets within six runes, including 2,597 with Manaflow
+Band. [Rune rules](docs/runes/README.md#manaflow-band)
+
+Native tests cover distinct starting histories, the current-mana
+floor, stack and pulse timings, Ryze's maximum-mana conversion,
+protective effects, spell and pet provenance, accepted debuffs and
+independent world branches. The normal duel reports the Axiom Arcanist
+replacement for manaless champions. The exact live expenditure and
+additional debuff tags remain open. [Mechanics audit](docs/runes/MECHANICS_GAPS.md#manaflow-band-mana-and-debuff-timing)
+
 ## Summoner spells (23 November 2026)
 
 The nine spells Summoner's Rift offers come from Data Dragon 16.21.1's classic

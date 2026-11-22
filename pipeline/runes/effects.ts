@@ -749,8 +749,19 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2024-11-14T13:17:18Z",
     sha256: "0b6333e826b44ad6c4ab591f558590a59e3a46a9f3badec6816755dd9606005a",
   },
+  "Template:Rune data Manaflow Band": {
+    revid: 4058510,
+    timestamp: "2026-09-03T22:37:00Z",
+    sha256: "f4bea209285070765cbe6df8daf3abf845f3f9070ca6b0bc5ee4e22e89c5039b",
+  },
+  "Manaflow Band": {
+    revid: 4058511,
+    timestamp: "2026-09-03T22:37:51Z",
+    sha256: "de4b152df1bee0545d8175291bbfcc4e5b69e266a090f6b3e0e43581ffd2c931",
+  },
 };
 const RUNE_SOURCES = [
+  { id: 8226, name: "Manaflow Band", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/ManaflowBand" },
   { id: 8210, name: "Transcendence", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/Transcendence" },
   { id: 8233, name: "Absolute Focus", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/AbsoluteFocus" },
   { id: 8236, name: "Gathering Storm", path: 8200, slot: 3, game: "Perks/Styles/Sorcery/GatheringStorm" },
@@ -881,6 +892,37 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     requireThat(typeof actual === "number" && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-6,
       `${name} Wiki/game ${key} disagree`);
   };
+
+  const manaflow = description("Manaflow Band");
+  const [manaPerStack, manaCap] = matchNumbers("Manaflow Band mana grant and cap", manaflow.text,
+    /mana by (\d+)\}{4}, up to \{\{as\|(\d+)\s+mana\}\}/);
+  const [manaflowCooldown] = matchNumbers("Manaflow Band stack cooldown", manaflow.page.content, /^\|cooldown\s*=\s*(\d+)[ \t]*$/m);
+  const [restoreCap, restorePct, restoreInterval] = matchNumbers("Manaflow Band recovery", manaflow.page.content,
+    /After reaching \{\{as\|(\d+) '''bonus''' mana\}\}, permanently restore \{\{as\|(\d+)% of your '''missing''' mana\}\} every (\d+)\s+seconds\./);
+  requireThat(manaPerStack! > 0 && manaCap! >= manaPerStack! && manaCap! % manaPerStack! === 0 && manaCap === restoreCap
+    && manaflowCooldown! > 0 && restorePct! > 0 && restorePct! <= 100 && restoreInterval! > 0,
+  "Manaflow Band needs a consistent mana cap and native timers");
+  const manaAmounts = client("Manaflow Band");
+  for (const [field, amount] of Object.entries({ ManaIncrease: manaPerStack!, MaxManaIncrease: manaCap!,
+    Cooldown: manaflowCooldown!, PercentManaRestore: restorePct! / 100, PercentManaRestoreCooldown: restoreInterval! })) {
+    agree("Manaflow Band", manaAmounts, field, amount);
+  }
+  const manaRune = catalog.runes.find(rune => rune.id === 8226)!;
+  for (const tooltip of [manaRune.longDescription, manaRune.clientDescription]) {
+    requireThat(typeof tooltip === "string", "Manaflow Band localized values are required");
+    const text = tooltip.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const expected = `maximum mana by ${manaPerStack}, up to ${manaCap} mana. After reaching ${manaCap} bonus mana, restore ${restorePct}% of your missing mana every ${restoreInterval} seconds. Cooldown: ${manaflowCooldown} seconds`;
+    requireThat(text.includes(expected), "Manaflow Band localized values disagree with the source");
+  }
+  for (const line of manaflow.page.content.split("\n").filter(value => /^\|(description2|cooldown)\s*=/.test(value))) quote(manaflow.page, line);
+  const manaNotes = pages.get("Manaflow Band")!;
+  for (const excerpt of [
+    "for champions without mana, '''Manaflow Band''' is exchanged with {{ri|Axiom Arcanist}}.",
+    "{{tip|immobilize|Immobilizing}} crowd control and {{tip|slow|slows}} (potentially more)",
+    "** {{tip|DoT}}", "** {{tip|Poison}}", "** Shred",
+    "This effect is considered ''mana expenditure'' for effects that trigger upon expending mana.",
+    "If the deduction in mana leads to a negative amount, '''Manaflow Band''' will actually increase '''current''' mana, since the floor of the stat is 0.",
+  ]) quote(manaNotes, excerpt);
 
   const transcendenceTemplate = description("Transcendence").page;
   const [firstLevel, firstHaste, secondLevel, secondHaste, killLevel, reduction] = matchNumbers("Transcendence level bonuses", transcendenceTemplate.content,
@@ -2137,6 +2179,8 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    manaflowBand: { manaPerStack: manaPerStack!, maxMana: manaCap!, cooldown: manaflowCooldown!,
+      restoreRatio: restorePct! / 100, restoreInterval: restoreInterval! },
     transcendence: { modelLevel: TOP_LANE_MAX_LEVEL, abilityHaste: firstHaste! + secondHaste!, remainingCooldownRatio: reduction! / 100 },
     absoluteFocus: { modelLevel: TOP_LANE_MAX_LEVEL, healthThreshold: focusThreshold,
       adaptiveForce: focusMin! + (focusMax! - focusMin!) * (TOP_LANE_MAX_LEVEL - focusStart) / focusSteps,

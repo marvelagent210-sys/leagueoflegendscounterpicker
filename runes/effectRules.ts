@@ -9,6 +9,7 @@ export interface CombatRuneRules {
   schema: 1;
   dataset: string;
   patch: string;
+  manaflowBand: { manaPerStack: number; maxMana: number; cooldown: number; restoreRatio: number; restoreInterval: number };
   transcendence: { modelLevel: 20; abilityHaste: number; remainingCooldownRatio: number };
   absoluteFocus: { modelLevel: 20; healthThreshold: number; adaptiveForce: number; adRatio: number; apRatio: number };
   gatheringStorm: { intervalSeconds: number; forceCoefficient: number; adRatio: number; apRatio: number };

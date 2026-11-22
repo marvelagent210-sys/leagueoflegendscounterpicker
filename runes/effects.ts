@@ -21,6 +21,7 @@ import { checkedConditioningRules } from "./conditioning";
 import { checkedGatheringStormRules } from "./gatheringStorm";
 import { checkedAbsoluteFocusRules } from "./absoluteFocus";
 import { checkedTranscendenceRules } from "./transcendence";
+import { checkedManaflowHistory, checkedManaflowRules } from "./manaflowBand";
 import { buildRuneEffect } from "./effectRuntime";
 import { checkedFleetFootworkRules, checkedEnergizedCharges } from "./fleetFootwork";
 import { checkedPressTheAttackRules } from "./pressTheAttack";
@@ -149,6 +150,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
   const gatheringStorm = checkedGatheringStormRules(value.gatheringStorm);
   const absoluteFocus = checkedAbsoluteFocusRules(value.absoluteFocus);
   const transcendence = checkedTranscendenceRules(value.transcendence);
+  const manaflowBand = checkedManaflowRules(value.manaflowBand);
   const fleetFootwork = checkedFleetFootworkRules(value.fleetFootwork);
   const pressTheAttack = checkedPressTheAttackRules(value.pressTheAttack);
   const groups = {
@@ -216,7 +218,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
     coupDeGrace: { ...value.coupDeGrace }, cutDown: { ...value.cutDown },
     lastStand: { ...value.lastStand }, secondWind: { ...value.secondWind },
     absorbLife: { ...value.absorbLife },
-    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus, transcendence,
+    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus, transcendence, manaflowBand,
     presenceOfMind: { ...value.presenceOfMind },
     triumph: { ...value.triumph },
     legendAlacrity: { ...value.legendAlacrity },
@@ -228,8 +230,8 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
 
 function checkedOptions(selection: readonly number[], value: RuneEquipOptions | undefined): RuneEquipOptions {
   if (value === undefined) value = {};
-  if (!record(value) || Object.keys(value).some(key => !["legendPoints", "energizedCharges", "overgrowthDeaths", "matchSeconds"].includes(key))) {
-    throw new Error("Invalid combat-rune options: expected declared legendPoints, energizedCharges, overgrowthDeaths or matchSeconds");
+  if (!record(value) || Object.keys(value).some(key => !["legendPoints", "energizedCharges", "overgrowthDeaths", "matchSeconds", "manaflowHistory"].includes(key))) {
+    throw new Error("Invalid combat-rune options: expected declared legendPoints, energizedCharges, overgrowthDeaths, matchSeconds or manaflowHistory");
   }
   const points = value.legendPoints;
   const legend = selection.includes(9104) ? "Legend: Alacrity" : selection.includes(9105) ? "Legend: Haste"
@@ -258,6 +260,11 @@ function checkedOptions(selection: readonly number[], value: RuneEquipOptions | 
   } else if (value.matchSeconds !== undefined) {
     throw new Error(`matchSeconds requires selecting ${MATCH_CLOCK_RUNES} on the same fighter`);
   }
+  if (selection.includes(8226)) {
+    result.manaflowHistory = checkedManaflowHistory(value.manaflowHistory);
+  } else if (value.manaflowHistory !== undefined) {
+    throw new Error("manaflowHistory requires selecting Manaflow Band (8226) on the same fighter");
+  }
   return result;
 }
 
@@ -283,6 +290,9 @@ export function equipRuneEffects(
   sourceOptions?: RuneEquipOptions,
 ): EquippedRuneEffects {
   const selection = validateCombatRuneSelection(catalog, value);
+  if (selection.includes(8226) && spec.resourceType !== "Mana") {
+    throw new Error(`Manaflow Band is replaced by Axiom Arcanist for ${spec.name}. Axiom Arcanist is unavailable in manual duels.`);
+  }
   const options = checkedOptions(selection, sourceOptions);
   if (selection.length === 0) return { spec, selection, enemyHooks: [], evidence: [], assumptions: [] };
   if (hasMarker(spec, EQUIPPED)) throw new Error("Combat runes have already been equipped on this fighter");

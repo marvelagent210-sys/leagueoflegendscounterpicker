@@ -541,6 +541,25 @@ research, not an in-game measurement. Next work needs explicit packet provenance
 and fixture ledgers for stable-health Zed/Last Stand and Illaoi/Last Stand,
 followed by threshold, cap, shield, true-damage and echo-recursion cases.
 
+## Manaflow Band mana and debuff timing
+
+The template and frozen client agree on 25 maximum mana every 15
+seconds to a cap of 250. The retained article documents a zero-floor
+deduction before the grant. A pool of at least 25 mana is preserved,
+and a smaller pool can rise to 25. The duel sends the flat stack
+through the native maximum-mana stat, including Ryze's AP conversion.
+The live interaction with that conversion and the deduction's mana
+expenditure classification remain open. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=4058510) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4058511)
+
+The known debuffs are immobilization, slows, damage over time, poison
+and shred. The model observes accepted native applications and gives
+qualifying poison covered by the native DoT delivery the same treatment
+as other damaging DoTs. The article leaves the debuff list open. Kit-owned
+marks and indirect application paths, projectile or deferred damage
+without cast metadata, drowsy ramps, and exact live event order need
+separate source or measurement. The first recovery pulse after the tenth
+stack uses a five-second delay. [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4058511) · [Manual duel rules](README.md#manaflow-band)
+
 ## Transcendence timer scope and kill credit
 
 The frozen sources agree on 5 global ability haste at each of levels

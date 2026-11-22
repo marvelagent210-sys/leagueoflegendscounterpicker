@@ -995,6 +995,7 @@ export interface ResolvedDamageSnapshot {
   readonly scorchScale?: number;
   readonly controlBeforeDamage?: readonly DamageControlSnapshot[];
   readonly castInstance?: number;
+  readonly abilitySlot?: AbilitySpec["slot"];
   readonly conquerorPerPacket: boolean;
   /** The native mitigated packet, including absorption and before health floors. */
   readonly mitigated: number;
@@ -1102,6 +1103,8 @@ export interface KitHooks {
   onDisrupted?(ctx: HookContext & { source: Unit; ability?: string }): void;
   /** An enemy champion received hostile immobilization, after its own accepted-CC callback. */
   onEnemyCCApplied?(ctx: HookContext & { target: Unit; cc: CCType; source: Unit; ability?: string }): void;
+  /** Accepted hostile immobilization, positive slow, damaging DoT or resistance shred on the real enemy body. */
+  onEnemyDebuffApplied?(ctx: HookContext & { target: Unit; source: Unit }): void;
   onTargetResurrection?(ctx: HookContext & { target: Unit }): void;
   /** Native notifications always supply frozen killCredit facts. Optional only
    * for callers constructing a manual hook context; snapshot consumers must not

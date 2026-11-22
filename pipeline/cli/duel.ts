@@ -51,7 +51,7 @@ import { reviewAdaptiveItemBuild, type AdaptiveItemEligibility } from "../runes/
 import { equipShards, type ShardSelection } from "../../runes/shards";
 import { equipRuneEffects, runeMatchupSpecs, type EquippedRuneEffects, type RuneEquipOptions } from "../../runes/effects";
 import { loadCombatRuneRules } from "../runes/effects";
-import { combatRuneOption, energizedChargesOption, legendPointsOption, matchSecondsOption, overgrowthDeathsOption } from "../runes/effectOptions";
+import { combatRuneOption, energizedChargesOption, legendPointsOption, manaflowHistoryOption, matchSecondsOption, overgrowthDeathsOption } from "../runes/effectOptions";
 import { usesMatchClock } from "../../runes/equipOptions";
 
 function option(args: string[], flag: string): string | undefined {
@@ -131,7 +131,7 @@ function equip(you: FighterSpec, enemy: FighterSpec, gold: number, prices: StatP
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
-  const valued = new Set(["--gold", "--log", "--dataset", "--items", "--enemy-items", "--item-option", "--format", "--spells", "--enemy-spells", "--shards", "--enemy-shards", "--combat-runes", "--enemy-combat-runes", "--legend-points", "--enemy-legend-points", "--energized-charges", "--enemy-energized-charges", "--overgrowth-deaths", "--enemy-overgrowth-deaths", "--match-seconds"]);
+  const valued = new Set(["--gold", "--log", "--dataset", "--items", "--enemy-items", "--item-option", "--format", "--spells", "--enemy-spells", "--shards", "--enemy-shards", "--combat-runes", "--enemy-combat-runes", "--legend-points", "--enemy-legend-points", "--energized-charges", "--enemy-energized-charges", "--overgrowth-deaths", "--enemy-overgrowth-deaths", "--match-seconds", "--manaflow-history", "--enemy-manaflow-history"]);
   const switches = new Set(["--search", "--unstacked", "--sweep"]);
   for (let index = 0; index < args.length; index++) {
     const arg = args[index]!;
@@ -174,10 +174,12 @@ async function main(): Promise<void> {
   const myOvergrowthDeaths = overgrowthDeathsOption(args, "--overgrowth-deaths", myRunes);
   const enemyOvergrowthDeaths = overgrowthDeathsOption(args, "--enemy-overgrowth-deaths", enemyRunes);
   const matchSeconds = matchSecondsOption(args, [myRunes, enemyRunes]);
+  const myManaflowHistory = manaflowHistoryOption(args, "--manaflow-history", myRunes);
+  const enemyManaflowHistory = manaflowHistoryOption(args, "--enemy-manaflow-history", enemyRunes);
   const myRuneOptions = { legendPoints: myLegendPoints, energizedCharges: myEnergizedCharges, overgrowthDeaths: myOvergrowthDeaths,
-    matchSeconds: usesMatchClock(myRunes) ? matchSeconds : undefined };
+    matchSeconds: usesMatchClock(myRunes) ? matchSeconds : undefined, manaflowHistory: myManaflowHistory };
   const enemyRuneOptions = { legendPoints: enemyLegendPoints, energizedCharges: enemyEnergizedCharges, overgrowthDeaths: enemyOvergrowthDeaths,
-    matchSeconds: usesMatchClock(enemyRunes) ? matchSeconds : undefined };
+    matchSeconds: usesMatchClock(enemyRunes) ? matchSeconds : undefined, manaflowHistory: enemyManaflowHistory };
   const myShards = runeCatalog ? shardOption(args, "--shards", runeCatalog) : undefined;
   const enemyShards = runeCatalog ? shardOption(args, "--enemy-shards", runeCatalog) : undefined;
   if (withItems) for (const flag of ["--sweep", "--gold"]) if (args.includes(flag)) throw new Error(`${flag} is for the stat budget; it doesn't go with item builds or summoner spells`);
@@ -238,6 +240,8 @@ async function main(): Promise<void> {
       if (selection) console.log(`${name} combat runes (partial selection): ${selection.map((id) => `${runeCatalog.runes.find((rune) => rune.id === id)!.name} (${id})`).join(", ")}`);
     }
     if (matchSeconds !== undefined) console.log(`Starting match time ${matchSeconds} seconds`);
+    if (myManaflowHistory) console.log(`${you.name} starts Manaflow Band with ${myManaflowHistory.stacks} stacks and ${myManaflowHistory.timerSeconds} seconds on its timer`);
+    if (enemyManaflowHistory) console.log(`${enemy.name} starts Manaflow Band with ${enemyManaflowHistory.stacks} stacks and ${enemyManaflowHistory.timerSeconds} seconds on its timer`);
     if (combatRules) {
       for (const [name, points, selection] of [[you.name, myLegendPoints, myRunes], [enemy.name, enemyLegendPoints, enemyRunes]] as const) {
         if (points === undefined) continue;

@@ -2,8 +2,8 @@
 
 The source catalog and page validator describe the current rune system. Explicit
 manual-duel options and browser plain-stat duels apply all seven stat shards.
-Manual plain-stat duels also support twenty-nine partial combat effects, including
-Transcendence, Absolute Focus, Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
+Manual plain-stat duels also support thirty partial combat effects, including
+Manaflow Band, Transcendence, Absolute Focus, Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
 The Grasp refresh recalculated all 14,878 pairings per default matrix and
 reproduced both previous results. [Grasp refresh audit](../../ACCURACY.md#grasp-of-the-undying-19-november-2026)
 The Conqueror refresh recalculated all 14,878 pairings per default matrix
@@ -119,7 +119,7 @@ npm run duel -- Kled Braum --dataset 16.21 --gold 0 --combat-runes 8437,8473 --e
 npm run duel -- Camille Malphite --dataset 16.21 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
 ```
 
-Each combat-rune flag takes comma-separated rune IDs for that side. These twenty-nine effects are
+Each combat-rune flag takes comma-separated rune IDs for that side. These thirty effects are
 supported as partial manual selections:
 
 | Rune | ID | Implemented rule |
@@ -133,6 +133,7 @@ supported as partial manual selections:
 | Cheap Shot | 8126 | Qualifying damage against an impaired champion deals a separate `835/17` true damage at level 20. It has a four-second cooldown and observes control timing and cast identity. |
 | Taste of Blood | 8139 | Positive champion damage heals the injured owner for `728/17` plus 10% of bonus AD and 5% of AP at level 20. It has a 20-second cooldown. |
 | Transcendence | 8210 | Grants 10 global ability haste at level 20. A credited hostile champion-body kill cuts remaining eligible basic ability cooldowns by 20%. |
+| Manaflow Band | 8226 | Eligible spell, pet and debuff events award 25 maximum mana per stack on a 15-second cooldown, to 250. At ten stacks it restores 1% of missing mana every five seconds. |
 | Absolute Focus | 8233 | Grants `564/17` adaptive force at level 20 while current health is strictly above 70%. The health check follows native damage, healing and health costs. |
 | Gathering Storm | 8236 | The shared declared match clock awards increasing adaptive force every ten minutes. The total is `4 × n × (n + 1)` for `n` completed intervals. |
 | Scorch | 8237 | Qualifying ability damage starts a ten-second cooldown and schedules one magic burn of `720/17` at level 20 one second later. Azir's soldier attack and Bel'Veth's Royal Maelstrom scale the burn. |
@@ -189,11 +190,13 @@ plain-stat allocation remains its no-rune reference; it does not optimize
 purchases for the selected effects. These explicit selections are not applied to precomputed
 rankings and do not add combat-rune controls to the browser.
 
-The offline compiler checks **146 complete Wiki revisions** in
+The offline compiler checks **148 complete Wiki revisions** in
 `data/16.21/rune-combat-sources.json` and the complete versioned CommunityDragon
 `perks.cdtb.bin.json`, retained as `data/16.21/rune-game-perks.json`. It checks
-full-content hashes, exact revisions and excerpts, binds the twenty-nine templates to
+full-content hashes, exact revisions and excerpts, binds the thirty templates to
 the catalog, and cross-checks numeric rules against frozen normal-mode fields.
+Manaflow Band adds its article and template. The compiler checks each
+mana grant, both timers, the cap and both localized descriptions.
 Transcendence adds its article and template. The compiler checks six
 normal-mode fields and both localized bonus schedules.
 Absolute Focus adds its article and template. The compiler checks the strict
@@ -278,8 +281,30 @@ Compatibility limits remain explicit:
 
 Full pages, the remaining keystones and historical-state effects, champion-specific
 substitutions, item compatibility, separate amplifier packets and automatic rune
-selection require further implementation and validation. These twenty-nine catalog entries use
+selection require further implementation and validation. These thirty catalog entries use
 `manual-effects` to identify the partial manual interface.
+
+### Manaflow Band
+
+Select `8226` in a manual plain-stat duel for a champion with mana.
+Supply `--manaflow-history stacks,seconds` for your side and
+`--enemy-manaflow-history stacks,seconds` for the opponent. At zero through
+nine stacks, the second number is the time until a stack can qualify,
+from 0 to 15 seconds. At ten stacks it is the time until the next recovery
+pulse, from 0 to 5 seconds. A starting recovery timer of zero gives its
+first pulse on the opening tick. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=4058510)
+
+Accepted non-innate spell damage, owned combat-pet damage, immobilization,
+positive slows, native damaging DoTs and applied resistance shred can
+earn 25 maximum mana. The in-fight grant preserves pools at 25 mana or
+higher and can bring a smaller pool up to 25. The tenth stack schedules
+recovery five seconds later. Each pulse restores 1% of current missing
+mana. Manaless champions substitute Axiom Arcanist, which is still
+catalog-only. [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4058511) · [Mechanics audit](MECHANICS_GAPS.md#manaflow-band-mana-and-debuff-timing)
+
+```bash
+npm run duel -- Ryze Darius --dataset 16.21 --gold 0 --combat-runes 8226 --enemy-combat-runes 8226 --manaflow-history 9,0 --enemy-manaflow-history 10,1 --log brawl
+```
 
 ### Transcendence
 

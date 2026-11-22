@@ -595,7 +595,7 @@
         "sha256": "f4bea209285070765cbe6df8daf3abf845f3f9070ca6b0bc5ee4e22e89c5039b",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Manaflow Band|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = 1\n|description  = {{sbc|Passive:}} Dealing {{tip|ability damage}} to an enemy {{tip|champion}} with a non-innate {{tip|ability}} {{tip|cast instance}}, or dealing them {{tip|pet damage}}, or applying them certain [[debuff]]s, permanently increases your {{sti|mana|{{as|'''maximum''' mana by 25}}}}, up to {{as|250 mana}}. {{as|Mana}} gained from this effect preserves your {{as|'''current''' mana}}.\n|description2 = After reaching {{as|250 '''bonus''' mana}}, permanently restore {{as|1% of your '''missing''' mana}} every 5 seconds.\n|range        = \n|cooldown     = 15\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8229,

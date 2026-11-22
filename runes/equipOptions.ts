@@ -1,3 +1,9 @@
+export interface ManaflowHistory {
+  stacks: number;
+  /** Seconds until a stack is ready or, at full stacks, until the next recovery pulse. */
+  timerSeconds: number;
+}
+
 /** Each fighter supplies the starting history required by their selected runes. */
 export interface RuneEquipOptions {
   legendPoints?: number;
@@ -7,6 +13,7 @@ export interface RuneEquipOptions {
   overgrowthDeaths?: number;
   /** Elapsed match time at duel start for Gathering Storm and Conditioning. */
   matchSeconds?: number;
+  manaflowHistory?: ManaflowHistory;
 }
 
 export const MATCH_CLOCK_RUNES = "Gathering Storm (8236) or Conditioning (8429)";

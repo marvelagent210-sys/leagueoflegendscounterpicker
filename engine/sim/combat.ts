@@ -16,7 +16,7 @@ import { type DamageType, effectiveResist, mitigate } from "../rules/damage";
 import { type Shield, absorbWithShields, averageCritFactor, healingReceived } from "../rules/defense";
 import { toTicks } from "../rules/time";
 import { cooldownAfterHaste } from "../rules/timing";
-import { derive, evaluate, hasState } from "./derived";
+import { derive, evaluate, hasState, statIsActive } from "./derived";
 import { abilityOf, setForm } from "./forms";
 import { abilityForCooldown, abilityHasteFor, cooldownHasteFor, cooldownSourceSnapshot } from "./cooldowns";
 import { terrainGap, terrainLimit } from "./terrain";
@@ -258,6 +258,7 @@ export interface DamageContext {
   petBasicAttack?: boolean;
   petDamageCategory?: PetDamageCategory;
   observedDamageKind?: ObservedDamageKind;
+  abilitySlot?: AbilitySpec["slot"];
   scorchScale?: number;
   conquerorPerPacket?: boolean;
   attack?: boolean;
@@ -524,6 +525,7 @@ function resolveDamage(world: World, source: Unit, target: Unit, raw: number, ty
     observed = {
       tick: world.tick, source: combatIdentity(world, source), target: combatIdentity(world, target),
       ranged: observer.spec.attack.ranged, kind, castInstance, conquerorPerPacket: ctx.conquerorPerPacket === true,
+      ...(ctx.abilitySlot === undefined ? {} : { abilitySlot: ctx.abilitySlot }),
       ...(ctx.scorchScale === undefined ? {} : { scorchScale: ctx.scorchScale }),
       ...(observer.spec.observeDamageControl && target === world.units[target.side]
         ? { controlBeforeDamage: captureDamageControl(world, target) } : {}),
@@ -945,6 +947,7 @@ export function applyCC(world: World, source: Unit, target: Unit, type: CCType, 
   notifyCCApplied(world, source, target, type, ability);
   notifyCombatActivity(world, activity);
   recordHostileControl(world, source, target, type, strength, status);
+  if (IMMOBILIZING.has(type) || (type === "slow" && strength > 0)) notifyEnemyDebuff(world, source, target);
   return true;
 }
 
@@ -954,6 +957,13 @@ function notifyCCApplied(world: World, source: Unit, target: Unit, cc: CCType, a
   if (target !== world.units[target.side] || source.side === target.side || !IMMOBILIZING.has(cc)) return;
   const observer = world.units[other(target.side)];
   observer.spec.hooks?.onEnemyCCApplied?.({ ...hookContext(world, observer, undefined, target), target, cc, source, ...(ability ? { ability } : {}) });
+}
+
+function notifyEnemyDebuff(world: World, source: Unit, target: Unit): void {
+  if (source.side === target.side || target !== world.units[target.side]) return;
+  const owner = world.units[source.side];
+  const notify = owner.spec.hooks?.onEnemyDebuffApplied;
+  if (notify) runHook(() => notify({ ...hookContext(world, owner, undefined, target), source, target }));
 }
 
 /**
@@ -1088,6 +1098,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
               : ctx.ability ? "spell" : "unclassified"),
           ...(effect.scorchScale === undefined ? {} : { scorchScale: effect.scorchScale }),
           ...(ctx.ability?.flags?.conquerorPerPacket ? { conquerorPerPacket: true } : {}),
+          ...(ctx.ability === undefined ? {} : { abilitySlot: ctx.ability.slot }),
         } : {}),
       });
       return;
@@ -1174,12 +1185,19 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
       if (previous) {
         target.statuses = target.statuses.filter((s) => !(s.kind === "stat" && s.source === caster.side && s.memoKey === memoKey));
       }
-      addStatus(target, { kind: "stat", key: effect.stat, source: caster.side, startTick: tick, endTick: tick + toTicks(effect.duration), value, memoKey,
+      const status: Status = { kind: "stat", key: effect.stat, source: caster.side, startTick: tick, endTick: tick + toTicks(effect.duration), value, memoKey,
         ...(effect.requiresShield ? { requiresShield: true, ability: ctx.ability?.key } : {}),
         ...(effect.whileCC ? { whileCC: effect.whileCC, ability: ctx.ability?.key } : {}),
-      });
+      };
+      addStatus(target, status);
       // Only newly gained maximum health grants current health; a refresh cannot heal twice.
       if (effect.stat === "health") target.hp = Math.min(derive(target).maxHp, target.hp + Math.max(0, value - (previous?.value ?? 0)));
+      if (value > 0 && status.endTick > tick && ctx.scale > 0
+        && (effect.stat === "armorReduction" || effect.stat === "armorReductionPercent"
+          || effect.stat === "mrReduction" || effect.stat === "mrReductionPercent")
+        && statIsActive(status, target.statuses)) {
+        notifyEnemyDebuff(world, caster, target);
+      }
       return;
     }
     case "dot": {
@@ -1193,6 +1211,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
       if (old) target.statuses = target.statuses.filter((st) => st !== old);
       const first = old?.dot && old.dot.nextTick >= tick ? old.dot.nextTick : tick + intervalTicks;
       const castInstance = currentCastInstance(world, caster);
+      const perHit = (evaluate(effect.total, caster, formulaTarget) * ctx.scale) / hits;
       addStatus(target, {
         kind: "dot",
         key,
@@ -1206,14 +1225,16 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
         dot: {
           ...((ctx.originX ?? damageOrigins.findLast(entry => entry.world === world && entry.source === caster)?.x) !== undefined ? { originX: packetOrigin(world, caster, ctx.originX) } : {}),
           damageType: effect.damageType,
-          perHit: (evaluate(effect.total, caster, formulaTarget) * ctx.scale) / hits,
+          perHit,
           intervalTicks,
           nextTick: first,
           ...(castInstance !== undefined ? { castInstance, observedDamageKind: effect.observedDamageKind ?? (ctx.ability ? "spell" : ctx.attack ? "proc" : "unclassified") } : {}),
+          ...(castInstance !== undefined && ctx.ability !== undefined ? { abilitySlot: ctx.ability.slot } : {}),
           ...(effect.label || ctx.ability ? { label: effect.label ?? ctx.ability?.name } : {}),
           ...(effect.unamplified ? { unamplified: true } : {}),
         },
       });
+      if (perHit > 0) notifyEnemyDebuff(world, caster, target);
       return;
     }
     case "grievousWounds":
