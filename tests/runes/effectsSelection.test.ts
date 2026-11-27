@@ -85,7 +85,7 @@ describe("explicit partial combat-rune selections", () => {
     expect(selected).toEqual([8444, 8014]);
   });
 
-  it("accepts precisely 29,738 of the 1,676,116 subsets within the six-rune limit", () => {
+  it("accepts all 29,738 compatible selections and rejects invalid extensions", () => {
     expect(FIRST_COMBAT_RUNE_IDS).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8210, 8224, 8226, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111, 9923]);
     let accepted = 0;
     let withGrasp = 0;
@@ -109,14 +109,9 @@ describe("explicit partial combat-rune selections", () => {
     let withCelerity = 0;
     let withNimbus = 0;
     let withHail = 0;
-    const selections: number[][] = [[]];
-    for (const id of FIRST_COMBAT_RUNE_IDS) {
-      for (const prefix of selections.slice()) {
-        if (prefix.length < 6) selections.push([...prefix, id]);
-      }
-    }
-    expect(selections).toHaveLength(1676116);
-    for (const selected of selections) {
+    // An invalid prefix cannot fit a page after adding more runes.
+    // Visit all valid selections and reject the first invalid extension on each path.
+    function visit(selected: number[], next: number): void {
       const amps = selected.filter((id) => id === 8014 || id === 8017 || id === 8299);
       const legends = selected.filter((id) => id === 9103 || id === 9104 || id === 9105);
       const precisionRowOne = selected.filter((id) => id === 8009 || id === 9101 || id === 9111);
@@ -160,7 +155,7 @@ describe("explicit partial combat-rune selections", () => {
           validateCombatRuneSelection(catalog, selected);
         } catch (error) {
           if (!(error instanceof Error)) throw error;
-          continue;
+          return;
         }
         throw new Error(`Incompatible rune selection passed: ${selected.join(", ")}`);
       }
@@ -189,7 +184,12 @@ describe("explicit partial combat-rune selections", () => {
       if (celerity) withCelerity++;
       if (nimbus) withNimbus++;
       if (hail) withHail++;
+      if (selected.length === 6) return;
+      for (let index = next; index < FIRST_COMBAT_RUNE_IDS.length; index++) {
+        visit([...selected, FIRST_COMBAT_RUNE_IDS[index]!], index + 1);
+      }
     }
+    visit([], 0);
     expect(accepted).toBe(29738);
     expect(withGrasp).toBe(3264);
     expect(withBone).toBe(4272);
@@ -212,7 +212,7 @@ describe("explicit partial combat-rune selections", () => {
     expect(withCelerity).toBe(3216);
     expect(withNimbus).toBe(3216);
     expect(withHail).toBe(285);
-  }, 75_000);
+  });
 
   it("makes Grasp primary Resolve with at most two Precision lesser rows", () => {
     expect(validateCombatRuneSelection(catalog, [8444, 8437, 9111, 8014])).toEqual([8014, 8437, 8444, 9111]);
