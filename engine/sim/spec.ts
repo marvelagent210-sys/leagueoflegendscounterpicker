@@ -1024,6 +1024,8 @@ export interface CombatActivitySnapshot {
   readonly damageType?: DamageType;
   readonly raw?: number;
   readonly cc?: CCType;
+  readonly ccStrength?: number;
+  readonly castInstance?: number;
 }
 
 export type HealthEffectKind = "heal" | "vamp" | "shield";
@@ -1122,7 +1124,7 @@ export interface KitHooks {
   /** An enemy champion received hostile immobilization, after its own accepted-CC callback. */
   onEnemyCCApplied?(ctx: HookContext & { target: Unit; cc: CCType; source: Unit; ability?: string }): void;
   /** Accepted hostile immobilization, positive slow, damaging DoT or resistance shred on the real enemy body. */
-  onEnemyDebuffApplied?(ctx: HookContext & { target: Unit; source: Unit }): void;
+  onEnemyDebuffApplied?(ctx: HookContext & { target: Unit; source: Unit; debuffKind: "control" | "stat" | "dot" }): void;
   onTargetResurrection?(ctx: HookContext & { target: Unit }): void;
   /** Native notifications always supply frozen killCredit facts. Optional only
    * for callers constructing a manual hook context; snapshot consumers must not

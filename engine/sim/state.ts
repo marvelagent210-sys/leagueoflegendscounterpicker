@@ -395,6 +395,8 @@ export interface Terrain {
 /** Effects waiting for their tick (see the "delayed" effect). */
 export interface Scheduled {
   castInstance?: number;
+  /** A committed effect that may resolve after its owner dies. */
+  persistsAfterDeath?: boolean;
   targetPet?: number;
   tick: number;
   owner: Side;

@@ -541,6 +541,25 @@ research, not an in-game measurement. Next work needs explicit packet provenance
 and fixture ledgers for stable-health Zed/Last Stand and Illaoi/Last Stand,
 followed by threshold, cap, shield, true-damage and echo-recursion cases.
 
+## Electrocute cast identity and lightning
+
+Positive accepted damage, qualifying control, DoT application and
+native resistance reductions share the existing cast identity.
+Old pulses retain that identity across windows. Blind, cripple,
+drowsy, kinematics, nearsight, stasis and zero-strength slows
+cannot supply a control stack. Ordinary proc damage needs a
+qualifying debuff or an attributed pet packet.
+
+The three-second window ends before a new event at its deadline.
+The lightning samples AD, AP and damage type on the third stack,
+then uses current mitigation and protection when it lands. It can
+finish after its owner dies and hit an enemy that became untargetable.
+Exact stat-sampling and same-tick boundary behavior need live checks.
+Unbound pet or delayed kit effects, Zed's shadow exceptions and
+Nami's ally buff still need separate attribution. Item and summoner
+composition remain outside the manual selection.
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=4060699) · [Article](https://wiki.leagueoflegends.com/en-us/?oldid=4015230)
+
 ## Hail of Blades windup and reset eligibility
 
 The simulator applies speed before timing the ordinary windup and spends

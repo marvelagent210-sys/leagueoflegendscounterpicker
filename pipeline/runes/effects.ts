@@ -804,8 +804,19 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2026-10-20T23:25:02Z",
     sha256: "5587a34d1d65c285e1c337c3a8f5e948494e7f6a1babf1a0514860ea0499628b",
   },
+  "Template:Rune data Electrocute": {
+    revid: 4060699,
+    timestamp: "2026-09-10T03:46:00Z",
+    sha256: "767320bab00f40fde2af1a8f25bfe37b5b15914d7d27499e1920690fe26a4c59",
+  },
+  "Electrocute": {
+    revid: 4015230,
+    timestamp: "2026-05-03T20:15:20Z",
+    sha256: "ace8fee0bbc5aceb77a355954de37888eeb2f21fd5b03b3cbc546b3dc2b8b8ea",
+  },
 };
 const RUNE_SOURCES = [
+  { id: 8112, name: "Electrocute", path: 8100, slot: 0, game: "Perks/Styles/Domination/Electrocute" },
   { id: 9923, name: "Hail of Blades", path: 8100, slot: 0, game: "Perks/Styles/Domination/HailOfBlades" },
   { id: 8275, name: "Nimbus Cloak", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/NimbusCloak" },
   { id: 8234, name: "Celerity", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/Celerity" },
@@ -941,6 +952,34 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     requireThat(typeof actual === "number" && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-6,
       `${name} Wiki/game ${key} disagree`);
   };
+
+  const electro = description("Electrocute");
+  const [electroStacks, electroWindow, electroDelay] = matchNumbers("Electrocute trigger", electro.text,
+    /Applying (\d+) stacks to a target within a (\d+) second period.*?\{\{fd\|(\d+\.\d+)\}\}-second delay/);
+  const [electroIntercept, electroGain, electroFirstLevel, electroLastLevel, electroLevelStep, electroAd, electroAp] = matchNumbers(
+    "Electrocute level curve", electro.text, /\{\{pp\|(\d+) \+ (\d+) \* x\|(\d+) to (\d+) by (\d+)\}\} \{\{as\|\(\+ (\d+)% '''bonus''' AD\)\}\} \{\{as\|\(\+ (\d+)% AP\)\}\}/);
+  const [electroCooldown] = matchNumbers("Electrocute cooldown", electro.page.content, /\|cooldown\s*= (\d+)/);
+  requireThat(electroFirstLevel === 1 && electroLastLevel === TOP_LANE_MAX_LEVEL && electroLevelStep === 1, "Electrocute level range needs review");
+  const electroFirst = electroIntercept! + electroGain!, electroEighteen = electroIntercept! + 18 * electroGain!;
+  const electroAmounts = client("Electrocute");
+  for (const [key, value] of Object.entries({ DamageBase: electroFirst, DamageMax: electroEighteen, BonusADRatio: electroAd! / 100,
+    APRatio: electroAp! / 100, WindowDuration: electroWindow!, Cooldown: electroCooldown!, CooldownMin: electroCooldown! })) agree("Electrocute", electroAmounts, key, value);
+  const electroParts = record(record(clientData("Electrocute").mCalculations, "Electrocute game calculations").TotalDamage, "Electrocute damage calculation").mFormulaParts;
+  requireThat(Array.isArray(electroParts) && electroParts.length === 3
+    && electroParts[0]?.__type === "ByCharLevelInterpolationCalculationPart" && electroParts[0]?.mStartValue === electroFirst && electroParts[0]?.mEndValue === electroEighteen
+    && electroParts[1]?.mDataValue === "APRatio" && electroParts[2]?.mDataValue === "BonusADRatio"
+    && electroParts[2]?.mStat === 2 && electroParts[2]?.mStatFormula === 2, "Electrocute client damage formula changed");
+  const electroRune = catalog.runes.find(rune => rune.id === 8112)!;
+  for (const tooltip of [electroRune.longDescription, electroRune.clientDescription]) {
+    requireThat(tooltip?.includes(`with ${electroStacks} <b>separate</b> attacks or abilities within ${electroWindow}s`)
+      && tooltip.includes(`Damage: ${electroFirst} - ${electroEighteen} (+${electroAd! / 100} bonus AD, +${electroAp! / 100} AP)`)
+      && tooltip.includes(`Cooldown: ${electroCooldown}s`), "Electrocute localized values disagree with the source");
+  }
+  quote(electro.page, "are zero or otherwise equal, the damage type defaults to {{as|magic damage}}.");
+  const electroArticle = pages.get("Electrocute")!;
+  for (const excerpt of ["The 3 second timer is non-refreshing", "apply a stack for the suppression application and the damage dealt",
+    "can trigger while [[death|dead]]", "delay will '''not''' prevent the effect", "unless it is also tagged as {{tip|pet damage}}",
+    "{{tip|Blind}}, {{tip|Cripple}}, {{tip|Drowsy}}, {{tip|Kinematics}}, {{tip|Nearsight}}, and {{tip|Stasis}} do not count"]) quote(electroArticle, excerpt);
 
   const hail = description("Hail of Blades");
   const hailArticle = pages.get("Hail of Blades")!;
@@ -2350,6 +2389,8 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    electrocute: { modelLevel: TOP_LANE_MAX_LEVEL, stacks: electroStacks!, window: electroWindow!, delay: electroDelay!, cooldown: electroCooldown!,
+      baseDamage: electroIntercept! + electroGain! * TOP_LANE_MAX_LEVEL, bonusAd: electroAd! / 100, ap: electroAp! / 100 },
     hailOfBlades: { duration: hailDuration!, cooldown: hailCooldown!, attacks: hailStacks! + 1, maxResets: hailMaxResets!,
       melee: hailMelee! / 100, ranged: hailRanged! / 100, cap: hailCap!, baseDamage: hailDamageAtLevel, bonusAd: hailBonusAd! / 100, ap: hailAp! / 100 },
     nimbusCloak: { duration: nimbusDuration!, lowBoost: nimbusLow! / 100, mediumBoost: nimbusMedium! / 100,

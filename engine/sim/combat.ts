@@ -937,7 +937,12 @@ export function applyCC(world: World, source: Unit, target: Unit, type: CCType, 
   }
   const ticks = toTicks(ccDuration(duration, type, derive(target).tenacity));
   if (ticks <= 0) return false;
-  const activity = hasCombatActivityObserver(world) ? captureCombatActivity(world, source, target, { kind: "cc", cc: type, ...(ability ? { ability } : {}) }) : undefined;
+  const observesActivity = hasCombatActivityObserver(world);
+  const castInstance = observesActivity ? currentCastInstance(world, source) : undefined;
+  const activity = observesActivity ? captureCombatActivity(world, source, target, {
+    kind: "cc", cc: type, ...(type === "slow" ? { ccStrength: strength } : {}),
+    ...(castInstance === undefined ? {} : { castInstance }), ...(ability ? { ability } : {}),
+  }) : undefined;
   const controlCastInstance = target === world.units[target.side] && source.side !== target.side
     && world.units[source.side].spec.observeDamageControl ? currentCastInstance(world, source) : undefined;
   // Topping up crowd control that is still on (a field's slow, pulse after pulse) isn't logged again.
@@ -954,7 +959,7 @@ export function applyCC(world: World, source: Unit, target: Unit, type: CCType, 
   notifyCCApplied(world, source, target, type, ability);
   notifyCombatActivity(world, activity);
   recordHostileControl(world, source, target, type, strength, status);
-  if (IMMOBILIZING.has(type) || (type === "slow" && strength > 0)) notifyEnemyDebuff(world, source, target);
+  if (IMMOBILIZING.has(type) || (type === "slow" && strength > 0)) notifyEnemyDebuff(world, source, target, "control");
   return true;
 }
 
@@ -966,11 +971,11 @@ function notifyCCApplied(world: World, source: Unit, target: Unit, cc: CCType, a
   observer.spec.hooks?.onEnemyCCApplied?.({ ...hookContext(world, observer, undefined, target), target, cc, source, ...(ability ? { ability } : {}) });
 }
 
-function notifyEnemyDebuff(world: World, source: Unit, target: Unit): void {
+function notifyEnemyDebuff(world: World, source: Unit, target: Unit, debuffKind: "control" | "stat" | "dot"): void {
   if (source.side === target.side || target !== world.units[target.side]) return;
   const owner = world.units[source.side];
   const notify = owner.spec.hooks?.onEnemyDebuffApplied;
-  if (notify) runHook(() => notify({ ...hookContext(world, owner, undefined, target), source, target }));
+  if (notify) runHook(() => notify({ ...hookContext(world, owner, undefined, target), source, target, debuffKind }));
 }
 
 /**
@@ -1212,7 +1217,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
         && (effect.stat === "armorReduction" || effect.stat === "armorReductionPercent"
           || effect.stat === "mrReduction" || effect.stat === "mrReductionPercent")
         && statIsActive(status, target.statuses)) {
-        notifyEnemyDebuff(world, caster, target);
+        notifyEnemyDebuff(world, caster, target, "stat");
       }
       return;
     }
@@ -1251,7 +1256,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
           ...(effect.unamplified ? { unamplified: true } : {}),
         },
       });
-      if (perHit > 0) notifyEnemyDebuff(world, caster, target);
+      if (perHit > 0) notifyEnemyDebuff(world, caster, target, "dot");
       return;
     }
     case "grievousWounds":

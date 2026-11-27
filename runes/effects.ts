@@ -24,6 +24,7 @@ import { checkedTranscendenceRules } from "./transcendence";
 import { checkedManaflowHistory, checkedManaflowRules } from "./manaflowBand";
 import { checkedNimbusRules } from "./nimbusCloak";
 import { checkedHailOfBladesRules } from "./hailOfBlades";
+import { checkedElectrocuteRules } from "./electrocute";
 import { checkedAxiomRules } from "./axiomArcanist";
 import { buildRuneEffect } from "./effectRuntime";
 import { checkedFleetFootworkRules, checkedEnergizedCharges } from "./fleetFootwork";
@@ -158,6 +159,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
   const axiomArcanist = checkedAxiomRules(value.axiomArcanist);
   const nimbusCloak = checkedNimbusRules(value.nimbusCloak);
   const hailOfBlades = checkedHailOfBladesRules(value.hailOfBlades);
+  const electrocute = checkedElectrocuteRules(value.electrocute);
   const celerity = value.celerity;
   if (!record(celerity) || ![celerity.effectiveness, celerity.additiveBonus, celerity.additiveThreshold]
     .every(ratio => typeof ratio === "number" && Number.isFinite(ratio) && ratio > 0 && ratio < 1)) {
@@ -230,7 +232,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
     coupDeGrace: { ...value.coupDeGrace }, cutDown: { ...value.cutDown },
     lastStand: { ...value.lastStand }, secondWind: { ...value.secondWind },
     absorbLife: { ...value.absorbLife },
-    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus, transcendence, manaflowBand, axiomArcanist, celerity: { ...celerity }, nimbusCloak, hailOfBlades,
+    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus, transcendence, manaflowBand, axiomArcanist, celerity: { ...celerity }, nimbusCloak, hailOfBlades, electrocute,
     presenceOfMind: { ...value.presenceOfMind },
     triumph: { ...value.triumph },
     legendAlacrity: { ...value.legendAlacrity },

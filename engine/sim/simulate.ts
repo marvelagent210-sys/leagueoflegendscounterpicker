@@ -467,7 +467,7 @@ function checkEnd(world: World): void {
       world.zones.some((z) => z.owner === owner.side && (z.kind === "delayedArea" || (z.kind === "field" && z.endTick > world.tick && (z.nextTick ?? Infinity) < z.endTick)) && (z.onHit?.length ?? 0) > 0 && persistent(z.ability)) ||
       world.zones.some((z) => z.owner === owner.side && z.pendingAfterDeath === true && z.endTick > world.tick
         && abilityOf(owner, z.ability)?.persistsAfterDeath === true) ||
-      world.scheduled.some((e) => e.owner === owner.side && e.target === survivor.side && persistent(e.ability)) ||
+      world.scheduled.some((e) => e.owner === owner.side && e.target === survivor.side && (e.persistsAfterDeath || persistent(e.ability))) ||
       survivor.statuses.some((status) => status.kind === "dot" && status.source === owner.side && status.dot && status.dot.perHit > 0 && status.dot.nextTick <= status.endTick && status.endTick > world.tick && persistent(status.ability ?? status.key))
     );
   };

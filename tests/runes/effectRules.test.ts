@@ -14,7 +14,7 @@ const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 const fixture = () => ({ catalog: structuredClone(originalCatalog), bundle: structuredClone(originalBundle), game: originalGame });
 type Fixture = ReturnType<typeof fixture>;
 const build = ({ catalog, bundle, game } = fixture()) => buildCombatRuneRules(catalog, bundle, game);
-const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8210, 8224, 8226, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111, 9923];
+const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8112, 8126, 8139, 8210, 8224, 8226, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111, 9923];
 const overgrowthPath = "Perks/Styles/Resolve/Overgrowth";
 const aftershockPath = "Perks/Styles/Resolve/Aftershock";
 const fontPath = "Perks/Styles/Resolve/FontOfLife";
@@ -102,6 +102,19 @@ function editGame(input: Fixture, change: (game: Game) => void): void {
   change(game);
   input.game = JSON.stringify(game);
 }
+
+describe("Electrocute source rules", () => {
+  it("binds the cast grouping window and level-20 formula", () => {
+    expect(build().electrocute).toEqual({ modelLevel: 20, stacks: 3, window: 3, delay: 0.25,
+      cooldown: 20, baseDamage: 260, bonusAd: 0.1, ap: 0.05 });
+  });
+
+  it.each(["WindowDuration", "CooldownMin", "BonusADRatio", "DamageMax"])("rejects a changed %s", field => {
+    const input = fixture();
+    editGame(input, game => { game["Perks/Styles/Domination/Electrocute"]!.mScript.mSpellScriptData.mEffectAmount[field]! += 0.01; });
+    expect(() => build(input)).toThrow(new RegExp(`Electrocute Wiki/game ${field} disagree`));
+  });
+});
 
 describe("Hail of Blades source rules", () => {
   it("binds the attack windows, form rates and level-20 damage curve", () => {
@@ -811,10 +824,10 @@ describe("reviewed combat rune numeric rules", () => {
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.BonusPercentDamage).not.toBe(0.08);
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.EnemyHealthPercentageThreshold).not.toBe(0.6);
     expect(originalCatalog.runes.filter((rune) => selected.includes(rune.id)).map((rune) => rune.combatStatus))
-      .toEqual(Array(34).fill("manual-effects"));
+      .toEqual(Array(35).fill("manual-effects"));
   });
 
-  it("binds all 157 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
+  it("binds all 159 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
     expect(originalBundle.pages.map((page) => [page.title, page.revid])).toEqual([
       ["Absorb Life", 3980915],
       ["Champion ability", 4086204],
@@ -973,6 +986,8 @@ describe("reviewed combat rune numeric rules", () => {
       ["Nimbus Cloak", 4023242],
       ["Template:Rune data Hail of Blades", 4060661],
       ["Hail of Blades", 4088333],
+      ["Template:Rune data Electrocute", 4060699],
+      ["Electrocute", 4015230],
     ]);
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 155))))
       .toBe("e8ddb0f38259c95af56089835108b9748fe7a3bc3f2036bf65cb362f6054d2a8");
@@ -1030,7 +1045,7 @@ describe("reviewed combat rune numeric rules", () => {
     expect(originalBundle.gameData).toEqual({ url: COMBAT_RUNE_GAME_URL, sha256: sha(originalGame) });
     expect(sha(originalGame)).toBe("f0212502bb1180c0920a1be7074af8de2e6d4cefe3fc51f2a0ca9e08116a2c9f");
     const evidence = build().evidence;
-    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(157);
+    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(159);
     for (const excerpt of evidence) {
       const source = originalBundle.pages.find((page) => page.title === excerpt.title)!;
       expect(excerpt.revid).toBe(source.revid);
@@ -1171,11 +1186,11 @@ describe("exact source identity and completeness", () => {
 
   it("rejects missing, duplicate, extra, unknown, empty and wrongly hashed sources", () => {
     const missing = fixture(); missing.bundle.pages.pop();
-    expect(() => build(missing)).toThrow(/all 157 complete/);
+    expect(() => build(missing)).toThrow(/all 159 complete/);
     const duplicate = fixture(); duplicate.bundle.pages[1] = structuredClone(duplicate.bundle.pages[0]!);
     expect(() => build(duplicate)).toThrow(/duplicate Wiki source/);
     const extra = fixture(); extra.bundle.pages.push(structuredClone(extra.bundle.pages[0]!));
-    expect(() => build(extra)).toThrow(/all 157 complete/);
+    expect(() => build(extra)).toThrow(/all 159 complete/);
     const unknown = fixture(); unknown.bundle.pages[0]!.title = "Unreviewed rule";
     expect(() => build(unknown)).toThrow(/unexpected Wiki source title/);
     const empty = fixture(); editWiki(empty, "Damage", () => "");
@@ -1211,7 +1226,7 @@ describe("exact source identity and completeness", () => {
     const game = fixture();
     const retained = new Set([...gamePaths, ...fleetClientPaths, tempoPath, ...tempoBolts, conquerorPath,
       triumphMissilePath, presenceMissilePath, graspPath, graspHealMissile, bonePath, shieldBashPath, overgrowthPath,
-      aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath, revitalizePath, unflinchingPath, conditioningPath, stormPath, focusPath, transcendencePath, manaflowPath, axiomPath, "Perks/Styles/Sorcery/Celerity", "Perks/Styles/Sorcery/NimbusCloak", "Perks/Styles/Domination/HailOfBlades"]);
+      aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath, revitalizePath, unflinchingPath, conditioningPath, stormPath, focusPath, transcendencePath, manaflowPath, axiomPath, "Perks/Styles/Sorcery/Celerity", "Perks/Styles/Sorcery/NimbusCloak", "Perks/Styles/Domination/HailOfBlades", "Perks/Styles/Domination/Electrocute"]);
     editGame(game, (records) => {
       for (const key of Object.keys(records)) if (!retained.has(key)) delete records[key];
     });

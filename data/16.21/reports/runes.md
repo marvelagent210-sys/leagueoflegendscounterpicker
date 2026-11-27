@@ -23,7 +23,7 @@ This inventory does not add rune effects to the counter picker. Existing duel re
 | Precision | 3 | Coup de Grace | 8014 | Explicit partial manual selection | [3859780](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Coup_de_Grace?oldid=3859780) |
 | Precision | 3 | Cut Down | 8017 | Explicit partial manual selection | [3859781](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Cut_Down?oldid=3859781) |
 | Precision | 3 | Last Stand | 8299 | Explicit partial manual selection | [3859782](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Last_Stand?oldid=3859782) |
-| Domination | Keystone | Electrocute | 8112 | Not implemented | [4060699](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Electrocute?oldid=4060699) |
+| Domination | Keystone | Electrocute | 8112 | Explicit partial manual selection | [4060699](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Electrocute?oldid=4060699) |
 | Domination | Keystone | Dark Harvest | 8128 | Not implemented | [4046509](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Dark_Harvest?oldid=4046509) |
 | Domination | Keystone | Hail of Blades | 9923 | Explicit partial manual selection | [4060661](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Hail_of_Blades?oldid=4060661) |
 | Domination | 1 | Cheap Shot | 8126 | Explicit partial manual selection | [3992989](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Cheap_Shot?oldid=3992989) |
