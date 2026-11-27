@@ -2,7 +2,7 @@
 import type { KitModule } from "../../engine/kits/compile";
 import { canCast } from "../../engine/sim/actions";
 import { type Behavior, defaultBehavior } from "../../engine/sim/behavior";
-import { applyEffect } from "../../engine/sim/combat";
+import { abilityEffectMultiplier } from "../../engine/sim/combat";
 import { derive, hasState } from "../../engine/sim/derived";
 import { abilityOf } from "../../engine/sim/forms";
 import type { Effect, HookContext } from "../../engine/sim/spec";
@@ -115,8 +115,9 @@ const mundo: KitModule = {
           }
           const dosageAt = Number(ctx.memory.dosageAt ?? -1);
           if (dosageAt >= 0 && ctx.tick > dosageAt && ctx.tick <= Number(ctx.memory.dosageUntil ?? -1) && (ctx.tick - dosageAt) % 15 === 0) {
-            const amount = flat((regenTotal * maxHp(self)) / (dosageSeconds * 2));
-            applyEffect(ctx.world, self, self, { type: "heal", amount, regeneration: true }, { scale: 1, ability: abilityOf(self, "R") });
+            const amount = (regenTotal * maxHp(self)) / (dosageSeconds * 2);
+            const output = abilityEffectMultiplier(self, self, { type: "heal", regeneration: true }, abilityOf(self, "R"));
+            ctx.regenerate(amount * output);
           }
           // Goes Where He Pleases: spent on an immobilizing effect, it costs health and comes back later.
           if (ctx.memory.negateArmed && !hasState(self, "ccNegate")) {

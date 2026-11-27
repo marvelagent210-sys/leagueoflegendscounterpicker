@@ -323,6 +323,8 @@ export function equipRuneEffects(
     const ownHooks = definitions.flatMap((definition) => definition.hooks ? [definition.hooks] : []);
     const beforeStart = definitions.flatMap((definition) => definition.beforeStart ? [{ onStart: definition.beforeStart }] : []);
     const hooks = composeHooks(form.hooks, ownHooks, beforeStart, false);
+    const outputModifier = ownHooks.find(entry => entry.abilityEffectMultiplier)?.abilityEffectMultiplier;
+    if (hooks && outputModifier) hooks.abilityEffectMultiplier = outputModifier;
     const observeDamageControl = definitions.some(definition => definition.observeDamageControl);
     return { ...form, [EQUIPPED]: true, ...(hooks ? { hooks } : {}), ...(observeDamageControl ? { observeDamageControl: true } : {}) };
   });

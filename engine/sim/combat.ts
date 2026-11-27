@@ -1068,7 +1068,7 @@ function dropTargeting(world: World, unit: Unit, missiles = true): void {
 
 export function abilityEffectMultiplier(source: Unit, target: Unit, effect: AbilityOutputEffect, ability?: AbilitySpec): number {
   const modifier = source.spec.hooks?.abilityEffectMultiplier;
-  return ability && modifier ? modifier({ source, target, ability, effect }) : 1;
+  return ability && modifier && !effect.unamplified ? modifier({ source, target, ability, effect }) : 1;
 }
 
 export function applyEffect(world: World, caster: Unit, target: Unit, effect: Effect, ctx: HitContext): boolean | void {
@@ -1162,7 +1162,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
     }
     case "heal":
       heal(world, target, evaluate(effect.amount, caster, formulaTarget) * ctx.scale * abilityEffectMultiplier(caster, target, effect, outputAbility),
-        effect.regeneration === true, false, caster);
+        false, false, caster);
       return;
     case "state":
       addStatus(target, {

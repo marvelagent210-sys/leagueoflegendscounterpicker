@@ -258,7 +258,7 @@ export type Effect =
   | { type: "shield"; amount: Formula; duration: number; shieldType?: ShieldType; priority?: boolean; blackShield?: boolean; firstDamageBypass?: number;
       /** Reviewed exception to the native health-effect multipliers. */
       ignoreHealthEffectModifiers?: true }
-  | { type: "heal"; amount: Formula; regeneration?: true }
+  | { type: "heal"; amount: Formula }
   /**
    * `value`: hit points for minimumHealth, a fraction for damageReduction and tenacity, a
    * radius for projectileBlock, antiDash and untargetableFar. `effects`: what the state does
@@ -336,6 +336,7 @@ export interface AbilityOutputEffect {
   readonly type: "damage" | "dot" | "heal" | "shield";
   readonly label?: string;
   readonly regeneration?: true;
+  readonly unamplified?: boolean;
 }
 
 export type Delivery =
