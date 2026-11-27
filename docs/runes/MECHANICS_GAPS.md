@@ -541,6 +541,23 @@ research, not an in-game measurement. Next work needs explicit packet provenance
 and fixture ledgers for stable-health Zed/Last Stand and Illaoi/Last Stand,
 followed by threshold, cap, shield, true-damage and echo-recursion cases.
 
+## Celerity movement pools
+
+The simulator scales the current signed flat pool, including the speed
+difference from the primary form. The additive grant scales the 1%
+rune bonus along with the other additive amounts once those amounts
+exceed 5%. Multiplicative sources retain their original factors and
+the rune adds one factor based on their sum. The rune uses the native
+pool after Cassiopeia's conversion. Slow resistance, movement overrides,
+floors and soft caps remain part of native speed resolution.
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=3825860)
+
+The current derivation updates immediately. The documented
+quarter-second stat sampling and the historical multiplicative
+oscillation need live timing measurements. The pinned article
+records a multiplicative stacking fix in V14.17.
+[Article](https://wiki.leagueoflegends.com/en-us/?oldid=4047756)
+
 ## Axiom Arcanist ultimate output and timers
 
 The frozen client and template agree on 12% ultimate amplification,

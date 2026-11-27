@@ -34,6 +34,7 @@ import { buildAxiomArcanist } from "./axiomArcanist";
 import type { RuneEquipOptions } from "./equipOptions";
 
 export interface RuneEffectBuild {
+  celerity?: CombatRuneRules["celerity"];
   beforeStart?: NonNullable<KitHooks["onStart"]>;
   hooks?: KitHooks;
   observeDamageControl?: true;
@@ -54,6 +55,10 @@ export function buildRuneEffect(id: number, _form: FighterSpec, rules: CombatRun
   if (id === 8224) return buildAxiomArcanist(rules);
   if (id === 8226) return buildManaflowBand(rules, options.manaflowHistory);
   if (id === 8233) return buildAbsoluteFocus(_form, rules);
+  if (id === 8234) return { celerity: rules.celerity, assumptions: [
+    "Celerity supplies 1% additive movement speed and scales qualifying flat, additive and multiplicative bonuses before slows and caps.",
+    "Celerity reads the current native stats. Live quarter-second sampling and the historical multiplicative oscillation are not simulated.",
+  ] };
   if (id === 8236) return buildGatheringStorm(_form, rules, options.matchSeconds);
   if (id === 8237) return buildScorch(rules);
   if (id === 8242) return buildUnflinching(rules);

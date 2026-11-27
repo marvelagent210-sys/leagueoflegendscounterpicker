@@ -16,7 +16,7 @@ const bonus: Required<BonusStats> = {
   armorPenPoints: 10, magicPenPoints: 10,
 };
 // The movement override and Conditioning rely on dedicated combat coverage.
-const conversions: Required<Omit<NonNullable<FighterSpec["statConversions"]>, "totalMoveSpeedOverride" | "apToManaPercent" | "minimumMoveSpeed" | "directBonusHealthMultiplier" | "directBonusHealthToAD" | "conditioningResistance">> = {
+const conversions: Required<Omit<NonNullable<FighterSpec["statConversions"]>, "totalMoveSpeedOverride" | "apToManaPercent" | "minimumMoveSpeed" | "directBonusHealthMultiplier" | "directBonusHealthToAD" | "conditioningResistance" | "celerity">> = {
   healthToAP: 0.03333, apToHealth: 1.6, moveSpeedBonusEffectiveness: 1.4,
   attackDamageMultiplier: { base: 0, critChance: 0, bonusAttackSpeed: 0 }, fixedAttackSpeed: false,
 };

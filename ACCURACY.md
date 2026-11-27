@@ -4305,6 +4305,15 @@ Still left out:
   edge-to-edge spells". The simulator keeps every champion's radius fixed, read in some 450 places, so
   kits' own size changes (Cho'Gath's Feast, Nasus's Fury of the Sands and others) are left out as well,
   apart from the attack range some of them grant explicitly.
+## Celerity (27 November 2026)
+
+The rune compiler checks 153 complete revisions and confirms the
+client's 7% effectiveness and 1% additive movement bonus. The manual
+selection audit checks 1,149,017 subsets up to six runes and accepts
+26,255, including 2,597 with Celerity. Native cases cover the strict
+5% threshold, signed flat changes, form switches, slow and cap order
+and Cassiopeia's movement conversion.
+[Rules](docs/runes/README.md#celerity) · [Timing evidence](docs/runes/MECHANICS_GAPS.md#celerity-movement-pools)
 
 ## Remaining limits
 

@@ -774,8 +774,19 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2026-08-24T23:04:13Z",
     sha256: "076791f315e85027fe482366174fd5f01f095061397ee7459283c9519240dce4",
   },
+  "Template:Rune data Celerity": {
+    revid: 3825860,
+    timestamp: "2024-11-27T23:35:36Z",
+    sha256: "186f76311734d2f2e41d1db96aab5d550def91f5859d3b9666760b6733d55a64",
+  },
+  "Celerity": {
+    revid: 4047756,
+    timestamp: "2026-07-30T20:39:22Z",
+    sha256: "f614443475a3d0d7373a6005ec7ee15c1e4e8c2b417d86560c829b500518cbc8",
+  },
 };
 const RUNE_SOURCES = [
+  { id: 8234, name: "Celerity", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/Celerity" },
   { id: 8224, name: "Axiom Arcanist", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/NullifyingOrb" },
   { id: 8226, name: "Manaflow Band", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/ManaflowBand" },
   { id: 8210, name: "Transcendence", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/Transcendence" },
@@ -908,6 +919,32 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     requireThat(typeof actual === "number" && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-6,
       `${name} Wiki/game ${key} disagree`);
   };
+
+  const celerity = description("Celerity");
+  const [celerityEffectiveness] = matchNumbers("Celerity movement effectiveness", celerity.text, /increase in effectiveness by (\d+)%/);
+  const [celerityBonus] = matchNumbers("Celerity additive bonus", celerity.page.content, /^\|description2.*?(\d+)% '''bonus''' movement speed/m);
+  const celerityNotes = pages.get("Celerity")!;
+  const [celerityThreshold] = matchNumbers("Celerity additive threshold", celerityNotes.content, /from other sources is greater than (\d+)%/);
+  const celerityAmounts = client("Celerity");
+  agree("Celerity", celerityAmounts, "PercentHasteMod", celerityEffectiveness! / 100);
+  agree("Celerity", celerityAmounts, "PercentMS", celerityBonus! / 100);
+  const celerityRune = catalog.runes.find(rune => rune.id === 8234)!;
+  for (const tooltip of [celerityRune.longDescription, celerityRune.clientDescription]) {
+    requireThat(typeof tooltip === "string", "Celerity localized values are required");
+    const text = tooltip.replace(/<[^>]+>/g, "");
+    requireThat(text.includes(`All movement bonuses are ${celerityEffectiveness}% more effective on you and gain ${celerityBonus}% Move Speed.`),
+      "Celerity localized values disagree with the source");
+  }
+  quote(celerity.page, celerity.page.content.split("\n").find(line => line.startsWith("|description2"))!);
+  for (const excerpt of [
+    "equal to 7% of your other ''flat'' bonuses",
+    "include bonuses with negative values",
+    "of your other ''additive'' bonuses, including itself",
+    "from other sources is greater than 5%",
+    "of the '''sum''' of your other ''multiplicative'' bonuses",
+    "Now properly stacks with sources of multiplicative movement speed bonuses",
+    "in ''stat updates'' every {{fd|0.25}} seconds",
+  ]) quote(celerityNotes, excerpt);
 
   const axiom = description("Axiom Arcanist");
   const [axiomAmp, axiomAreaAmp] = matchNumbers("Axiom Arcanist output", axiom.text,
@@ -2233,6 +2270,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    celerity: { effectiveness: celerityEffectiveness! / 100, additiveBonus: celerityBonus! / 100, additiveThreshold: celerityThreshold! / 100 },
     axiomArcanist: { amplification: axiomAmp! / 100, areaDamageAmplification: axiomAreaAmp! / 100, remainingCooldownRatio: axiomRefund! / 100 },
     manaflowBand: { manaPerStack: manaPerStack!, maxMana: manaCap!, cooldown: manaflowCooldown!,
       restoreRatio: restorePct! / 100, restoreInterval: restoreInterval! },

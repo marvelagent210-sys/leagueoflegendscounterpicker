@@ -154,6 +154,11 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
   const transcendence = checkedTranscendenceRules(value.transcendence);
   const manaflowBand = checkedManaflowRules(value.manaflowBand);
   const axiomArcanist = checkedAxiomRules(value.axiomArcanist);
+  const celerity = value.celerity;
+  if (!record(celerity) || ![celerity.effectiveness, celerity.additiveBonus, celerity.additiveThreshold]
+    .every(ratio => typeof ratio === "number" && Number.isFinite(ratio) && ratio > 0 && ratio < 1)) {
+    throw new Error("Celerity requires reviewed movement-speed ratios");
+  }
   const fleetFootwork = checkedFleetFootworkRules(value.fleetFootwork);
   const pressTheAttack = checkedPressTheAttackRules(value.pressTheAttack);
   const groups = {
@@ -221,7 +226,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
     coupDeGrace: { ...value.coupDeGrace }, cutDown: { ...value.cutDown },
     lastStand: { ...value.lastStand }, secondWind: { ...value.secondWind },
     absorbLife: { ...value.absorbLife },
-    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus, transcendence, manaflowBand, axiomArcanist,
+    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus, transcendence, manaflowBand, axiomArcanist, celerity: { ...celerity },
     presenceOfMind: { ...value.presenceOfMind },
     triumph: { ...value.triumph },
     legendAlacrity: { ...value.legendAlacrity },
@@ -312,6 +317,8 @@ export function equipRuneEffects(
     "The plain-stat allocation remains its no-rune reference; actual fights and variant comparisons include the selected effects. Rune-aware allocation and build search remain unfinished.",
   ]);
   if (substitute) assumptions.add(`${spec.name} substitutes Axiom Arcanist for Manaflow Band.`);
+  // The compiled form graph starts with the champion's primary stat line.
+  const baseMoveSpeed = Object.values(spec.forms ?? {})[0]?.base.moveSpeed ?? spec.base.moveSpeed;
   const equipped = mapCurrentForms(spec, (form): RuneSpec => {
     const definitions = selection.map((id) => buildRuneEffect(id, form, rules, options));
     for (const definition of definitions) for (const assumption of definition.assumptions) assumptions.add(assumption);
@@ -326,7 +333,11 @@ export function equipRuneEffects(
     const outputModifier = ownHooks.find(entry => entry.abilityEffectMultiplier)?.abilityEffectMultiplier;
     if (hooks && outputModifier) hooks.abilityEffectMultiplier = outputModifier;
     const observeDamageControl = definitions.some(definition => definition.observeDamageControl);
-    return { ...form, [EQUIPPED]: true, ...(hooks ? { hooks } : {}), ...(observeDamageControl ? { observeDamageControl: true } : {}) };
+    const celerity = definitions.find(definition => definition.celerity)?.celerity;
+    return {
+      ...form, [EQUIPPED]: true, ...(hooks ? { hooks } : {}), ...(observeDamageControl ? { observeDamageControl: true } : {}),
+      ...(celerity ? { statConversions: { ...form.statConversions, celerity: Object.freeze({ ...celerity, baseMoveSpeed }) } } : {}),
+    };
   });
   return {
     spec: equipped, selection: [...selection], enemyHooks,

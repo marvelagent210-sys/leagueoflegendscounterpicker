@@ -690,7 +690,7 @@
         "sha256": "186f76311734d2f2e41d1db96aab5d550def91f5859d3b9666760b6733d55a64",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Celerity|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = 2\n|description  = {{sbc|Passive:}} All [[movement speed]] '''bonuses''' increase in effectiveness by 7%.\n|description2 = Additionally, you gain {{sti|{{as|1% '''bonus''' movement speed}}}}.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8236,

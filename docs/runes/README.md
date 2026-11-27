@@ -2,8 +2,8 @@
 
 The source catalog and page validator describe the current rune system. Explicit
 manual-duel options and browser plain-stat duels apply all seven stat shards.
-Manual plain-stat duels also support thirty-one partial combat effects, including
-Axiom Arcanist, Manaflow Band, Transcendence, Absolute Focus, Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
+Manual plain-stat duels also support thirty-two partial combat effects, including
+Celerity, Axiom Arcanist, Manaflow Band, Transcendence, Absolute Focus, Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
 The Grasp refresh recalculated all 14,878 pairings per default matrix and
 reproduced both previous results. [Grasp refresh audit](../../ACCURACY.md#grasp-of-the-undying-19-november-2026)
 The Conqueror refresh recalculated all 14,878 pairings per default matrix
@@ -119,7 +119,7 @@ npm run duel -- Kled Braum --dataset 16.21 --gold 0 --combat-runes 8437,8473 --e
 npm run duel -- Camille Malphite --dataset 16.21 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
 ```
 
-Each combat-rune flag takes comma-separated rune IDs for that side. These thirty-one effects are
+Each combat-rune flag takes comma-separated rune IDs for that side. These thirty-two effects are
 supported as partial manual selections:
 
 | Rune | ID | Implemented rule |
@@ -135,6 +135,7 @@ supported as partial manual selections:
 | Transcendence | 8210 | Grants 10 global ability haste at level 20. A credited hostile champion-body kill cuts remaining eligible basic ability cooldowns by 20%. |
 | Axiom Arcanist | 8224 | Qualifying ultimate output gains 12%, with 8% for area damage. A credited champion kill cuts 7% of each eligible running ultimate cooldown or recharge. |
 | Manaflow Band | 8226 | Eligible spell, pet and debuff events award 25 maximum mana per stack on a 15-second cooldown, to 250. At ten stacks it restores 1% of missing mana every five seconds. |
+| Celerity | 8234 | Adds 1% movement speed and applies 7% effectiveness to the reviewed movement bonus pools before slows and caps. |
 | Absolute Focus | 8233 | Grants `564/17` adaptive force at level 20 while current health is strictly above 70%. The health check follows native damage, healing and health costs. |
 | Gathering Storm | 8236 | The shared declared match clock awards increasing adaptive force every ten minutes. The total is `4 × n × (n + 1)` for `n` completed intervals. |
 | Scorch | 8237 | Qualifying ability damage starts a ten-second cooldown and schedules one magic burn of `720/17` at level 20 one second later. Azir's soldier attack and Bel'Veth's Royal Maelstrom scale the burn. |
@@ -191,11 +192,12 @@ plain-stat allocation remains its no-rune reference; it does not optimize
 purchases for the selected effects. These explicit selections are not applied to precomputed
 rankings and do not add combat-rune controls to the browser.
 
-The offline compiler checks **151 complete Wiki revisions** in
+The offline compiler checks **153 complete Wiki revisions** in
 `data/16.21/rune-combat-sources.json` and the complete versioned CommunityDragon
 `perks.cdtb.bin.json`, retained as `data/16.21/rune-game-perks.json`. It checks
-full-content hashes, exact revisions and excerpts, binds the thirty-one templates to
+full-content hashes, exact revisions and excerpts, binds the thirty-two templates to
 the catalog, and cross-checks numeric rules against frozen normal-mode fields.
+Celerity adds its article and template and cross-checks the client rates.
 Axiom Arcanist adds its article, template and the area-effect definition.
 The compiler checks its two output rates, cooldown refund and both client descriptions.
 Manaflow Band adds its article and template. The compiler checks each
@@ -286,6 +288,19 @@ Full pages, the remaining keystones and historical-state effects, champion-speci
 substitutions, item compatibility, separate amplifier packets and automatic rune
 selection require further implementation and validation. These thirty catalog entries use
 `manual-effects` to identify the partial manual interface.
+
+### Celerity
+
+Select `8234` in a manual plain-stat duel. The rune adds 1% movement
+speed. It scales signed flat bonuses and form speed changes. Its
+additive amplification starts when other additive bonuses exceed 5%.
+The multiplicative grant uses the sum of the other multipliers. The
+simulator applies these amounts before slows and soft caps.
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=3825860) · [Timing and interactions](MECHANICS_GAPS.md#celerity-movement-pools)
+
+```bash
+npm run duel -- Urgot Garen --dataset 16.21 --gold 0 --combat-runes 8234 --enemy-combat-runes 8234 --log brawl
+```
 
 ### Axiom Arcanist
 

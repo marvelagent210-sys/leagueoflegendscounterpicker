@@ -1323,6 +1323,8 @@ export interface FighterSpec {
   adaptiveType?: "Physical" | "Magic";
   /** Simultaneous passive conversions, without recursive gains or direct healing. */
   statConversions?: {
+    /** Celerity amplifies each movement bonus bucket before slows and caps. */
+    celerity?: Readonly<{ effectiveness: number; additiveBonus: number; additiveThreshold: number; baseMoveSpeed: number }>;
     healthToAP?: number; apToHealth?: number; moveSpeedBonusEffectiveness?: number;
     /** Direct external bonus-health awards, separate from setup's purchased stats. */
     directBonusHealthMultiplier?: number;

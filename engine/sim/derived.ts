@@ -165,6 +165,7 @@ function sameDerivedInputs(unit: Unit, previous: DerivedCache): boolean {
         || statConversions.directBonusHealthToAD !== conversions.directBonusHealthToAD
         || statConversions.apToManaPercent !== conversions.apToManaPercent
         || statConversions.moveSpeedBonusEffectiveness !== conversions.moveSpeedBonusEffectiveness
+        || statConversions.celerity !== conversions.celerity
         || statConversions.totalMoveSpeedOverride !== conversions.totalMoveSpeedOverride
         || statConversions.minimumMoveSpeed !== conversions.minimumMoveSpeed
         || statConversions.fixedAttackSpeed !== conversions.fixedAttackSpeed
@@ -343,6 +344,17 @@ function computeDerived(unit: Unit): Derived {
     for (let index = 0; index < totalSpeedMultipliers.length; index++) {
       if (totalSpeedMultipliers[index]! > 0) totalSpeedMultipliers[index]! *= speedEffectiveness;
     }
+  }
+  const celerity = conversion?.celerity;
+  if (celerity && unit.petId === undefined && unit.spec.unitClass !== "clone") {
+    const { effectiveness, additiveBonus, additiveThreshold, baseMoveSpeed } = celerity;
+    flatSpeedBonus += (flatSpeedBonus + base.moveSpeed - baseMoveSpeed) * effectiveness;
+    const additive = percentSpeedBonuses.reduce((total, value) => total + value, 0);
+    // Summed sources can land a few floating-point bits above an exact threshold.
+    const scalesAdditive = additive - additiveThreshold > Number.EPSILON;
+    percentSpeedBonuses.push(additiveBonus + (scalesAdditive ? (additive + additiveBonus) * effectiveness : 0));
+    const multiplicative = totalSpeedMultipliers.reduce((total, value) => total + value, 0);
+    if (multiplicative !== 0) totalSpeedMultipliers.push(multiplicative * effectiveness);
   }
   const speedModifiers = {
     flat: flatSpeedBonus,
