@@ -43,7 +43,7 @@ import {
   startCast,
 } from "./actions";
 import { type Behavior, type Command, defaultBehavior, disciplined, perceive, traitsOf } from "./behavior";
-import { applyEffect, contactGap, dealDamage, directionTo, edgeDistance, endForcedMovement, heal, hookContext, log, notifyActualMovement, observeHealthShields, updateHostileControl, withCrowdControlContact } from "./combat";
+import { cancelBasicAttackWindup, applyEffect, contactGap, dealDamage, directionTo, edgeDistance, endForcedMovement, heal, hookContext, log, notifyActualMovement, observeHealthShields, updateHostileControl, withCrowdControlContact } from "./combat";
 import { canMove, ccTypes, derive, hasState } from "./derived";
 import { abilityOf } from "./forms";
 import { withCastInstance } from "./castInstance";
@@ -294,7 +294,7 @@ function execute(world: World, unit: Unit, command: Command): { acted: boolean; 
       }
       if (command.direction !== 0 && unit.action?.kind === "windup" && !unit.action.uncancellable) {
         // Walking off cancels the windup and resets the attack timer.
-        unit.action = undefined;
+        cancelBasicAttackWindup(world, unit, unit.action);
         unit.attackReadyTick = world.tick;
       }
       unit.move = command.direction;

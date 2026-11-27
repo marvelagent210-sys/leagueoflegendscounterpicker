@@ -2,8 +2,8 @@
 
 The source catalog and page validator describe the current rune system. Explicit
 manual-duel options and browser plain-stat duels apply all seven stat shards.
-Manual plain-stat duels also support thirty-three partial combat effects, including
-Nimbus Cloak, Celerity, Axiom Arcanist, Manaflow Band, Transcendence, Absolute Focus, Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
+Manual plain-stat duels also support thirty-four partial combat effects, including
+Hail of Blades, Nimbus Cloak, Celerity, Axiom Arcanist, Manaflow Band, Transcendence, Absolute Focus, Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
 The Grasp refresh recalculated all 14,878 pairings per default matrix and
 reproduced both previous results. [Grasp refresh audit](../../ACCURACY.md#grasp-of-the-undying-19-november-2026)
 The Conqueror refresh recalculated all 14,878 pairings per default matrix
@@ -119,7 +119,7 @@ npm run duel -- Kled Braum --dataset 16.21 --gold 0 --combat-runes 8437,8473 --e
 npm run duel -- Camille Malphite --dataset 16.21 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
 ```
 
-Each combat-rune flag takes comma-separated rune IDs for that side. These thirty-three effects are
+Each combat-rune flag takes comma-separated rune IDs for that side. These thirty-four effects are
 supported as partial manual selections:
 
 | Rune | ID | Implemented rule |
@@ -135,6 +135,7 @@ supported as partial manual selections:
 | Transcendence | 8210 | Grants 10 global ability haste at level 20. A credited hostile champion-body kill cuts remaining eligible basic ability cooldowns by 20%. |
 | Axiom Arcanist | 8224 | Qualifying ultimate output gains 12%, with 8% for area damage. A credited champion kill cuts 7% of each eligible running ultimate cooldown or recharge. |
 | Manaflow Band | 8226 | Eligible spell, pet and debuff events award 25 maximum mana per stack on a 15-second cooldown, to 250. At ten stacks it restores 1% of missing mana every five seconds. |
+| Hail of Blades | 9923 | Accelerates ordinary champion attacks and grants a separate true-damage proc. Reviewed spell tags can grant extra attacks. |
 | Nimbus Cloak | 8275 | Casting a supported summoner spell grants ghosting and 15%, 35% or 45% movement speed that decays over two seconds. |
 | Celerity | 8234 | Adds 1% movement speed and applies 7% effectiveness to the reviewed movement bonus pools before slows and caps. |
 | Absolute Focus | 8233 | Grants `564/17` adaptive force at level 20 while current health is strictly above 70%. The health check follows native damage, healing and health costs. |
@@ -193,12 +194,12 @@ plain-stat allocation remains its no-rune reference; it does not optimize
 purchases for the selected effects. These explicit selections are not applied to precomputed
 rankings and do not add combat-rune controls to the browser.
 
-The offline compiler checks **155 complete Wiki revisions** in
+The offline compiler checks **157 complete Wiki revisions** in
 `data/16.21/rune-combat-sources.json` and the complete versioned CommunityDragon
 `perks.cdtb.bin.json`, retained as `data/16.21/rune-game-perks.json`. It checks
-full-content hashes, exact revisions and excerpts, binds the thirty-three templates to
+full-content hashes, exact revisions and excerpts, binds the thirty-four templates to
 the catalog, and cross-checks numeric rules against frozen normal-mode fields.
-Nimbus Cloak adds its article and template and checks all three rates and cooldown cutoffs.
+Nimbus Cloak checks all three rates and cooldown cutoffs. Hail of Blades checks its timing, attack limits, speed split and true damage curve.
 Celerity adds its article and template and cross-checks the client rates.
 Axiom Arcanist adds its article, template and the area-effect definition.
 The compiler checks its two output rates, cooldown refund and both client descriptions.
@@ -290,6 +291,21 @@ Full pages, the remaining keystones and historical-state effects, champion-speci
 substitutions, item compatibility, separate amplifier packets and automatic rune
 selection require further implementation and validation. These thirty catalog entries use
 `manual-effects` to identify the partial manual interface.
+
+### Hail of Blades
+
+Select `9923` in a manual plain-stat duel. The first champion attack
+starts the window with 90% melee or 60% ranged bonus attack speed.
+Three ordinary attacks are empowered, with three seconds between
+launches. A reviewed reset cast can add an attack up to twice per
+window. The ten-second cooldown begins when the window ends.
+At level 20, each accepted hit adds a separate `376 / 17` true damage
+packet plus 12% bonus AD and 10% AP.
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=4060661) · [Mechanics audit](MECHANICS_GAPS.md#hail-of-blades-windup-and-reset-eligibility)
+
+```bash
+npm run duel -- Garen Darius --dataset 16.21 --gold 0 --combat-runes 9923 --log brawl
+```
 
 ### Nimbus Cloak
 

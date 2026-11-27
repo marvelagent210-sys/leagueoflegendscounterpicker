@@ -9,6 +9,7 @@ export interface CombatRuneRules {
   schema: 1;
   dataset: string;
   patch: string;
+  hailOfBlades: { duration: number; cooldown: number; attacks: number; maxResets: number; melee: number; ranged: number; cap: number; baseDamage: number; bonusAd: number; ap: number };
   manaflowBand: { manaPerStack: number; maxMana: number; cooldown: number; restoreRatio: number; restoreInterval: number };
   nimbusCloak: { duration: number; lowBoost: number; mediumBoost: number; highBoost: number; lowMaximum: number; mediumMaximum: number };
   celerity: { effectiveness: number; additiveBonus: number; additiveThreshold: number };

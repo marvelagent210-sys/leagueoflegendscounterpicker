@@ -1066,6 +1066,9 @@ export interface KitHooks {
   ownedPetEventsAfterDeath?: boolean;
   /** Pure declaration-time target restriction. Already declared or launched attacks keep their entitlement. */
   canAttackTarget?(ctx: HookContext & { target: Unit; targetPet?: Pet }): boolean;
+  /** An accepted attack declaration before the attack timer is sampled. */
+  onAttackWindup?(ctx: HookContext & { targetPet?: Pet }): void;
+  onAttackWindupCancelled?(ctx: HookContext & { action: Extract<Action, { kind: "windup" }> }): void;
   /** A basic attack is declared (its windup starts). */
   onAttack?(ctx: HookContext & { action: Extract<Action, { kind: "windup" }>; targetPet?: Pet }): void;
   /** Completed windup before custom/basic launch callbacks or contact defenses.
@@ -1073,6 +1076,8 @@ export interface KitHooks {
   onBasicAttackLaunched?(ctx: HookContext & { readonly launch: BasicAttackLaunchedSnapshot }): void;
   /** The windup ends. False replaces the default launch; a returned split also branches on the replacement missile. */
   onAttackLaunch?(ctx: HookContext & { action: Extract<Action, { kind: "windup" }>; targetPet?: Pet }): boolean | PendingSplit | void;
+  /** Observe native release after kit launch replacements. Attach procs to accepted ordinary attacks. */
+  onAttackRelease?(ctx: HookContext & { action: Extract<Action, { kind: "windup" }>; accepted: boolean; procs: Effect[]; targetPet?: Pet }): void;
   /** A connected basic's target-local packet before ordinary on-hits and physical damage.
    * Blind, dodge, parry and whole-attack spell shields deny this callback. A damage
    * block is supplied explicitly; each passive decides whether it can still apply. */

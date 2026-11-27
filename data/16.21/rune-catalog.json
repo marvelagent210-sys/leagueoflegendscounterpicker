@@ -1355,7 +1355,7 @@
         "sha256": "317c008f2e4555a1d360aea2558e06a5954c461f454a4daa040b0deb05e06132",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Hail of Blades|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Domination\n|slot         = Keystone\n|description  = {{sbc|Passive:}} Starting an {{tip|attack windup}} against an enemy {{tip|champion}} triggers ''Hail of Blades'', and if the windup completes, you gain 2 stacks of the effect for 3 seconds, with the duration refreshing on basic attacks {{tip|on-attack}} against enemy champions until all stacks are consumed. Stacks are consumed per basic attack on-attack and you generate an additional stack of the effect each time you activate an effect that has a {{tip|basic attack reset}}, up to 2 times.\n|description2 = While ''Hail of Blades'' is active, you gain {{as|{{rd|90%|60%}} {{sti|'''bonus''' attack speed}}|as}}, are allowed to exceed the {{tt|attack speed cap|normally 3.003 attacks per second}}, and basic attacks deal {{pp|2 + (20-2)/17*(x-1) for 20|color=true damage}} {{as|(+ 12% '''bonus''' AD)}} {{as|(+ 10% AP)}} {{as|{{sti|'''bonus''' true damage}}}}.<br><br>''The triggering attack benefits from Hail of Blades.''\n|cooldown     = {{tt|10|Starts after the effect ends.}}\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     }
   ],
   "shardSlots": [

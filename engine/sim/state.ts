@@ -83,6 +83,8 @@ export interface AttackHitOptions {
   missileSpeed?: number;
   /** Identifies this launched attack independently of mutable kit memory. */
   attackTag?: string;
+  /** Separate contact damage carried by a declared basic attack through projectile travel. */
+  procOnHit?: Effect[];
   /** False for a source-qualified secondary basic that cannot apply Press the Attack. */
   pressTheAttack?: boolean;
   /** Gain Energized on accepted contact (true), or exclude this packet from consumption (false). */

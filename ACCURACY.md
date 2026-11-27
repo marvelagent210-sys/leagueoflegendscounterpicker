@@ -4315,6 +4315,22 @@ selection audit checks 1,149,017 subsets up to six runes and accepts
 and Cassiopeia's movement conversion.
 [Rules](docs/runes/README.md#celerity) · [Timing evidence](docs/runes/MECHANICS_GAPS.md#celerity-movement-pools)
 
+## Hail of Blades (27 November 2026)
+
+The manual duel model uses native attack declarations, cancellations
+and releases. The extra true damage is a separate proc on contact.
+The source rules verify 90% melee and 60% ranged attack speed, three
+initial attacks, two possible extensions, a three-second refresh
+window and a ten-second cooldown after the effect ends. The pinned
+damage curve continues to `376 / 17` at this simulator's level 20.
+Each attack's damage also includes 12% bonus AD and 10% AP at release.
+
+The tagged Garen reset grants a fourth attack in an ordinary duel.
+Jhin retains fixed firing speed and preserves pre-rune AD for his
+first projectile. The remaining kit-specific gaps are listed with
+the modeled timing policies.
+[Rules and example](docs/runes/README.md#hail-of-blades) · [Mechanics audit](docs/runes/MECHANICS_GAPS.md#hail-of-blades-windup-and-reset-eligibility)
+
 ## Nimbus Cloak (27 November 2026)
 
 The compiler verifies 155 complete Wiki revisions and confirms the

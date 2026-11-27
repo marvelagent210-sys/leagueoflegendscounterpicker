@@ -541,6 +541,32 @@ research, not an in-game measurement. Next work needs explicit packet provenance
 and fixture ledgers for stable-health Zed/Last Stand and Illaoi/Last Stand,
 followed by threshold, cap, shield, true-damage and echo-recursion cases.
 
+## Hail of Blades windup and reset eligibility
+
+The simulator applies speed before timing the ordinary windup and spends
+a charge on its accepted launch. The true-damage proc follows that
+attack through the projectile path and respects its contact defenses.
+The current damage policy samples bonus AD and AP at release. The
+ordinary attack speed cap is lifted while active, with Jhin, Graves and
+Zeri retaining their native restrictions. Jhin's first shot keeps its
+pre-rune AD. The following shots sample AD after the conversion.
+
+Verified reset cast keys include Sett E and Sylas W. The client spell tag
+by itself can give misleading results. K'Sante Q and mounted Rell W
+remain excluded because the patch article records their failed procs.
+Twisted Fate's card lock and Warwick's howl recast lack the tag. An
+observed cancellation while active refreshes once per available stack,
+with the next accepted launch keeping that refreshed deadline. The
+brief live lockout after a cancelled first windup still needs a
+measurement, so the current model re-arms immediately.
+
+Custom attack replacements, pet and clone targets, Yasuo and Yone Q,
+Ekko's patch 26.21 consistency and unreviewed reset tags remain open.
+Sion's post-death form has a fixed attack speed in the native kit, so
+the rune's documented cap exception still needs a resolved stat model.
+The exact live stat-sampling phase also needs a direct measurement.
+[Patch template](https://wiki.leagueoflegends.com/en-us/?oldid=4060661) · [Patch article](https://wiki.leagueoflegends.com/en-us/?oldid=4088333)
+
 ## Nimbus Cloak activation and decay
 
 Cooldown brackets use the cast's native cooldown after summoner haste.

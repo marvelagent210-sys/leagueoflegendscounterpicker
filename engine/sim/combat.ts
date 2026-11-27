@@ -390,6 +390,13 @@ export function notifyBasicAttackLaunched(world: World, source: Unit, target: Un
   runHook(() => callback(ctx));
 }
 
+/** Clear a discarded basic attack at its cancellation tick. The caller owns the attack timer. */
+export function cancelBasicAttackWindup(world: World, source: Unit, action: Extract<Action, { kind: "windup" }>): void {
+  if (source.action === action) source.action = undefined;
+  if (source.pendingAttack === action) delete source.pendingAttack;
+  source.spec.hooks?.onAttackWindupCancelled?.({ ...hookContext(world, source), action });
+}
+
 function hasCombatActivityObserver(world: World): boolean {
   return world.units.some(unit => unit.spec.hooks?.onCombatActivity);
 }
@@ -836,7 +843,7 @@ function interrupt(world: World, unit: Unit, type: CCType): void {
   const stopsAttack = rule.attacking === "disabled" || (rule.attacking === "uncontrollable" && type !== "taunt" && type !== "berserk");
   const pending = unit.pendingAttack;
   if (pending && stopsAttack && (!pending.uncancellable || type === "polymorph")) {
-    delete unit.pendingAttack;
+    cancelBasicAttackWindup(world, unit, pending);
     log(world, unit.side, `pending attack windup interrupted by ${type}`);
   }
   const action = unit.action;
@@ -857,7 +864,7 @@ function interrupt(world: World, unit: Unit, type: CCType): void {
     const stops = rule.attacking === "disabled" || (rule.attacking === "uncontrollable" && type !== "taunt" && type !== "berserk");
     // Uncancellable windups survive everything but polymorph (and death).
     if (stops && (!action.uncancellable || type === "polymorph")) {
-      unit.action = undefined;
+      cancelBasicAttackWindup(world, unit, action);
       log(world, unit.side, `attack windup interrupted by ${type}`);
     }
   } else if (action.kind === "channel") {
@@ -981,12 +988,12 @@ function applyDisplacement(world: World, source: Unit, target: Unit, effect: Ext
   // Vault's recorded exception: its knockback even interrupts uncancellable windups.
   // Other displacements continue to respect the windup's ordinary protection.
   if (effect.interruptUncancellable && target.action?.kind === "windup") {
-    target.action = undefined;
+    cancelBasicAttackWindup(world, target, target.action);
     target.attackReadyTick = world.tick;
     log(world, target.side, "uncancellable attack windup interrupted by displacement");
   }
   if (effect.interruptUncancellable && target.pendingAttack) {
-    delete target.pendingAttack;
+    cancelBasicAttackWindup(world, target, target.pendingAttack);
     target.attackReadyTick = world.tick;
     log(world, target.side, "pending uncancellable attack windup interrupted by displacement");
   }
@@ -1052,11 +1059,11 @@ function dropTargeting(world: World, unit: Unit, missiles = true): void {
   const action = enemy.action;
   if (action?.kind === "windup" && action.pet === undefined && (!action.hitsUntargetable || stasis)) {
     // The attack is lost and the attack timer resets, as with any cancelled windup.
-    enemy.action = undefined;
+    cancelBasicAttackWindup(world, enemy, action);
     enemy.attackReadyTick = world.tick;
   }
   if (enemy.pendingAttack && enemy.pendingAttack.pet === undefined && (!enemy.pendingAttack.hitsUntargetable || stasis)) {
-    delete enemy.pendingAttack;
+    cancelBasicAttackWindup(world, enemy, enemy.pendingAttack);
     enemy.attackReadyTick = world.tick;
   }
   if (action?.kind === "cast") {
@@ -1662,6 +1669,9 @@ function resolveAttackHit(world: World, attacker: Unit, target: Unit, blinded: b
   if (parried) {
     resolved(true, false);
     return;
+  }
+  if (!blocked && options.procOnHit) {
+    for (const proc of options.procOnHit) applyEffect(world, attacker, target, proc, { scale });
   }
   // Damage returned to attackers (Defensive Ball Curl): the state's value is the damage per attack.
   const reflect = stateStatus(target, "reflectAttacks");

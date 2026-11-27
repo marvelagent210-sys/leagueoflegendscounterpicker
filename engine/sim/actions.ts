@@ -5,7 +5,7 @@
 import { toTicks } from "../rules/time";
 import { cooldownAfterHaste } from "../rules/timing";
 import type { CCType } from "../rules/crowdControl";
-import { abilityHit, abilityHitPet, applyEffect, attackHit, canSee, canTarget, contactGap, directionTo, edgeDistance, hookContext, isUntargetable, log, notifyActualMovement, notifyBasicAttackLaunched, notifyDashEnd, withCrowdControlContact } from "./combat";
+import { abilityHit, abilityHitPet, applyEffect, attackHit, cancelBasicAttackWindup, canSee, canTarget, contactGap, directionTo, edgeDistance, hookContext, isUntargetable, log, notifyActualMovement, notifyBasicAttackLaunched, notifyDashEnd, withCrowdControlContact } from "./combat";
 import { canAttack, canCastUnderCC, derive, evaluate, hasState } from "./derived";
 import { healthProtection } from "./healthProtection";
 import { abilityOf, allAbilities } from "./forms";
@@ -123,6 +123,7 @@ function declareAttack(world: World, unit: Unit, pet?: Pet): void {
   const target = pet ? petFormulaTarget(pet, unit, world.tick) : world.units[other(unit.side)];
   if (!attackTargetAllowed(world, unit, target, pet)) return;
   unit.facing = directionTo(unit, target);
+  unit.spec.hooks?.onAttackWindup?.({ ...hookContext(world, unit, undefined, target), ...(pet ? { targetPet: pet } : {}) });
   const bonusOnHit: Effect[] = [];
   let attackOnHitReplacement: Effect[] | undefined;
   let onHitApplications: number | undefined;
@@ -192,6 +193,7 @@ function attackOptions(action: AttackHitOptions): AttackHitOptions {
     ...(action.baseDamage ? { baseDamage: structuredClone(action.baseDamage) } : {}),
     bonusPhysical: action.bonusPhysical, critMultiplier: action.critMultiplier,
     missileSpeed: action.missileSpeed, attackTag: action.attackTag,
+    ...(action.procOnHit ? { procOnHit: [...action.procOnHit] } : {}),
     spellShield: action.spellShield, spellShieldOnHit: action.spellShieldOnHit,
     attackOnHitReplacement: action.attackOnHitReplacement, breakShields: action.breakShields,
     ...(action.onHitApplications !== undefined ? { onHitApplications: action.onHitApplications } : {}),
@@ -219,11 +221,18 @@ function finishAttack(world: World, unit: Unit, action: Extract<Action, { kind: 
   notifyBasicAttackLaunched(world, unit, action.pet !== undefined && !pet ? undefined : target, action);
   const onLaunch = unit.spec.hooks?.onAttackLaunch;
   const launched = onLaunch?.({ ...hookContext(world, unit, undefined, target), action, ...(pet ? { targetPet: pet } : {}) });
-  if (launched === false) return;
-  if (launched && typeof launched === "object") return launched;
-  if (action.pet !== undefined && !pet) return;
-  if (!target.alive || (isUntargetable(target, unit) && !action.hitsUntargetable)) return;
-  launchAttackPacket(world, unit, pet ?? target, action.blinded, action.onHit, action, action.split, action.hitsUntargetable, action.startTick);
+  const split = launched && typeof launched === "object" ? launched : undefined;
+  const accepted = launched !== false && split === undefined && (action.pet === undefined || pet !== undefined)
+    && target.alive && (action.hitsUntargetable === true || !isUntargetable(target, unit));
+  const release = unit.spec.hooks?.onAttackRelease;
+  let options: AttackHitOptions = action;
+  if (release) {
+    const procs: Effect[] = [];
+    release({ ...hookContext(world, unit, undefined, target), action, accepted, procs, ...(pet ? { targetPet: pet } : {}) });
+    if (procs.length) options = { ...action, procOnHit: procs };
+  }
+  if (!accepted) return split;
+  launchAttackPacket(world, unit, pet ?? target, action.blinded, action.onHit, options, action.split, action.hitsUntargetable, action.startTick);
 }
 
 /**
@@ -276,8 +285,7 @@ export function cancelOutOfRange(world: World, unit: Unit): void {
       if (edgeDistance(unit, enemy) <= unit.spec.attack.range + action.bonusRange + rangeBuffs(unit) + (unit.spec.attack.bonusRangeFor?.(unit, enemy) ?? 0) + EPSILON) continue;
       log(world, unit.side, "attack cancelled: target out of range");
     }
-    if (unit.action === action) unit.action = undefined;
-    if (unit.pendingAttack === action) delete unit.pendingAttack;
+    cancelBasicAttackWindup(world, unit, action);
     unit.attackReadyTick = world.tick;
   }
 }
@@ -486,7 +494,7 @@ function declareCast(world: World, unit: Unit, ability: AbilitySpec, aim?: Aim, 
       }
     } else {
       // An interrupted windup resets the attack timer (wiki: "Attack speed", attack timer).
-      unit.action = undefined;
+      cancelBasicAttackWindup(world, unit, unit.action);
       unit.attackReadyTick = world.tick;
     }
   }

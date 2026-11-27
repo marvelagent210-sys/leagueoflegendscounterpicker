@@ -794,8 +794,19 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     "timestamp": "2026-05-28T09:21:37Z",
     "sha256": "44a3b328da550fae8beba66a71c0962a81888faaec7b31544ccd43fac063b511"
   },
+  "Template:Rune data Hail of Blades": {
+    revid: 4060661,
+    timestamp: "2026-09-10T03:45:47Z",
+    sha256: "317c008f2e4555a1d360aea2558e06a5954c461f454a4daa040b0deb05e06132",
+  },
+  "Hail of Blades": {
+    revid: 4088333,
+    timestamp: "2026-10-20T23:25:02Z",
+    sha256: "5587a34d1d65c285e1c337c3a8f5e948494e7f6a1babf1a0514860ea0499628b",
+  },
 };
 const RUNE_SOURCES = [
+  { id: 9923, name: "Hail of Blades", path: 8100, slot: 0, game: "Perks/Styles/Domination/HailOfBlades" },
   { id: 8275, name: "Nimbus Cloak", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/NimbusCloak" },
   { id: 8234, name: "Celerity", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/Celerity" },
   { id: 8224, name: "Axiom Arcanist", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/NullifyingOrb" },
@@ -930,6 +941,39 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     requireThat(typeof actual === "number" && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-6,
       `${name} Wiki/game ${key} disagree`);
   };
+
+  const hail = description("Hail of Blades");
+  const hailArticle = pages.get("Hail of Blades")!;
+  const [hailStacks, hailDuration, hailMaxResets] = matchNumbers("Hail of Blades attack window", hail.text,
+    /gain (\d+) stacks of the effect for (\d+) seconds,.*?up to (\d+) times/);
+  const [hailMelee, hailRanged] = matchNumbers("Hail of Blades attack speed", hail.page.content, /\{\{rd\|(\d+)%\|(\d+)%\}\}/);
+  const [hailMinimumDamage, hailMaximumDamage, hailDamageSteps, hailLevel, hailBonusAd, hailAp] = matchNumbers(
+    "Hail of Blades true damage", hail.page.content,
+    /\{\{pp\|(\d+) \+ \((\d+)-\1\)\/(\d+)\*\(x-1\) for (\d+)\|color=true damage\}\} \{\{as\|\(\+ (\d+)% '''bonus''' AD\)\}\} \{\{as\|\(\+ (\d+)% AP\)\}\}/);
+  const [hailCooldown] = matchNumbers("Hail of Blades cooldown", hail.page.content, /\|cooldown\s*= \{\{tt\|(\d+)\|Starts after the effect ends\./);
+  const [hailCap] = matchNumbers("Hail of Blades attack speed cap", hailArticle.content, /speed cap'' is increased to \{\{fd\|(\d+\.\d+)\}\}/);
+  requireThat(hailLevel === TOP_LANE_MAX_LEVEL && hailDamageSteps === 17 && hailMaximumDamage! > hailMinimumDamage!,
+    "Hail of Blades damage curve needs review");
+  const hailDamageAtLevel = hailMinimumDamage! + (hailMaximumDamage! - hailMinimumDamage!) * (hailLevel - 1) / hailDamageSteps;
+  const hailAmounts = client("Hail of Blades");
+  for (const [key, value] of Object.entries({ NumHits: hailStacks! + 1, Duration: hailDuration!, ASBoost: hailMelee! / 100,
+    Cooldown: hailCooldown!, ASBoostRanged: hailRanged! / 100, BonusDamageMin: hailMinimumDamage!, BonusDamageMax: hailMaximumDamage!,
+    BonusADRatio: hailBonusAd! / 100, APRatio: hailAp! / 100, MaxBonusHits: hailMaxResets! })) agree("Hail of Blades", hailAmounts, key, value);
+  const hailDamage = record(record(clientData("Hail of Blades").mCalculations, "Hail of Blades game calculations").BonusDamage, "Hail of Blades damage calculation").mFormulaParts;
+  requireThat(Array.isArray(hailDamage) && hailDamage.length === 3
+    && hailDamage[0]?.StartDataValue === "BonusDamageMin" && hailDamage[0]?.EndDataValue === "BonusDamageMax"
+    && hailDamage[1]?.mDataValue === "APRatio" && hailDamage[2]?.mDataValue === "BonusADRatio"
+    && hailDamage[2]?.mStat === 2 && hailDamage[2]?.mStatFormula === 2, "Hail of Blades client damage formula changed");
+  const hailRune = catalog.runes.find(rune => rune.id === 9923)!;
+  for (const tooltip of [hailRune.longDescription, hailRune.clientDescription]) {
+    requireThat(tooltip?.includes(`${hailMelee}% (${hailRanged}% for ranged champions) Attack Speed`)
+      && tooltip.includes(`up to ${hailStacks! + 1} attacks`) && tooltip.includes(`No more than ${hailDuration}s`)
+      && tooltip.includes(`Cooldown: ${hailCooldown}s`) && tooltip.includes(`${hailMinimumDamage} - ${hailMaximumDamage} (+${hailBonusAd! / 100} bonus AD, +${hailAp! / 100} AP)`),
+      "Hail of Blades localized values disagree with the source");
+  }
+  for (const excerpt of ["deals {{tip|proc damage}}", "<code>Trait_AttackReset</code>",
+    "The duration of the stacks is not refreshed", "the user's next basic attack on-attack against an enemy champion will not be eligible for refreshing the duration",
+    "Fixed a bug where it does not trigger on auto resets if the first attack was cancelled."]) quote(hailArticle, excerpt);
 
   const nimbus = description("Nimbus Cloak");
   const [nimbusLow, nimbusMedium, nimbusHigh, nimbusLowMax, nimbusMediumMax] = matchNumbers(
@@ -2306,6 +2350,8 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    hailOfBlades: { duration: hailDuration!, cooldown: hailCooldown!, attacks: hailStacks! + 1, maxResets: hailMaxResets!,
+      melee: hailMelee! / 100, ranged: hailRanged! / 100, cap: hailCap!, baseDamage: hailDamageAtLevel, bonusAd: hailBonusAd! / 100, ap: hailAp! / 100 },
     nimbusCloak: { duration: nimbusDuration!, lowBoost: nimbusLow! / 100, mediumBoost: nimbusMedium! / 100,
       highBoost: nimbusHigh! / 100, lowMaximum: nimbusLowMax!, mediumMaximum: nimbusMediumMax! },
     celerity: { effectiveness: celerityEffectiveness! / 100, additiveBonus: celerityBonus! / 100, additiveThreshold: celerityThreshold! / 100 },
