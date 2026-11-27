@@ -243,7 +243,7 @@ describe("Axiom Arcanist takedowns and substitutions", () => {
   });
 
   it.each(["Elise", "Jayce", "Nidalee", "Zoe"])("reports %s's exact Nimbus Cloak replacement", id => {
-    expect(() => equip(kit(id).spec)).toThrow(/Axiom Arcanist is replaced by Nimbus Cloak/);
+    expect(equipRuneEffects(kit(id).spec, [ID], catalog, rules).selection).toEqual([8275]);
   });
 
   it("rejects the two choices in the same Sorcery row before resolving the champion's substitution", () => {

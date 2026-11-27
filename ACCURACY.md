@@ -4315,6 +4315,18 @@ selection audit checks 1,149,017 subsets up to six runes and accepts
 and Cassiopeia's movement conversion.
 [Rules](docs/runes/README.md#celerity) · [Timing evidence](docs/runes/MECHANICS_GAPS.md#celerity-movement-pools)
 
+## Nimbus Cloak (27 November 2026)
+
+The compiler verifies 155 complete Wiki revisions and confirms the
+three client movement rates, two cooldown cutoffs and the two-second
+duration. The selection audit checks 1,391,842 subsets through six
+runes and accepts 29,453, including 3,198 with Nimbus Cloak. Explicit
+spell-only duels accept Nimbus Cloak and Celerity. Four champion
+substitutions resolve to Nimbus Cloak. Native ghosted walking passes
+champion bodies and respects terrain. This shared movement change
+requires a fresh default matrix calculation.
+[Rules](docs/runes/README.md#nimbus-cloak)
+
 ## Remaining limits
 
 - Every one of the 173 champions has a kit, so every pairing is a simulated duel; the

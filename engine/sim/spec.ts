@@ -1102,6 +1102,8 @@ export interface KitHooks {
   onCastStart?(ctx: HookContext & { ability: AbilitySpec; aim?: Aim }): void;
   /** One of this unit's casts completes. */
   onCast?(ctx: HookContext & { ability: AbilitySpec; aim?: Aim }): void;
+  /** A completed loadout summoner cast, independent of ordinary kit ability callbacks. */
+  onSummonerCast?(ctx: HookContext & { ability: AbilitySpec }): void;
   /** A completion-time target cancellation, after its explicit free/paid policy resolves. */
   onCastCancelled?(ctx: HookContext & { ability: AbilitySpec; reason: "range" | "target"; paid: boolean }): void;
   onEnemyCast?(ctx: HookContext & { ability: AbilitySpec; caster: Unit }): void;

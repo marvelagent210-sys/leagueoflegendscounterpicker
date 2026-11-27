@@ -30,6 +30,7 @@ import { buildGatheringStorm } from "./gatheringStorm";
 import { buildAbsoluteFocus } from "./absoluteFocus";
 import { buildTranscendence } from "./transcendence";
 import { buildManaflowBand } from "./manaflowBand";
+import { buildNimbusCloak } from "./nimbusCloak";
 import { buildAxiomArcanist } from "./axiomArcanist";
 import type { RuneEquipOptions } from "./equipOptions";
 
@@ -62,6 +63,7 @@ export function buildRuneEffect(id: number, _form: FighterSpec, rules: CombatRun
   if (id === 8236) return buildGatheringStorm(_form, rules, options.matchSeconds);
   if (id === 8237) return buildScorch(rules);
   if (id === 8242) return buildUnflinching(rules);
+  if (id === 8275) return buildNimbusCloak(rules);
   if (id === 8401) return buildShieldBash(_form, rules);
   if (id === 8429) return buildConditioning(rules, options.matchSeconds);
   if (id === 8437) return buildGrasp(rules);

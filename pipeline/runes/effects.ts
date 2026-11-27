@@ -784,8 +784,19 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2026-07-30T20:39:22Z",
     sha256: "f614443475a3d0d7373a6005ec7ee15c1e4e8c2b417d86560c829b500518cbc8",
   },
+  "Template:Rune data Nimbus Cloak": {
+    "revid": 4023241,
+    "timestamp": "2026-05-28T09:20:39Z",
+    "sha256": "957f33a92de90cdd0dd6d2113e8c9515281aed989721f15d031e2b99054d8b2f"
+  },
+  "Nimbus Cloak": {
+    "revid": 4023242,
+    "timestamp": "2026-05-28T09:21:37Z",
+    "sha256": "44a3b328da550fae8beba66a71c0962a81888faaec7b31544ccd43fac063b511"
+  },
 };
 const RUNE_SOURCES = [
+  { id: 8275, name: "Nimbus Cloak", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/NimbusCloak" },
   { id: 8234, name: "Celerity", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/Celerity" },
   { id: 8224, name: "Axiom Arcanist", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/NullifyingOrb" },
   { id: 8226, name: "Manaflow Band", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/ManaflowBand" },
@@ -919,6 +930,31 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     requireThat(typeof actual === "number" && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-6,
       `${name} Wiki/game ${key} disagree`);
   };
+
+  const nimbus = description("Nimbus Cloak");
+  const [nimbusLow, nimbusMedium, nimbusHigh, nimbusLowMax, nimbusMediumMax] = matchNumbers(
+    "Nimbus Cloak cooldown brackets", nimbus.text, /key=%\|(\d+);(\d+);(\d+)\|0;(\d+);(\d+)\|color=ms/);
+  const [nimbusDuration] = matchNumbers("Nimbus Cloak decay duration", nimbus.text, /decaying over (\d+) seconds/);
+  const nimbusAmounts = client("Nimbus Cloak");
+  for (const [key, value] of Object.entries({
+    Duration: nimbusDuration!, LowCDMSBoost: nimbusLow! / 100, "{1c32110c}": nimbusMedium! / 100,
+    HighCDMSBoost: nimbusHigh! / 100, "{2fd68801}": nimbusLowMax!, "{b0d06764}": nimbusMediumMax!,
+  })) agree("Nimbus Cloak", nimbusAmounts, key, value);
+  const nimbusRune = catalog.runes.find(rune => rune.id === 8275)!;
+  for (const tooltip of [nimbusRune.longDescription, nimbusRune.clientDescription]) {
+    requireThat(typeof tooltip === "string", "Nimbus Cloak localized values are required");
+    const text = tooltip.replace(/<[^>]+>/g, "");
+    requireThat(text.includes(`lasts for ${nimbusDuration}s`) && text.includes(`${nimbusLow}% - ${nimbusHigh}% Move Speed`),
+      "Nimbus Cloak localized values disagree with the source");
+  }
+  for (const excerpt of [
+    "will always use the ability's cooldown, which falls into the lowest bracket",
+    "only consider the one granting the strongest",
+    "once the strongest one's duration ends, the lesser one will take its place",
+    "activates once their {{tip|channel}} completes or is {{tip|interrupt|interrupted}}",
+    "Hexflash}} has to have channeled until",
+    "Teleport}} cooldown is specially handled to always be in the highest bracket",
+  ]) quote(pages.get("Nimbus Cloak")!, excerpt);
 
   const celerity = description("Celerity");
   const [celerityEffectiveness] = matchNumbers("Celerity movement effectiveness", celerity.text, /increase in effectiveness by (\d+)%/);
@@ -2270,6 +2306,8 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    nimbusCloak: { duration: nimbusDuration!, lowBoost: nimbusLow! / 100, mediumBoost: nimbusMedium! / 100,
+      highBoost: nimbusHigh! / 100, lowMaximum: nimbusLowMax!, mediumMaximum: nimbusMediumMax! },
     celerity: { effectiveness: celerityEffectiveness! / 100, additiveBonus: celerityBonus! / 100, additiveThreshold: celerityThreshold! / 100 },
     axiomArcanist: { amplification: axiomAmp! / 100, areaDamageAmplification: axiomAreaAmp! / 100, remainingCooldownRatio: axiomRefund! / 100 },
     manaflowBand: { manaPerStack: manaPerStack!, maxMana: manaCap!, cooldown: manaflowCooldown!,

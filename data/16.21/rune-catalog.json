@@ -766,7 +766,7 @@
         "sha256": "957f33a92de90cdd0dd6d2113e8c9515281aed989721f15d031e2b99054d8b2f",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Nimbus Cloak|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = 1\n|description  = {{sbc|Passive:}} Using a [[summoner spell]] grants {{tip|ghosted|ghosting}} and {{sti|ms|{{pp|type=summoner spell cooldown|key=%|15;35;45|0;100;250|color=ms|showtype=false|changedisplay=true}}}} {{as|(based on summoner spell cooldown)|ms}} {{as|'''bonus''' movement speed}} decaying over 2 seconds.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8299,

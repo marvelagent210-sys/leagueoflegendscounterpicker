@@ -41,7 +41,7 @@ This inventory does not add rune effects to the counter picker. Existing duel re
 | Sorcery | Keystone | Deathfire Touch | 8992 | Not implemented | [4023190](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Deathfire_Touch?oldid=4023190) |
 | Sorcery | 1 | Axiom Arcanist | 8224 | Explicit partial manual selection | [3948848](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Axiom_Arcanist?oldid=3948848) |
 | Sorcery | 1 | Manaflow Band | 8226 | Explicit partial manual selection | [4058510](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Manaflow_Band?oldid=4058510) |
-| Sorcery | 1 | Nimbus Cloak | 8275 | Not implemented | [4023241](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Nimbus_Cloak?oldid=4023241) |
+| Sorcery | 1 | Nimbus Cloak | 8275 | Explicit partial manual selection | [4023241](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Nimbus_Cloak?oldid=4023241) |
 | Sorcery | 2 | Transcendence | 8210 | Explicit partial manual selection | [3825921](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Transcendence?oldid=3825921) |
 | Sorcery | 2 | Celerity | 8234 | Explicit partial manual selection | [3825860](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Celerity?oldid=3825860) |
 | Sorcery | 2 | Absolute Focus | 8233 | Explicit partial manual selection | [3986945](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Absolute_Focus?oldid=3986945) |

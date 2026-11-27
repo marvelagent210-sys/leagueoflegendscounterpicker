@@ -14,7 +14,7 @@ const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 const fixture = () => ({ catalog: structuredClone(originalCatalog), bundle: structuredClone(originalBundle), game: originalGame });
 type Fixture = ReturnType<typeof fixture>;
 const build = ({ catalog, bundle, game } = fixture()) => buildCombatRuneRules(catalog, bundle, game);
-const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8210, 8224, 8226, 8233, 8234, 8236, 8237, 8242, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111];
+const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8210, 8224, 8226, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111];
 const overgrowthPath = "Perks/Styles/Resolve/Overgrowth";
 const aftershockPath = "Perks/Styles/Resolve/Aftershock";
 const fontPath = "Perks/Styles/Resolve/FontOfLife";
@@ -102,6 +102,19 @@ function editGame(input: Fixture, change: (game: Game) => void): void {
   change(game);
   input.game = JSON.stringify(game);
 }
+
+describe("Nimbus Cloak source rules", () => {
+  it("binds the three brackets and duration to the normal-mode client", () => {
+    expect(build().nimbusCloak).toEqual({ duration: 2, lowBoost: 0.15, mediumBoost: 0.35, highBoost: 0.45,
+      lowMaximum: 100, mediumMaximum: 250 });
+  });
+
+  it("rejects a changed manual cooldown cutoff", () => {
+    const input = fixture();
+    editGame(input, game => { game["Perks/Styles/Sorcery/NimbusCloak"]!.mScript.mSpellScriptData.mEffectAmount["{b0d06764}"] = 249; });
+    expect(() => build(input)).toThrow(/Nimbus Cloak Wiki.game/);
+  });
+});
 
 describe("Celerity source rules", () => {
   it("binds the signed bonus model to the client rates and reviewed threshold", () => {
@@ -785,10 +798,10 @@ describe("reviewed combat rune numeric rules", () => {
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.BonusPercentDamage).not.toBe(0.08);
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.EnemyHealthPercentageThreshold).not.toBe(0.6);
     expect(originalCatalog.runes.filter((rune) => selected.includes(rune.id)).map((rune) => rune.combatStatus))
-      .toEqual(Array(32).fill("manual-effects"));
+      .toEqual(Array(33).fill("manual-effects"));
   });
 
-  it("binds all 153 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
+  it("binds all 155 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
     expect(originalBundle.pages.map((page) => [page.title, page.revid])).toEqual([
       ["Absorb Life", 3980915],
       ["Champion ability", 4086204],
@@ -943,7 +956,11 @@ describe("reviewed combat rune numeric rules", () => {
       ["Area of effect", 4056271],
       ["Template:Rune data Celerity", 3825860],
       ["Celerity", 4047756],
+      ["Template:Rune data Nimbus Cloak", 4023241],
+      ["Nimbus Cloak", 4023242],
     ]);
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 153))))
+      .toBe("ecb1ac4b218ca19da80d9f9f5bf476d7d730cf78f641bf02dc8bbab0f4ea368e");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 151))))
       .toBe("5c0654b4000001d26f42ea0bc375f28a7e54324296b2fb40a53e604d42f8551b");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 148))))
@@ -996,7 +1013,7 @@ describe("reviewed combat rune numeric rules", () => {
     expect(originalBundle.gameData).toEqual({ url: COMBAT_RUNE_GAME_URL, sha256: sha(originalGame) });
     expect(sha(originalGame)).toBe("f0212502bb1180c0920a1be7074af8de2e6d4cefe3fc51f2a0ca9e08116a2c9f");
     const evidence = build().evidence;
-    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(153);
+    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(155);
     for (const excerpt of evidence) {
       const source = originalBundle.pages.find((page) => page.title === excerpt.title)!;
       expect(excerpt.revid).toBe(source.revid);
@@ -1137,11 +1154,11 @@ describe("exact source identity and completeness", () => {
 
   it("rejects missing, duplicate, extra, unknown, empty and wrongly hashed sources", () => {
     const missing = fixture(); missing.bundle.pages.pop();
-    expect(() => build(missing)).toThrow(/all 153 complete/);
+    expect(() => build(missing)).toThrow(/all 155 complete/);
     const duplicate = fixture(); duplicate.bundle.pages[1] = structuredClone(duplicate.bundle.pages[0]!);
     expect(() => build(duplicate)).toThrow(/duplicate Wiki source/);
     const extra = fixture(); extra.bundle.pages.push(structuredClone(extra.bundle.pages[0]!));
-    expect(() => build(extra)).toThrow(/all 153 complete/);
+    expect(() => build(extra)).toThrow(/all 155 complete/);
     const unknown = fixture(); unknown.bundle.pages[0]!.title = "Unreviewed rule";
     expect(() => build(unknown)).toThrow(/unexpected Wiki source title/);
     const empty = fixture(); editWiki(empty, "Damage", () => "");
@@ -1177,7 +1194,7 @@ describe("exact source identity and completeness", () => {
     const game = fixture();
     const retained = new Set([...gamePaths, ...fleetClientPaths, tempoPath, ...tempoBolts, conquerorPath,
       triumphMissilePath, presenceMissilePath, graspPath, graspHealMissile, bonePath, shieldBashPath, overgrowthPath,
-      aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath, revitalizePath, unflinchingPath, conditioningPath, stormPath, focusPath, transcendencePath, manaflowPath, axiomPath, "Perks/Styles/Sorcery/Celerity"]);
+      aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath, revitalizePath, unflinchingPath, conditioningPath, stormPath, focusPath, transcendencePath, manaflowPath, axiomPath, "Perks/Styles/Sorcery/Celerity", "Perks/Styles/Sorcery/NimbusCloak"]);
     editGame(game, (records) => {
       for (const key of Object.keys(records)) if (!retained.has(key)) delete records[key];
     });

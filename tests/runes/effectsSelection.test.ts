@@ -23,6 +23,7 @@ const rules: CombatRuneRules = {
   absoluteFocus: { modelLevel: 20, healthThreshold: 0.7, adaptiveForce: 564 / 17, adRatio: 0.6, apRatio: 1 },
   transcendence: { modelLevel: 20, abilityHaste: 10, remainingCooldownRatio: 0.2 },
   manaflowBand: { manaPerStack: 25, maxMana: 250, cooldown: 15, restoreRatio: 0.01, restoreInterval: 5 },
+  nimbusCloak: { duration: 2, lowBoost: 0.15, mediumBoost: 0.35, highBoost: 0.45, lowMaximum: 100, mediumMaximum: 250 },
   celerity: { effectiveness: 0.07, additiveBonus: 0.01, additiveThreshold: 0.05 },
   axiomArcanist: { amplification: 0.12, areaDamageAmplification: 0.08, remainingCooldownRatio: 0.07 },
   unflinching: { armor: 10, magicResistance: 10, linger: 2 },
@@ -83,8 +84,8 @@ describe("explicit partial combat-rune selections", () => {
     expect(selected).toEqual([8444, 8014]);
   });
 
-  it("accepts precisely 26,255 of the 1,149,017 subsets within the six-rune limit", () => {
-    expect(FIRST_COMBAT_RUNE_IDS).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8210, 8224, 8226, 8233, 8234, 8236, 8237, 8242, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111]);
+  it("accepts precisely 29,453 of the 1,391,842 subsets within the six-rune limit", () => {
+    expect(FIRST_COMBAT_RUNE_IDS).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8210, 8224, 8226, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111]);
     let accepted = 0;
     let withGrasp = 0;
     let withBone = 0;
@@ -105,13 +106,14 @@ describe("explicit partial combat-rune selections", () => {
     let withManaflow = 0;
     let withAxiom = 0;
     let withCelerity = 0;
+    let withNimbus = 0;
     const selections: number[][] = [[]];
     for (const id of FIRST_COMBAT_RUNE_IDS) {
       for (const prefix of selections.slice()) {
         if (prefix.length < 6) selections.push([...prefix, id]);
       }
     }
-    expect(selections).toHaveLength(1149017);
+    expect(selections).toHaveLength(1391842);
     for (const selected of selections) {
       const amps = selected.filter((id) => id === 8014 || id === 8017 || id === 8299);
       const legends = selected.filter((id) => id === 9103 || id === 9104 || id === 9105);
@@ -135,19 +137,20 @@ describe("explicit partial combat-rune selections", () => {
       const manaflow = selected.includes(8226);
       const axiom = selected.includes(8224);
       const celerity = selected.includes(8234);
+      const nimbus = selected.includes(8275);
       const resolveRowTwo = [bone, selected.includes(8444), conditioning].filter(Boolean).length;
       const resolveRowThree = [overgrowth, revitalize, unflinching].filter(Boolean).length;
       const needsPrimaryResolve = grasp || aftershock || ((shield || font) && resolveRowTwo && resolveRowThree);
       const rows = [amps.length, legends.length, precisionRowOne.length, keystones.length];
       const hasResolve = grasp || aftershock || shield || font || resolveRowTwo || resolveRowThree;
       const hasPrecision = rows.some(count => count > 0);
-      const sorceryRows = [manaflow || axiom, focus || transcendence || celerity, scorch || storm].filter(Boolean).length;
+      const sorceryRows = [manaflow || axiom || nimbus, focus || transcendence || celerity, scorch || storm].filter(Boolean).length;
       const paths = [hasResolve, hasPrecision, cheap || taste, sorceryRows].filter(Boolean).length;
       const needsPrimaryPrecision = keystones.length > 0 || amps.length + legends.length + precisionRowOne.length === 3;
       const primaryPaths = [needsPrimaryResolve, needsPrimaryPrecision, sorceryRows === 3].filter(Boolean).length;
       const compatible = paths <= 2 && rows.every(count => count <= 1)
         && !(grasp && aftershock) && !(shield && font) && resolveRowTwo <= 1
-        && resolveRowThree <= 1 && !(cheap && taste) && !(scorch && storm) && [focus, transcendence, celerity].filter(Boolean).length <= 1 && !(manaflow && axiom)
+        && resolveRowThree <= 1 && !(cheap && taste) && !(scorch && storm) && [focus, transcendence, celerity].filter(Boolean).length <= 1 && [manaflow, axiom, nimbus].filter(Boolean).length <= 1
         && primaryPaths <= 1;
       if (!compatible) {
         try {
@@ -181,27 +184,29 @@ describe("explicit partial combat-rune selections", () => {
       if (manaflow) withManaflow++;
       if (axiom) withAxiom++;
       if (celerity) withCelerity++;
+      if (nimbus) withNimbus++;
     }
-    expect(accepted).toBe(26255);
-    expect(withGrasp).toBe(2976);
-    expect(withBone).toBe(4002);
-    expect(withShieldBash).toBe(5041);
-    expect(withBoth).toBe(1039);
-    expect(withOvergrowth).toBe(4002);
-    expect(withRevitalize).toBe(4002);
-    expect(withUnflinching).toBe(4002);
-    expect(withConditioning).toBe(4002);
-    expect(withAftershock).toBe(2976);
-    expect(withFont).toBe(5041);
-    expect(withCheapShot).toBe(498);
-    expect(withTaste).toBe(498);
-    expect(withScorch).toBe(3198);
-    expect(withGatheringStorm).toBe(3198);
-    expect(withAbsoluteFocus).toBe(2597);
-    expect(withTranscendence).toBe(2597);
+    expect(accepted).toBe(29453);
+    expect(withGrasp).toBe(3264);
+    expect(withBone).toBe(4254);
+    expect(withShieldBash).toBe(5371);
+    expect(withBoth).toBe(1117);
+    expect(withOvergrowth).toBe(4254);
+    expect(withRevitalize).toBe(4254);
+    expect(withUnflinching).toBe(4254);
+    expect(withConditioning).toBe(4254);
+    expect(withAftershock).toBe(3264);
+    expect(withFont).toBe(5371);
+    expect(withCheapShot).toBe(510);
+    expect(withTaste).toBe(510);
+    expect(withScorch).toBe(3867);
+    expect(withGatheringStorm).toBe(3867);
+    expect(withAbsoluteFocus).toBe(3198);
+    expect(withTranscendence).toBe(3198);
     expect(withManaflow).toBe(3198);
     expect(withAxiom).toBe(3198);
-    expect(withCelerity).toBe(2597);
+    expect(withCelerity).toBe(3198);
+    expect(withNimbus).toBe(3198);
   }, 75_000);
 
   it("makes Grasp primary Resolve with at most two Precision lesser rows", () => {

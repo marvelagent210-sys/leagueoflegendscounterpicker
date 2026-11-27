@@ -420,10 +420,9 @@ function walk(world: World, unit: Unit): void {
     unit.moved = 0;
     return;
   }
-  // Champions collide: moving toward the enemy stops where their pathing radii touch.
-  const postDeathGhosted = unit.deathDefied?.allowMovement && hasState(unit, "ghosted");
-  const flyingGhosted = !unit.forced && hasState(unit, "terrainIgnore") && hasState(unit, "ghosted");
-  if (dx * toward > 0 && !unit.forced?.ignoreUnitCollision && !postDeathGhosted && !flyingGhosted) dx = toward * Math.min(Math.abs(dx), Math.max(0, contactGap(unit, enemy)));
+  // Ghosting removes walking collision with units while terrain and forced-movement rules still apply.
+  const ignoresBody = (!unit.forced || unit.deathDefied?.allowMovement) && hasState(unit, "ghosted");
+  if (dx * toward > 0 && !unit.forced?.ignoreUnitCollision && !ignoresBody) dx = toward * Math.min(Math.abs(dx), Math.max(0, contactGap(unit, enemy)));
   // Terrain stops knock backs, and walking into walls; walking around a round obstacle is slower along the line.
   const walking = !unit.forced;
   const limited = terrainLimit(world, unit, dx, walking);

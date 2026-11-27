@@ -22,6 +22,7 @@ import { checkedGatheringStormRules } from "./gatheringStorm";
 import { checkedAbsoluteFocusRules } from "./absoluteFocus";
 import { checkedTranscendenceRules } from "./transcendence";
 import { checkedManaflowHistory, checkedManaflowRules } from "./manaflowBand";
+import { checkedNimbusRules } from "./nimbusCloak";
 import { checkedAxiomRules } from "./axiomArcanist";
 import { buildRuneEffect } from "./effectRuntime";
 import { checkedFleetFootworkRules, checkedEnergizedCharges } from "./fleetFootwork";
@@ -154,6 +155,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
   const transcendence = checkedTranscendenceRules(value.transcendence);
   const manaflowBand = checkedManaflowRules(value.manaflowBand);
   const axiomArcanist = checkedAxiomRules(value.axiomArcanist);
+  const nimbusCloak = checkedNimbusRules(value.nimbusCloak);
   const celerity = value.celerity;
   if (!record(celerity) || ![celerity.effectiveness, celerity.additiveBonus, celerity.additiveThreshold]
     .every(ratio => typeof ratio === "number" && Number.isFinite(ratio) && ratio > 0 && ratio < 1)) {
@@ -226,7 +228,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
     coupDeGrace: { ...value.coupDeGrace }, cutDown: { ...value.cutDown },
     lastStand: { ...value.lastStand }, secondWind: { ...value.secondWind },
     absorbLife: { ...value.absorbLife },
-    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus, transcendence, manaflowBand, axiomArcanist, celerity: { ...celerity },
+    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus, transcendence, manaflowBand, axiomArcanist, celerity: { ...celerity }, nimbusCloak,
     presenceOfMind: { ...value.presenceOfMind },
     triumph: { ...value.triumph },
     legendAlacrity: { ...value.legendAlacrity },
@@ -299,10 +301,9 @@ export function equipRuneEffects(
 ): EquippedRuneEffects {
   const requested = validateCombatRuneSelection(catalog, value);
   const substitute = requested.includes(8226) && spec.resourceType !== "Mana";
-  const selection = substitute ? requested.map(id => id === 8226 ? 8224 : id).sort((a, b) => a - b) : requested;
-  if (selection.includes(8224) && AXIOM_SUBSTITUTIONS.has(spec.championId ?? spec.id)) {
-    throw new Error(`Axiom Arcanist is replaced by Nimbus Cloak for ${spec.name}. Nimbus Cloak is unavailable in manual duels.`);
-  }
+  const afterManaflow = substitute ? requested.map(id => id === 8226 ? 8224 : id) : requested;
+  const nimbus = afterManaflow.includes(8224) && AXIOM_SUBSTITUTIONS.has(spec.championId ?? spec.id);
+  const selection = (nimbus ? afterManaflow.map(id => id === 8224 ? 8275 : id) : afterManaflow).sort((a, b) => a - b);
   if (substitute && sourceOptions?.manaflowHistory !== undefined) {
     throw new Error(`Manaflow Band is replaced by Axiom Arcanist for ${spec.name}. Omit the Manaflow starting history for this fighter.`);
   }
@@ -317,6 +318,7 @@ export function equipRuneEffects(
     "The plain-stat allocation remains its no-rune reference; actual fights and variant comparisons include the selected effects. Rune-aware allocation and build search remain unfinished.",
   ]);
   if (substitute) assumptions.add(`${spec.name} substitutes Axiom Arcanist for Manaflow Band.`);
+  if (nimbus) assumptions.add(`${spec.name} substitutes Nimbus Cloak for Axiom Arcanist.`);
   // The compiled form graph starts with the champion's primary stat line.
   const baseMoveSpeed = Object.values(spec.forms ?? {})[0]?.base.moveSpeed ?? spec.base.moveSpeed;
   const equipped = mapCurrentForms(spec, (form): RuneSpec => {

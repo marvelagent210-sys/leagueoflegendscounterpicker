@@ -842,6 +842,8 @@ function completeOneCast(world: World, unit: Unit, ability: AbilitySpec, castSta
   for (const effect of ability.onSelf ?? []) applyEffect(world, unit, unit, effect, { ability, scale: 1 });
   const onCast = unit.spec.hooks?.onCast;
   if (onCast) onCast({ ...hookContext(world, unit, ability), ...(aim ? { aim } : {}) });
+  const onSummonerCast = unit.spec.hooks?.onSummonerCast;
+  if (onSummonerCast && ability.key.startsWith("summoner:")) onSummonerCast(hookContext(world, unit, ability));
   if (ability.deliveryAtCastStart || ability.deliveryDuringCastAt !== undefined) return undefined;
   }
   const onHit = ability.onHit ?? [];

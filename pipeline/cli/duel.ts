@@ -156,11 +156,12 @@ async function main(): Promise<void> {
   if (search && (args.includes("--items") || args.includes("--enemy-items"))) throw new Error("--search finds the builds; it doesn't go with --items or --enemy-items");
   const withSpells = args.includes("--spells") || args.includes("--enemy-spells");
   if (search && withSpells) throw new Error("--search finds the summoner spells too; it doesn't go with --spells or --enemy-spells");
-  const withItems = search || args.includes("--items") || args.includes("--enemy-items") || withSpells;
+  const withItemSelection = search || args.includes("--items") || args.includes("--enemy-items");
+  const withItems = withItemSelection || withSpells;
   const hasShards = args.includes("--shards") || args.includes("--enemy-shards");
   const hasRuneEffects = args.includes("--combat-runes") || args.includes("--enemy-combat-runes");
   if (hasShards && search) throw new Error("Stat shards are not supported by --search yet; use the plain-stat budget or fixed item builds");
-  if (hasRuneEffects && withItems) throw new Error("Combat-rune selections currently support plain-stat duels only; item amplifier composition and --search are not reviewed yet");
+  if (hasRuneEffects && withItemSelection) throw new Error("Combat-rune selections currently support plain-stat duels only; item amplifier composition and --search are not reviewed yet");
   const runeCatalog = hasShards || hasRuneEffects ? await loadRuneCatalog(path.join(datasetDir(data.dataset), "rune-sources")) : undefined;
   if (runeCatalog && runeCatalog.dataset !== data.dataset) throw new Error("Rune shard sources do not match the requested dataset");
   const shardRules = hasShards && runeCatalog ? await loadShardRules(data.dataset, runeCatalog) : undefined;
@@ -217,6 +218,9 @@ async function main(): Promise<void> {
   const theirs = await loadFighter(data.dataset, enemy);
   const mineRunes = withRuneEffects(withShards(mine.spec, myShards, you.adaptiveType, myEligibility), myRunes, myRuneOptions);
   const theirRunes = withRuneEffects(withShards(theirs.spec, enemyShards, enemy.adaptiveType, theirEligibility), enemyRunes, enemyRuneOptions);
+  if (withSpells && [...mineRunes.selection, ...theirRunes.selection].some(id => id !== 8234 && id !== 8275)) {
+    throw new Error("Manual summoner duels currently support Nimbus Cloak and Celerity combat-rune effects");
+  }
   [mine.spec, theirs.spec] = runeMatchupSpecs(mineRunes, theirRunes);
   const describe = (name: string, kit: unknown) => (kit ? `${name} (kit)` : `${name} (base stats and basic attacks only: no kit yet)`);
   console.log(`${describe(you.name, mine.kit)} vs ${describe(enemy.name, theirs.kit)}, level 20, patch ${data.patch}`);

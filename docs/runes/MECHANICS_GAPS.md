@@ -541,6 +541,22 @@ research, not an in-game measurement. Next work needs explicit packet provenance
 and fixture ledgers for stable-health Zed/Last Stand and Illaoi/Last Stand,
 followed by threshold, cap, shield, true-damage and echo-recursion cases.
 
+## Nimbus Cloak activation and decay
+
+Cooldown brackets use the cast's native cooldown after summoner haste.
+The duration begins with successful activation. The simulator decays
+each bracket linearly on its tick clock, selects the strongest current
+grant, and lets surviving lower grants take effect. A new cast in the
+same bracket refreshes that bracket. The exact live curve and overlap
+priority as magnitudes cross need measurement. Ghosting bypasses
+native walking collision and uses normal terrain restrictions.
+
+Zoe's collected Flash uses the low bracket. Teleport and Hexflash need
+their native channels, including the source's conditions for
+interruption. The article's current patch rates match the client.
+The 20% example in its notes is historical.
+[Article](https://wiki.leagueoflegends.com/en-us/?oldid=4023242)
+
 ## Celerity movement pools
 
 The simulator scales the current signed flat pool, including the speed
