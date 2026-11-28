@@ -213,7 +213,9 @@ export function searchPage(sample: ReadonlyArray<[PageFighter, PageFighter]>, ca
     }
     return found;
   };
-  const defaultShards = layout.shardSlots.map((row) => row[0]!) as [number, number, number];
+  // Where a sampled build can't take the adaptive shard, the starting pages hold each row's first other shard.
+  const unreviewed = sample.some(([mine]) => mine.build.length > 0 && !mine.eligibility);
+  const defaultShards = layout.shardSlots.map((row) => (unreviewed ? row.find((id) => id !== 5008) : row[0])!) as [number, number, number];
   // Every keystone, its path's first runes, its first secondary path's first pair.
   const starts: RunePage[] = [];
   for (const [pathId, rows] of layout.paths) {
