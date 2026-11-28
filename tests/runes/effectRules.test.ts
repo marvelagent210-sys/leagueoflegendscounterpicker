@@ -14,7 +14,7 @@ const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 const fixture = () => ({ catalog: structuredClone(originalCatalog), bundle: structuredClone(originalBundle), game: originalGame });
 type Fixture = ReturnType<typeof fixture>;
 const build = ({ catalog, bundle, game } = fixture()) => buildCombatRuneRules(catalog, bundle, game);
-const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8237, 8299, 8401, 8437, 8439, 8444, 8451, 8463, 8473, 9101, 9103, 9104, 9105, 9111];
+const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8106, 8126, 8139, 8214, 8229, 8230, 8232, 8237, 8299, 8345, 8347, 8351, 8369, 8401, 8410, 8437, 8439, 8444, 8451, 8463, 8473, 8992, 9101, 9103, 9104, 9105, 9111];
 const overgrowthPath = "Perks/Styles/Resolve/Overgrowth";
 const aftershockPath = "Perks/Styles/Resolve/Aftershock";
 const fontPath = "Perks/Styles/Resolve/FontOfLife";
@@ -553,10 +553,10 @@ describe("reviewed combat rune numeric rules", () => {
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.BonusPercentDamage).not.toBe(0.08);
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.EnemyHealthPercentageThreshold).not.toBe(0.6);
     expect(originalCatalog.runes.filter((rune) => selected.includes(rune.id)).map((rune) => rune.combatStatus))
-      .toEqual(Array(23).fill("manual-effects"));
+      .toEqual(Array(34).fill("manual-effects"));
   });
 
-  it("binds all 128 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
+  it("binds all 152 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
     expect(originalBundle.pages.map((page) => [page.title, page.revid])).toEqual([
       ["Absorb Life", 3980915],
       ["Champion ability", 4086204],
@@ -686,6 +686,30 @@ describe("reviewed combat rune numeric rules", () => {
       ["Template:Data Bel'Veth/Royal Maelstrom", 4046605],
       ["Template:Rune data Cheap Shot", 3992989],
       ["Cheap Shot", 4023785],
+      ["Template:Rune data Ultimate Hunter", 3825925],
+      ["Ultimate Hunter", 4000983],
+      ["Template:Rune data Summon Aery", 4062237],
+      ["Summon Aery", 4058483],
+      ["Template:Rune data Arcane Comet", 4060639],
+      ["Arcane Comet", 4024412],
+      ["Template:Rune data Stormraider's Surge", 4042210],
+      ["Stormraider's Surge", 4065358],
+      ["Template:Rune data Waterwalking", 3986946],
+      ["Waterwalking", 3980932],
+      ["Template:Rune data Biscuit Delivery", 4037523],
+      ["Biscuit Delivery", 3980958],
+      ["Template:Rune data Cosmic Insight", 3825866],
+      ["Cosmic Insight", 3980959],
+      ["Template:Rune data Glacial Augment", 4033154],
+      ["Glacial Augment", 4015113],
+      ["Template:Rune data First Strike", 4058238],
+      ["First Strike", 4065516],
+      ["Template:Rune data Approach Velocity", 3980961],
+      ["Approach Velocity", 3980960],
+      ["Template:Rune data Deathfire Touch", 4023190],
+      ["Deathfire Touch", 4064330],
+      ["Total Biscuit of Everlasting Will", 3971313],
+      ["Guardian", 4022966],
     ]);
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 126))))
       .toBe("37a99b59a7ac2be1f2193ddbfe97a61db10c521e3d35b3f0929ee00198aa025e");
@@ -721,7 +745,7 @@ describe("reviewed combat rune numeric rules", () => {
     expect(originalBundle.gameData).toEqual({ url: COMBAT_RUNE_GAME_URL, sha256: sha(originalGame) });
     expect(sha(originalGame)).toBe("f0212502bb1180c0920a1be7074af8de2e6d4cefe3fc51f2a0ca9e08116a2c9f");
     const evidence = build().evidence;
-    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(128);
+    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(152);
     for (const excerpt of evidence) {
       const source = originalBundle.pages.find((page) => page.title === excerpt.title)!;
       expect(excerpt.revid).toBe(source.revid);
@@ -862,11 +886,11 @@ describe("exact source identity and completeness", () => {
 
   it("rejects missing, duplicate, extra, unknown, empty and wrongly hashed sources", () => {
     const missing = fixture(); missing.bundle.pages.pop();
-    expect(() => build(missing)).toThrow(/all 128 complete/);
+    expect(() => build(missing)).toThrow(/all 152 complete/);
     const duplicate = fixture(); duplicate.bundle.pages[1] = structuredClone(duplicate.bundle.pages[0]!);
     expect(() => build(duplicate)).toThrow(/duplicate Wiki source/);
     const extra = fixture(); extra.bundle.pages.push(structuredClone(extra.bundle.pages[0]!));
-    expect(() => build(extra)).toThrow(/all 128 complete/);
+    expect(() => build(extra)).toThrow(/all 152 complete/);
     const unknown = fixture(); unknown.bundle.pages[0]!.title = "Unreviewed rule";
     expect(() => build(unknown)).toThrow(/unexpected Wiki source title/);
     const empty = fixture(); editWiki(empty, "Damage", () => "");
@@ -901,7 +925,8 @@ describe("exact source identity and completeness", () => {
     expect(() => build(wiki)).toThrow(/Damage modifier full reviewed revision changed/);
     const game = fixture();
     const retained = new Set([...gamePaths, ...fleetClientPaths, tempoPath, ...tempoBolts, conquerorPath,
-      triumphMissilePath, presenceMissilePath, graspPath, graspHealMissile, bonePath, shieldBashPath, overgrowthPath, aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath]);
+      triumphMissilePath, presenceMissilePath, graspPath, graspHealMissile, bonePath, shieldBashPath, overgrowthPath, aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath,
+      "Perks/Styles/Domination/UltimateHunter", "Perks/Styles/Sorcery/SummonAery", "Perks/Styles/Sorcery/ArcaneComet", "Perks/Styles/Sorcery/PhaseRush", "Perks/Styles/Sorcery/Waterwalking", "Perks/Styles/Inspiration/BiscuitDelivery", "Perks/Styles/Inspiration/CosmicInsight", "Perks/Styles/Inspiration/GlacialAugment", "Perks/Styles/Inspiration/FirstStrike", "Perks/Styles/Inspiration/ApproachVelocity", "Perks/Styles/Sorcery/DeathfireTouch"]);
     editGame(game, (records) => {
       for (const key of Object.keys(records)) if (!retained.has(key)) delete records[key];
     });

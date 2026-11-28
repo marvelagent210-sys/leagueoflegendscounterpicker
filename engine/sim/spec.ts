@@ -164,6 +164,8 @@ export type BuffStat =
   | "basicAbilityHaste"
   /** Added only to reviewed ultimate-ability cooldowns. */
   | "ultimateAbilityHaste"
+  | "summonerSpellHaste"
+  | "itemHaste"
   | "damageDealt"
   | "lifeSteal"
   | "critChance"
@@ -470,6 +472,8 @@ export interface ChannelSpec {
 }
 
 export interface AbilityFlags {
+  /** A separate proc may use spell shields and projectile guards without native spell callbacks. */
+  procDamageOnly?: true;
   /** Projectile blockers stop it (missile deliveries only). */
   projectile?: boolean;
   /** Spell shields negate it. Default: true for abilities that affect the enemy. */
@@ -992,6 +996,16 @@ export interface ResolvedDamageSnapshot {
   /** Explicit Scorch effectiveness supplied by a packet with reviewed special eligibility or scaling. */
   readonly scorchScale?: number;
   readonly controlBeforeDamage?: readonly DamageControlSnapshot[];
+  /** Frozen health before the packet, supplied to opt-in observers. */
+  readonly healthBeforeDamage?: Readonly<{
+    hp: number;
+    maxHp: number;
+    deathState: boolean;
+  }>;
+  readonly abilityName?: string;
+  readonly abilityKey?: string;
+  readonly damageCategory?: PetDamageCategory;
+  readonly persistent?: boolean;
   readonly castInstance?: number;
   readonly conquerorPerPacket: boolean;
   /** The native mitigated packet, including absorption and before health floors. */
@@ -1018,6 +1032,8 @@ export interface KitHooks {
   /** Once, before the first tick. */
   onStart?(ctx: HookContext): void;
   /** After a successful form switch and its health adjustment. */
+  /** Native clock updates before combat events at this tick. */
+  onTickStart?(ctx: HookContext): void;
   onFormChanged?(ctx: HookContext): void;
   onTick?(ctx: HookContext): void;
   /** Opt-in upkeep for already released effects on actual surviving recipients; no new actions. */
@@ -1301,6 +1317,7 @@ export interface FighterSpec {
   hooks?: KitHooks;
   /** Include active control from before damage callbacks in this fighter's outgoing observations. */
   observeDamageControl?: true;
+  observeDamageHealth?: true;
   /** Effects on itself before the fight starts: innate stats and states that are always on. */
   start?: Effect[];
   /** Resource at the start (Fury starts empty); default full. */

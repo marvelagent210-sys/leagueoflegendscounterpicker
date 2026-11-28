@@ -150,6 +150,8 @@ export function equipShards(
           // Exact contributions already included in bonus, not another stat grant.
           // Living Weapon excludes these rune stats. Scalar unit memory follows
           // forms/death and is copied by branch cloning without sharing objects.
+          ctx.memory["rune-shards:purchased-ad"] = boughtAd;
+          ctx.memory["rune-shards:purchased-ap"] = boughtAp;
           ctx.memory["rune-shards:ad"] = ad;
           ctx.memory["rune-shards:ap"] = ap;
           ctx.memory["rune-shards:attackSpeed"] = attackSpeed;

@@ -5,4 +5,23 @@ export interface RuneEquipOptions {
   energizedCharges?: number;
   /** Qualifying deaths already absorbed by Overgrowth before the duel. */
   overgrowthDeaths?: number;
+  /** Elapsed match time at duel start for scheduled Biscuit Delivery. */
+  matchSeconds?: number;
+  biscuits?: { used: number; consumeAt: readonly number[] };
+  ultimateHunter?: { bounties: number; opponentClaimed: boolean };
+  /** River coordinates on the duel's simulation line. Omitted means dry terrain. */
+  waterwalkingRiver?: "all" | readonly [number, number];
+}
+
+export const MATCH_CLOCK_RUNES = "Biscuit Delivery (8345)";
+
+export function usesMatchClock(selection: readonly number[] | undefined): boolean {
+  return selection?.some(id => id === 8345) ?? false;
+}
+
+export function checkedMatchSeconds(value: unknown): number {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+    throw new Error("A match-clock rune requires an explicit finite nonnegative matchSeconds");
+  }
+  return value;
 }

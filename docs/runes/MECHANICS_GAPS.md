@@ -771,3 +771,32 @@ are recorded in the [accuracy log](../../ACCURACY.md). These remaining gaps keep
 step 1 of the [roadmap](../IMPROVEMENT_ROADMAP.md) in progress; the eight manual
 effects do not establish full rune-page fidelity or make deferred runes ineffective
 in the game.
+
+## Group 1 duel coverage
+
+Guardian needs a distinct allied champion to guard. A simulator side has one
+champion body, so the solo duel leaves Guardian unavailable. The Wiki lists a
+2-second shield and 3-second targeted guard, while the frozen client reports
+1.5 and 2.5 seconds. Those values need reconciliation alongside allied
+damage attribution. Aery's allied shield and Glacial Augment's allied damage
+reduction need allied recipients too. [Guardian template](https://wiki.leagueoflegends.com/en-us/?oldid=4022993) · [Guardian notes](https://wiki.leagueoflegends.com/en-us/?oldid=4022966)
+
+Glacial Augment models one ray and substitutes First Strike for Yorick.
+Other champion substitutions depend on a kit-wide immobilization review.
+Ultimate Hunter's documented replacements on Bel'Veth and Samira are still
+unavailable. Cosmic Insight feeds native active cooldowns. Item-specific
+passive timers and general manual fixed-item rune combinations remain outside
+this installment. [Glacial Augment notes](https://wiki.leagueoflegends.com/en-us/?oldid=4015113) · [Ultimate Hunter notes](https://wiki.leagueoflegends.com/en-us/?oldid=4000983)
+
+Arcane Comet uses continuous capped distance scaling and a fixed launch
+destination. It respects native spell shields, projectile destruction and
+Braum's interception. The intermediate live distance rounding is unmeasured.
+First Strike uses the declared 0.25-second contact window, with accepted
+zero-damage activity and the first bonus packet delayed by 0.4 seconds.
+Its gold stays outside the pre-fight budget. [Comet patch notes](https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-9-notes/) · [First Strike notes](https://wiki.leagueoflegends.com/en-us/?oldid=4065516)
+
+Deathfire Touch relies on available spell and pet classification. Existing
+unclassified custom packets need review. Aery's return speed is stepped on the
+simulator clock. Approach Velocity updates from observed facing, control and
+movement. Exact timing of the live sampling remains open. Biscuit regeneration uses the frozen 1.5% maximum-health ratio and
+snapshots missing health before the maximum-health grant. [Deathfire Touch notes](https://wiki.leagueoflegends.com/en-us/?oldid=4064330) · [Biscuit patch history](https://wiki.leagueoflegends.com/en-us/?oldid=3971313)
