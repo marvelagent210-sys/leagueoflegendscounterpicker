@@ -2,7 +2,8 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { REPO_ROOT } from "../../pipeline/config";
-import { HELD_ITEM_RUNE_IDS, MANUAL_COMBAT_RUNE_IDS, PURCHASED_ADAPTIVE_RUNE_IDS } from "../../runes/effectIds";
+import { HELD_ITEM_RUNE_IDS, PURCHASED_ADAPTIVE_RUNE_IDS } from "../../runes/buildReading";
+import { MANUAL_COMBAT_RUNE_IDS } from "../../runes/effectIds";
 
 function duel(champions: [string, string], ...args: string[]) {
   return spawnSync(process.execPath, ["--import", path.join(REPO_ROOT, "node_modules/tsx/dist/loader.mjs"),
