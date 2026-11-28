@@ -1,4 +1,6 @@
 /** Reviewed combat-rune rules compiled offline from complete, pinned sources. */
+import type { GroupOneRules } from "./groupOneRules";
+
 export interface RuneEffectEvidence {
   title: string;
   revid: number;
@@ -9,6 +11,7 @@ export interface CombatRuneRules {
   schema: 1;
   dataset: string;
   patch: string;
+  groupOne?: GroupOneRules;
   cheapShot: { modelLevel: 20; damage: number; cooldown: number };
   scorch: { modelLevel: 20; damage: number; delay: number; cooldown: number };
   tasteOfBlood: { modelLevel: 20; heal: number; bonusAdRatio: number; apRatio: number; cooldown: number };

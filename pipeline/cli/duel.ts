@@ -52,7 +52,8 @@ import { reviewAdaptiveItemBuild, type AdaptiveItemEligibility } from "../runes/
 import { equipShards, type ShardSelection } from "../../runes/shards";
 import { equipRuneEffects, runeMatchupSpecs, type EquippedRuneEffects, type RuneEquipOptions } from "../../runes/effects";
 import { loadCombatRuneRules } from "../runes/effects";
-import { combatRuneOption, energizedChargesOption, legendPointsOption, overgrowthDeathsOption } from "../runes/effectOptions";
+import { biscuitsOption, riverOption, ultimateHunterOption, combatRuneOption, energizedChargesOption, legendPointsOption, matchSecondsOption, overgrowthDeathsOption } from "../runes/effectOptions";
+import { usesMatchClock } from "../../runes/equipOptions";
 
 function option(args: string[], flag: string): string | undefined {
   const index = args.indexOf(flag);
@@ -131,7 +132,7 @@ function equip(you: FighterSpec, enemy: FighterSpec, gold: number, prices: StatP
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
-  const valued = new Set(["--gold", "--log", "--dataset", "--items", "--enemy-items", "--item-option", "--format", "--spells", "--enemy-spells", "--shards", "--enemy-shards", "--combat-runes", "--enemy-combat-runes", "--legend-points", "--enemy-legend-points", "--energized-charges", "--enemy-energized-charges", "--overgrowth-deaths", "--enemy-overgrowth-deaths", "--bounty-stacks", "--enemy-bounty-stacks"]);
+  const valued = new Set(["--gold", "--log", "--dataset", "--items", "--enemy-items", "--item-option", "--format", "--spells", "--enemy-spells", "--shards", "--enemy-shards", "--combat-runes", "--enemy-combat-runes", "--legend-points", "--enemy-legend-points", "--energized-charges", "--enemy-energized-charges", "--overgrowth-deaths", "--enemy-overgrowth-deaths", "--match-seconds", "--ultimate-bounties", "--enemy-ultimate-bounties", "--biscuits", "--enemy-biscuits", "--river", "--bounty-stacks", "--enemy-bounty-stacks"]);
   const switches = new Set(["--search", "--unstacked", "--sweep"]);
   for (let index = 0; index < args.length; index++) {
     const arg = args[index]!;
@@ -156,11 +157,12 @@ async function main(): Promise<void> {
   if (search && (args.includes("--items") || args.includes("--enemy-items"))) throw new Error("--search finds the builds; it doesn't go with --items or --enemy-items");
   const withSpells = args.includes("--spells") || args.includes("--enemy-spells");
   if (search && withSpells) throw new Error("--search finds the summoner spells too; it doesn't go with --spells or --enemy-spells");
-  const withItems = search || args.includes("--items") || args.includes("--enemy-items") || withSpells;
+  const withItemSelection = search || args.includes("--items") || args.includes("--enemy-items");
+  const withItems = withItemSelection || withSpells;
   const hasShards = args.includes("--shards") || args.includes("--enemy-shards");
   const hasRuneEffects = args.includes("--combat-runes") || args.includes("--enemy-combat-runes");
   if (hasShards && search) throw new Error("Stat shards are not supported by --search yet; use the plain-stat budget or fixed item builds");
-  if (hasRuneEffects && withItems) throw new Error("Combat-rune selections currently support plain-stat duels only; item amplifier composition and --search are not reviewed yet");
+  if (hasRuneEffects && withItemSelection) throw new Error("Combat-rune selections currently support plain-stat duels only; item amplifier composition and --search are not reviewed yet");
   const runeCatalog = hasShards || hasRuneEffects ? await loadRuneCatalog(path.join(datasetDir(data.dataset), "rune-sources")) : undefined;
   if (runeCatalog && runeCatalog.dataset !== data.dataset) throw new Error("Rune shard sources do not match the requested dataset");
   const shardRules = hasShards && runeCatalog ? await loadShardRules(data.dataset, runeCatalog) : undefined;
@@ -181,8 +183,18 @@ async function main(): Promise<void> {
     if (!/^\d+$/.test(value)) throw new Error(`${flag} takes a whole number of stacks`);
     return Number(value);
   };
-  const myRuneOptions: RuneEquipOptions = { legendPoints: myLegendPoints, energizedCharges: myEnergizedCharges, overgrowthDeaths: myOvergrowthDeaths, bountyHunterStacks: bountyStacks("--bounty-stacks", myRunes) };
-  const enemyRuneOptions: RuneEquipOptions = { legendPoints: enemyLegendPoints, energizedCharges: enemyEnergizedCharges, overgrowthDeaths: enemyOvergrowthDeaths, bountyHunterStacks: bountyStacks("--enemy-bounty-stacks", enemyRunes) };
+  const matchSeconds = matchSecondsOption(args, [myRunes, enemyRunes]);
+  const myUltimateHunter = ultimateHunterOption(args, "--ultimate-bounties", myRunes);
+  const enemyUltimateHunter = ultimateHunterOption(args, "--enemy-ultimate-bounties", enemyRunes);
+  const myBiscuits = biscuitsOption(args, "--biscuits", myRunes);
+  const enemyBiscuits = biscuitsOption(args, "--enemy-biscuits", enemyRunes);
+  const river = riverOption(args, [myRunes, enemyRunes]);
+  const myRuneOptions: RuneEquipOptions = { legendPoints: myLegendPoints, energizedCharges: myEnergizedCharges, overgrowthDeaths: myOvergrowthDeaths,
+    matchSeconds: usesMatchClock(myRunes) ? matchSeconds : undefined,
+    bountyHunterStacks: bountyStacks("--bounty-stacks", myRunes), ultimateHunter: myUltimateHunter, biscuits: myBiscuits, waterwalkingRiver: myRunes?.includes(8232) ? river : undefined };
+  const enemyRuneOptions: RuneEquipOptions = { legendPoints: enemyLegendPoints, energizedCharges: enemyEnergizedCharges, overgrowthDeaths: enemyOvergrowthDeaths,
+    matchSeconds: usesMatchClock(enemyRunes) ? matchSeconds : undefined,
+    bountyHunterStacks: bountyStacks("--enemy-bounty-stacks", enemyRunes), ultimateHunter: enemyUltimateHunter, biscuits: enemyBiscuits, waterwalkingRiver: enemyRunes?.includes(8232) ? river : undefined };
   const myShards = runeCatalog ? shardOption(args, "--shards", runeCatalog) : undefined;
   const enemyShards = runeCatalog ? shardOption(args, "--enemy-shards", runeCatalog) : undefined;
   if (withItems) for (const flag of ["--sweep", "--gold"]) if (args.includes(flag)) throw new Error(`${flag} is for the stat budget; it doesn't go with item builds or summoner spells`);
@@ -225,6 +237,9 @@ async function main(): Promise<void> {
   const theirs = await loadFighter(data.dataset, enemy);
   const mineRunes = withRuneEffects(withShards(mine.spec, myShards, you.adaptiveType, myEligibility), myRunes, myRuneOptions);
   const theirRunes = withRuneEffects(withShards(theirs.spec, enemyShards, enemy.adaptiveType, theirEligibility), enemyRunes, enemyRuneOptions);
+  if (withSpells && [...mineRunes.selection, ...theirRunes.selection].some(id => id !== 8347)) {
+    throw new Error("Manual summoner duels currently support Cosmic Insight");
+  }
   [mine.spec, theirs.spec] = runeMatchupSpecs(mineRunes, theirRunes);
   const describe = (name: string, kit: unknown) => (kit ? `${name} (kit)` : `${name} (base stats and basic attacks only: no kit yet)`);
   console.log(`${describe(you.name, mine.kit)} vs ${describe(enemy.name, theirs.kit)}, level 20, patch ${data.patch}`);

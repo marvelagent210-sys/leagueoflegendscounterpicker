@@ -1,7 +1,7 @@
 /** Per-rune runtime factories; unsupported selections never become silent no-ops. */
 import { buildJackOfAllTrades, buildMagicalFootwear, buildRelentlessHunter } from "./groupTwo";
 import { NO_DUEL_EFFECT_RUNES } from "./effectIds";
-import type { FighterSpec, KitHooks } from "../engine/sim/spec";
+import type { AbilitySpec, FighterSpec, KitHooks } from "../engine/sim/spec";
 import type { CombatRuneRules } from "./effectRules";
 import { SECOND_WIND_ASSUMPTIONS, secondWindHooks } from "./secondWind";
 import { thresholdDamageIncrease, thresholdEnemyHooks } from "./thresholdEffects";
@@ -27,10 +27,21 @@ import { buildScorch } from "./scorch";
 import { buildCheapShot } from "./cheapShot";
 import type { RuneEquipOptions } from "./equipOptions";
 
+import { buildArcaneComet } from "./arcaneComet";
+import { buildStormraidersSurge } from "./stormraidersSurge";
+import { buildApproachVelocity, buildCosmicInsight, buildUltimateHunter, buildWaterwalking } from "./groupOneStats";
+import { buildSummonAery } from "./summonAery";
+import { buildDeathfireTouch } from "./deathfireTouch";
+import { buildFirstStrike } from "./firstStrike";
+import { buildGlacialAugment } from "./glacialAugment";
+import { buildBiscuitDelivery } from "./biscuitDelivery";
+
 export interface RuneEffectBuild {
   beforeStart?: NonNullable<KitHooks["onStart"]>;
   hooks?: KitHooks;
+  abilities?: readonly AbilitySpec[];
   observeDamageControl?: true;
+  observeDamageHealth?: true;
   enemyHooks?: KitHooks[];
   /** Shared aggregate resolver; equipment combines these before adapting raw damage. */
   enemyDamageIncrease?: RuneDamageIncrease;
@@ -38,6 +49,20 @@ export interface RuneEffectBuild {
 }
 
 export function buildRuneEffect(id: number, _form: FighterSpec, rules: CombatRuneRules, options: RuneEquipOptions = {}): RuneEffectBuild {
+  const group = rules.groupOne;
+  if (group) {
+    if (id === 8106) return buildUltimateHunter(group.ultimateHunter, options.ultimateHunter);
+    if (id === 8214) return buildSummonAery(group.summonAery);
+    if (id === 8229) return buildArcaneComet(group.arcaneComet);
+    if (id === 8230) return buildStormraidersSurge(group.stormraidersSurge);
+    if (id === 8232) return buildWaterwalking(group.waterwalking, options.waterwalkingRiver);
+    if (id === 8345) return buildBiscuitDelivery(group.biscuitDelivery, options.biscuits, options.matchSeconds);
+    if (id === 8347) return buildCosmicInsight(group.cosmicInsight);
+    if (id === 8351) return buildGlacialAugment(group.glacialAugment);
+    if (id === 8369) return buildFirstStrike(group.firstStrike);
+    if (id === 8410) return buildApproachVelocity(group.approachVelocity);
+    if (id === 8992) return buildDeathfireTouch(group.deathfireTouch);
+  }
   const outside = NO_DUEL_EFFECT_RUNES[id];
   if (outside) return { assumptions: [`${outside.name} has no effect in a duel: ${outside.reason}.`] };
   if (id === 8005) return buildPressTheAttack(_form, rules);

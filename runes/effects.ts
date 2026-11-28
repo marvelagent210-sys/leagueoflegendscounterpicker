@@ -20,8 +20,8 @@ import { checkedFleetFootworkRules, checkedEnergizedCharges } from "./fleetFootw
 import { checkedPressTheAttackRules } from "./pressTheAttack";
 import { outgoingRuneHooks } from "./outgoingAmplifiers";
 import { validateRunePage } from "./pages";
+import { checkedMatchSeconds, MATCH_CLOCK_RUNES, usesMatchClock, type RuneEquipOptions } from "./equipOptions";
 import { checkedFootwearRules, checkedHunterRules, checkedJackRules } from "./groupTwo";
-import type { RuneEquipOptions } from "./equipOptions";
 export type { RuneEquipOptions } from "./equipOptions";
 
 /** Initial effect inventory. An absent effect must never be treated as an inactive rune. */
@@ -219,13 +219,14 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
     legendAlacrity: { ...value.legendAlacrity },
     legendHaste: { ...value.legendHaste },
     legendBloodline: { ...value.legendBloodline },
+    ...(value.groupOne ? { groupOne: value.groupOne } : {}),
     evidence: value.evidence.map((entry) => ({ ...entry })),
   };
 }
 
 function checkedOptions(selection: readonly number[], value: RuneEquipOptions | undefined): RuneEquipOptions {
   if (value === undefined) value = {};
-  const known = ["legendPoints", "energizedCharges", "overgrowthDeaths", "heldItems", "adaptiveType", "reviewedAdaptiveBuild", "bountyHunterStacks"];
+  const known = ["legendPoints", "energizedCharges", "overgrowthDeaths", "heldItems", "adaptiveType", "reviewedAdaptiveBuild", "bountyHunterStacks", "matchSeconds", "ultimateHunter", "waterwalkingRiver", "biscuits"];
   if (!record(value) || Object.keys(value).some(key => !known.includes(key))) {
     throw new Error(`Invalid combat-rune options: expected ${known.join(", ")}`);
   }
@@ -250,6 +251,38 @@ function checkedOptions(selection: readonly number[], value: RuneEquipOptions | 
     result.overgrowthDeaths = checkedOvergrowthDeaths(value.overgrowthDeaths);
   } else if (value.overgrowthDeaths !== undefined) {
     throw new Error("overgrowthDeaths requires selecting Overgrowth (8451) on the same fighter");
+  }
+  if (usesMatchClock(selection)) {
+    result.matchSeconds = checkedMatchSeconds(value.matchSeconds);
+  } else if (value.matchSeconds !== undefined) {
+    throw new Error(`matchSeconds requires selecting ${MATCH_CLOCK_RUNES} on the same fighter`);
+  }
+  if (selection.includes(8345)) {
+    const history = value.biscuits;
+    if (!record(history) || typeof history.used !== "number" || !Array.isArray(history.consumeAt)) {
+      throw new Error("Biscuit Delivery requires declared starting history and consumption times");
+    }
+    result.biscuits = { used: history.used, consumeAt: [...history.consumeAt] };
+  } else if (value.biscuits !== undefined) {
+    throw new Error("biscuits requires selecting Biscuit Delivery (8345) on the same fighter");
+  }
+  if (selection.includes(8106)) {
+    const history = value.ultimateHunter;
+    if (!record(history) || typeof history.bounties !== "number" || typeof history.opponentClaimed !== "boolean") {
+      throw new Error("Ultimate Hunter requires the starting count and opponent claim");
+    }
+    result.ultimateHunter = { bounties: history.bounties, opponentClaimed: history.opponentClaimed };
+  } else if (value.ultimateHunter !== undefined) {
+    throw new Error("ultimateHunter requires selecting Ultimate Hunter (8106) on the same fighter");
+  }
+  if (value.waterwalkingRiver !== undefined) {
+    const river = value.waterwalkingRiver;
+    if (!selection.includes(8232)) throw new Error("waterwalkingRiver requires Waterwalking (8232)");
+    if (river !== "all" && (!Array.isArray(river) || river.length !== 2
+      || !river.every(n => typeof n === "number" && Number.isFinite(n)) || river[0] >= river[1])) {
+      throw new Error("Waterwalking requires ordered finite river coordinates or the entire arena");
+    }
+    result.waterwalkingRiver = river === "all" ? river : [river[0], river[1]];
   }
   // Held items and the adaptive choice inform Jack of All Trades and Magical Footwear; a duel may pass them whatever it selects.
   if (value.heldItems !== undefined) {
@@ -297,7 +330,13 @@ export function equipRuneEffects(
   sourceRules: CombatRuneRules,
   sourceOptions?: RuneEquipOptions,
 ): EquippedRuneEffects {
-  const selection = validateCombatRuneSelection(catalog, value);
+  const requested = validateCombatRuneSelection(catalog, value);
+  const champion = spec.id.toLowerCase();
+  const glacialSubstitution = requested.includes(8351) && champion === "yorick";
+  const selection = (glacialSubstitution ? requested.map(id => id === 8351 ? 8369 : id) : requested).sort((a, b) => a - b);
+  if (selection.includes(8106) && (champion === "belveth" || champion === "samira")) {
+    throw new Error("Ultimate Hunter's replacement rune for " + spec.name + " has no manual-duel implementation");
+  }
   const options = checkedOptions(selection, sourceOptions);
   if (selection.length === 0) return { spec, selection, enemyHooks: [], evidence: [], assumptions: [] };
   if (hasMarker(spec, EQUIPPED)) throw new Error("Combat runes have already been equipped on this fighter");
@@ -308,6 +347,7 @@ export function equipRuneEffects(
     "Rune benefits are equipped only on the actual champion body. Owned pets can trigger their owner's effects. Health-threshold amplifiers and Second Wind do not apply to pet or clone recipients.",
     "The plain-stat allocation remains its no-rune reference; actual fights and variant comparisons include the selected effects. Rune-aware allocation and build search remain unfinished.",
   ]);
+  if (glacialSubstitution) assumptions.add("Yorick uses First Strike in place of Glacial Augment.");
   const equipped = mapCurrentForms(spec, (form): RuneSpec => {
     const definitions = selection.map((id) => buildRuneEffect(id, form, rules, options));
     for (const definition of definitions) for (const assumption of definition.assumptions) assumptions.add(assumption);
@@ -316,11 +356,17 @@ export function equipRuneEffects(
       enemyHooks = [...definitions.flatMap(definition => definition.enemyDamageIncrease ? [] : definition.enemyHooks ?? []),
         ...outgoingRuneHooks(increases)].map(hooks => ({ ...hooks }));
     }
+    const runeAbilities = definitions.flatMap(definition => definition.abilities ?? []);
     const ownHooks = definitions.flatMap((definition) => definition.hooks ? [definition.hooks] : []);
     const beforeStart = definitions.flatMap((definition) => definition.beforeStart ? [{ onStart: definition.beforeStart }] : []);
     const hooks = composeHooks(form.hooks, ownHooks, beforeStart, false);
+    const observeDamageHealth = definitions.some(definition => definition.observeDamageHealth);
     const observeDamageControl = definitions.some(definition => definition.observeDamageControl);
-    return { ...form, [EQUIPPED]: true, ...(hooks ? { hooks } : {}), ...(observeDamageControl ? { observeDamageControl: true } : {}) };
+    return {
+      ...form, [EQUIPPED]: true,
+      ...(runeAbilities.length ? { abilities: [...form.abilities, ...runeAbilities] } : {}), ...(hooks ? { hooks } : {}), ...(observeDamageControl ? { observeDamageControl: true } : {}),
+      ...(observeDamageHealth ? { observeDamageHealth: true } : {}),
+    };
   });
   return {
     spec: equipped, selection: [...selection], enemyHooks,

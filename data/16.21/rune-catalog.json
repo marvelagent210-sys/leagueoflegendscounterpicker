@@ -348,7 +348,7 @@
         "sha256": "c0fbac905cf32b510073afe59656707654afd13d3e034ccd43dd1e40f2323360",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Ultimate Hunter|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Domination\n|slot         = 3\n|description  = Gain 6 (+ 5 per ''Bounty Hunter'' [[stack]]) [[ultimate haste]], up to 31 at 5 stacks.\n|description2 = Earn a ''Bounty Hunter'' stack whenever scoring a {{tip|takedown}} against an enemy {{tip|champion}}, up to one per unique champion.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8112,
@@ -561,7 +561,7 @@
         "sha256": "96764b8042693c22bc21a2487b1f061fdf15b49eeca08de4897e578eefe6661c",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Summon Aery|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = Keystone\n|description  = {{sbc|Passive:}} Damaging {{tip|basic attacks}}, {{tip|abilities}}, and [[Named item effect|item effects]] against an enemy {{tip|champion}} signal ''Aery'' to pounce at them over {{fd|0.45}} seconds, dealing {{pp|10 + (40/17)*(x-1)|1 to 20 by 1}} {{as|(+ 10% '''bonus''' AD)}} {{as|(+ 5% AP)}} {{tip|adaptive damage}}. {{tip|Healing}}, {{tip|shield|shielding}}, or {{tip|buff|buffing}} an allied champion signals ''Aery'' to leap to their side over {{fd|0.35}} seconds, {{tip|shield|shielding}} them for {{pp|20 + (100-20)/17*(x-1)|1 to 20 by 1}} {{as|(+ 10% '''bonus''' AD)}} {{as|(+ 5% AP)}} for {{fd|2.5}} seconds.\n|description2 = ''Aery'' applies her effects to the affected champion upon arrival. She then lingers on the target for {{tt|2 seconds|Slightly less than this duration}} before flying back to the user, and cannot be sent out again until she returns. While on her way back, she is {{tt|initially very slow|return speed's initial value is 200 at levels 1-5, 300 at levels 6-10 and 600 at level 11+}}, but {{tt|gradually accelerates|+10 speed per 51 units she travels}}, and {{tt|can be picked up by moving near her|+2000 speed per 51 units traveled after coming within 200 units of the user}}.\n|description3 = Does '''not''' trigger on {{tip|persistent damage|persistent}} {{tip|proc damage}}.\n|description4 = {{Tip data/Adaptive damage|pst2|description}}\n|range        = Global\n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8224,
@@ -618,7 +618,7 @@
         "sha256": "2e3f171777c3418e0742f4b85910165838b42b7d2f7ea0b33355371a3e4ed42a",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Arcane Comet|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = Keystone\n|description  = {{sbc|Passive:}} Dealing {{tip|ability damage}} or {{tip|pet damage}} to an enemy {{tip|champion}} hurls an ''Arcane Comet'' at their current location that lands after {{rutngt|0.8}}, dealing {{pp|15 + (100-15)/17*(x-1)|1 to 20 by 1}} {{as|(+ 10% '''bonus''' AD)}} {{as|(+ 5% AP)}} of either {{as|physical|physical damage}} or {{as|magic damage}} to enemies within a {{tip|er|icononly = true}} 140 radius upon impact. This damage is increased by {{pp|0 to 100 by 5|0 to 750|key=%|label1=units|type=distance the comet travelled|label=damage increase}}, up to a {{ccs||physical}}{{ccs|maximum|magic}} of {{pp|15*2 + (200-30)/17*(x-1)|1 to 20 by 1}} {{as|(+ {{ap|10*2}}% '''bonus''' AD)}} {{as|(+ {{ap|5*2}}% AP)}} at maximum range.\n|description2 = {{sbc|Variable Damage:}} This effect deals either {{as|physical|physical damage}} or {{as|magic damage}} depending on the damage contribution from your {{as|{{sti|attack damage}}}} and {{as|{{sti|ability power}}}} to the effect's damage formula.<ul><li>Greater '''bonus damage''' from the {{as|{{sti|AD ratio}}}} → {{as|Physical damage}}</li><li>Greater '''bonus damage''' from the {{as|{{sti|AP ratio}}}} → {{as|Magic damage}}</li></ul>If the damage contribution of {{as|{{sti|AD}}}} and {{as|{{sti|AP}}}} are zero or otherwise equal, the damage type defaults to {{as|magic damage}}.\n|range        = Global\n|cooldown     = {{pp|20 - (20-8)/17*(x-1)|1 to 20 by 1}}\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8230,
@@ -637,7 +637,7 @@
         "sha256": "80818ef73695cf8f329a4ee003899f413dd1bdbe1779ce46f7c20fdef593d2bc",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Stormraider's Surge|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = 2026 Annual Cycle\n|path         = Sorcery\n|slot         = Keystone\n|description  = {{sbc|Passive:}} Dealing {{tt|damage|post-mitigation damage}} to an enemy champion equal to {{as|25% of their '''maximum''' health}} within 3 seconds grants you {{as|{{rd|48%|36%}} '''bonus''' movement speed}} and 50% {{tip|slow resist}} for 4 seconds.\n|cooldown     = {{pp|20-10/17*(x-1)|1 to 20 by 1}}\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8232,
@@ -656,7 +656,7 @@
         "sha256": "5859f79b2efc3063cd7f1363859e0ca33db3b29819584e058a697a5e39690d5b",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Waterwalking|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = 3\n|description  = {{sbc|Passive:}} While in the [[Summoner's Rift|river]], you gain {{sti|{{as|10|ms}} {{as|'''bonus''' movement speed}}}} and {{adaptive|13 + (30-13)/17*(x-1)|20}}.\n|description2 = {{sbc|Adaptive:}} Grants bonuses based on which stat you already have the most bonuses for. ''Defaults to the first listed.''\n|range        = \n|cooldown     = \n|caption      = {{quote|May you be as swift as the rushing river and agile as a startled {{ui|Rift Scuttler}}.|''Rune caption''}}\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8233,
@@ -905,7 +905,7 @@
         "sha256": "c232d84539c13f5c4f91d11e31e386a4e9be34edcab871c926aabddbb9f7beb5",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Biscuit Delivery|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Inspiration\n|slot         = 2\n|description  = {{sbc|Passive:}} Receive a {{ii|Total Biscuit of Everlasting Will}} at {{sbc|2:00}}, {{sbc|4:00}}, and {{sbc|6:00}}. If the inventory is full while receiving a biscuit, the biscuit(s) will appear as soon as a slot in the inventory is available.\n|description2 = Consuming a ''Biscuit'' will permanently increase your {{as|{{sti|'''maximum''' health}}}} by {{as|30|health}}, in addition to its effects. You will also gain the increased health if you sell the biscuit for {{g|5}}.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8347,
@@ -924,7 +924,7 @@
         "sha256": "8193e5ffd9440261f114f3cbf1afc05762e7752343aa01e540613c0ecad3e82d",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Cosmic Insight|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Inspiration\n|slot         = 3\n|description  = {{sbc|Passive:}} Gain 18 [[ability haste#Increasing summoner spell haste|summoner spell haste]] and 10 [[ability haste#Increasing item haste|item haste]].\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8351,
@@ -943,7 +943,7 @@
         "sha256": "b6401f747c7c223cc86586e9cc59102ff7cb46d6c974299f065bcffdd4d7f1dd",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Glacial Augment|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Inspiration\n|slot         = Keystone\n|description  = {{sbc|Passive:}} {{tip|immobilize|Immobilizing}} an enemy {{tip|champion}} will cause 3 glacial rays to emanate from them towards you and other nearby enemy champions, creating icy zones with a 700 unit radius that last for 3 (+ 100% of the {{tt|immobilizing effect's duration|Duration after being modified by tenacity}}) seconds.\n|description2 = Enemies within the icy zones, which have a width of 80 units, are {{tip|slow|slowed}} by 20% {{as|(+ 7% per 100 '''bonus''' AD)}} {{as|(+ 6% per 100 AP)}} {{as|(+ 9% per 10% heal and shield power)}} and have their damage reduced by 15% against your allies, excluding yourself.\n|range        = \n|cooldown     = 25\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8352,
@@ -1002,7 +1002,7 @@
         "sha256": "9e2ba52ba47551f3e7374df4706d55cdb2ee438d6a833c9654b5a4a4e4ca17c8",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|First Strike|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2022\n|path         = Inspiration\n|slot         = Keystone\n|description  = {{sbc|Passive:}} Initiating [[combat]] with an enemy {{tip|champion}} within the first {{fd|0.25}} seconds of champion combat, grants {{g|10}} and ''First Strike'' for 3 seconds, causing all of your {{tt|post-mitigation damage|Damage calculated after modifiers}} dealt against champions to deal {{as|7% '''bonus''' true damage}}. Afterwards, you are granted {{g|gold}} equal to {{rd|50%|35%}} of all '''bonus''' damage dealt within the duration.\n|description2 = ''First Strike'' will be placed on full cooldown without activating its effects after being struck by an enemy champion before you strike them.\n|range        = \n|cooldown     = {{pp|25 to 15}}\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8401,
@@ -1040,7 +1040,7 @@
         "sha256": "0e5523a0db67fd54cf2da7caa49ffbc1cad5d19022af6380b063eb4a851ce092",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Approach Velocity|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Inspiration\n|slot         = 3\n|description  = {{sbc|Passive:}} Gain {{sti|{{as|{{fd|7.5}}% '''bonus total''' movement speed}}}} while facing {{tip|sight|visible}} enemy {{tip|champions}} that are {{tip|immobilize|immobilized}}, {{tip|ground|grounded}}, or {{tip|slow|slowed}} within {{tip|cr|icononly = true}} 1000 range.\n|description2 = This bonus is doubled to {{as|15%|ms}} and does not have a range cap nor require {{tip|sight|vision}} toward enemy champions whose movement you impaired when they were {{tip|sight|visible}}.{{bug|2}}\n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8429,
@@ -1250,7 +1250,7 @@
         "sha256": "b37a7b3724848d75f38ad19f31919f8dd2cffa27aa536d0cc410f3576e393255",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Deathfire Touch|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = 2026 Annual Cycle\n|path         = Sorcery\n|slot         = Keystone\n|description  = Dealing {{tip|ability damage}} or {{tip|pet damage}} to enemy {{tip|champions}} inflicts a burn that deals {{pp|(3/2) + ((12/2)-(3/2))/17*(x-1) for 20|color=magic damage}} {{as|(+ {{ap|7/2}}% '''bonus''' AD)}} {{as|(+ {{ap|2.5/2}}% AP)}} {{as|magic damage}} every {{fd|0.5}} seconds over the duration. After the burn has lingered on a target for 3 seconds, its damage to them is increased{{ft|by 75%|to {{pp|(3*1.75/2) + ((12*1.75/2)-(3*1.75/2))/17*(x-1) for 20|color=magic damage}} {{as|(+ {{ap|7*1.75/2|round=3}}% '''bonus''' AD)}} {{as|(+ {{ap|2.5*1.75/2|round=3}}% AP)}} per tick}}while it lasts.\n|description2 = The burn's duration is based on the form of ability damage dealt to the target and is refreshed on subsequent applications:\n* {{tip|Spell damage}}: 4 seconds.\n* {{tip|Area damage}}: 2 seconds.\n* {{tip|Persistent damage}}: 1 second.\n* {{tip|Persistent area damage}}: 1 second.\n* {{tip|Pet damage}}: 1 second.\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 9101,

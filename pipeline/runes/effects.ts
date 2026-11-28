@@ -1,3 +1,4 @@
+import { compileGroupOne } from "./groupOne";
 /** Compile supported manual combat effects from complete, reviewed Wiki and client inputs. */
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -688,8 +689,43 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2026-05-29T16:28:17Z",
     sha256: "8e40041283249c5dbf9545ed0ab37b71aca024a9dfd38af2387f289b7c876fd7",
   },
+  "Template:Rune data Ultimate Hunter": { revid: 3825925, timestamp: "2024-11-27T23:39:50Z", sha256: "c0fbac905cf32b510073afe59656707654afd13d3e034ccd43dd1e40f2323360" },
+  "Ultimate Hunter": { revid: 4000983, timestamp: "2026-03-19T03:23:13Z", sha256: "6f378c46e5f7ef137b39a7543f526021b7c9e9f83116734d50d72b31d5ec06c2" },
+  "Template:Rune data Summon Aery": { revid: 4062237, timestamp: "2026-09-13T07:33:43Z", sha256: "96764b8042693c22bc21a2487b1f061fdf15b49eeca08de4897e578eefe6661c" },
+  "Summon Aery": { revid: 4058483, timestamp: "2026-09-03T18:37:21Z", sha256: "3ebc837b55294efaf2679cb286c11181b3d08d5d37010e86b89fc03a7900a3fb" },
+  "Template:Rune data Arcane Comet": { revid: 4060639, timestamp: "2026-09-10T03:45:39Z", sha256: "2e3f171777c3418e0742f4b85910165838b42b7d2f7ea0b33355371a3e4ed42a" },
+  "Arcane Comet": { revid: 4024412, timestamp: "2026-05-31T23:01:17Z", sha256: "a48e1bf0e9fb5135e5692eaf3c7db8aa6255248ae7e697eedc11b62efd02a250" },
+  "Template:Rune data Stormraider's Surge": { revid: 4042210, timestamp: "2026-07-13T04:40:32Z", sha256: "80818ef73695cf8f329a4ee003899f413dd1bdbe1779ce46f7c20fdef593d2bc" },
+  "Stormraider's Surge": { revid: 4065358, timestamp: "2026-09-23T14:02:06Z", sha256: "56680ced5ffbda1a3f55ef98d3c3a5c8869944e78fefbd0c611c66946b01746b" },
+  "Template:Rune data Waterwalking": { revid: 3986946, timestamp: "2026-01-23T16:32:16Z", sha256: "5859f79b2efc3063cd7f1363859e0ca33db3b29819584e058a697a5e39690d5b" },
+  "Waterwalking": { revid: 3980932, timestamp: "2026-01-02T12:44:17Z", sha256: "7189cb4089ea61b2fa26addf929deda9711ebeedc2612150aba2e13317297443" },
+  "Template:Rune data Biscuit Delivery": { revid: 4037523, timestamp: "2026-06-29T08:27:56Z", sha256: "c232d84539c13f5c4f91d11e31e386a4e9be34edcab871c926aabddbb9f7beb5" },
+  "Biscuit Delivery": { revid: 3980958, timestamp: "2026-01-02T13:35:31Z", sha256: "ac5fb6095aa3f46cce80bc4ed654f59e49648b0ff4abe6083e445beee7042a21" },
+  "Template:Rune data Cosmic Insight": { revid: 3825866, timestamp: "2024-11-27T23:35:48Z", sha256: "8193e5ffd9440261f114f3cbf1afc05762e7752343aa01e540613c0ecad3e82d" },
+  "Cosmic Insight": { revid: 3980959, timestamp: "2026-01-02T13:36:54Z", sha256: "ebbcd416a81892ccb0e02d5cd111053efd71d70b0162f6fc818423a17fa66909" },
+  "Template:Rune data Glacial Augment": { revid: 4033154, timestamp: "2026-06-21T08:32:08Z", sha256: "b6401f747c7c223cc86586e9cc59102ff7cb46d6c974299f065bcffdd4d7f1dd" },
+  "Glacial Augment": { revid: 4015113, timestamp: "2026-05-03T02:02:56Z", sha256: "d35f76fb099f8e7a918c8eb922d427bda31603c0f2105a101b3dcac93ffb7278" },
+  "Template:Rune data First Strike": { revid: 4058238, timestamp: "2026-09-02T16:10:54Z", sha256: "9e2ba52ba47551f3e7374df4706d55cdb2ee438d6a833c9654b5a4a4e4ca17c8" },
+  "First Strike": { revid: 4065516, timestamp: "2026-09-23T16:58:58Z", sha256: "2ae9044477c963fee20764c828fa971604d3b01905cf8c35d9606fb6b5a02ab0" },
+  "Template:Rune data Approach Velocity": { revid: 3980961, timestamp: "2026-01-02T13:38:28Z", sha256: "0e5523a0db67fd54cf2da7caa49ffbc1cad5d19022af6380b063eb4a851ce092" },
+  "Approach Velocity": { revid: 3980960, timestamp: "2026-01-02T13:38:05Z", sha256: "8d0fc2bfc909fab8e813a94cef268e9c69e89d32198595c0feab87e16703e004" },
+  "Template:Rune data Deathfire Touch": { revid: 4023190, timestamp: "2026-05-28T03:33:15Z", sha256: "b37a7b3724848d75f38ad19f31919f8dd2cffa27aa536d0cc410f3576e393255" },
+  "Deathfire Touch": { revid: 4064330, timestamp: "2026-09-21T09:54:24Z", sha256: "386c7c1c29c5e25a31fc11358c0dec00a864a45b5852fe1542afbd8c8c08d21c" },
+  "Total Biscuit of Everlasting Will": { revid: 3971313, timestamp: "2025-12-02T21:16:35Z", sha256: "8c7cb7c3a4c3ae035d9f6f43b438d0fe967a4251c554bfe7948091c83a2f6e8d" },
+  "Guardian": { revid: 4022966, timestamp: "2026-05-27T20:56:15Z", sha256: "0ea4009c9dfd14ec8151742554afff97c1f72928b8e4dadf005aa3cdb7e41542" },
 };
 const RUNE_SOURCES = [
+  { id: 8106, name: "Ultimate Hunter", path: 8100, slot: 3, game: "Perks/Styles/Domination/UltimateHunter" },
+  { id: 8214, name: "Summon Aery", path: 8200, slot: 0, game: "Perks/Styles/Sorcery/SummonAery" },
+  { id: 8229, name: "Arcane Comet", path: 8200, slot: 0, game: "Perks/Styles/Sorcery/ArcaneComet" },
+  { id: 8230, name: "Stormraider's Surge", path: 8200, slot: 0, game: "Perks/Styles/Sorcery/PhaseRush" },
+  { id: 8232, name: "Waterwalking", path: 8200, slot: 3, game: "Perks/Styles/Sorcery/Waterwalking" },
+  { id: 8345, name: "Biscuit Delivery", path: 8300, slot: 2, game: "Perks/Styles/Inspiration/BiscuitDelivery" },
+  { id: 8347, name: "Cosmic Insight", path: 8300, slot: 3, game: "Perks/Styles/Inspiration/CosmicInsight" },
+  { id: 8351, name: "Glacial Augment", path: 8300, slot: 0, game: "Perks/Styles/Inspiration/GlacialAugment" },
+  { id: 8369, name: "First Strike", path: 8300, slot: 0, game: "Perks/Styles/Inspiration/FirstStrike" },
+  { id: 8410, name: "Approach Velocity", path: 8300, slot: 3, game: "Perks/Styles/Inspiration/ApproachVelocity" },
+  { id: 8992, name: "Deathfire Touch", path: 8200, slot: 0, game: "Perks/Styles/Sorcery/DeathfireTouch" },
   { id: 8126, name: "Cheap Shot", path: 8100, slot: 1, game: "Perks/Styles/Domination/CheapShot" },
   { id: 8237, name: "Scorch", path: 8200, slot: 3, game: "Perks/Styles/Sorcery/Scorch" },
   { id: 8139, name: "Taste of Blood", path: 8100, slot: 1, game: "Perks/Styles/Domination/TasteOfBlood" },
@@ -819,6 +855,12 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     requireThat(typeof actual === "number" && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-6,
       `${name} Wiki/game ${key} disagree`);
   };
+
+  const strikeCalc = record(record(clientData("First Strike").mCalculations, "First Strike calculations").Cooldown, "First Strike cooldown").mFormulaParts;
+  requireThat(Array.isArray(strikeCalc) && strikeCalc.length === 1 && strikeCalc[0]?.mPart1?.mScalePastDefaultMaxLevel === false
+    && strikeCalc[0]?.mPart1?.mStartValue === 25 && strikeCalc[0]?.mPart1?.mEndValue === 15,
+    "First Strike client cooldown curve changed");
+  const groupOne = compileGroupOne(client, agree, (title, excerpt) => quote(pages.get(title)!, excerpt), TOP_LANE_MAX_LEVEL);
 
   const cheap = description("Cheap Shot");
   quote(cheap.page, "Non-{{tip|proc damage|proc}} damage sources deal");
@@ -1976,6 +2018,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
 
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    groupOne,
     cheapShot: { modelLevel: 20, damage: (cheapMin! * cheapSteps + (cheapMax! - cheapMin!) * (cheapLevel - 1)) / cheapSteps, cooldown: cheapCooldown! },
     scorch: { modelLevel: 20, damage: (scorchMin! * scorchSteps + (scorchMax! - scorchMin!) * (scorchLevel - 1)) / scorchSteps,
       delay: scorchDelay!, cooldown: scorchCooldown! },

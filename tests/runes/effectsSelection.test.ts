@@ -82,9 +82,8 @@ describe("explicit partial combat-rune selections", () => {
   });
 
   it("accepts precisely 7,081 of the 145,499 subsets within the six-rune limit", () => {
-    expect(FIRST_COMBAT_RUNE_IDS).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8105, 8126, 8139, 8237, 8299, 8304, 8316, 8401, 8437, 8439, 8444, 8451, 8463, 8473, 9101, 9103, 9104, 9105, 9111]);
-    // The rules below cover the Precision, Domination row 1, Sorcery and Resolve runes; the Group 2 runes have their own tests.
-    const covered = FIRST_COMBAT_RUNE_IDS.filter((id) => id !== 8105 && id !== 8304 && id !== 8316);
+    expect(FIRST_COMBAT_RUNE_IDS).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8105, 8106, 8126, 8139, 8214, 8229, 8230, 8232, 8237, 8299, 8304, 8316, 8345, 8347, 8351, 8369, 8401, 8410, 8437, 8439, 8444, 8451, 8463, 8473, 8992, 9101, 9103, 9104, 9105, 9111]);
+    const previous = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8237, 8299, 8401, 8437, 8439, 8444, 8451, 8463, 8473, 9101, 9103, 9104, 9105, 9111];
     let accepted = 0;
     let withGrasp = 0;
     let withBone = 0;
@@ -97,7 +96,7 @@ describe("explicit partial combat-rune selections", () => {
     let withTaste = 0;
     let withScorch = 0;
     const selections: number[][] = [[]];
-    for (const id of covered) {
+    for (const id of previous) {
       for (const prefix of selections.slice()) {
         if (prefix.length < 6) selections.push([...prefix, id]);
       }

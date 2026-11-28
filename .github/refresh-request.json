@@ -1,5 +1,5 @@
 {
-  "note": "Provenance-only recompute after the Group 2 runes, merged with main (#53, Cheap Shot): data/16.21/rune-catalog.json (a fingerprinted input) gained the no-duel-effect status and three manual combat runes. Combat runes are manual-only, so no committed result should change.",
+  "note": "Refresh the 16.21 matrices after Group 1 rune support is combined with the Group 2 changes on main. The new effects require explicit manual selection.",
   "dataset": "16.21",
   "matrices": [
     "sim",

@@ -2,7 +2,7 @@
 
 The source catalog and page validator describe the current rune system. Explicit
 manual-duel options and browser plain-stat duels apply all seven stat shards.
-Manual plain-stat duels also support twenty-six partial combat effects, including
+Manual plain-stat duels also support thirty-seven partial combat effects, including
 Relentless Hunter, Jack of All Trades, Magical Footwear, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
 The Grasp refresh recalculated all 14,878 pairings per default matrix and
 reproduced both previous results. [Grasp refresh audit](../../ACCURACY.md#grasp-of-the-undying-19-november-2026)
@@ -122,7 +122,7 @@ npm run duel -- Kled Braum --dataset 16.21 --gold 0 --combat-runes 8437,8473 --e
 npm run duel -- Camille Malphite --dataset 16.21 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
 ```
 
-Each combat-rune flag takes comma-separated rune IDs for that side. These twenty-six effects are
+Each combat-rune flag takes comma-separated rune IDs for that side. These thirty-seven effects are
 supported as partial manual selections:
 
 | Rune | ID | Implemented rule |
@@ -188,10 +188,10 @@ plain-stat allocation remains its no-rune reference; it does not optimize
 purchases for the selected effects. These explicit selections are not applied to precomputed
 rankings and do not add combat-rune controls to the browser.
 
-The offline compiler checks **134 complete Wiki revisions** in
+The offline compiler checks **158 complete Wiki revisions** in
 `data/16.21/rune-combat-sources.json` and the complete versioned CommunityDragon
 `perks.cdtb.bin.json`, retained as `data/16.21/rune-game-perks.json`. It checks
-full-content hashes, exact revisions and excerpts, binds the twenty-six templates to
+full-content hashes, exact revisions and excerpts, binds the thirty-seven templates to
 the catalog, and cross-checks numeric rules against frozen normal-mode fields.
 Cheap Shot adds its complete article and template and checks three named
 client fields and the level interpolation.
@@ -263,9 +263,40 @@ Compatibility limits remain explicit:
 
 Full pages, the remaining keystones and historical-state effects, champion-specific
 substitutions, item compatibility, separate amplifier packets and automatic rune
-selection require further implementation and validation. These twenty-six catalog entries are
+selection require further implementation and validation. These thirty-seven catalog entries are
 marked `manual-effects`; that status identifies this limited manual interface,
 not complete rune-page fidelity.
+
+### Group 1 manual effects
+
+| Rune | ID | Manual-duel effect |
+|---|--:|---|
+| Arcane Comet | 8229 | A fixed-location projectile lands after 0.8 seconds. Distance scales damage up to 750 units. Spell shields and projectile defenses can stop the hit. |
+| Summon Aery | 8214 | Aery follows a qualified champion hit and must return before launching again. |
+| Deathfire Touch | 8992 | Spell, area, periodic and pet damage set the burn duration. The burn snapshots stats and gains damage after three continuous seconds. |
+| Stormraider's Surge | 8230 | A rolling three-second damage threshold triggers movement speed and slow resistance. |
+| Glacial Augment | 8351 | Accepted immobilization creates a fixed ray toward the owner on the duel line. Its duration includes the post-tenacity impairment. |
+| First Strike | 8369 | Successful initiation opens a three-second window for separate bonus true damage with the first delivery delayed. |
+| Ultimate Hunter | 8106 | Declare prior bounties and whether the opponent is already claimed. Ultimate casts and recharge use native specialized haste. |
+| Approach Velocity | 8410 | Facing a movement-impaired opponent gives movement speed. Owned visible-at-application impairment earns the larger bonus. |
+| Cosmic Insight | 8347 | The summoner and item-active pools receive 18 and 10 haste respectively. The summoner-spell CLI supports this rune. |
+| Biscuit Delivery | 8345 | The match clock determines available biscuits. Declared consumption starts regeneration and adds permanent maximum HP. |
+| Waterwalking | 8232 | A declared river gives adaptive force and movement speed. Force ends on exit, with speed decaying over a second. |
+
+```bash
+npm run duel -- Lux Garen --dataset 16.21 --combat-runes 8229,8232 --river all --log brawl
+npm run duel -- Teemo Garen --dataset 16.21 --combat-runes 8106,8345 --ultimate-bounties 2,new --match-seconds 360 --biscuits 1,0,6 --log brawl
+npm run duel -- Garen Darius --dataset 16.21 --combat-runes 8347 --spells Ghost,Flash --enemy-spells Ignite,Flash
+```
+
+`--ultimate-bounties` accepts `count,new` or `count,claimed`.
+`--biscuits` takes the previously used or sold count followed by optional
+consumption times in duel seconds. `--enemy-ultimate-bounties` and
+`--enemy-biscuits` apply to the second fighter. `--river` uses `all`
+or a shared interval such as `-100,300` in simulation coordinates.
+Omitting the river setting represents dry terrain.
+
+[Remaining mechanics](MECHANICS_GAPS.md#group-1-duel-coverage)
 
 ### Cheap Shot
 
