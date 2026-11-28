@@ -50,6 +50,8 @@ import { loadShardRules } from "../runes/shardRules";
 import { shardOption } from "../runes/shardOptions";
 import { reviewAdaptiveItemBuild, type AdaptiveItemEligibility } from "../runes/itemEligibility";
 import { HELD_ITEM_RUNE_IDS, PURCHASED_ADAPTIVE_RUNE_IDS } from "../../runes/buildReading";
+import { storedRuneState } from "../../runes/pageState";
+import { loadStoredPages, pageRunes } from "../runes/pageSearch";
 import { equipShards, type ShardSelection } from "../../runes/shards";
 import { equipRuneEffects, runeMatchupSpecs, type EquippedRuneEffects, type RuneEquipOptions } from "../../runes/effects";
 import { loadCombatRuneRules } from "../runes/effects";
@@ -134,7 +136,7 @@ function equip(you: FighterSpec, enemy: FighterSpec, gold: number, prices: StatP
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const valued = new Set(["--gold", "--log", "--dataset", "--items", "--enemy-items", "--item-option", "--format", "--spells", "--enemy-spells", "--shards", "--enemy-shards", "--combat-runes", "--enemy-combat-runes", "--legend-points", "--enemy-legend-points", "--energized-charges", "--enemy-energized-charges", "--overgrowth-deaths", "--enemy-overgrowth-deaths", "--match-seconds", "--ultimate-bounties", "--enemy-ultimate-bounties", "--biscuits", "--enemy-biscuits", "--river", "--manaflow-history", "--enemy-manaflow-history", "--dark-harvest-souls", "--enemy-dark-harvest-souls", "--bounty-stacks", "--enemy-bounty-stacks"]);
-  const switches = new Set(["--search", "--unstacked", "--sweep"]);
+  const switches = new Set(["--search", "--unstacked", "--sweep", "--page", "--enemy-page"]);
   for (let index = 0; index < args.length; index++) {
     const arg = args[index]!;
     if (!arg.startsWith("--")) continue;
@@ -160,26 +162,39 @@ async function main(): Promise<void> {
   if (search && withSpells) throw new Error("--search finds the summoner spells too; it doesn't go with --spells or --enemy-spells");
   const withItemSelection = search || args.includes("--items") || args.includes("--enemy-items");
   const withItems = withItemSelection || withSpells;
-  const hasShards = args.includes("--shards") || args.includes("--enemy-shards");
-  const hasRuneEffects = args.includes("--combat-runes") || args.includes("--enemy-combat-runes");
+  // A side's stored rune page (data/<dataset>/rune-pages.json), with the stored game state.
+  const pagesFile = args.includes("--page") || args.includes("--enemy-page") ? await loadStoredPages(data.dataset) : undefined;
+  const storedPage = (flag: "--page" | "--enemy-page", champion: typeof you, runesFlag: string, shardsFlag: string) => {
+    if (!args.includes(flag)) return undefined;
+    if (args.includes(runesFlag) || args.includes(shardsFlag)) throw new Error(`${flag} plays the stored page; it doesn't go with ${runesFlag} or ${shardsFlag}`);
+    const entry = pagesFile!.pages[champion.id];
+    if (!entry) throw new Error(`No stored rune page for ${champion.name}`);
+    return entry.page;
+  };
+  const myPage = storedPage("--page", you, "--combat-runes", "--shards");
+  const enemyPage = storedPage("--enemy-page", enemy, "--enemy-combat-runes", "--enemy-shards");
+  const hasShards = args.includes("--shards") || args.includes("--enemy-shards") || pagesFile !== undefined;
+  const hasRuneEffects = args.includes("--combat-runes") || args.includes("--enemy-combat-runes") || pagesFile !== undefined;
   if (hasShards && search) throw new Error("Stat shards are not supported by --search yet; use the plain-stat budget or fixed item builds");
   const runeCatalog = hasShards || hasRuneEffects ? await loadRuneCatalog(path.join(datasetDir(data.dataset), "rune-sources")) : undefined;
   if (runeCatalog && runeCatalog.dataset !== data.dataset) throw new Error("Rune shard sources do not match the requested dataset");
   const shardRules = hasShards && runeCatalog ? await loadShardRules(data.dataset, runeCatalog) : undefined;
   const combatRules = hasRuneEffects && runeCatalog ? await loadCombatRuneRules(data.dataset, runeCatalog) : undefined;
-  const myRunes = runeCatalog ? combatRuneOption(args, "--combat-runes", runeCatalog) : undefined;
-  const enemyRunes = runeCatalog ? combatRuneOption(args, "--enemy-combat-runes", runeCatalog) : undefined;
+  const myRunes = myPage ? pageRunes(myPage) : runeCatalog ? combatRuneOption(args, "--combat-runes", runeCatalog) : undefined;
+  const enemyRunes = enemyPage ? pageRunes(enemyPage) : runeCatalog ? combatRuneOption(args, "--enemy-combat-runes", runeCatalog) : undefined;
+  // The history flags are for explicit selections; a stored page takes the stored state.
+  const myFlagRunes = myPage ? undefined : myRunes, enemyFlagRunes = enemyPage ? undefined : enemyRunes;
   // A searched build is found with the runes equipped, so runes that read the build itself wait for it.
   const buildReading = [...new Set([...(myRunes ?? []), ...(enemyRunes ?? [])])].filter((id) => PURCHASED_ADAPTIVE_RUNE_IDS.includes(id) || HELD_ITEM_RUNE_IDS.includes(id));
   if (search && buildReading.length > 0) {
     throw new Error(`--search doesn't support ${buildReading.map((id) => `${runeCatalog!.runes.find((rune) => rune.id === id)!.name} (${id})`).join(", ")} yet: they read the build being searched; use fixed --items builds`);
   }
-  const myLegendPoints = legendPointsOption(args, "--legend-points", myRunes);
-  const enemyLegendPoints = legendPointsOption(args, "--enemy-legend-points", enemyRunes);
-  const myEnergizedCharges = energizedChargesOption(args, "--energized-charges", myRunes);
-  const enemyEnergizedCharges = energizedChargesOption(args, "--enemy-energized-charges", enemyRunes);
-  const myOvergrowthDeaths = overgrowthDeathsOption(args, "--overgrowth-deaths", myRunes);
-  const enemyOvergrowthDeaths = overgrowthDeathsOption(args, "--enemy-overgrowth-deaths", enemyRunes);
+  const myLegendPoints = legendPointsOption(args, "--legend-points", myFlagRunes);
+  const enemyLegendPoints = legendPointsOption(args, "--enemy-legend-points", enemyFlagRunes);
+  const myEnergizedCharges = energizedChargesOption(args, "--energized-charges", myFlagRunes);
+  const enemyEnergizedCharges = energizedChargesOption(args, "--enemy-energized-charges", enemyFlagRunes);
+  const myOvergrowthDeaths = overgrowthDeathsOption(args, "--overgrowth-deaths", myFlagRunes);
+  const enemyOvergrowthDeaths = overgrowthDeathsOption(args, "--enemy-overgrowth-deaths", enemyFlagRunes);
   // Relentless Hunter's Bounty Hunter stacks before the duel (5 by default).
   const bountyStacks = (flag: string, runes: number[] | undefined): number | undefined => {
     const value = option(args, flag);
@@ -188,26 +203,26 @@ async function main(): Promise<void> {
     if (!/^\d+$/.test(value)) throw new Error(`${flag} takes a whole number of stacks`);
     return Number(value);
   };
-  const matchSeconds = matchSecondsOption(args, [myRunes, enemyRunes]);
-  const myManaflowHistory = manaflowHistoryOption(args, "--manaflow-history", myRunes);
-  const enemyManaflowHistory = manaflowHistoryOption(args, "--enemy-manaflow-history", enemyRunes);
-  const myDarkHarvestSouls = darkHarvestSoulsOption(args, "--dark-harvest-souls", myRunes);
-  const enemyDarkHarvestSouls = darkHarvestSoulsOption(args, "--enemy-dark-harvest-souls", enemyRunes);
-  const myUltimateHunter = ultimateHunterOption(args, "--ultimate-bounties", myRunes);
-  const enemyUltimateHunter = ultimateHunterOption(args, "--enemy-ultimate-bounties", enemyRunes);
-  const myBiscuits = biscuitsOption(args, "--biscuits", myRunes);
-  const enemyBiscuits = biscuitsOption(args, "--enemy-biscuits", enemyRunes);
-  const river = riverOption(args, [myRunes, enemyRunes]);
-  const myRuneOptions: RuneEquipOptions = { legendPoints: myLegendPoints, energizedCharges: myEnergizedCharges, overgrowthDeaths: myOvergrowthDeaths,
+  const matchSeconds = matchSecondsOption(args, [myFlagRunes, enemyFlagRunes]);
+  const myManaflowHistory = manaflowHistoryOption(args, "--manaflow-history", myFlagRunes);
+  const enemyManaflowHistory = manaflowHistoryOption(args, "--enemy-manaflow-history", enemyFlagRunes);
+  const myDarkHarvestSouls = darkHarvestSoulsOption(args, "--dark-harvest-souls", myFlagRunes);
+  const enemyDarkHarvestSouls = darkHarvestSoulsOption(args, "--enemy-dark-harvest-souls", enemyFlagRunes);
+  const myUltimateHunter = ultimateHunterOption(args, "--ultimate-bounties", myFlagRunes);
+  const enemyUltimateHunter = ultimateHunterOption(args, "--enemy-ultimate-bounties", enemyFlagRunes);
+  const myBiscuits = biscuitsOption(args, "--biscuits", myFlagRunes);
+  const enemyBiscuits = biscuitsOption(args, "--enemy-biscuits", enemyFlagRunes);
+  const river = riverOption(args, [myFlagRunes, enemyFlagRunes]);
+  const myRuneOptions: RuneEquipOptions = myPage && combatRules ? storedRuneState(combatRules, myRunes!, you.resource) : { legendPoints: myLegendPoints, energizedCharges: myEnergizedCharges, overgrowthDeaths: myOvergrowthDeaths,
     matchSeconds: usesMatchClock(myRunes) ? matchSeconds : undefined,
     manaflowHistory: myManaflowHistory, darkHarvestSouls: myDarkHarvestSouls,
-    bountyHunterStacks: bountyStacks("--bounty-stacks", myRunes), ultimateHunter: myUltimateHunter, biscuits: myBiscuits, waterwalkingRiver: myRunes?.includes(8232) ? river : undefined };
-  const enemyRuneOptions: RuneEquipOptions = { legendPoints: enemyLegendPoints, energizedCharges: enemyEnergizedCharges, overgrowthDeaths: enemyOvergrowthDeaths,
+    bountyHunterStacks: bountyStacks("--bounty-stacks", myFlagRunes), ultimateHunter: myUltimateHunter, biscuits: myBiscuits, waterwalkingRiver: myRunes?.includes(8232) ? river : undefined };
+  const enemyRuneOptions: RuneEquipOptions = enemyPage && combatRules ? storedRuneState(combatRules, enemyRunes!, enemy.resource) : { legendPoints: enemyLegendPoints, energizedCharges: enemyEnergizedCharges, overgrowthDeaths: enemyOvergrowthDeaths,
     matchSeconds: usesMatchClock(enemyRunes) ? matchSeconds : undefined,
     manaflowHistory: enemyManaflowHistory, darkHarvestSouls: enemyDarkHarvestSouls,
-    bountyHunterStacks: bountyStacks("--enemy-bounty-stacks", enemyRunes), ultimateHunter: enemyUltimateHunter, biscuits: enemyBiscuits, waterwalkingRiver: enemyRunes?.includes(8232) ? river : undefined };
-  const myShards = runeCatalog ? shardOption(args, "--shards", runeCatalog) : undefined;
-  const enemyShards = runeCatalog ? shardOption(args, "--enemy-shards", runeCatalog) : undefined;
+    bountyHunterStacks: bountyStacks("--enemy-bounty-stacks", enemyFlagRunes), ultimateHunter: enemyUltimateHunter, biscuits: enemyBiscuits, waterwalkingRiver: enemyRunes?.includes(8232) ? river : undefined };
+  const myShards = myPage ? myPage.shards : runeCatalog ? shardOption(args, "--shards", runeCatalog) : undefined;
+  const enemyShards = enemyPage ? enemyPage.shards : runeCatalog ? shardOption(args, "--enemy-shards", runeCatalog) : undefined;
   if (withItems) for (const flag of ["--sweep", "--gold"]) if (args.includes(flag)) throw new Error(`${flag} is for the stat budget; it doesn't go with item builds or summoner spells`);
   const catalog = withItems ? await loadItemCatalog(data.dataset) : undefined;
   const spellCatalog: SpellCatalog | undefined = withSpells || search ? await loadSpellCatalog(data.dataset) : undefined;

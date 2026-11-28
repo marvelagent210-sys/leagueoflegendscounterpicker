@@ -129,6 +129,8 @@ npm run duel -- Darius Garen --combat-runes 8299,8444 --enemy-combat-runes 8014
                                              # partial rune effects in plain-stat duels; no inferred full page
 npm run duel -- Darius Garen --items "Black Cleaver, Sterak's Gage, Plated Steelcaps" --spells Flash,Ignite --combat-runes 8010,9111
                                              # the same effects with fixed builds and summoner spells (or --search)
+npm run duel -- Darius Garen --page --enemy-page
+                                             # each champion's stored rune page (npm run build:pages), with the stored game state
 npm run duel -- Darius Yorick --combat-runes 9101,8299
                                              # Absorb Life heals on actual hostile combat kills; no farm is assumed
 npm run duel -- Garen Darius --combat-runes 9104,8299 --legend-points 950 --enemy-combat-runes 8014,9104 --enemy-legend-points 0

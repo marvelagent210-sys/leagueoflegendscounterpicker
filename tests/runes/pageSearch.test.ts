@@ -1,0 +1,111 @@
+import path from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import { KITS } from "../../kits/champions/index";
+import { datasetDir } from "../../pipeline/config";
+import { loadItemCatalog, loadSpellCatalog } from "../../pipeline/itemData";
+import { loadFighter } from "../../pipeline/kitData";
+import { loadRuneCatalog } from "../../pipeline/runes/catalog";
+import { loadCombatRuneRules } from "../../pipeline/runes/effects";
+import { reviewAdaptiveItemBuild } from "../../pipeline/runes/itemEligibility";
+import {
+  type PageCatalogs, type PageFighter, SAMPLE_SIZE, equipPage, pageCandidate, pageNeedsReview, pageRunes, pageSample, pagedFighters, searchPage,
+} from "../../pipeline/runes/pageSearch";
+import { loadShardRules } from "../../pipeline/runes/shardRules";
+import { findChampion, loadSimData } from "../../pipeline/simData";
+import { validateRunePage, type RunePage } from "../../runes/pages";
+import { STORED_MATCH_SECONDS, storedRuneState } from "../../runes/pageState";
+
+let catalogs: PageCatalogs;
+let data: Awaited<ReturnType<typeof loadSimData>>;
+beforeAll(async () => {
+  data = await loadSimData("16.21");
+  const runes = await loadRuneCatalog(path.join(datasetDir("16.21"), "rune-sources"));
+  catalogs = {
+    runes, combat: await loadCombatRuneRules("16.21", runes), shards: await loadShardRules("16.21", runes),
+    items: await loadItemCatalog("16.21"), spells: await loadSpellCatalog("16.21"),
+  };
+});
+
+const fighterFor = async (name: string, build: string[], spells = ["Flash", "Ignite"]): Promise<PageFighter> => {
+  const champion = findChampion(data.champions, name);
+  return {
+    spec: (await loadFighter("16.21", champion)).spec, adaptiveType: champion.adaptiveType, build, spells,
+    eligibility: await reviewAdaptiveItemBuild(catalogs.items, build).catch(() => undefined),
+  };
+};
+
+// Hail of Blades; Taste of Blood, Sixth Sense, Treasure Hunter; Legend: Bloodline, Cut Down; adaptive, adaptive, health.
+const DOMINATION: RunePage = { primaryPathId: 8100, secondaryPathId: 8000, primary: [9923, 8139, 8137, 8135], secondary: [9103, 8017], shards: [5008, 5008, 5011] };
+// Conqueror's page, which compares purchased AD with AP.
+const CONQUEROR: RunePage = { primaryPathId: 8000, secondaryPathId: 8400, primary: [8010, 9111, 9104, 8299], secondary: [8444, 8451], shards: [5005, 5010, 5011] };
+
+describe("the stored game state for runes with history", () => {
+  it("gives each rune only its own mid-to-late values", () => {
+    const rules = catalogs.combat;
+    expect(storedRuneState(rules, [9103], "Mana")).toEqual({ legendPoints: 1500 });
+    expect(storedRuneState(rules, [9104], "Mana")).toEqual({ legendPoints: 1000 });
+    expect(storedRuneState(rules, [8021], "Mana")).toEqual({ energizedCharges: 100 });
+    expect(storedRuneState(rules, [8451], "Mana")).toEqual({ overgrowthDeaths: 120 });
+    expect(storedRuneState(rules, [8236], "Mana")).toEqual({ matchSeconds: STORED_MATCH_SECONDS });
+    expect(storedRuneState(rules, [8226], "Mana")).toEqual({ manaflowHistory: { stacks: 10, timerSeconds: 0 } });
+    // Axiom Arcanist replaces Manaflow Band without mana, and takes no history.
+    expect(storedRuneState(rules, [8226], "Energy")).toEqual({});
+    expect(storedRuneState(rules, [8128], "Mana")).toEqual({ darkHarvestSouls: 10 });
+    expect(storedRuneState(rules, [8106], "Mana")).toEqual({ ultimateHunter: { bounties: 5, opponentClaimed: true } });
+    expect(storedRuneState(rules, [8345], "Mana")).toEqual({ matchSeconds: STORED_MATCH_SECONDS, biscuits: { used: 3, consumeAt: [] } });
+    expect(storedRuneState(rules, [8105], "Mana")).toEqual({ bountyHunterStacks: 5 });
+    expect(storedRuneState(rules, [8014, 8017], "Mana")).toEqual({});
+  });
+});
+
+describe("the per-champion page search", () => {
+  it("screens every champion against the same spread of opponents, never itself", () => {
+    const ids = Object.keys(KITS);
+    for (const id of ["Aatrox", "Darius", "Zyra"]) {
+      const sample = pageSample(ids, id);
+      expect(sample).toHaveLength(SAMPLE_SIZE);
+      expect(new Set(sample).size).toBe(SAMPLE_SIZE);
+      expect(sample).not.toContain(id);
+    }
+    expect(pageSample(ids, "Aatrox")).toEqual(pageSample(ids, "Darius").map((id, i) => (id === "Aatrox" ? pageSample(ids, "Aatrox")[i]! : id)));
+  });
+
+  it("chooses among implemented and no-effect runes, never Guardian or the build-reading runes", () => {
+    expect(pageCandidate(8010)).toBe(true);
+    expect(pageCandidate(8137)).toBe(true);
+    expect(pageCandidate(8465)).toBe(false);
+    expect(pageCandidate(8304)).toBe(false);
+    expect(pageCandidate(8316)).toBe(false);
+  });
+
+  it("equips a whole page on both sides with items and spells", async () => {
+    expect(validateRunePage(catalogs.runes, DOMINATION).valid).toBe(true);
+    const darius = await fighterFor("Darius", ["Black Cleaver", "Sterak's Gage", "Plated Steelcaps"]);
+    const equipped = equipPage(darius, DOMINATION, catalogs);
+    expect(equipped.selection).toEqual([...pageRunes(DOMINATION)].sort((a, b) => a - b));
+    const garen = await fighterFor("Garen", ["Trinity Force", "Plated Steelcaps"], ["Flash", "Ghost"]);
+    const [a, b] = pagedFighters(darius, DOMINATION, garen, undefined, catalogs);
+    expect(a.items.map((item) => item.name)).toEqual(["Black Cleaver", "Sterak's Gage", "Plated Steelcaps"]);
+    expect(b.spells?.spells.map((spell) => spell.name)).toEqual(["Flash", "Ghost"]);
+  });
+
+  it("refuses a purchased-stat page on a build the adaptive review rejects", async () => {
+    expect(pageNeedsReview(CONQUEROR)).toBe(true);
+    expect(pageNeedsReview(DOMINATION)).toBe(true);
+    expect(pageNeedsReview({ ...DOMINATION, shards: [5005, 5010, 5011] })).toBe(false);
+    const ahri = await fighterFor("Ahri", ["Rabadon's Deathcap"]);
+    expect(ahri.eligibility).toBeUndefined();
+    expect(() => equipPage(ahri, CONQUEROR, catalogs)).toThrow(/adaptive review/);
+  });
+
+  it("returns a legal page and the screens behind it", async () => {
+    const darius = await fighterFor("Darius", ["Black Cleaver", "Sterak's Gage", "Plated Steelcaps"]);
+    const garen = await fighterFor("Garen", ["Trinity Force", "Plated Steelcaps"], ["Flash", "Ghost"]);
+    const found = searchPage([[darius, garen]], catalogs, { keepKeystones: 1 });
+    expect(validateRunePage(catalogs.runes, found.page).valid).toBe(true);
+    expect(pageRunes(found.page).every(pageCandidate)).toBe(true);
+    expect(found.screens.some((screen) => screen.score === found.score)).toBe(true);
+    expect(Math.max(...found.screens.map((screen) => screen.score))).toBeGreaterThanOrEqual(found.score);
+    expect(found.fights).toBe(3 * found.screens.length);
+  }, 300_000);
+});
