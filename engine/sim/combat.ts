@@ -540,6 +540,17 @@ function resolveDamage(world: World, source: Unit, target: Unit, raw: number, ty
   }
   const s = derive(source);
   const t = derive(target);
+  if (observed && observer.spec.observeDamageHealth) {
+    observed = {
+      ...observed,
+      healthBeforeDamage: Object.freeze({
+        hp: target.hp, maxHp: t.maxHp,
+        deathState: Boolean(target.fallen || target.deathNotified || target.deathDefied || target.resurrection),
+      }),
+      abilityName: ctx.ability,
+      persistent: ctx.persistent === true,
+    };
+  }
   const beforeCrit = raw;
   const critChance = Math.min(1, Math.max(0, ctx.crit?.chance ?? 0));
   // A critical strike's damage is cut by the target's reduction (Resilience); the ordinary hit's isn't.
@@ -1099,6 +1110,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
   switch (effect.type) {
     case "damage": {
       const d = derive(caster);
+      const abilitySlot = effect.sourceAbilitySlot ?? ctx.ability?.slot;
       const amount = Math.max(effect.amountFor?.(caster, formulaTarget) ?? evaluate(effect.amount, caster, formulaTarget, ctx.critChance), effect.minimum ? evaluate(effect.minimum, caster, formulaTarget, ctx.critChance) : 0);
       dealDamage(world, caster, target, amount * ctx.scale * abilityEffectMultiplier(caster, target, effect, outputAbility), effect.damageType, {
         ...(ctx.originX !== undefined ? { originX: ctx.originX } : {}),
@@ -1118,7 +1130,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
               : ctx.ability ? "spell" : "unclassified"),
           ...(effect.scorchScale === undefined ? {} : { scorchScale: effect.scorchScale }),
           ...(ctx.ability?.flags?.conquerorPerPacket ? { conquerorPerPacket: true } : {}),
-          ...(ctx.ability === undefined ? {} : { abilitySlot: ctx.ability.slot }),
+          ...(abilitySlot === undefined ? {} : { abilitySlot }),
         } : {}),
       });
       return;
@@ -1222,6 +1234,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
       return;
     }
     case "dot": {
+      const abilitySlot = effect.sourceAbilitySlot ?? ctx.ability?.slot;
       const intervalTicks = Math.max(1, toTicks(effect.interval));
       const hits = Math.max(1, Math.round(effect.duration / effect.interval));
       const source = ctx.ability?.key ?? (ctx.attack ? "attack" : "dot");
@@ -1251,7 +1264,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
           intervalTicks,
           nextTick: first,
           ...(castInstance !== undefined ? { castInstance, observedDamageKind: effect.observedDamageKind ?? (ctx.ability ? "spell" : ctx.attack ? "proc" : "unclassified") } : {}),
-          ...(castInstance !== undefined && ctx.ability !== undefined ? { abilitySlot: ctx.ability.slot } : {}),
+          ...(castInstance !== undefined && abilitySlot !== undefined ? { abilitySlot } : {}),
           ...(effect.label || ctx.ability ? { label: effect.label ?? ctx.ability?.name } : {}),
           ...(effect.unamplified ? { unamplified: true } : {}),
         },

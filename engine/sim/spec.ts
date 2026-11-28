@@ -232,7 +232,9 @@ export type Effect =
   /** `unamplified`: damage amplifiers don't raise it, on either side; reductions still apply (Ignite: "Ignite's damage cannot be amplified by damage amplifiers"). */
   | { type: "damage"; damageType: DamageType; amount: Formula; amountFor?: (caster: Unit, target: Unit) => number; canCrit?: boolean; critMultiplier?: number; lifesteal?: number; label?: string; minimum?: Formula; noLifeSteal?: boolean; appliesLifeSteal?: boolean; persistent?: boolean; petDamageCategory?: PetDamageCategory; observedDamageKind?: ObservedDamageKind; unamplified?: boolean;
       /** Explicit Scorch effectiveness for a packet with reviewed special eligibility or scaling. */
-      scorchScale?: number }
+      scorchScale?: number;
+      /** Origin for an on-hit component supplied by a passive ability. */
+      sourceAbilitySlot?: AbilitySpec["slot"] }
   /** `strength`: a slow's fraction, or for nearsight the sight radius left (Blinding Assault's 350). */
   /** `sticky`: non-dispellable, so most cleanses leave it (Mega Adhesive's slow and ground). */
   | { type: "cc"; cc: CCType; duration: number; strength?: number; sticky?: boolean; spellShield?: boolean; bypassSlowImmune?: boolean; slowStackGroup?: string;
@@ -272,7 +274,7 @@ export type Effect =
       whileCC?: CCType;
     }
   /** `stacks`: a new application runs alongside the old one instead of refreshing it (Trial by Fire). */
-  | { type: "dot"; damageType: DamageType; total: Formula; duration: number; interval: number; label?: string; stacks?: boolean; observedDamageKind?: ObservedDamageKind; unamplified?: boolean }
+  | { type: "dot"; damageType: DamageType; total: Formula; duration: number; interval: number; label?: string; stacks?: boolean; observedDamageKind?: ObservedDamageKind; sourceAbilitySlot?: AbilitySpec["slot"]; unamplified?: boolean }
   | { type: "grievousWounds"; duration: number }
   /** Removes the listed crowd control types from the caster, or every type when none are listed. */
   /** `sticky`: also removes non-dispellable crowd control, as cleanses that grant immunity do (Ragnarok). */
@@ -1003,6 +1005,14 @@ export interface ResolvedDamageSnapshot {
   /** Explicit Scorch effectiveness supplied by a packet with reviewed special eligibility or scaling. */
   readonly scorchScale?: number;
   readonly controlBeforeDamage?: readonly DamageControlSnapshot[];
+  /** Frozen health before the packet, supplied to opt-in observers. */
+  readonly healthBeforeDamage?: Readonly<{
+    hp: number;
+    maxHp: number;
+    deathState: boolean;
+  }>;
+  readonly abilityName?: string;
+  readonly persistent?: boolean;
   readonly castInstance?: number;
   readonly abilitySlot?: AbilitySpec["slot"];
   readonly conquerorPerPacket: boolean;
@@ -1363,6 +1373,7 @@ export interface FighterSpec {
   hooks?: KitHooks;
   /** Include active control from before damage callbacks in this fighter's outgoing observations. */
   observeDamageControl?: true;
+  observeDamageHealth?: true;
   /** Effects on itself before the fight starts: innate stats and states that are always on. */
   start?: Effect[];
   /** Resource at the start (Fury starts empty); default full. */

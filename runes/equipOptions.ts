@@ -14,6 +14,8 @@ export interface RuneEquipOptions {
   /** Elapsed match time at duel start for Gathering Storm and Conditioning. */
   matchSeconds?: number;
   manaflowHistory?: ManaflowHistory;
+  /** Dark Harvest Souls already collected before the duel. */
+  darkHarvestSouls?: number;
 }
 
 export const MATCH_CLOCK_RUNES = "Gathering Storm (8236) or Conditioning (8429)";

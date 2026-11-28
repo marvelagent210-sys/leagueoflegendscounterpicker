@@ -1005,3 +1005,23 @@ are recorded in the [accuracy log](../../ACCURACY.md). These remaining gaps keep
 step 1 of the [roadmap](../IMPROVEMENT_ROADMAP.md) in progress; the eight manual
 effects do not establish full rune-page fidelity or make deferred runes ineffective
 in the game.
+
+## Dark Harvest health sampling and Soul credit
+
+The model samples the opposing champion's health before the triggering
+packet. Damage qualifies at exactly two mitigated points and includes
+damage absorbed by shields. It uses normal mitigation for the separate
+adaptive packet after the trigger. Qualifying pet damage, small positive
+Blaze ticks and Toxic Shot's hit and poison use their native provenance.
+At 30 ticks per second, a new Soul arrives on the 53rd tick after the
+trigger. A pending Soul prevents another proc even if the cooldown was
+shortened by a takedown.
+
+Live tests could resolve the health sampling frame, shield-only and lethal
+hits, and whether a reset ever extends a shorter cooldown. The current
+model covers living champion targets, while native clone-victim attribution
+and indirect champion kills from minions, monsters and turrets need their
+own damage or kill-credit events. Exact adaptive ties follow the
+champion's recorded adaptive damage type.
+
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=4046509) · [Rune notes](https://wiki.leagueoflegends.com/en-us/?oldid=4015232)

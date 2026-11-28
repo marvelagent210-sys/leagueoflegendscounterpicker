@@ -25,6 +25,7 @@ import { checkedManaflowHistory, checkedManaflowRules } from "./manaflowBand";
 import { checkedNimbusRules } from "./nimbusCloak";
 import { checkedHailOfBladesRules } from "./hailOfBlades";
 import { checkedElectrocuteRules } from "./electrocute";
+import { checkedDarkHarvestRules, checkedDarkHarvestSouls } from "./darkHarvest";
 import { checkedSuddenImpactRules } from "./suddenImpact";
 import { checkedAxiomRules } from "./axiomArcanist";
 import { buildRuneEffect } from "./effectRuntime";
@@ -161,6 +162,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
   const nimbusCloak = checkedNimbusRules(value.nimbusCloak);
   const hailOfBlades = checkedHailOfBladesRules(value.hailOfBlades);
   const electrocute = checkedElectrocuteRules(value.electrocute);
+  const darkHarvest = checkedDarkHarvestRules(value.darkHarvest);
   const suddenImpact = checkedSuddenImpactRules(value.suddenImpact);
   const celerity = value.celerity;
   if (!record(celerity) || ![celerity.effectiveness, celerity.additiveBonus, celerity.additiveThreshold]
@@ -234,7 +236,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
     coupDeGrace: { ...value.coupDeGrace }, cutDown: { ...value.cutDown },
     lastStand: { ...value.lastStand }, secondWind: { ...value.secondWind },
     absorbLife: { ...value.absorbLife },
-    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus, transcendence, manaflowBand, axiomArcanist, celerity: { ...celerity }, nimbusCloak, hailOfBlades, electrocute, suddenImpact,
+    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus, transcendence, manaflowBand, axiomArcanist, celerity: { ...celerity }, nimbusCloak, hailOfBlades, electrocute, suddenImpact, darkHarvest,
     presenceOfMind: { ...value.presenceOfMind },
     triumph: { ...value.triumph },
     legendAlacrity: { ...value.legendAlacrity },
@@ -246,8 +248,8 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
 
 function checkedOptions(selection: readonly number[], value: RuneEquipOptions | undefined): RuneEquipOptions {
   if (value === undefined) value = {};
-  if (!record(value) || Object.keys(value).some(key => !["legendPoints", "energizedCharges", "overgrowthDeaths", "matchSeconds", "manaflowHistory"].includes(key))) {
-    throw new Error("Invalid combat-rune options: expected declared legendPoints, energizedCharges, overgrowthDeaths, matchSeconds or manaflowHistory");
+  if (!record(value) || Object.keys(value).some(key => !["legendPoints", "energizedCharges", "overgrowthDeaths", "matchSeconds", "manaflowHistory", "darkHarvestSouls"].includes(key))) {
+    throw new Error("Invalid combat-rune options: expected declared legendPoints, energizedCharges, overgrowthDeaths, matchSeconds, manaflowHistory or darkHarvestSouls");
   }
   const points = value.legendPoints;
   const legend = selection.includes(9104) ? "Legend: Alacrity" : selection.includes(9105) ? "Legend: Haste"
@@ -280,6 +282,11 @@ function checkedOptions(selection: readonly number[], value: RuneEquipOptions | 
     result.manaflowHistory = checkedManaflowHistory(value.manaflowHistory);
   } else if (value.manaflowHistory !== undefined) {
     throw new Error("manaflowHistory requires selecting Manaflow Band (8226) on the same fighter");
+  }
+  if (selection.includes(8128)) {
+    result.darkHarvestSouls = checkedDarkHarvestSouls(value.darkHarvestSouls);
+  } else if (value.darkHarvestSouls !== undefined) {
+    throw new Error("darkHarvestSouls requires selecting Dark Harvest (8128) on the same fighter");
   }
   return result;
 }
@@ -340,10 +347,12 @@ export function equipRuneEffects(
     const hooks = composeHooks(form.hooks, ownHooks, beforeStart, false);
     const outputModifier = ownHooks.find(entry => entry.abilityEffectMultiplier)?.abilityEffectMultiplier;
     if (hooks && outputModifier) hooks.abilityEffectMultiplier = outputModifier;
+    const observeDamageHealth = definitions.some(definition => definition.observeDamageHealth);
     const observeDamageControl = definitions.some(definition => definition.observeDamageControl);
     const celerity = definitions.find(definition => definition.celerity)?.celerity;
     return {
       ...form, [EQUIPPED]: true, ...(hooks ? { hooks } : {}), ...(observeDamageControl ? { observeDamageControl: true } : {}),
+      ...(observeDamageHealth ? { observeDamageHealth: true } : {}),
       ...(celerity ? { statConversions: { ...form.statConversions, celerity: Object.freeze({ ...celerity, baseMoveSpeed }) } } : {}),
     };
   });

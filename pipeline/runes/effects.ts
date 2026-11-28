@@ -824,8 +824,19 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2026-10-31T06:33:35Z",
     sha256: "efe631bcf893e78f709bc899ed21b67d8ea999da1d948e7fb99dc45b5ff15af2",
   },
+  "Template:Rune data Dark Harvest": {
+    revid: 4046509,
+    timestamp: "2026-07-28T15:00:23Z",
+    sha256: "f4574fc2018c1163f4cac48bb10a629dfcfb1079590dec69b752c27e363c1458",
+  },
+  "Dark Harvest": {
+    revid: 4015232,
+    timestamp: "2026-05-03T20:16:34Z",
+    sha256: "d84a5f3c1cfcdbbec98be6a02cc61dd6d19fd207fd4c691f426ad798c2edcb41",
+  },
 };
 const RUNE_SOURCES = [
+  { id: 8128, name: "Dark Harvest", path: 8100, slot: 0, game: "Perks/Styles/Domination/DarkHarvest" },
   { id: 8143, name: "Sudden Impact", path: 8100, slot: 1, game: "Perks/Styles/Domination/SuddenImpact" },
   { id: 8112, name: "Electrocute", path: 8100, slot: 0, game: "Perks/Styles/Domination/Electrocute" },
   { id: 9923, name: "Hail of Blades", path: 8100, slot: 0, game: "Perks/Styles/Domination/HailOfBlades" },
@@ -963,6 +974,34 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     requireThat(typeof actual === "number" && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-6,
       `${name} Wiki/game ${key} disagree`);
   };
+
+  const harvest = description("Dark Harvest");
+  const [harvestThreshold, harvestBase, harvestSoul, harvestAd, harvestAp, harvestDelay, harvestCooldown, harvestReset] =
+    matchNumbers("Dark Harvest trigger and damage", harvest.text,
+      /below \{\{as\|(\d+)% of their '''maximum''' health\}\} deals (\d+) \{\{as\|\(\+ (\d+) per Soul\)\}\} \{\{as\|\(\+ (\d+)% '''bonus''' AD\)\}\} \{\{as\|\(\+ (\d+)% AP\)\}\}.*after a \{\{fd\|(\d+\.\d+)\}\}-second delay.*again for (\d+) seconds, resetting to (\d+) second/);
+  const [harvestMinimum] = matchNumbers("Dark Harvest minimum damage", pages.get("Dark Harvest")!.content, /does not trigger on damage lower than (\d+)/);
+  const harvestAmounts = client("Dark Harvest");
+  for (const [key, value] of Object.entries({ HarvestThreshold: harvestThreshold! / 100, BaseDamage: harvestBase!,
+    DamagePerSoulEssence: harvestSoul!, ADRatio: harvestAd! / 100, APRatio: harvestAp! / 100, Cooldown: harvestCooldown!, CooldownResetValue: harvestReset! })) {
+    agree("Dark Harvest", harvestAmounts, key, value);
+  }
+  const harvestParts = record(record(clientData("Dark Harvest").mCalculations, "Dark Harvest game calculations").TotalDamage, "Dark Harvest damage calculation").mFormulaParts;
+  requireThat(Array.isArray(harvestParts) && harvestParts.length === 3
+    && harvestParts[0]?.mDataValue === "BaseDamage" && harvestParts[1]?.mDataValue === "APRatio" && harvestParts[2]?.mDataValue === "ADRatio"
+    && harvestParts[2]?.mStat === 2 && harvestParts[2]?.mStatFormula === 2, "Dark Harvest client damage formula changed");
+  const harvestRune = catalog.runes.find(rune => rune.id === 8128)!;
+  for (const tooltip of [harvestRune.longDescription, harvestRune.clientDescription]) {
+    requireThat(tooltip?.includes(`below ${harvestThreshold}% health`)
+      && tooltip.includes(`Dark Harvest damage: ${harvestBase} (+${harvestSoul} damage per soul) (+${harvestAd! / 100} bonus AD) (+${harvestAp! / 100} AP)`)
+      && tooltip.includes(`Cooldown: ${harvestCooldown}s (resets to ${harvestReset!.toFixed(1)}s on takedown)`),
+      "Dark Harvest localized values disagree with the source");
+  }
+  quote(harvest.page, "{{Tip data/Adaptive damage|pst2|description}}");
+  quote(pages.get("Adaptive force")!, "* {{ri|Dark Harvest}}");
+  quote(pages.get("Template:Tip data/Adaptive damage")!, "→ {{as|Physical damage}}</li><li>Greater");
+  quote(harvest.page, "kill credit of a champion killed by a {{tip|minion}}, {{tip|monster}}, or {{tip|turret}}");
+  for (const excerpt of ["during the delay before a {{as|Soul}} is gained", "will trigger on {{tip|clone|clones}}, but not {{tip|zombie state|zombies}}",
+    "excluding {{cai|I|Brand}}", "excluding {{cai|E|Teemo}}", "deals {{tip|proc damage}}"]) quote(pages.get("Dark Harvest")!, excerpt);
 
   const sudden = description("Sudden Impact");
   const [suddenWindow, suddenStart, suddenEnd] = matchNumbers("Sudden Impact window and damage", sudden.text,
@@ -2419,6 +2458,8 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    darkHarvest: { threshold: harvestThreshold! / 100, baseDamage: harvestBase!, soulDamage: harvestSoul!, bonusAd: harvestAd! / 100,
+      ap: harvestAp! / 100, soulDelay: harvestDelay!, cooldown: harvestCooldown!, reset: harvestReset!, minimum: harvestMinimum! },
     suddenImpact: { modelLevel: TOP_LANE_MAX_LEVEL, window: suddenWindow!, cooldown: suddenCooldown!,
       damage: suddenStart! + (suddenEnd! - suddenStart!) * (TOP_LANE_MAX_LEVEL - 1) / 17 },
     electrocute: { modelLevel: TOP_LANE_MAX_LEVEL, stacks: electroStacks!, window: electroWindow!, delay: electroDelay!, cooldown: electroCooldown!,

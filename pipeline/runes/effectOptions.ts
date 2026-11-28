@@ -1,3 +1,4 @@
+import { checkedDarkHarvestSouls } from "../../runes/darkHarvest";
 import type { RuneCatalog } from "../../runes/catalog";
 import { validateCombatRuneSelection } from "../../runes/effects";
 import { MATCH_CLOCK_RUNES, usesMatchClock, type ManaflowHistory } from "../../runes/equipOptions";
@@ -32,6 +33,21 @@ export function legendPointsOption(args: readonly string[], flag: string, select
   const points = Number(value);
   if (!Number.isSafeInteger(points)) throw new Error(`${flag} requires a nonnegative safe integer`);
   return points;
+}
+
+/** Dark Harvest history belongs to the selected fighter. */
+export function darkHarvestSoulsOption(args: readonly string[], flag: string, selection: readonly number[] | undefined): number | undefined {
+  const harvest = selection?.includes(8128) === true;
+  const positions = args.flatMap((value, index) => value === flag ? [index] : []);
+  if (positions.length > 1) throw new Error(`${flag} must be given once`);
+  if (positions.length === 0) {
+    if (harvest) throw new Error(`Dark Harvest (8128) requires ${flag}, including an explicit 0 for no starting Souls`);
+    return undefined;
+  }
+  if (!harvest) throw new Error(`${flag} requires Dark Harvest (8128) on the same side`);
+  const value = args[positions[0]! + 1]?.trim();
+  if (!value || !/^(0|[1-9]\d*)$/.test(value)) throw new Error(`${flag} requires a nonnegative decimal integer`);
+  return checkedDarkHarvestSouls(Number(value));
 }
 
 /** Fleet's starting charge pool is history, not an automatic full precharge. */
