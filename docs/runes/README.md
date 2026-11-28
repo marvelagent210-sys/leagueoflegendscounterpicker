@@ -2,8 +2,8 @@
 
 The source catalog and page validator describe the current rune system. Explicit
 manual-duel options and browser plain-stat duels apply all seven stat shards.
-Manual plain-stat duels also support thirty-four partial combat effects, including
-Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
+Manual plain-stat duels also support thirty-seven partial combat effects, including
+Relentless Hunter, Jack of All Trades, Magical Footwear, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
 The Grasp refresh recalculated all 14,878 pairings per default matrix and
 reproduced both previous results. [Grasp refresh audit](../../ACCURACY.md#grasp-of-the-undying-19-november-2026)
 The Conqueror refresh recalculated all 14,878 pairings per default matrix
@@ -95,7 +95,10 @@ wiki formula; the catalog build itself applies no health bonus.
 
 Each additional rune needs its own numeric reads, trigger and timing tests,
 interaction checks, and any historical-stack assumptions. Unimplemented
-effects are marked as such; they are not declared ineffective in a duel. Triple
+effects are marked as such; they are not declared ineffective in a duel. A rune
+is declared without effect in a duel only after review, with the words of its
+pinned template that place the effect outside a duel (see "Runes without effects
+in a duel" below). Triple
 Tonic's status means only the existing Udyr-specific support, not a general page
 implementation. Later milestones will equip effects, search pages with item
 builds, refresh affected pairings and expose the selected pages in the app.
@@ -119,7 +122,7 @@ npm run duel -- Kled Braum --dataset 16.21 --gold 0 --combat-runes 8437,8473 --e
 npm run duel -- Camille Malphite --dataset 16.21 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
 ```
 
-Each combat-rune flag takes comma-separated rune IDs for that side. These thirty-four effects are
+Each combat-rune flag takes comma-separated rune IDs for that side. These thirty-seven effects are
 supported as partial manual selections:
 
 | Rune | ID | Implemented rule |
@@ -147,6 +150,9 @@ supported as partial manual selections:
 | Legend: Alacrity | 9104 | 3% bonus attack speed plus 1.5 percentage points per completed 100-point stack, capped at ten stacks (18%). Requires declared starting points; actual champion-body kills add 100 points. |
 | Legend: Haste | 9105 | 1.5 basic ability haste per completed 100-point stack, capped at ten stacks (15). Zero starting points grant zero haste. Requires declared starting points; actual champion-body kills add 100 points. |
 | Legend: Bloodline | 9103 | 0.45% life steal per completed 100-point stack, capped at fifteen stacks (6.75%); a one-time direct 85 bonus-health award only at 1,500 points. Requires declared starting points; actual champion-body kills add 100 points. |
+| Relentless Hunter | 8105 | 8 bonus movement speed per Bounty Hunter stack while out of combat (dealing or taking damage or crowd control marks combat; 5 seconds without ends it). Stacks before the duel are an option, 5 (40 speed) by default: `--bounty-stacks`, `--enemy-bounty-stacks`. |
+| Magical Footwear | 8304 | Held tier-2 boots grant 10 more bonus movement speed. Reads the declared held items; without boots it does nothing. |
+| Jack of All Trades | 8316 | A Jack stack per eligible stat type on the held items (the article's 24 types; Sterak's Gage's attack damage and Yun Tal Wildarrows' critical strike chance count, other effects' stats don't): 1 ability haste per stack, 8 adaptive force at 5 stacks, 20 at 10. Reads the declared held items; its adaptive force follows the adaptive shard's AD-or-AP rule and needs a reviewed fixed build. |
 
 The three Precision health-damage runes occupy the same source-defined row, so select at most
 one of them. Alacrity, Haste and Bloodline occupy the same Legend row, so select
@@ -182,10 +188,10 @@ plain-stat allocation remains its no-rune reference; it does not optimize
 purchases for the selected effects. These explicit selections are not applied to precomputed
 rankings and do not add combat-rune controls to the browser.
 
-The offline compiler checks **152 complete Wiki revisions** in
+The offline compiler checks **158 complete Wiki revisions** in
 `data/16.21/rune-combat-sources.json` and the complete versioned CommunityDragon
 `perks.cdtb.bin.json`, retained as `data/16.21/rune-game-perks.json`. It checks
-full-content hashes, exact revisions and excerpts, binds the thirty-four templates to
+full-content hashes, exact revisions and excerpts, binds the thirty-seven templates to
 the catalog, and cross-checks numeric rules against frozen normal-mode fields.
 Cheap Shot adds its complete article and template and checks three named
 client fields and the level interpolation.
@@ -257,7 +263,7 @@ Compatibility limits remain explicit:
 
 Full pages, the remaining keystones and historical-state effects, champion-specific
 substitutions, item compatibility, separate amplifier packets and automatic rune
-selection require further implementation and validation. These thirty-four catalog entries are
+selection require further implementation and validation. These thirty-seven catalog entries are
 marked `manual-effects`; that status identifies this limited manual interface,
 not complete rune-page fidelity.
 
@@ -1303,6 +1309,55 @@ recomputed all 14,878 pairings in each default matrix and passed its TypeScript
 checks and full test suite. Default scores, scenarios, builds, variants and
 spending match the previous baseline. See the [accuracy log](../../ACCURACY.md)
 for release validation.
+
+### Relentless Hunter, Magical Footwear and Jack of All Trades
+
+The compiler pins each rune's template and article. It reads Relentless Hunter's "8 bonus movement
+speed while out of combat per Bounty Hunter stack, up to 40 at 5 stacks" and its article's "immediately
+gained after 5 seconds of being out of combat", against the client's `OOCMS` 8 and `StartingOOCMS` 0.
+It reads Magical Footwear's "your boots grant an additional 10 bonus movement speed" against
+`AdditionalMovementSpeed` 10. It reads Jack of All Trades' 1 ability haste per stack and 8 and 20
+adaptive force at 5 and 10 stacks against `HastePerStack` and the two hashed amounts. It also reads the
+article's 24 eligible stat types, its note that Sterak's Gage and Yun Tal Wildarrows count through
+their effects while Endless Hunger's Famine doesn't, and the patch notes naming the stat each counts.
+
+- **Relentless Hunter** holds its speed from the start: the fighters come in having been out of combat.
+  Combat is the item runtime's combat status (damage dealt or taken, crowd control dealt or taken).
+- **Magical Footwear** treats any held tier-2 boots as "slightly magical": the article says purchased
+  tier-2 boots always are. Its free boots at 12 minutes are a matter of time and gold that a duel's
+  fixed build has settled.
+- **Jack of All Trades** counts each held item's shop stats. All 22 stat keys in the item catalog are
+  among the article's eligible types; attack range and gold generation are on no item. Its ability
+  haste and adaptive force are statuses, so passives that read purchased stats (Kai'Sa's evolutions)
+  leave them out, as they leave out shard stats.
+
+Jack of All Trades and Magical Footwear read the fighter's declared held items (`heldItems`).
+Combat runes run in plain-stat duels only for now, where the fighters hold no items, so both do
+nothing there yet and say why. Once item duels accept combat runes, the duel must pass its builds.
+
+## Runes without effects in a duel
+
+Nine runes act only on things a one-against-one duel doesn't have. Each is reviewed in
+`runes/effectIds.ts` (`NO_DUEL_EFFECT_RUNES`) with the words of its pinned wiki template that
+show where its effect acts; the catalog build fails if a template stops containing them. Their
+catalog status is `no-duel-effect`, the report shows the reason, and a manual duel accepts them
+on a legal page: they equip nothing and add their reason to the duel's assumptions.
+
+| Rune | ID | Template words | Why a duel never reaches it |
+|---|--:|---|---|
+| Treasure Hunter | 8135 | "per unique takedown" | gold for takedowns; builds are bought before the duel, and its one takedown ends it |
+| Sixth Sense | 8137 | "Upon moving near an un-tracked enemy ward" | wards |
+| Grisly Mementos | 8140 | "Gain 6 trinket haste per Memento stack" | trinkets |
+| Deep Ward | 8141 | "placed in the enemy jungle are considered Deep" | wards |
+| Hextech Flashtraption | 8306 | "entering combat with an enemy champion will put Hexflash on cooldown" | a duel is champion combat throughout |
+| Cash Back | 8321 | "refunded 7.5% of its total gold cost" | gold on purchases made before the duel |
+| Time Warp Tonic | 8352 | "Upon consuming a potion" | the fighters carry no potions |
+| Unsealed Spellbook | 8360 | "out-of-combat for 5 seconds, you can swap one of your equipped summoner spells" | summoner spells are chosen before the duel (the loadout search) |
+| Demolish | 8446 | "Basic attacks on-hit against turrets" | turrets |
+
+```sh
+npm run duel -- Darius Garen --combat-runes 8010,8306
+```
 
 ## Apply stat shards in a manual duel
 

@@ -44,6 +44,13 @@ const rules: CombatRuneRules = {
     damageIncrease: 0.08, combatDuration: 5, combatExpiryModel: "last-qualified-activity",
     adaptiveDamageModel: "current-derived-bonus-ad-vs-ap", activationFrameModel: "simulation-tick" },
   coupDeGrace: { healthThreshold: 0.4, damageIncrease: 0.08 },
+  jackOfAllTrades: {
+    hastePerStack: 1, firstStacks: 5, firstAdaptive: 8, secondStacks: 10, totalAdaptive: 20, adaptiveADRatio: 0.6, adaptiveAPRatio: 1,
+    eligibleStats: ["Attack damage", "Attack speed", "Ability haste", "Ability power", "Armor", "Health", "Magic resistance", "Critical strike chance"],
+    effectStats: { "Sterak's Gage": ["Attack damage"] },
+  },
+  magicalFootwear: { bootsMoveSpeed: 10 },
+  relentlessHunter: { moveSpeedPerStack: 8, maxStacks: 5, outOfCombatSeconds: 5 },
   cutDown: { healthThreshold: 0.6, damageIncrease: 0.08 },
   lastStand: { healthThreshold: 0.6, maximumHealthThreshold: 0.3, minimumDamageIncrease: 0.05, maximumDamageIncrease: 0.11 },
   secondWind: { duration: 10, missingHealthPerSecond: 0.004, tickInterval: 0.5, missingHealthModel: "current-at-regeneration-tick" },
@@ -75,7 +82,7 @@ describe("explicit partial combat-rune selections", () => {
   });
 
   it("accepts precisely 7,081 of the 145,499 subsets within the six-rune limit", () => {
-    expect(FIRST_COMBAT_RUNE_IDS).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8106, 8126, 8139, 8214, 8229, 8230, 8232, 8237, 8299, 8345, 8347, 8351, 8369, 8401, 8410, 8437, 8439, 8444, 8451, 8463, 8473, 8992, 9101, 9103, 9104, 9105, 9111]);
+    expect(FIRST_COMBAT_RUNE_IDS).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8105, 8106, 8126, 8139, 8214, 8229, 8230, 8232, 8237, 8299, 8304, 8316, 8345, 8347, 8351, 8369, 8401, 8410, 8437, 8439, 8444, 8451, 8463, 8473, 8992, 9101, 9103, 9104, 9105, 9111]);
     const previous = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8126, 8139, 8237, 8299, 8401, 8437, 8439, 8444, 8451, 8463, 8473, 9101, 9103, 9104, 9105, 9111];
     let accepted = 0;
     let withGrasp = 0;

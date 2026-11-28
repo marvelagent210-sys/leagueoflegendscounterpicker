@@ -14,7 +14,7 @@ const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 const fixture = () => ({ catalog: structuredClone(originalCatalog), bundle: structuredClone(originalBundle), game: originalGame });
 type Fixture = ReturnType<typeof fixture>;
 const build = ({ catalog, bundle, game } = fixture()) => buildCombatRuneRules(catalog, bundle, game);
-const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8106, 8126, 8139, 8214, 8229, 8230, 8232, 8237, 8299, 8345, 8347, 8351, 8369, 8401, 8410, 8437, 8439, 8444, 8451, 8463, 8473, 8992, 9101, 9103, 9104, 9105, 9111];
+const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8105, 8106, 8126, 8139, 8214, 8229, 8230, 8232, 8237, 8299, 8304, 8316, 8345, 8347, 8351, 8369, 8401, 8410, 8437, 8439, 8444, 8451, 8463, 8473, 8992, 9101, 9103, 9104, 9105, 9111];
 const overgrowthPath = "Perks/Styles/Resolve/Overgrowth";
 const aftershockPath = "Perks/Styles/Resolve/Aftershock";
 const fontPath = "Perks/Styles/Resolve/FontOfLife";
@@ -553,10 +553,10 @@ describe("reviewed combat rune numeric rules", () => {
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.BonusPercentDamage).not.toBe(0.08);
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.EnemyHealthPercentageThreshold).not.toBe(0.6);
     expect(originalCatalog.runes.filter((rune) => selected.includes(rune.id)).map((rune) => rune.combatStatus))
-      .toEqual(Array(34).fill("manual-effects"));
+      .toEqual(Array(37).fill("manual-effects"));
   });
 
-  it("binds all 152 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
+  it("binds all 158 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
     expect(originalBundle.pages.map((page) => [page.title, page.revid])).toEqual([
       ["Absorb Life", 3980915],
       ["Champion ability", 4086204],
@@ -686,6 +686,12 @@ describe("reviewed combat rune numeric rules", () => {
       ["Template:Data Bel'Veth/Royal Maelstrom", 4046605],
       ["Template:Rune data Cheap Shot", 3992989],
       ["Cheap Shot", 4023785],
+      ["Template:Rune data Jack of All Trades", 4046578],
+      ["Template:Rune data Magical Footwear", 3825896],
+      ["Template:Rune data Relentless Hunter", 3825911],
+      ["Relentless Hunter", 3980913],
+      ["Magical Footwear", 3986720],
+      ["Jack of All Trades", 4047523],
       ["Template:Rune data Ultimate Hunter", 3825925],
       ["Ultimate Hunter", 4000983],
       ["Template:Rune data Summon Aery", 4062237],
@@ -739,13 +745,17 @@ describe("reviewed combat rune numeric rules", () => {
       .toBe("afe95d44eaf5772c153a3178a2d0f5e892f03682bdcd35932e090c64675ff9a2");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 122))))
       .toBe("afb0e71133960857e7600c8ecb4a11053aae234aeed74b05a1f83919330b25fa");
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 128))))
+      .toBe("89d69fceaf5472491fc93ae855aafde31a001bfda04bc70b15cfde9301257cdd");
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 134))))
+      .toBe("2e5eab4c15b00940b1846dc83aec3fd6f8e29c2151b866d4e048e0cb97de9a0b");
     for (const page of originalBundle.pages) expect(sha(page.content)).toBe(page.sha256);
     expect(originalGame.length).toBeGreaterThan(2_000_000);
     expect(Object.keys(JSON.parse(originalGame) as object)).toHaveLength(335);
     expect(originalBundle.gameData).toEqual({ url: COMBAT_RUNE_GAME_URL, sha256: sha(originalGame) });
     expect(sha(originalGame)).toBe("f0212502bb1180c0920a1be7074af8de2e6d4cefe3fc51f2a0ca9e08116a2c9f");
     const evidence = build().evidence;
-    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(152);
+    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(158);
     for (const excerpt of evidence) {
       const source = originalBundle.pages.find((page) => page.title === excerpt.title)!;
       expect(excerpt.revid).toBe(source.revid);
@@ -886,11 +896,11 @@ describe("exact source identity and completeness", () => {
 
   it("rejects missing, duplicate, extra, unknown, empty and wrongly hashed sources", () => {
     const missing = fixture(); missing.bundle.pages.pop();
-    expect(() => build(missing)).toThrow(/all 152 complete/);
+    expect(() => build(missing)).toThrow(/all 158 complete/);
     const duplicate = fixture(); duplicate.bundle.pages[1] = structuredClone(duplicate.bundle.pages[0]!);
     expect(() => build(duplicate)).toThrow(/duplicate Wiki source/);
     const extra = fixture(); extra.bundle.pages.push(structuredClone(extra.bundle.pages[0]!));
-    expect(() => build(extra)).toThrow(/all 152 complete/);
+    expect(() => build(extra)).toThrow(/all 158 complete/);
     const unknown = fixture(); unknown.bundle.pages[0]!.title = "Unreviewed rule";
     expect(() => build(unknown)).toThrow(/unexpected Wiki source title/);
     const empty = fixture(); editWiki(empty, "Damage", () => "");
@@ -926,6 +936,7 @@ describe("exact source identity and completeness", () => {
     const game = fixture();
     const retained = new Set([...gamePaths, ...fleetClientPaths, tempoPath, ...tempoBolts, conquerorPath,
       triumphMissilePath, presenceMissilePath, graspPath, graspHealMissile, bonePath, shieldBashPath, overgrowthPath, aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath,
+      "Perks/Styles/Domination/UltimateHunter", "Perks/Styles/Sorcery/SummonAery", "Perks/Styles/Sorcery/ArcaneComet", "Perks/Styles/Sorcery/PhaseRush", "Perks/Styles/Sorcery/Waterwalking", "Perks/Styles/Inspiration/BiscuitDelivery", "Perks/Styles/Inspiration/CosmicInsight", "Perks/Styles/Inspiration/GlacialAugment", "Perks/Styles/Inspiration/FirstStrike", "Perks/Styles/Inspiration/ApproachVelocity", "Perks/Styles/Sorcery/DeathfireTouch",
       "Perks/Styles/Domination/UltimateHunter", "Perks/Styles/Sorcery/SummonAery", "Perks/Styles/Sorcery/ArcaneComet", "Perks/Styles/Sorcery/PhaseRush", "Perks/Styles/Sorcery/Waterwalking", "Perks/Styles/Inspiration/BiscuitDelivery", "Perks/Styles/Inspiration/CosmicInsight", "Perks/Styles/Inspiration/GlacialAugment", "Perks/Styles/Inspiration/FirstStrike", "Perks/Styles/Inspiration/ApproachVelocity", "Perks/Styles/Sorcery/DeathfireTouch"]);
     editGame(game, (records) => {
       for (const key of Object.keys(records)) if (!retained.has(key)) delete records[key];

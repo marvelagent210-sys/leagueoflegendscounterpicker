@@ -21,11 +21,16 @@ import { checkedPressTheAttackRules } from "./pressTheAttack";
 import { outgoingRuneHooks } from "./outgoingAmplifiers";
 import { validateRunePage } from "./pages";
 import { checkedMatchSeconds, MATCH_CLOCK_RUNES, usesMatchClock, type RuneEquipOptions } from "./equipOptions";
+import { checkedFootwearRules, checkedHunterRules, checkedJackRules } from "./groupTwo";
 export type { RuneEquipOptions } from "./equipOptions";
 
 /** Initial effect inventory. An absent effect must never be treated as an inactive rune. */
 export { MANUAL_COMBAT_RUNE_IDS as FIRST_COMBAT_RUNE_IDS } from "./effectIds";
-import { MANUAL_COMBAT_RUNE_IDS as FIRST_COMBAT_RUNE_IDS } from "./effectIds";
+import { MANUAL_COMBAT_RUNE_IDS as FIRST_COMBAT_RUNE_IDS, NO_DUEL_EFFECT_RUNE_IDS } from "./effectIds";
+export { NO_DUEL_EFFECT_RUNE_IDS, NO_DUEL_EFFECT_RUNES } from "./effectIds";
+
+/** Every rune a manual duel can select: those with effects, and those reviewed as having none in a duel. */
+export const SELECTABLE_COMBAT_RUNE_IDS: readonly number[] = [...FIRST_COMBAT_RUNE_IDS, ...NO_DUEL_EFFECT_RUNE_IDS].sort((a, b) => a - b);
 
 export interface EquippedRuneEffects {
   spec: FighterSpec;
@@ -51,7 +56,7 @@ const positiveId = (value: unknown): value is number =>
 export function validateCombatRuneSelection(
   catalog: RuneCatalog,
   value: unknown,
-  supportedIds: readonly number[] = FIRST_COMBAT_RUNE_IDS,
+  supportedIds: readonly number[] = SELECTABLE_COMBAT_RUNE_IDS,
 ): number[] {
   if (!catalog || catalog.schema !== 1 || !Array.isArray(catalog.paths)
     || !Array.isArray(catalog.runes) || !Array.isArray(catalog.shardSlots)
@@ -139,6 +144,9 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
   const cheapShot = checkedCheapShotRules(value.cheapShot);
   const fleetFootwork = checkedFleetFootworkRules(value.fleetFootwork);
   const pressTheAttack = checkedPressTheAttackRules(value.pressTheAttack);
+  const jackOfAllTrades = checkedJackRules(value.jackOfAllTrades);
+  const magicalFootwear = checkedFootwearRules(value.magicalFootwear);
+  const relentlessHunter = checkedHunterRules(value.relentlessHunter);
   const groups = {
     coupDeGrace: ["healthThreshold", "damageIncrease"],
     cutDown: ["healthThreshold", "damageIncrease"],
@@ -205,6 +213,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
     lastStand: { ...value.lastStand }, secondWind: { ...value.secondWind },
     absorbLife: { ...value.absorbLife },
     pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot,
+    jackOfAllTrades, magicalFootwear, relentlessHunter,
     presenceOfMind: { ...value.presenceOfMind },
     triumph: { ...value.triumph },
     legendAlacrity: { ...value.legendAlacrity },
@@ -217,8 +226,9 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
 
 function checkedOptions(selection: readonly number[], value: RuneEquipOptions | undefined): RuneEquipOptions {
   if (value === undefined) value = {};
-  if (!record(value) || Object.keys(value).some(key => !["legendPoints", "energizedCharges", "overgrowthDeaths", "matchSeconds", "ultimateHunter", "waterwalkingRiver", "biscuits"].includes(key))) {
-    throw new Error("Invalid combat-rune options: unexpected starting-rune options");
+  const known = ["legendPoints", "energizedCharges", "overgrowthDeaths", "heldItems", "adaptiveType", "reviewedAdaptiveBuild", "bountyHunterStacks", "matchSeconds", "ultimateHunter", "waterwalkingRiver", "biscuits"];
+  if (!record(value) || Object.keys(value).some(key => !known.includes(key))) {
+    throw new Error(`Invalid combat-rune options: expected ${known.join(", ")}`);
   }
   const points = value.legendPoints;
   const legend = selection.includes(9104) ? "Legend: Alacrity" : selection.includes(9105) ? "Legend: Haste"
@@ -273,6 +283,28 @@ function checkedOptions(selection: readonly number[], value: RuneEquipOptions | 
       throw new Error("Waterwalking requires ordered finite river coordinates or the entire arena");
     }
     result.waterwalkingRiver = river === "all" ? river : [river[0], river[1]];
+  }
+  // Held items and the adaptive choice inform Jack of All Trades and Magical Footwear; a duel may pass them whatever it selects.
+  if (value.heldItems !== undefined) {
+    if (!Array.isArray(value.heldItems) || value.heldItems.some((item) => !record(item) || typeof item.name !== "string" || typeof item.kind !== "string" || !record(item.stats)
+      || Object.values(item.stats).some((amount) => typeof amount !== "number" || !Number.isFinite(amount)))) {
+      throw new Error("heldItems must list items with a name, kind and finite shop stats");
+    }
+    result.heldItems = value.heldItems.map((item) => ({ name: item.name, kind: item.kind, stats: { ...item.stats } }));
+  }
+  if (value.adaptiveType !== undefined) {
+    if (value.adaptiveType !== "Physical" && value.adaptiveType !== "Magic") throw new Error("adaptiveType must be Physical or Magic");
+    result.adaptiveType = value.adaptiveType;
+  }
+  if (value.reviewedAdaptiveBuild !== undefined) {
+    if (typeof value.reviewedAdaptiveBuild !== "boolean") throw new Error("reviewedAdaptiveBuild must be true or false");
+    result.reviewedAdaptiveBuild = value.reviewedAdaptiveBuild;
+  }
+  if (value.bountyHunterStacks !== undefined) {
+    if (!selection.includes(8105)) throw new Error("bountyHunterStacks requires selecting Relentless Hunter (8105) on the same fighter");
+    const stacks: unknown = value.bountyHunterStacks;
+    if (typeof stacks !== "number" || !Number.isSafeInteger(stacks) || stacks < 0) throw new Error("bountyHunterStacks must be a nonnegative whole number");
+    result.bountyHunterStacks = stacks;
   }
   return result;
 }
