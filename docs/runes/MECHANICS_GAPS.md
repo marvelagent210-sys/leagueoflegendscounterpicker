@@ -543,7 +543,7 @@ followed by threshold, cap, shield, true-damage and echo-recursion cases.
 
 ## Sudden Impact movement and stealth eligibility
 
-Native dashes arm at their first movement phase before hit delivery.
+Native dashes arm when the dash is installed after cast completion.
 Ordinary blinks and the reviewed Kalista, Rengar, Talon and Ekko moves
 also qualify. A recognized zero-distance blink can arm. Walking,
 ordinary lunges and generic forced motion are excluded. The model

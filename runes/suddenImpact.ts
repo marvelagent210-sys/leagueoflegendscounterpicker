@@ -61,20 +61,40 @@ export function buildSuddenImpact(input: Pick<CombatRuneRules, "suddenImpact">):
     }
   }
 
+  function noteDash(ctx: HookContext, ability: string, startTick: number): void {
+    const key = `${startTick}:${ability}`;
+    if (ctx.memory[DASH] === key) return;
+    ctx.memory[DASH] = key;
+    arm(ctx);
+  }
+
+  function observeCustomDash(ctx: HookContext): void {
+    const { self, tick } = ctx;
+    const id = self.spec.championId ?? self.spec.id;
+    const action = self.action;
+    if (action?.kind === "dash" && action.startTick === tick && CUSTOM_DASHES[id] === action.ability) {
+      noteDash(ctx, action.ability, action.startTick);
+    }
+  }
+
+  function observeCast(ctx: HookContext): void {
+    observeStealth(ctx);
+    observeCustomDash(ctx);
+  }
+
   return {
     hooks: {
       onStart: observeStealth,
       onTickStart: observeStealth,
-      onCastStart: observeStealth,
-      onCast: observeStealth,
+      onCastStart: observeCast,
+      onCast: observeCast,
       onAttackWindup: observeStealth,
+      onAttackRelease: observeCustomDash,
+      onDashStarted(ctx) { noteDash(ctx, ctx.action.ability, ctx.action.startTick); },
       onDashTick(ctx) {
         const id = ctx.self.spec.championId ?? ctx.self.spec.id;
         if (ctx.ability.delivery.kind !== "dash" && CUSTOM_DASHES[id] !== ctx.ability.key) return;
-        const key = `${ctx.action.startTick}:${ctx.ability.key}`;
-        if (ctx.memory[DASH] === key) return;
-        ctx.memory[DASH] = key;
-        arm(ctx);
+        noteDash(ctx, ctx.action.ability, ctx.action.startTick);
       },
       onBlinkEnd: arm,
       onMovementObserved(ctx) {
@@ -96,7 +116,7 @@ export function buildSuddenImpact(input: Pick<CombatRuneRules, "suddenImpact">):
       },
     },
     assumptions: [
-      "Native dashes arm before their first movement contact. Blink completion and observed exits from invisibility or camouflage can also ready Sudden Impact.",
+      "Accepted dashes arm before their first movement contact. Blink completion and observed exits from invisibility or camouflage can also ready Sudden Impact.",
       "A separate eligible movement refreshes the unused four-second window. The ten-second cooldown starts on damage or expiry. Accepted zero damage can consume the window.",
       "Unclassified custom movement and stealth transitions between observation phases need separate review. Only damage from the rune owner's champion body consumes the ready window.",
     ],

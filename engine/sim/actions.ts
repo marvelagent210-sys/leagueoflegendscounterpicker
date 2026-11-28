@@ -992,6 +992,7 @@ function completeOneCast(world: World, unit: Unit, ability: AbilitySpec, castSta
         if (decision.split !== undefined) split = { dash: unit.side, chance: decision.split };
       }
       unit.action = dash;
+      unit.spec.hooks?.onDashStarted?.({ ...hookContext(world, unit, ability), action: dash });
       break;
     }
     case "area": {

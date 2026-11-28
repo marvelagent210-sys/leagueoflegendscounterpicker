@@ -1179,6 +1179,8 @@ export interface KitHooks {
    * precede that chain; each observer chooses its own body and lifecycle eligibility. */
   onCombatActivity?(ctx: HookContext & { readonly combatActivity: CombatActivitySnapshot }): void;
   /** Immediately before a live dash moves, after this tick's cast completions. */
+  /** A native dash is installed after successful cast completion. */
+  onDashStarted?(ctx: HookContext & { ability: AbilitySpec; action: Extract<Action, { kind: "dash" }> }): void;
   onDashTick?(ctx: HookContext & { ability: AbilitySpec; action: Extract<Action, { kind: "dash" }> }): void;
   /** A dash ends at its actual completion/interrupt tick, after its contact effects. */
   onDashEnd?(ctx: HookContext & { ability: AbilitySpec; interrupted: boolean }): void;

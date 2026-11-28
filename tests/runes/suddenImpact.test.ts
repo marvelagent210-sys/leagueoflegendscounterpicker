@@ -39,10 +39,11 @@ describe("Sudden Impact native movement", () => {
   it("arms before the through-dash's first hit, with one ready event per dash", () => {
     const world = arena();
     cast(world, dash);
+    expect(readied(world).map(event => event.tick)).toEqual([0]);
     through(world, 6);
     expect(readied(world)).toHaveLength(1);
     expect(procs(world).map(event => event.text)).toEqual(["Sudden Impact deals 87 true damage"]);
-    expect(procs(world)[0]!.tick).toBe(readied(world)[0]!.tick);
+    expect(procs(world)[0]!.tick).toBe(1);
   });
 
   it("arms a zero-range blink and accepts zero damage", () => {
@@ -59,6 +60,15 @@ describe("Sudden Impact native movement", () => {
   it("supports Talon's native close Q", () => {
     const world = arena(kit("Talon").spec);
     cast(world, world.units[0].spec.abilities.find(spell => spell.key === "Q")!);
+    through(world, 40);
+    expect(procs(world)).toHaveLength(1);
+  });
+
+  it("arms Talon's close Q before a separate hit in the first movement tick", () => {
+    const world = arena(kit("Talon").spec);
+    cast(world, world.units[0].spec.abilities.find(spell => spell.key === "Q")!);
+    hit(world, 0);
+    expect(procs(world).map(event => event.tick)).toEqual([0]);
     through(world, 40);
     expect(procs(world)).toHaveLength(1);
   });
