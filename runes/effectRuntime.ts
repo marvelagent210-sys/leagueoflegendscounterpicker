@@ -1,4 +1,5 @@
 /** Per-rune runtime factories; unsupported selections never become silent no-ops. */
+import { buildJackOfAllTrades, buildMagicalFootwear, buildRelentlessHunter } from "./groupTwo";
 import { NO_DUEL_EFFECT_RUNES } from "./effectIds";
 import type { FighterSpec, KitHooks } from "../engine/sim/spec";
 import type { CombatRuneRules } from "./effectRules";
@@ -38,6 +39,9 @@ export function buildRuneEffect(id: number, _form: FighterSpec, rules: CombatRun
   const outside = NO_DUEL_EFFECT_RUNES[id];
   if (outside) return { assumptions: [`${outside.name} has no effect in a duel: ${outside.reason}.`] };
   if (id === 8005) return buildPressTheAttack(_form, rules);
+  if (id === 8316) return buildJackOfAllTrades(rules.jackOfAllTrades, options.heldItems, options.adaptiveType, options.reviewedAdaptiveBuild === true);
+  if (id === 8304) return buildMagicalFootwear(rules.magicalFootwear, options.heldItems);
+  if (id === 8105) return buildRelentlessHunter(rules.relentlessHunter, options.bountyHunterStacks);
   if (id === 8008) return buildLethalTempo(_form, rules);
   if (id === 8009) return buildPresenceOfMind(_form, rules);
   if (id === 8010) return buildConqueror(_form, rules);

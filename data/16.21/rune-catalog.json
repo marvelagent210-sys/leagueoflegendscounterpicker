@@ -329,7 +329,7 @@
         "sha256": "f777e79e8611b630dc19c7244b85a206c87c6d421acbb191c1a51078b48d8dc7",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Relentless Hunter|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Domination\n|slot         = 3\n|description  = {{sbc|Passive:}} Gain {{sti|{{as|8 '''bonus''' movement speed}}}} while [[combat status|out of combat]] per ''Bounty Hunter'' stack, up to {{as|40|ms}} at 5 stacks.\n|description2 = Earn a ''Bounty Hunter'' [[stack]] whenever scoring a {{tip|takedown}} against an enemy champion, up to one per unique champion.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8106,
@@ -808,7 +808,7 @@
         "sha256": "d6397df29d423737aacdd5d6f23d47e8d4cbf03a16c5ee6971e6007568f63c69",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Magical Footwear|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Inspiration\n|slot         = 1\n|description  = {{sbc|Passive:}} After 12 minutes (reduced by 45 seconds whenever scoring a {{tip|takedown}} against an enemy champion), you gain {{ii|Slightly Magical Boots}} for {{g|free}}. ''Slightly Magical Boots'' are identical to {{ii|Boots}} and can be upgraded as if it were the item. If the inventory is full while receiving the boots, they will appear as soon as a slot in the inventory is available.\n|description2 = Additionally, your boots grant an additional {{sti|{{as|10 '''bonus''' movement speed}}}}.\n|description3 = You cannot purchase {{ii|Boots}} nor any Tier-2 [[boots]] prior to obtaining ''Slightly Magical Boots''.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8306,
@@ -866,7 +866,7 @@
         "sha256": "566185c98adc2ac0a24f5715c62283a00af0d7244c1592162dea5f517a35428f",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Jack of All Trades|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2024\n|path         = Inspiration\n|slot         = 3\n|description  = {{sbc|Passive:}} Earn 1 ''Jack'' stack for each unique [[champion statistic|stat type]] currently gained from [[item]]s.\n|description2 = {{sbc|Jack:}} For each ''Jack'' stack, gain {{as|1 ability haste}}. At 5 ''Jack'' stacks, gain {{adaptive|8}}. At 10 ''Jack'' stacks, gain an additional {{adaptive|12}}, for a total of {{adaptive|20}} at 10 ''Jack'' stacks.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8321,

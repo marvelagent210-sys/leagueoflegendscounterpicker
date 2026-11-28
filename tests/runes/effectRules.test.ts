@@ -543,7 +543,7 @@ describe("reviewed combat rune numeric rules", () => {
       .toEqual(Array(22).fill("manual-effects"));
   });
 
-  it("binds all 126 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
+  it("binds all 132 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
     expect(originalBundle.pages.map((page) => [page.title, page.revid])).toEqual([
       ["Absorb Life", 3980915],
       ["Champion ability", 4086204],
@@ -671,6 +671,12 @@ describe("reviewed combat rune numeric rules", () => {
       ["Scorch", 4024859],
       ["Template:Tip data/Ability damage", 4060550],
       ["Template:Data Bel'Veth/Royal Maelstrom", 4046605],
+      ["Template:Rune data Jack of All Trades", 4046578],
+      ["Template:Rune data Magical Footwear", 3825896],
+      ["Template:Rune data Relentless Hunter", 3825911],
+      ["Relentless Hunter", 3980913],
+      ["Magical Footwear", 3986720],
+      ["Jack of All Trades", 4047523],
     ]);
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 42))))
       .toBe("e226a7cfeb994f2c09911fc2c6bbf812a86b9267bf1f854e9abbe4efaeec4274");
@@ -698,13 +704,17 @@ describe("reviewed combat rune numeric rules", () => {
       .toBe("afe95d44eaf5772c153a3178a2d0f5e892f03682bdcd35932e090c64675ff9a2");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 122))))
       .toBe("afb0e71133960857e7600c8ecb4a11053aae234aeed74b05a1f83919330b25fa");
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 126))))
+      .toBe("37a99b59a7ac2be1f2193ddbfe97a61db10c521e3d35b3f0929ee00198aa025e");
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 132))))
+      .toBe("d4e866f941a62021b9f21815ac5811b3c5f7e2c43dfebf16e3c13f1aecb4d5e5");
     for (const page of originalBundle.pages) expect(sha(page.content)).toBe(page.sha256);
     expect(originalGame.length).toBeGreaterThan(2_000_000);
     expect(Object.keys(JSON.parse(originalGame) as object)).toHaveLength(335);
     expect(originalBundle.gameData).toEqual({ url: COMBAT_RUNE_GAME_URL, sha256: sha(originalGame) });
     expect(sha(originalGame)).toBe("f0212502bb1180c0920a1be7074af8de2e6d4cefe3fc51f2a0ca9e08116a2c9f");
     const evidence = build().evidence;
-    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(126);
+    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(132);
     for (const excerpt of evidence) {
       const source = originalBundle.pages.find((page) => page.title === excerpt.title)!;
       expect(excerpt.revid).toBe(source.revid);
@@ -845,11 +855,11 @@ describe("exact source identity and completeness", () => {
 
   it("rejects missing, duplicate, extra, unknown, empty and wrongly hashed sources", () => {
     const missing = fixture(); missing.bundle.pages.pop();
-    expect(() => build(missing)).toThrow(/all 126 complete/);
+    expect(() => build(missing)).toThrow(/all 132 complete/);
     const duplicate = fixture(); duplicate.bundle.pages[1] = structuredClone(duplicate.bundle.pages[0]!);
     expect(() => build(duplicate)).toThrow(/duplicate Wiki source/);
     const extra = fixture(); extra.bundle.pages.push(structuredClone(extra.bundle.pages[0]!));
-    expect(() => build(extra)).toThrow(/all 126 complete/);
+    expect(() => build(extra)).toThrow(/all 132 complete/);
     const unknown = fixture(); unknown.bundle.pages[0]!.title = "Unreviewed rule";
     expect(() => build(unknown)).toThrow(/unexpected Wiki source title/);
     const empty = fixture(); editWiki(empty, "Damage", () => "");
