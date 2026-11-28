@@ -54,12 +54,13 @@ export function abilityHasteFor(unit: Unit, source: AbilityHasteSource): number 
 
 /**
  * The haste a cast's cooldown takes. A static cooldown takes no ability haste (Steel Tempest,
- * item actives, summoner spells); a summoner spell's takes summoner spell haste instead, a haste
- * of its own (wiki: "Haste", summoner spell haste; Ionian Insight's 10).
+ * item actives, summoner spells). Summoner spells and item actives use their
+ * own haste pools instead.
  */
 export function cooldownHasteFor(unit: Unit, ability: AbilitySpec): number {
   if (!ability.staticCooldown) return abilityHasteFor(unit, ability);
-  return ability.key.startsWith("summoner:") ? derive(unit).summonerSpellHaste : 0;
+  if (ability.key.startsWith("summoner:")) return derive(unit).summonerSpellHaste;
+  return ability.key.startsWith("item:") ? derive(unit).itemHaste : 0;
 }
 
 /** Preserve the initiating spell and its reviewed class, not its current haste value. */

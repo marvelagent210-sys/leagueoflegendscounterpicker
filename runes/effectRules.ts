@@ -1,4 +1,6 @@
 /** Reviewed combat-rune rules compiled offline from complete, pinned sources. */
+import type { GroupOneRules } from "./groupOneRules";
+
 export interface RuneEffectEvidence {
   title: string;
   revid: number;
@@ -9,6 +11,7 @@ export interface CombatRuneRules {
   schema: 1;
   dataset: string;
   patch: string;
+  groupOne?: GroupOneRules;
   darkHarvest: { threshold: number; baseDamage: number; soulDamage: number; bonusAd: number; ap: number; soulDelay: number; cooldown: number; reset: number; minimum: number };
   suddenImpact: { modelLevel: 20; window: number; cooldown: number; damage: number };
   electrocute: { modelLevel: 20; stacks: number; window: number; delay: number; cooldown: number; baseDamage: number; bonusAd: number; ap: number };

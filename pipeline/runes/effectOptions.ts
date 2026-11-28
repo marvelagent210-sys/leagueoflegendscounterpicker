@@ -1,7 +1,7 @@
 import { checkedDarkHarvestSouls } from "../../runes/darkHarvest";
 import type { RuneCatalog } from "../../runes/catalog";
 import { validateCombatRuneSelection } from "../../runes/effects";
-import { MATCH_CLOCK_RUNES, usesMatchClock, type ManaflowHistory } from "../../runes/equipOptions";
+import { MATCH_CLOCK_RUNES, usesMatchClock, type ManaflowHistory, type RuneEquipOptions } from "../../runes/equipOptions";
 
 /** Explicit partial selections; a missing flag keeps the ordinary duel unchanged. */
 export function combatRuneOption(args: readonly string[], flag: string, catalog: RuneCatalog): number[] | undefined {
@@ -115,4 +115,43 @@ export function matchSecondsOption(args: readonly string[], selections: readonly
     throw new Error(`${flag} requires finite nonnegative decimal seconds`);
   }
   return elapsed;
+}
+
+function declaredRuneOption(args: readonly string[], flag: string, chosen: boolean, name: string, optional = false): string | undefined {
+  const positions = args.flatMap((value, index) => value === flag ? [index] : []);
+  if (positions.length > 1) throw new Error(flag + " must be given once");
+  if (positions.length === 0) {
+    if (chosen && !optional) throw new Error(name + " requires " + flag);
+    return undefined;
+  }
+  if (!chosen) throw new Error(flag + " requires " + name);
+  const value = args[positions[0]! + 1]?.trim();
+  if (!value || value.startsWith("--")) throw new Error(flag + " requires a value");
+  return value;
+}
+
+export function ultimateHunterOption(args: readonly string[], flag: string, selection: readonly number[] | undefined): RuneEquipOptions["ultimateHunter"] {
+  const value = declaredRuneOption(args, flag, selection?.includes(8106) === true, "Ultimate Hunter (8106) on the same side");
+  if (value === undefined) return undefined;
+  const match = /^([0-5]),(new|claimed)$/.exec(value);
+  if (!match) throw new Error(flag + " requires a bounty count and new or claimed, such as 0,new");
+  return { bounties: Number(match[1]), opponentClaimed: match[2] === "claimed" };
+}
+
+export function biscuitsOption(args: readonly string[], flag: string, selection: readonly number[] | undefined): RuneEquipOptions["biscuits"] {
+  const value = declaredRuneOption(args, flag, selection?.includes(8345) === true, "Biscuit Delivery (8345) on the same side");
+  if (value === undefined) return undefined;
+  const [used, ...consumeAt] = value.split(",").map(part => part.trim());
+  if (!/^[0-3]$/.test(used ?? "") || !consumeAt.every(part => /^\d+(?:\.\d+)?$/.test(part))) {
+    throw new Error(flag + " requires a prior use count followed by optional consumption times, such as 1,0,5");
+  }
+  return { used: Number(used), consumeAt: consumeAt.map(Number) };
+}
+
+export function riverOption(args: readonly string[], selections: readonly (readonly number[] | undefined)[]): RuneEquipOptions["waterwalkingRiver"] {
+  const value = declaredRuneOption(args, "--river", selections.some(selection => selection?.includes(8232)), "Waterwalking (8232)", true);
+  if (value === undefined || value === "all") return value;
+  const match = /^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/.exec(value);
+  if (!match) throw new Error("--river requires ordered coordinates, such as -100,300, or all");
+  return [Number(match[1]), Number(match[2])];
 }

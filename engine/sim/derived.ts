@@ -31,6 +31,7 @@ export interface Derived {
   ultimateAbilityHaste: number;
   /** Summoner spell haste: summoner spells' cooldowns only, which ability haste leaves alone. */
   summonerSpellHaste: number;
+  itemHaste: number;
   lethality: number;
   magicPen: number;
   /** Percentage penetration, as fractions (several multiply). */
@@ -393,7 +394,8 @@ function computeDerived(unit: Unit): Derived {
     abilityHaste: Math.min(500, (bonus.abilityHaste ?? 0) + sum(st, "abilityHaste")),
     basicAbilityHaste: (bonus.basicAbilityHaste ?? 0) + sum(st, "basicAbilityHaste"),
     ultimateAbilityHaste: (bonus.ultimateAbilityHaste ?? 0) + sum(st, "ultimateAbilityHaste"),
-    summonerSpellHaste: bonus.summonerSpellHaste ?? 0,
+    summonerSpellHaste: (bonus.summonerSpellHaste ?? 0) + sum(st, "summonerSpellHaste"),
+    itemHaste: sum(st, "itemHaste"),
     lethality: (bonus.lethality ?? 0) + sum(st, "lethality"),
     magicPen: bonus.magicPen ?? 0,
     armorPen: [...list(st, "stat", "armorPen"), ...(bonus.armorPenPoints ? [boughtPenetration(bonus.armorPenPoints)] : [])],

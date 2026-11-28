@@ -258,6 +258,8 @@ export interface DamageContext {
   petBasicAttack?: boolean;
   petDamageCategory?: PetDamageCategory;
   observedDamageKind?: ObservedDamageKind;
+  abilityKey?: string;
+  observedDamageCategory?: PetDamageCategory;
   abilitySlot?: AbilitySpec["slot"];
   scorchScale?: number;
   conquerorPerPacket?: boolean;
@@ -548,6 +550,8 @@ function resolveDamage(world: World, source: Unit, target: Unit, raw: number, ty
         deathState: Boolean(target.fallen || target.deathNotified || target.deathDefied || target.resurrection),
       }),
       abilityName: ctx.ability,
+      abilityKey: ctx.abilityKey,
+      damageCategory: ctx.observedDamageCategory ?? ctx.petDamageCategory,
       persistent: ctx.persistent === true,
     };
   }
@@ -1094,6 +1098,13 @@ export function abilityEffectMultiplier(source: Unit, target: Unit, effect: Abil
   return ability && modifier && !effect.unamplified ? modifier({ source, target, ability, effect }) : 1;
 }
 
+function abilityDamageCategory(ability: AbilitySpec): PetDamageCategory {
+  const delivery = ability.delivery;
+  if (delivery.kind === "area" || delivery.kind === "circle" || delivery.kind === "aura"
+    || delivery.kind === "line" && delivery.piercing || delivery.kind === "dash" && delivery.direction !== "target") return "area";
+  return "singleTarget";
+}
+
 export function applyEffect(world: World, caster: Unit, target: Unit, effect: Effect, ctx: HitContext): boolean | void {
   if (target.petId !== undefined && effect.type !== "damage") {
     const pet = world.pets.find((candidate) => candidate.id === target.petId);
@@ -1131,6 +1142,10 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
           ...(effect.scorchScale === undefined ? {} : { scorchScale: effect.scorchScale }),
           ...(ctx.ability?.flags?.conquerorPerPacket ? { conquerorPerPacket: true } : {}),
           ...(abilitySlot === undefined ? {} : { abilitySlot }),
+          ...(ctx.ability && world.units[caster.side].spec.observeDamageHealth ? {
+            abilityKey: ctx.ability.key,
+            observedDamageCategory: effect.petDamageCategory ?? ctx.petDamageCategory ?? abilityDamageCategory(ctx.ability),
+          } : {}),
         } : {}),
       });
       return;
@@ -1266,6 +1281,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
           ...(castInstance !== undefined ? { castInstance, observedDamageKind: effect.observedDamageKind ?? (ctx.ability ? "spell" : ctx.attack ? "proc" : "unclassified") } : {}),
           ...(castInstance !== undefined && abilitySlot !== undefined ? { abilitySlot } : {}),
           ...(effect.label || ctx.ability ? { label: effect.label ?? ctx.ability?.name } : {}),
+          ...(ctx.ability && world.units[caster.side].spec.observeDamageHealth ? { abilityKey: ctx.ability.key } : {}),
           ...(effect.unamplified ? { unamplified: true } : {}),
         },
       });
@@ -1438,7 +1454,7 @@ function resolveAbilityHit(world: World, caster: Unit, target: Unit, ability: Ab
       : (ability.flags?.dodge ?? ability.flags?.parry) && hasState(target, "dodgeAttacks") ? "dodge"
         : (ability.flags?.block ?? ability.flags?.parry) && hasState(target, "blockAttacks") ? "block"
           : ability.flags?.blockedByDisplacementImmunity && hasState(target, "displacementImmune") ? "immunity" : undefined;
-  const contact = caster.spec.hooks?.onAbilityContact;
+  const contact = ability.flags?.procDamageOnly ? undefined : caster.spec.hooks?.onAbilityContact;
   if (contact) runHook(() => {
     const replacement = contact({ ...hookContext(world, caster, ability, target), effects, scale, originX: packetOrigin(world, caster), ...(defense ? { defense } : {}) });
     if (replacement) effects = replacement;
@@ -1469,7 +1485,7 @@ function resolveAbilityHit(world: World, caster: Unit, target: Unit, ability: Ab
   }
   const blocked = dodged || ((ability.flags?.block ?? ability.flags?.parry) === true && hasState(target, "blockAttacks"));
   if (ability.flags?.blockedByDisplacementImmunity && hasState(target, "displacementImmune")) return;
-  const before = caster.spec.hooks?.beforeAbilityHit;
+  const before = ability.flags?.procDamageOnly ? undefined : caster.spec.hooks?.beforeAbilityHit;
   if (before) runHook(() => before({ ...hookContext(world, caster, ability, target), effects, scale }));
   const avoided = target.spec.hooks?.onAttackAvoided;
   if (blocked && !dodged && avoided) runHook(() => avoided(hookContext(world, target)));
@@ -1496,7 +1512,7 @@ function resolveAbilityHit(world: World, caster: Unit, target: Unit, ability: Ab
       runHook(() => followUp(ctx));
     }
   }
-  const onAbilityHit = caster.spec.hooks?.onAbilityHit;
+  const onAbilityHit = ability.flags?.procDamageOnly ? undefined : caster.spec.hooks?.onAbilityHit;
   if (onAbilityHit) runHook(() => onAbilityHit({ ...hookContext(world, caster, ability, target), scale }));
   });
 }

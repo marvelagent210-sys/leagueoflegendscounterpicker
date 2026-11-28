@@ -165,6 +165,8 @@ export type BuffStat =
   | "basicAbilityHaste"
   /** Added only to reviewed ultimate-ability cooldowns. */
   | "ultimateAbilityHaste"
+  | "summonerSpellHaste"
+  | "itemHaste"
   | "damageDealt"
   | "lifeSteal"
   | "critChance"
@@ -483,6 +485,8 @@ export interface ChannelSpec {
 }
 
 export interface AbilityFlags {
+  /** A separate proc may use spell shields and projectile guards without native spell callbacks. */
+  procDamageOnly?: true;
   /** Projectile blockers stop it (missile deliveries only). */
   projectile?: boolean;
   /** Spell shields negate it. Default: true for abilities that affect the enemy. */
@@ -1012,6 +1016,8 @@ export interface ResolvedDamageSnapshot {
     deathState: boolean;
   }>;
   readonly abilityName?: string;
+  readonly abilityKey?: string;
+  readonly damageCategory?: PetDamageCategory;
   readonly persistent?: boolean;
   readonly castInstance?: number;
   readonly abilitySlot?: AbilitySpec["slot"];

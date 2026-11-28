@@ -14,7 +14,7 @@ const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 const fixture = () => ({ catalog: structuredClone(originalCatalog), bundle: structuredClone(originalBundle), game: originalGame });
 type Fixture = ReturnType<typeof fixture>;
 const build = ({ catalog, bundle, game } = fixture()) => buildCombatRuneRules(catalog, bundle, game);
-const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8112, 8126, 8128, 8139, 8143, 8210, 8224, 8226, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111, 9923];
+const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8106, 8112, 8126, 8128, 8139, 8143, 8210, 8214, 8224, 8226, 8229, 8230, 8232, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8345, 8347, 8351, 8369, 8401, 8410, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 8992, 9101, 9103, 9104, 9105, 9111, 9923];
 const overgrowthPath = "Perks/Styles/Resolve/Overgrowth";
 const aftershockPath = "Perks/Styles/Resolve/Aftershock";
 const fontPath = "Perks/Styles/Resolve/FontOfLife";
@@ -843,10 +843,10 @@ describe("reviewed combat rune numeric rules", () => {
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.BonusPercentDamage).not.toBe(0.08);
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.EnemyHealthPercentageThreshold).not.toBe(0.6);
     expect(originalCatalog.runes.filter((rune) => selected.includes(rune.id)).map((rune) => rune.combatStatus))
-      .toEqual(Array(37).fill("manual-effects"));
+      .toEqual(Array(48).fill("manual-effects"));
   });
 
-  it("binds all 163 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
+  it("binds all 187 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
     expect(originalBundle.pages.map((page) => [page.title, page.revid])).toEqual([
       ["Absorb Life", 3980915],
       ["Champion ability", 4086204],
@@ -1011,6 +1011,30 @@ describe("reviewed combat rune numeric rules", () => {
       ["Sudden Impact", 4091670],
       ["Template:Rune data Dark Harvest", 4046509],
       ["Dark Harvest", 4015232],
+      ["Template:Rune data Ultimate Hunter", 3825925],
+      ["Ultimate Hunter", 4000983],
+      ["Template:Rune data Summon Aery", 4062237],
+      ["Summon Aery", 4058483],
+      ["Template:Rune data Arcane Comet", 4060639],
+      ["Arcane Comet", 4024412],
+      ["Template:Rune data Stormraider's Surge", 4042210],
+      ["Stormraider's Surge", 4065358],
+      ["Template:Rune data Waterwalking", 3986946],
+      ["Waterwalking", 3980932],
+      ["Template:Rune data Biscuit Delivery", 4037523],
+      ["Biscuit Delivery", 3980958],
+      ["Template:Rune data Cosmic Insight", 3825866],
+      ["Cosmic Insight", 3980959],
+      ["Template:Rune data Glacial Augment", 4033154],
+      ["Glacial Augment", 4015113],
+      ["Template:Rune data First Strike", 4058238],
+      ["First Strike", 4065516],
+      ["Template:Rune data Approach Velocity", 3980961],
+      ["Approach Velocity", 3980960],
+      ["Template:Rune data Deathfire Touch", 4023190],
+      ["Deathfire Touch", 4064330],
+      ["Total Biscuit of Everlasting Will", 3971313],
+      ["Guardian", 4022966],
     ]);
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 155))))
       .toBe("e8ddb0f38259c95af56089835108b9748fe7a3bc3f2036bf65cb362f6054d2a8");
@@ -1068,7 +1092,7 @@ describe("reviewed combat rune numeric rules", () => {
     expect(originalBundle.gameData).toEqual({ url: COMBAT_RUNE_GAME_URL, sha256: sha(originalGame) });
     expect(sha(originalGame)).toBe("f0212502bb1180c0920a1be7074af8de2e6d4cefe3fc51f2a0ca9e08116a2c9f");
     const evidence = build().evidence;
-    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(163);
+    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(187);
     for (const excerpt of evidence) {
       const source = originalBundle.pages.find((page) => page.title === excerpt.title)!;
       expect(excerpt.revid).toBe(source.revid);
@@ -1209,11 +1233,11 @@ describe("exact source identity and completeness", () => {
 
   it("rejects missing, duplicate, extra, unknown, empty and wrongly hashed sources", () => {
     const missing = fixture(); missing.bundle.pages.pop();
-    expect(() => build(missing)).toThrow(/all 163 complete/);
+    expect(() => build(missing)).toThrow(/all 187 complete/);
     const duplicate = fixture(); duplicate.bundle.pages[1] = structuredClone(duplicate.bundle.pages[0]!);
     expect(() => build(duplicate)).toThrow(/duplicate Wiki source/);
     const extra = fixture(); extra.bundle.pages.push(structuredClone(extra.bundle.pages[0]!));
-    expect(() => build(extra)).toThrow(/all 163 complete/);
+    expect(() => build(extra)).toThrow(/all 187 complete/);
     const unknown = fixture(); unknown.bundle.pages[0]!.title = "Unreviewed rule";
     expect(() => build(unknown)).toThrow(/unexpected Wiki source title/);
     const empty = fixture(); editWiki(empty, "Damage", () => "");
@@ -1249,7 +1273,8 @@ describe("exact source identity and completeness", () => {
     const game = fixture();
     const retained = new Set([...gamePaths, ...fleetClientPaths, tempoPath, ...tempoBolts, conquerorPath,
       triumphMissilePath, presenceMissilePath, graspPath, graspHealMissile, bonePath, shieldBashPath, overgrowthPath,
-      aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath, revitalizePath, unflinchingPath, conditioningPath, stormPath, focusPath, transcendencePath, manaflowPath, axiomPath, "Perks/Styles/Sorcery/Celerity", "Perks/Styles/Sorcery/NimbusCloak", "Perks/Styles/Domination/HailOfBlades", "Perks/Styles/Domination/Electrocute", "Perks/Styles/Domination/SuddenImpact", "Perks/Styles/Domination/DarkHarvest"]);
+      aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath, revitalizePath, unflinchingPath, conditioningPath, stormPath, focusPath, transcendencePath, manaflowPath, axiomPath, "Perks/Styles/Sorcery/Celerity", "Perks/Styles/Sorcery/NimbusCloak", "Perks/Styles/Domination/HailOfBlades", "Perks/Styles/Domination/Electrocute", "Perks/Styles/Domination/SuddenImpact", "Perks/Styles/Domination/DarkHarvest",
+      "Perks/Styles/Domination/UltimateHunter", "Perks/Styles/Sorcery/SummonAery", "Perks/Styles/Sorcery/ArcaneComet", "Perks/Styles/Sorcery/PhaseRush", "Perks/Styles/Sorcery/Waterwalking", "Perks/Styles/Inspiration/BiscuitDelivery", "Perks/Styles/Inspiration/CosmicInsight", "Perks/Styles/Inspiration/GlacialAugment", "Perks/Styles/Inspiration/FirstStrike", "Perks/Styles/Inspiration/ApproachVelocity", "Perks/Styles/Sorcery/DeathfireTouch"]);
     editGame(game, (records) => {
       for (const key of Object.keys(records)) if (!retained.has(key)) delete records[key];
     });

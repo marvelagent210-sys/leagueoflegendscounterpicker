@@ -88,8 +88,9 @@ describe("explicit partial combat-rune selections", () => {
     expect(selected).toEqual([8444, 8014]);
   });
 
-  it("accepts all 31,103 compatible selections and rejects invalid extensions", () => {
-    expect(FIRST_COMBAT_RUNE_IDS).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8112, 8126, 8128, 8139, 8143, 8210, 8224, 8226, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111, 9923]);
+  it("preserves all 31,103 previously compatible selections and rejects invalid extensions", () => {
+    expect(FIRST_COMBAT_RUNE_IDS).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8106, 8112, 8126, 8128, 8139, 8143, 8210, 8214, 8224, 8226, 8229, 8230, 8232, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8345, 8347, 8351, 8369, 8401, 8410, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 8992, 9101, 9103, 9104, 9105, 9111, 9923]);
+    const previous = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8112, 8126, 8128, 8139, 8143, 8210, 8224, 8226, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111, 9923];
     let accepted = 0;
     let withGrasp = 0;
     let withBone = 0;
@@ -197,8 +198,8 @@ describe("explicit partial combat-rune selections", () => {
       if (suddenImpact) withSuddenImpact++;
       if (darkHarvest) withDarkHarvest++;
       if (selected.length === 6) return;
-      for (let index = next; index < FIRST_COMBAT_RUNE_IDS.length; index++) {
-        visit([...selected, FIRST_COMBAT_RUNE_IDS[index]!], index + 1);
+      for (let index = next; index < previous.length; index++) {
+        visit([...selected, previous[index]!], index + 1);
       }
     }
     visit([], 0);

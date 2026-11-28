@@ -242,14 +242,15 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
     legendAlacrity: { ...value.legendAlacrity },
     legendHaste: { ...value.legendHaste },
     legendBloodline: { ...value.legendBloodline },
+    ...(value.groupOne ? { groupOne: value.groupOne } : {}),
     evidence: value.evidence.map((entry) => ({ ...entry })),
   };
 }
 
 function checkedOptions(selection: readonly number[], value: RuneEquipOptions | undefined): RuneEquipOptions {
   if (value === undefined) value = {};
-  if (!record(value) || Object.keys(value).some(key => !["legendPoints", "energizedCharges", "overgrowthDeaths", "matchSeconds", "manaflowHistory", "darkHarvestSouls"].includes(key))) {
-    throw new Error("Invalid combat-rune options: expected declared legendPoints, energizedCharges, overgrowthDeaths, matchSeconds, manaflowHistory or darkHarvestSouls");
+  if (!record(value) || Object.keys(value).some(key => !["legendPoints", "energizedCharges", "overgrowthDeaths", "matchSeconds", "manaflowHistory", "darkHarvestSouls", "ultimateHunter", "waterwalkingRiver", "biscuits"].includes(key))) {
+    throw new Error("Invalid combat-rune options: unexpected starting-rune options");
   }
   const points = value.legendPoints;
   const legend = selection.includes(9104) ? "Legend: Alacrity" : selection.includes(9105) ? "Legend: Haste"
@@ -288,6 +289,33 @@ function checkedOptions(selection: readonly number[], value: RuneEquipOptions | 
   } else if (value.darkHarvestSouls !== undefined) {
     throw new Error("darkHarvestSouls requires selecting Dark Harvest (8128) on the same fighter");
   }
+  if (selection.includes(8345)) {
+    const history = value.biscuits;
+    if (!record(history) || typeof history.used !== "number" || !Array.isArray(history.consumeAt)) {
+      throw new Error("Biscuit Delivery requires declared starting history and consumption times");
+    }
+    result.biscuits = { used: history.used, consumeAt: [...history.consumeAt] };
+  } else if (value.biscuits !== undefined) {
+    throw new Error("biscuits requires selecting Biscuit Delivery (8345) on the same fighter");
+  }
+  if (selection.includes(8106)) {
+    const history = value.ultimateHunter;
+    if (!record(history) || typeof history.bounties !== "number" || typeof history.opponentClaimed !== "boolean") {
+      throw new Error("Ultimate Hunter requires the starting count and opponent claim");
+    }
+    result.ultimateHunter = { bounties: history.bounties, opponentClaimed: history.opponentClaimed };
+  } else if (value.ultimateHunter !== undefined) {
+    throw new Error("ultimateHunter requires selecting Ultimate Hunter (8106) on the same fighter");
+  }
+  if (value.waterwalkingRiver !== undefined) {
+    const river = value.waterwalkingRiver;
+    if (!selection.includes(8232)) throw new Error("waterwalkingRiver requires Waterwalking (8232)");
+    if (river !== "all" && (!Array.isArray(river) || river.length !== 2
+      || !river.every(n => typeof n === "number" && Number.isFinite(n)) || river[0] >= river[1])) {
+      throw new Error("Waterwalking requires ordered finite river coordinates or the entire arena");
+    }
+    result.waterwalkingRiver = river === "all" ? river : [river[0], river[1]];
+  }
   return result;
 }
 
@@ -316,7 +344,13 @@ export function equipRuneEffects(
   const substitute = requested.includes(8226) && spec.resourceType !== "Mana";
   const afterManaflow = substitute ? requested.map(id => id === 8226 ? 8224 : id) : requested;
   const nimbus = afterManaflow.includes(8224) && AXIOM_SUBSTITUTIONS.has(spec.championId ?? spec.id);
-  const selection = (nimbus ? afterManaflow.map(id => id === 8224 ? 8275 : id) : afterManaflow).sort((a, b) => a - b);
+  const champion = spec.championId ?? spec.id;
+  const glacialSubstitution = requested.includes(8351) && (champion === "Yorick" || champion === "yorick");
+  const substituted = nimbus ? afterManaflow.map(id => id === 8224 ? 8275 : id) : afterManaflow;
+  const selection = (glacialSubstitution ? substituted.map(id => id === 8351 ? 8369 : id) : substituted).sort((a, b) => a - b);
+  if (selection.includes(8106) && (champion === "Belveth" || champion === "Samira" || spec.id === "belveth" || spec.id === "samira")) {
+    throw new Error("Ultimate Hunter's replacement rune for " + spec.name + " has no manual-duel implementation");
+  }
   if (substitute && sourceOptions?.manaflowHistory !== undefined) {
     throw new Error(`Manaflow Band is replaced by Axiom Arcanist for ${spec.name}. Omit the Manaflow starting history for this fighter.`);
   }
@@ -331,6 +365,7 @@ export function equipRuneEffects(
     "The plain-stat allocation remains its no-rune reference; actual fights and variant comparisons include the selected effects. Rune-aware allocation and build search remain unfinished.",
   ]);
   if (substitute) assumptions.add(`${spec.name} substitutes Axiom Arcanist for Manaflow Band.`);
+  if (glacialSubstitution) assumptions.add("Yorick uses First Strike in place of Glacial Augment.");
   if (nimbus) assumptions.add(`${spec.name} substitutes Nimbus Cloak for Axiom Arcanist.`);
   // The compiled form graph starts with the champion's primary stat line.
   const baseMoveSpeed = Object.values(spec.forms ?? {})[0]?.base.moveSpeed ?? spec.base.moveSpeed;
@@ -342,6 +377,7 @@ export function equipRuneEffects(
       enemyHooks = [...definitions.flatMap(definition => definition.enemyDamageIncrease ? [] : definition.enemyHooks ?? []),
         ...outgoingRuneHooks(increases)].map(hooks => ({ ...hooks }));
     }
+    const runeAbilities = definitions.flatMap(definition => definition.abilities ?? []);
     const ownHooks = definitions.flatMap((definition) => definition.hooks ? [definition.hooks] : []);
     const beforeStart = definitions.flatMap((definition) => definition.beforeStart ? [{ onStart: definition.beforeStart }] : []);
     const hooks = composeHooks(form.hooks, ownHooks, beforeStart, false);
@@ -351,7 +387,8 @@ export function equipRuneEffects(
     const observeDamageControl = definitions.some(definition => definition.observeDamageControl);
     const celerity = definitions.find(definition => definition.celerity)?.celerity;
     return {
-      ...form, [EQUIPPED]: true, ...(hooks ? { hooks } : {}), ...(observeDamageControl ? { observeDamageControl: true } : {}),
+      ...form, [EQUIPPED]: true,
+      ...(runeAbilities.length ? { abilities: [...form.abilities, ...runeAbilities] } : {}), ...(hooks ? { hooks } : {}), ...(observeDamageControl ? { observeDamageControl: true } : {}),
       ...(observeDamageHealth ? { observeDamageHealth: true } : {}),
       ...(celerity ? { statConversions: { ...form.statConversions, celerity: Object.freeze({ ...celerity, baseMoveSpeed }) } } : {}),
     };

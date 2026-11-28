@@ -16,12 +16,16 @@ export interface RuneEquipOptions {
   manaflowHistory?: ManaflowHistory;
   /** Dark Harvest Souls already collected before the duel. */
   darkHarvestSouls?: number;
+  biscuits?: { used: number; consumeAt: readonly number[] };
+  ultimateHunter?: { bounties: number; opponentClaimed: boolean };
+  /** River coordinates on the duel's simulation line. Omitted means dry terrain. */
+  waterwalkingRiver?: "all" | readonly [number, number];
 }
 
-export const MATCH_CLOCK_RUNES = "Gathering Storm (8236) or Conditioning (8429)";
+export const MATCH_CLOCK_RUNES = "Gathering Storm (8236), Conditioning (8429) or Biscuit Delivery (8345)";
 
 export function usesMatchClock(selection: readonly number[] | undefined): boolean {
-  return selection?.some(id => id === 8236 || id === 8429) ?? false;
+  return selection?.some(id => id === 8236 || id === 8429 || id === 8345) ?? false;
 }
 
 export function checkedMatchSeconds(value: unknown): number {

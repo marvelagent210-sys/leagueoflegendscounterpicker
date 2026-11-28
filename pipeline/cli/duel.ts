@@ -51,7 +51,7 @@ import { reviewAdaptiveItemBuild, type AdaptiveItemEligibility } from "../runes/
 import { equipShards, type ShardSelection } from "../../runes/shards";
 import { equipRuneEffects, runeMatchupSpecs, type EquippedRuneEffects, type RuneEquipOptions } from "../../runes/effects";
 import { loadCombatRuneRules } from "../runes/effects";
-import { combatRuneOption, darkHarvestSoulsOption, energizedChargesOption, legendPointsOption, manaflowHistoryOption, matchSecondsOption, overgrowthDeathsOption } from "../runes/effectOptions";
+import { biscuitsOption, riverOption, ultimateHunterOption, combatRuneOption, darkHarvestSoulsOption, energizedChargesOption, legendPointsOption, manaflowHistoryOption, matchSecondsOption, overgrowthDeathsOption } from "../runes/effectOptions";
 import { usesMatchClock } from "../../runes/equipOptions";
 
 function option(args: string[], flag: string): string | undefined {
@@ -131,7 +131,7 @@ function equip(you: FighterSpec, enemy: FighterSpec, gold: number, prices: StatP
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
-  const valued = new Set(["--gold", "--log", "--dataset", "--items", "--enemy-items", "--item-option", "--format", "--spells", "--enemy-spells", "--shards", "--enemy-shards", "--combat-runes", "--enemy-combat-runes", "--legend-points", "--enemy-legend-points", "--energized-charges", "--enemy-energized-charges", "--overgrowth-deaths", "--enemy-overgrowth-deaths", "--match-seconds", "--manaflow-history", "--enemy-manaflow-history", "--dark-harvest-souls", "--enemy-dark-harvest-souls"]);
+  const valued = new Set(["--gold", "--log", "--dataset", "--items", "--enemy-items", "--item-option", "--format", "--spells", "--enemy-spells", "--shards", "--enemy-shards", "--combat-runes", "--enemy-combat-runes", "--legend-points", "--enemy-legend-points", "--energized-charges", "--enemy-energized-charges", "--overgrowth-deaths", "--enemy-overgrowth-deaths", "--match-seconds", "--manaflow-history", "--enemy-manaflow-history", "--dark-harvest-souls", "--enemy-dark-harvest-souls", "--ultimate-bounties", "--enemy-ultimate-bounties", "--biscuits", "--enemy-biscuits", "--river"]);
   const switches = new Set(["--search", "--unstacked", "--sweep"]);
   for (let index = 0; index < args.length; index++) {
     const arg = args[index]!;
@@ -179,10 +179,17 @@ async function main(): Promise<void> {
   const enemyManaflowHistory = manaflowHistoryOption(args, "--enemy-manaflow-history", enemyRunes);
   const myDarkHarvestSouls = darkHarvestSoulsOption(args, "--dark-harvest-souls", myRunes);
   const enemyDarkHarvestSouls = darkHarvestSoulsOption(args, "--enemy-dark-harvest-souls", enemyRunes);
+  const myUltimateHunter = ultimateHunterOption(args, "--ultimate-bounties", myRunes);
+  const enemyUltimateHunter = ultimateHunterOption(args, "--enemy-ultimate-bounties", enemyRunes);
+  const myBiscuits = biscuitsOption(args, "--biscuits", myRunes);
+  const enemyBiscuits = biscuitsOption(args, "--enemy-biscuits", enemyRunes);
+  const river = riverOption(args, [myRunes, enemyRunes]);
   const myRuneOptions = { legendPoints: myLegendPoints, energizedCharges: myEnergizedCharges, overgrowthDeaths: myOvergrowthDeaths,
-    matchSeconds: usesMatchClock(myRunes) ? matchSeconds : undefined, manaflowHistory: myManaflowHistory, darkHarvestSouls: myDarkHarvestSouls };
+    matchSeconds: usesMatchClock(myRunes) ? matchSeconds : undefined, manaflowHistory: myManaflowHistory, darkHarvestSouls: myDarkHarvestSouls,
+    ultimateHunter: myUltimateHunter, biscuits: myBiscuits, waterwalkingRiver: myRunes?.includes(8232) ? river : undefined };
   const enemyRuneOptions = { legendPoints: enemyLegendPoints, energizedCharges: enemyEnergizedCharges, overgrowthDeaths: enemyOvergrowthDeaths,
-    matchSeconds: usesMatchClock(enemyRunes) ? matchSeconds : undefined, manaflowHistory: enemyManaflowHistory, darkHarvestSouls: enemyDarkHarvestSouls };
+    matchSeconds: usesMatchClock(enemyRunes) ? matchSeconds : undefined, manaflowHistory: enemyManaflowHistory, darkHarvestSouls: enemyDarkHarvestSouls,
+    ultimateHunter: enemyUltimateHunter, biscuits: enemyBiscuits, waterwalkingRiver: enemyRunes?.includes(8232) ? river : undefined };
   const myShards = runeCatalog ? shardOption(args, "--shards", runeCatalog) : undefined;
   const enemyShards = runeCatalog ? shardOption(args, "--enemy-shards", runeCatalog) : undefined;
   if (withItems) for (const flag of ["--sweep", "--gold"]) if (args.includes(flag)) throw new Error(`${flag} is for the stat budget; it doesn't go with item builds or summoner spells`);
@@ -220,8 +227,8 @@ async function main(): Promise<void> {
   const theirs = await loadFighter(data.dataset, enemy);
   const mineRunes = withRuneEffects(withShards(mine.spec, myShards, you.adaptiveType, myEligibility), myRunes, myRuneOptions);
   const theirRunes = withRuneEffects(withShards(theirs.spec, enemyShards, enemy.adaptiveType, theirEligibility), enemyRunes, enemyRuneOptions);
-  if (withSpells && [...mineRunes.selection, ...theirRunes.selection].some(id => id !== 8234 && id !== 8275)) {
-    throw new Error("Manual summoner duels currently support Nimbus Cloak and Celerity combat-rune effects");
+  if (withSpells && [...mineRunes.selection, ...theirRunes.selection].some(id => id !== 8234 && id !== 8275 && id !== 8347)) {
+    throw new Error("Manual summoner duels currently support Nimbus Cloak, Celerity and Cosmic Insight");
   }
   [mine.spec, theirs.spec] = runeMatchupSpecs(mineRunes, theirRunes);
   const describe = (name: string, kit: unknown) => (kit ? `${name} (kit)` : `${name} (base stats and basic attacks only: no kit yet)`);

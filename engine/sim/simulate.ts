@@ -193,7 +193,8 @@ function upkeep(world: World, unit: Unit): void {
       ...(dot.originX !== undefined ? { originX: dot.originX } : {}),
       ...(dot.unamplified ? { unamplified: true } : {}),
       ...(dot.observedDamageKind !== undefined ? { observedDamageKind: dot.observedDamageKind } : {}),
-      ...(dot.abilitySlot !== undefined ? { abilitySlot: dot.abilitySlot } : {}) };
+      ...(dot.abilitySlot !== undefined ? { abilitySlot: dot.abilitySlot } : {}),
+      ...(dot.abilityKey !== undefined ? { abilityKey: dot.abilityKey } : {}) };
     if (dot.castInstance === undefined) dealDamage(world, source, unit, dot.perHit, dot.damageType, context);
     else withCastInstance(world, source, dot.castInstance, () => dealDamage(world, source, unit, dot.perHit, dot.damageType, context));
   }
