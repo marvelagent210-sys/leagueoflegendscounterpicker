@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { CatalogRune, RuneCatalog, RuneWikiSource } from "../../runes/catalog";
-import { MANUAL_COMBAT_RUNE_IDS } from "../../runes/effectIds";
+import { MANUAL_COMBAT_RUNE_IDS, NO_DUEL_EFFECT_RUNES } from "../../runes/effectIds";
 import { type TemplateNode, type WikiNode, parseWikitext, preprocess } from "../wikitext/parse";
 
 export const RUNE_SOURCE_FILES = ["runesReforged.json", "perks.json", "perkstyles.json", "wiki-pages.json"] as const;
@@ -187,8 +187,7 @@ export function buildRuneCatalog(manifest: RuneSourceManifest, files: Record<str
           icon: text(rune.icon, `${runeName} icon`), shortDescription: text(rune.shortDesc, `${runeName} short description`),
           longDescription: text(rune.longDesc, `${runeName} long description`),
           clientDescription: text(clientRune.longDesc, `${runeName} client description`), wiki: source,
-          combatStatus: runeName === "Triple Tonic" ? "legacy-udyr-only"
-            : (MANUAL_COMBAT_RUNE_IDS as readonly number[]).includes(runeId) ? "manual-effects" : "not-implemented" });
+          ...combatStatusOf(runeId, runeName, source) });
       }
       return rowIds;
     });
@@ -210,6 +209,7 @@ export function buildRuneCatalog(manifest: RuneSourceManifest, files: Record<str
   unique(runes.map((rune) => rune.key), "rune keys");
   unique(runes.map((rune) => normalizedName(rune.name)), "rune names");
   requireThat(runes.filter((rune) => rune.combatStatus === "legacy-udyr-only").length === 1, "the inventory must contain the existing Triple Tonic rune");
+  requireThat(runes.filter((rune) => rune.combatStatus === "no-duel-effect").length === Object.keys(NO_DUEL_EFFECT_RUNES).length, "every reviewed no-duel-effect rune must be in the inventory");
   const requiredTitles = ["Rune", ...runes.map((rune) => rune.wiki.title)].sort();
   requireThat(same(pages.map((page) => page.title).sort(), requiredTitles), "wiki inputs must be the Rune article and exactly the 62 current rune templates");
   const shardIds = [...new Set(shardSlots!.flat())].sort((a, b) => a - b);
@@ -239,6 +239,20 @@ export function buildRuneCatalog(manifest: RuneSourceManifest, files: Record<str
     ] };
 }
 
+/**
+ * A rune's combat status. A rune without effects in a duel must be reviewed one by one: its
+ * wiki template must still contain the words that show where its effects act.
+ */
+function combatStatusOf(runeId: number, runeName: string, source: RuneWikiSource): Pick<CatalogRune, "combatStatus" | "noDuelEffect"> {
+  if (runeName === "Triple Tonic") return { combatStatus: "legacy-udyr-only" };
+  if ((MANUAL_COMBAT_RUNE_IDS as readonly number[]).includes(runeId)) return { combatStatus: "manual-effects" };
+  const outside = NO_DUEL_EFFECT_RUNES[runeId];
+  if (!outside) return { combatStatus: "not-implemented" };
+  requireThat(outside.name === runeName, `${runeId} is reviewed as ${outside.name}, not ${runeName}`);
+  requireThat(source.content.includes(outside.quote), `${runeName}'s reviewed no-duel-effect evidence changed: ${outside.quote}`);
+  return { combatStatus: "no-duel-effect", noDuelEffect: outside.reason };
+}
+
 /** Read only the committed source bundle. This never fetches or rewrites an input. */
 export async function loadRuneCatalog(sourceDirectory: string): Promise<RuneCatalog> {
   const manifest = JSON.parse(await readFile(path.join(sourceDirectory, "manifest.json"), "utf8")) as RuneSourceManifest;
@@ -259,7 +273,7 @@ export function runesReport(catalog: RuneCatalog): string {
     for (let slot = 0; slot < runePath.slots.length; slot++) {
       for (const runeId of runePath.slots[slot]!) {
         const rune = catalog.runes.find((candidate) => candidate.id === runeId)!;
-        lines.push(`| ${runePath.name} | ${slot === 0 ? "Keystone" : slot} | ${plain(rune.name)} | ${rune.id} | ${rune.combatStatus === "legacy-udyr-only" ? "Existing Udyr option only" : rune.combatStatus === "manual-effects" ? "Explicit partial manual selection" : "Not implemented"} | [${rune.wiki.revid}](${wikiLink(rune.wiki)}) |`);
+        lines.push(`| ${runePath.name} | ${slot === 0 ? "Keystone" : slot} | ${plain(rune.name)} | ${rune.id} | ${rune.combatStatus === "legacy-udyr-only" ? "Existing Udyr option only" : rune.combatStatus === "manual-effects" ? "Explicit partial manual selection" : rune.combatStatus === "no-duel-effect" ? `No effect in a duel: ${plain(rune.noDuelEffect!)}` : "Not implemented"} | [${rune.wiki.revid}](${wikiLink(rune.wiki)}) |`);
       }
     }
   }

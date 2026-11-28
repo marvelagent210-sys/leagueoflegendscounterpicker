@@ -24,7 +24,11 @@ export type { RuneEquipOptions } from "./equipOptions";
 
 /** Initial effect inventory. An absent effect must never be treated as an inactive rune. */
 export { MANUAL_COMBAT_RUNE_IDS as FIRST_COMBAT_RUNE_IDS } from "./effectIds";
-import { MANUAL_COMBAT_RUNE_IDS as FIRST_COMBAT_RUNE_IDS } from "./effectIds";
+import { MANUAL_COMBAT_RUNE_IDS as FIRST_COMBAT_RUNE_IDS, NO_DUEL_EFFECT_RUNE_IDS } from "./effectIds";
+export { NO_DUEL_EFFECT_RUNE_IDS, NO_DUEL_EFFECT_RUNES } from "./effectIds";
+
+/** Every rune a manual duel can select: those with effects, and those reviewed as having none in a duel. */
+export const SELECTABLE_COMBAT_RUNE_IDS: readonly number[] = [...FIRST_COMBAT_RUNE_IDS, ...NO_DUEL_EFFECT_RUNE_IDS].sort((a, b) => a - b);
 
 export interface EquippedRuneEffects {
   spec: FighterSpec;
@@ -50,7 +54,7 @@ const positiveId = (value: unknown): value is number =>
 export function validateCombatRuneSelection(
   catalog: RuneCatalog,
   value: unknown,
-  supportedIds: readonly number[] = FIRST_COMBAT_RUNE_IDS,
+  supportedIds: readonly number[] = SELECTABLE_COMBAT_RUNE_IDS,
 ): number[] {
   if (!catalog || catalog.schema !== 1 || !Array.isArray(catalog.paths)
     || !Array.isArray(catalog.runes) || !Array.isArray(catalog.shardSlots)

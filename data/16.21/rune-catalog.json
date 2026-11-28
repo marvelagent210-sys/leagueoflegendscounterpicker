@@ -424,7 +424,8 @@
         "sha256": "61400a7e74fd6015c4fdf80e9e1dfeee31eb6db8e4879dbc42f77f6905e6e448",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Treasure Hunter|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2022\n|path         = Domination\n|slot         = 3\n|description  = Gain {{g|50}} (+ {{g|20}} per ''Bounty Hunter'' stack) per unique takedown, up to {{g|{{ap|(50*5)+(20*10)}}}} at 5 unique takedowns.\n|description2 = 1st unique takedown: {{g|50}}, 2nd: {{g|{{ap|50+20}}}}, 3rd: {{g|{{ap|50+(20*2)}}}}, 4th: {{g|{{ap|50+(20*3)}}}}, 5th: {{g|{{ap|50+(20*4)}}}}.\n|description3 = Earn a ''Bounty Hunter'' [[stack]] whenever scoring a {{tip|takedown}} against an enemy champion, up to one per unique champion.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "no-duel-effect",
+      "noDuelEffect": "it gives gold for takedowns; a duel's builds are bought before it starts, and its one takedown ends it"
     },
     {
       "id": 8137,
@@ -443,7 +444,8 @@
         "sha256": "6c79533b9d8687d172ed01971e083ce44b279d1312deb49ff0e85c6e4cada1ae",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Sixth Sense|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = 2025 Annual Cycle\n|path         = Domination\n|slot         = 2\n|description  = {{sbc|Passive:}} Upon moving near an un-tracked enemy {{tip|ward}}, it is automatically tracked with a [[File:Enemy Ward time indicator.png|30px|link=]] [[Ward#Ward_Timers|ward timer]].\n|description2 = At level 11, also {{tip|true sight|reveals}} the ward for 10 seconds upon being triggered.\n|range        = 900\n|cooldown     = 250\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "no-duel-effect",
+      "noDuelEffect": "it tracks and reveals wards, and a duel has none"
     },
     {
       "id": 8139,
@@ -481,7 +483,8 @@
         "sha256": "32bd7816a937a7ab4988132d83d3b727a60f476aca0c2cf37f4c2339aaf09807",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Grisly Mementos|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = 2025 Annual Cycle\n|path         = Domination\n|slot         = 2\n|description  = {{sbc|Passive:}} Gain 6 [[trinket haste]] per ''Memento'' stack, up to 108 haste at maximum stacks.\n|description2 = Earn a ''Memento'' stack whenever scoring a champion {{tip|takedown}}, up to 18 stacks.\n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "no-duel-effect",
+      "noDuelEffect": "it gives trinket haste, and a duel has no trinkets"
     },
     {
       "id": 8141,
@@ -500,7 +503,8 @@
         "sha256": "4260b7519976a41dc79202d3ba073671e55c02504cc09e9cfcf9ac08ba049f31",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Deep Ward|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = 2025 Annual Cycle\n|path         = Domination\n|slot         = 2\n|description  = {{sbc|Passive:}} {{tip|Stealth Ward|Stealth Wards}} and {{tip|Totem Ward|Totem Wards}} placed in the enemy jungle are considered ''Deep''. All ''Deep'' wards are granted {{as|1 '''bonus''' health}}, ''Deep'' {{tip|Stealth Ward|Stealth Wards}} last {{pp|30 to 45|type=average champion level}} seconds longer, and ''Deep'' {{tip|Totem Ward|Totem Wards}} last {{pp|45 to 150|type=average champion level}} seconds longer.\n|description2 = At level 9, wards placed in the river will also be considered ''Deep''.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "no-duel-effect",
+      "noDuelEffect": "it strengthens wards, and a duel has none"
     },
     {
       "id": 8143,
@@ -823,7 +827,8 @@
         "sha256": "aa11e6ba49a2d50e1a1f8a3a9483fd6a66e94286c8a5d767442f8f278ac6a551",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Hextech Flashtraption|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Inspiration\n|slot         = 1\n|description  = {{sbc|Passive:}} While {{si|Flash}} has a remaining cooldown greater than 2 seconds, it is replaced by ''{{si|Hexflash}}''.\n|description2 = {{sbc|Active:}} You begin {{tip|channel|charging}} for up to 2 seconds, setting your {{sti|ms|{{as|movement speed}}}} to a {{as|static 0|ms}}, and increasing ''Hexflash's'' range over the duration. After at least 1 second, you can reactivate the spell, which is automatically done so when the charge completes without reactivation. Releasing the charge earlier than 1 second or entering combat with an enemy {{tip|champion}} will put ''Hexflash'' on {{sti|cooldown}} for 10 seconds.\n|description3 = {{sbc|Recast:}} You {{tip|blink}} to the target location within range and gain {{sti|ms|{{as|{{tt|50%}} '''bonus''' movement speed}}}} for up to {{tt|{{fd|0.25}}|random, estimated}} seconds.\n|description4 = ''Uses Quick Casting by default, which requires the Active to be held and the Recast to occur on release.''\n|range        = {{pp|type=channel time|200 to 400 for 6|1 to 2.5|formula=200 + 40 every 0.3 seconds}}\n|cooldown     = {{tt|20|Starts after channel's completion}}\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "no-duel-effect",
+      "noDuelEffect": "Hexflash is a two-second channel that combat with an enemy champion cancels, and a duel is that combat throughout"
     },
     {
       "id": 8313,
@@ -880,7 +885,8 @@
         "sha256": "2893f5ec29281685aae6a6932fdf12a0f21129f09a74a844a82ef0ee7a7b7c04",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Cash Back|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2024\n|path         = Inspiration\n|slot         = 1\n|description  = {{sbc|Passive:}} Upon purchasing a [[Legendary item]], you are automatically refunded {{fd|7.5}}% of its total {{g|gold}} cost.\n|description2 = ''Selling or undoing the item's purchase will cancel the refund, reducing your current {{g|gold}} equal to the refunded amount.''\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "no-duel-effect",
+      "noDuelEffect": "it refunds gold on purchases; a duel's builds are bought before it starts"
     },
     {
       "id": 8345,
@@ -956,7 +962,8 @@
         "sha256": "1b9dd887067de4163bd396889336070819114f4a824646873b1e10a1dcb5ca90",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Time Warp Tonic|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Inspiration\n|slot         = 2\n|description  = {{sbc|Passive:}} Upon consuming a potion ({{ii|Health Potion|icononly=true}}{{ii|Refillable Potion|icononly=true}}), you additionally {{tip|heal}} equal to 40% of its '''total''' health restoration.\n|description2 = If a health potion is consumed while one is already active, this effect will trigger on the activation of the next potion once the restoration of the current one ends.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "no-duel-effect",
+      "noDuelEffect": "it strengthens potions, and a duel's fighters carry none"
     },
     {
       "id": 8360,
@@ -975,7 +982,8 @@
         "sha256": "460622c3797e34ec1a9aa4db08c3c622475b9fc748f47b4b97d2acd8bd315f09",
         "content": "<!-- The following values are defined as parameters\n-->{{#vardefine:initialcd|360}}<!-- Cooldown for first swap to become available\n-->{{#vardefine:cdb|270}}<!-- Internal starting cooldown at 0 swaps (seconds) - this is NOT the initial cooldown at the start of the game\n-->{{#vardefine:cdm|25}}<!-- Cooldown reduction per unique swap (seconds)\n-->{{#vardefine:cdcap|6}}<!-- Number of swaps to reduce the cooldown to the minimum\n-->{{{{{1<noinclude>|Rune data</noinclude>}}}|Unsealed Spellbook|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Inspiration\n|slot         = Keystone\n|description  = {{sbc|Passive:}} While not channeling {{si|Teleport}} and being [[combat status|out-of-combat]] for 5 seconds, you can swap one of your equipped [[summoner spell]]s to a new, single use summoner spell. You cannot select a summoner spell you have already equipped.\n|description2 = Your first swap becomes available at {{sbc|{{MinuteDisplay|{{#var:initialcd}}}}}}. Swaps have an initial cooldown of {{#var:cdb}} seconds; selecting a unique summoner spell reduces the swap cooldown by {{#var:cdm}} seconds. You must swap to 3 different summoner spells before returning to one you have already used.\n|description3 = Selecting a summoner spell places it on a 5-second cooldown. Using a selected summoner spell places the summoner spell in the same slot on a 10-second cooldown.\n|range        = \n|cooldown     = {{pp|type=unique swaps|{{#var:cdb}}-{{#var:cdm}} to {{#var:cdb}}-{{#var:cdm}}*{{#var:cdcap}} for {{#var:cdcap}}|1 to {{#var:cdcap}}|formula={{#var:cdb}} base - {{#var:cdm}} per unique swap. ''This is capped at {{#expr:{{#var:cdb}}-{{#var:cdm}}*{{#var:cdcap}}}} seconds at {{#var:cdcap}} swaps.''}}\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "no-duel-effect",
+      "noDuelEffect": "it swaps summoner spells after five seconds out of combat; a duel's summoner spells are chosen before it starts (the loadout search), and a swapped-in spell is one of those choices"
     },
     {
       "id": 8369,
@@ -1127,7 +1135,8 @@
         "sha256": "1d156a6a05182402b35dd8d9fbdd003bde17882c00207aaaddac2061eeacc450",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Demolish|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Resolve\n|slot         = 1\n|description  = {{sbc|Passive:}} Basic attacks {{tip|on-hit}} against {{tip|turrets}} apply a stack of ''Demolish'', stacking up to 3 times. The third stack against a turret consumes them all to deal {{as|{{rd|85|50}}|physical damage}} {{as|(+ {{rd|28%|20%}} of your '''maximum''' health)}} {{ccs|{{as|'''bonus''' physical damage}}|physical}}.\n|description2 = ''Demolish'' cannot be triggered on the same turret by any of its users more than once every 3 seconds.\n|range        = \n|cooldown     = {{tt|30|Global cooldown on all turrets, starts after consuming stacks on a turret}}\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "no-duel-effect",
+      "noDuelEffect": "it damages turrets, and a duel has none"
     },
     {
       "id": 8451,

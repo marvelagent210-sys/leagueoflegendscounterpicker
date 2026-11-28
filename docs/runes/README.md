@@ -95,7 +95,10 @@ wiki formula; the catalog build itself applies no health bonus.
 
 Each additional rune needs its own numeric reads, trigger and timing tests,
 interaction checks, and any historical-stack assumptions. Unimplemented
-effects are marked as such; they are not declared ineffective in a duel. Triple
+effects are marked as such; they are not declared ineffective in a duel. A rune
+is declared without effect in a duel only after review, with the words of its
+pinned template that place the effect outside a duel (see "Runes without effects
+in a duel" below). Triple
 Tonic's status means only the existing Udyr-specific support, not a general page
 implementation. Later milestones will equip effects, search pages with item
 builds, refresh affected pairings and expose the selected pages in the app.
@@ -1244,6 +1247,30 @@ recomputed all 14,878 pairings in each default matrix and passed its TypeScript
 checks and full test suite. Default scores, scenarios, builds, variants and
 spending match the previous baseline. See the [accuracy log](../../ACCURACY.md)
 for release validation.
+
+## Runes without effects in a duel
+
+Nine runes act only on things a one-against-one duel doesn't have. Each is reviewed in
+`runes/effectIds.ts` (`NO_DUEL_EFFECT_RUNES`) with the words of its pinned wiki template that
+show where its effect acts; the catalog build fails if a template stops containing them. Their
+catalog status is `no-duel-effect`, the report shows the reason, and a manual duel accepts them
+on a legal page: they equip nothing and add their reason to the duel's assumptions.
+
+| Rune | ID | Template words | Why a duel never reaches it |
+|---|--:|---|---|
+| Treasure Hunter | 8135 | "per unique takedown" | gold for takedowns; builds are bought before the duel, and its one takedown ends it |
+| Sixth Sense | 8137 | "Upon moving near an un-tracked enemy ward" | wards |
+| Grisly Mementos | 8140 | "Gain 6 trinket haste per Memento stack" | trinkets |
+| Deep Ward | 8141 | "placed in the enemy jungle are considered Deep" | wards |
+| Hextech Flashtraption | 8306 | "entering combat with an enemy champion will put Hexflash on cooldown" | a duel is champion combat throughout |
+| Cash Back | 8321 | "refunded 7.5% of its total gold cost" | gold on purchases made before the duel |
+| Time Warp Tonic | 8352 | "Upon consuming a potion" | the fighters carry no potions |
+| Unsealed Spellbook | 8360 | "out-of-combat for 5 seconds, you can swap one of your equipped summoner spells" | summoner spells are chosen before the duel (the loadout search) |
+| Demolish | 8446 | "Basic attacks on-hit against turrets" | turrets |
+
+```sh
+npm run duel -- Darius Garen --combat-runes 8010,8306
+```
 
 ## Apply stat shards in a manual duel
 
