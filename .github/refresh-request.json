@@ -1,5 +1,5 @@
 {
-  "note": "One recompute of the item-build matrices after merging main (#52, Scorch and kit changes) into the fight-checked Mercurial Scimitar swap (pipeline/items/search.ts fightCheckedSwap): neither side's committed build results match the combined code.",
+  "note": "Provenance-only recompute after the Group 2 runes: data/16.21/rune-catalog.json (a fingerprinted input) gained the no-duel-effect status and three manual combat runes. Combat runes are manual-only, so no committed result should change.",
   "dataset": "16.21",
   "matrices": [
     "sim",
