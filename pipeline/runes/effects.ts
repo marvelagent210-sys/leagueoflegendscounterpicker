@@ -648,6 +648,35 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     revid: 4046605,
     timestamp: "2026-07-28T20:21:57Z",
     sha256: "2d4a90f48b9226a06f0ce34af1233d2b6bcf9d7beae9d2fd2a021e5f1ce8aada",
+  },  "Template:Rune data Jack of All Trades": {
+    revid: 4046578,
+    timestamp: "2026-07-28T19:57:30Z",
+    sha256: "566185c98adc2ac0a24f5715c62283a00af0d7244c1592162dea5f517a35428f",
+  },
+  "Template:Rune data Magical Footwear": {
+    revid: 3825896,
+    timestamp: "2024-11-27T23:37:07Z",
+    sha256: "d6397df29d423737aacdd5d6f23d47e8d4cbf03a16c5ee6971e6007568f63c69",
+  },
+  "Template:Rune data Relentless Hunter": {
+    revid: 3825911,
+    timestamp: "2024-11-27T23:39:07Z",
+    sha256: "f777e79e8611b630dc19c7244b85a206c87c6d421acbb191c1a51078b48d8dc7",
+  },
+  "Relentless Hunter": {
+    revid: 3980913,
+    timestamp: "2026-01-02T12:21:55Z",
+    sha256: "a489da905af2c6d8df882499f0ffb658d04acdeabefe20b20d78098abe7749ed",
+  },
+  "Magical Footwear": {
+    revid: 3986720,
+    timestamp: "2026-01-23T01:43:59Z",
+    sha256: "4acfa1d836007ac80938788ae6085eb79ac5e61460e1bee064de4dd5da7b6fd3",
+  },
+  "Jack of All Trades": {
+    revid: 4047523,
+    timestamp: "2026-07-29T18:20:35Z",
+    sha256: "75b7abcabb90d096e4e94e578d7c776ace48616617dac42cba29a55e5c38d4be",
   },
   "Template:Rune data Cheap Shot": {
     revid: 3992989,
@@ -684,7 +713,12 @@ const RUNE_SOURCES = [
   { id: 9104, name: "Legend: Alacrity", path: 8000, slot: 2, game: "Perks/Styles/Precision/LegendAlacrity" },
   { id: 9105, name: "Legend: Haste", path: 8000, slot: 2, game: "Perks/Styles/Precision/LegendHaste" },
   { id: 8444, name: "Second Wind", path: 8400, slot: 2, game: "Perks/Styles/Resolve/SecondWind" },
+  // The catalog names it "Jack Of All Trades"; its wiki pages say "of".
+  { id: 8316, name: "Jack Of All Trades", wiki: "Jack of All Trades", path: 8300, slot: 3, game: "Perks/Styles/Inspiration/JackOfAllTrades" },
+  { id: 8304, name: "Magical Footwear", path: 8300, slot: 1, game: "Perks/Styles/Inspiration/MagicalFootwear" },
+  { id: 8105, name: "Relentless Hunter", path: 8100, slot: 3, game: "Perks/Styles/Domination/RelentlessHunter" },
 ] as const;
+const wikiName = (rule: typeof RUNE_SOURCES[number]): string => ("wiki" in rule ? rule.wiki : rule.name);
 const TEMPO_PERK = "Perks/Styles/Precision/LethalTempo";
 const TEMPO_BOLT_HASHES = {
   "{6f0c6028}": "a3e7635d0e8ad6e452d6c9ae82c0e37ac2f5f93e3eacfb0b6d6d187e870a8687",
@@ -741,7 +775,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   for (const rule of RUNE_SOURCES) {
     const entries = catalog.runes.filter((rune) => rune.id === rule.id);
     requireThat(entries.length === 1, `catalog needs exactly one ${rule.name} entry`);
-    const entry = entries[0]!, source = pages.get(`Template:Rune data ${rule.name}`)!;
+    const entry = entries[0]!, source = pages.get(`Template:Rune data ${wikiName(rule)}`)!;
     requireThat(entry.name === rule.name && entry.pathId === rule.path && entry.slot === rule.slot,
       `${rule.name} catalog identity or position differs`);
     requireThat(entry.wiki && entry.wiki.title === source.title && entry.wiki.revid === source.revid
@@ -1869,6 +1903,77 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   // Reject edits elsewhere too: a reviewed revision is retained in full, not reduced to favorable excerpts.
   for (const page of pages.values()) requireThat(page.sha256 === REVIEWED[page.title]!.sha256, `${page.title} full reviewed revision changed`);
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
+  // Group 2 runes. A template field other than the first description, quoted whole.
+  const field = (name: string, key: string): string => {
+    const page = pages.get(`Template:Rune data ${name}`)!;
+    const rows = page.content.split("\n").filter((line) => new RegExp(`^\\|${key}\\s*=`).test(line));
+    requireThat(rows.length === 1, `${name} needs its complete ${key}`);
+    quote(page, rows[0]!);
+    return rows[0]!;
+  };
+  const articleLine = (title: string, start: string): string => {
+    const lines = pages.get(title)!.content.split("\n").filter((line) => line.startsWith(start));
+    requireThat(lines.length === 1, `${title} needs exactly one line starting ${start}`);
+    quote(pages.get(title)!, lines[0]!);
+    return lines[0]!;
+  };
+
+  // Jack of All Trades: a stack per item stat type, ability haste per stack, adaptive force at 5 and 10.
+  const jackPassive = description("Jack of All Trades");
+  requireThat(jackPassive.text.includes("Earn 1 ''Jack'' stack for each unique [[champion statistic|stat type]] currently gained from [[item]]s."), "Jack of All Trades stack rule changed");
+  const [jackHaste, jackFirst, jackFirstAdaptive, jackSecond, jackMore, jackTotal] = matchNumbers("Jack of All Trades", field("Jack of All Trades", "description2"),
+    /For each ''Jack'' stack, gain \{\{as\|([\d.]+) ability haste\}\}\. At (\d+) ''Jack'' stacks, gain \{\{adaptive\|([\d.]+)\}\}\. At (\d+) ''Jack'' stacks, gain an additional \{\{adaptive\|([\d.]+)\}\}, for a total of \{\{adaptive\|([\d.]+)\}\} at \d+ ''Jack'' stacks\./);
+  requireThat(jackFirst! < jackSecond! && jackFirstAdaptive! + jackMore! === jackTotal! && jackHaste! > 0, "Jack of All Trades needs consistent stacks and adaptive force");
+  const jackGame = client("Jack Of All Trades");
+  agree("Jack of All Trades", jackGame, "HastePerStack", jackHaste!);
+  agree("Jack of All Trades", jackGame, "{1b48f5ea}", jackFirstAdaptive!);
+  agree("Jack of All Trades", jackGame, "{55d14eea}", jackTotal!);
+  const jackPage = pages.get("Jack of All Trades")!;
+  const jackLines = jackPage.content.split("\n");
+  const eligibleFrom = jackLines.indexOf("* The following of each stat are eligible for granting a ''Jack'' stack:");
+  const eligibleTo = jackLines.indexOf("* The following stat types are ineligible for granting a ''Jack'' stack:");
+  requireThat(eligibleFrom >= 0 && eligibleTo > eligibleFrom, "Jack of All Trades needs its eligible and ineligible stat lists");
+  quote(jackPage, jackLines[eligibleFrom]!);
+  quote(jackPage, jackLines[eligibleTo]!);
+  const eligibleStats = jackLines.slice(eligibleFrom + 1, eligibleTo).map((line) => {
+    quote(jackPage, line);
+    const stat = /^\*\* \{\{stil\|([^}]+)\}\}/.exec(line);
+    requireThat(stat, `Jack of All Trades eligible stat line changed: ${line}`);
+    return stat[1]!;
+  });
+  requireThat(eligibleStats.length === 24, "Jack of All Trades needs its 24 eligible stat types");
+  const effectNote = articleLine("Jack of All Trades", "* Stats granted from some [[Item#Effects|item effects]]");
+  requireThat(effectNote.includes("(e.g {{ii|Sterak's Gage}}, {{ii|Yun Tal Wildarrows}}) count as a valid innate stat") && effectNote.includes("{{iis|Endless Hunger}} {{nie|Famine}}) will not count"),
+    "Jack of All Trades item-effect note changed");
+  quote(jackPage, "* {{sbc|Undocumented / Bug Fix:}} {{ii|Sterak's Gage}} now correctly counts as innately having attack damage.");
+  quote(jackPage, "* {{sbc|Bug Fix:}} Now correctly accounts for {{iis|Yun Tal Wildarrows}} Practice Makes Lethal critical strike chance.");
+  const jackOfAllTrades = {
+    hastePerStack: jackHaste!, firstStacks: jackFirst!, firstAdaptive: jackFirstAdaptive!, secondStacks: jackSecond!, totalAdaptive: jackTotal!,
+    adaptiveADRatio: conqAD!, adaptiveAPRatio: conqAP!, eligibleStats,
+    effectStats: { "Sterak's Gage": ["Attack damage"], "Yun Tal Wildarrows": ["Critical strike chance"] },
+  };
+
+  // Magical Footwear: the boots' extra movement speed. Free boots after 12 minutes are a matter of gold and time.
+  const [footSpeed] = matchNumbers("Magical Footwear", field("Magical Footwear", "description2"),
+    /Additionally, your boots grant an additional \{\{sti\|\{\{as\|([\d.]+) '''bonus''' movement speed\}\}\}\}\./);
+  agree("Magical Footwear", client("Magical Footwear"), "AdditionalMovementSpeed", footSpeed!);
+  field("Magical Footwear", "description3");
+  articleLine("Magical Footwear", "* If sold, they can be re-purchased via purchasing {{ii|Boots}} in the shop. Purchased tier-2 boots are also always ''slightly magical''.");
+  const magicalFootwear = { bootsMoveSpeed: footSpeed! };
+
+  // Relentless Hunter: out-of-combat movement speed per Bounty Hunter stack.
+  const hunter = description("Relentless Hunter");
+  const [hunterSpeed, hunterMost, hunterStacks] = matchNumbers("Relentless Hunter", hunter.text,
+    /Gain \{\{sti\|\{\{as\|([\d.]+) '''bonus''' movement speed\}\}\}\} while \[\[combat status\|out of combat\]\] per ''Bounty Hunter'' stack, up to \{\{as\|([\d.]+)\|ms\}\} at (\d+) stacks\./);
+  requireThat(hunterSpeed! * hunterStacks! === hunterMost!, "Relentless Hunter needs consistent speed per stack and cap");
+  const hunterGame = client("Relentless Hunter");
+  agree("Relentless Hunter", hunterGame, "OOCMS", hunterSpeed!);
+  agree("Relentless Hunter", hunterGame, "StartingOOCMS", 0);
+  field("Relentless Hunter", "description2");
+  const [hunterIdle] = matchNumbers("Relentless Hunter", articleLine("Relentless Hunter", "* '''Relentless Hunter''' is immediately gained after"),
+    /is immediately gained after (\d+) seconds of being out of combat\./);
+  const relentlessHunter = { moveSpeedPerStack: hunterSpeed!, maxStacks: hunterStacks!, outOfCombatSeconds: hunterIdle! };
+
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
     cheapShot: { modelLevel: 20, damage: (cheapMin! * cheapSteps + (cheapMax! - cheapMin!) * (cheapLevel - 1)) / cheapSteps, cooldown: cheapCooldown! },
@@ -1935,6 +2040,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
       pointsPerStack: bloodlinePointsPerStack!, maxStacks: bloodlineMaxStacks!,
       championKillPoints: bloodlineChampionPoints, bonusHealth: bloodlineBonusHealth! },
     coupDeGrace: { healthThreshold: coupHealth! / 100, damageIncrease: coupPercent! / 100 },
+    jackOfAllTrades, magicalFootwear, relentlessHunter,
     cutDown: { healthThreshold: cutHealth! / 100, damageIncrease: cutPercent! / 100 },
     lastStand: { healthThreshold: lastHealth! / 100, maximumHealthThreshold: lastMaxHealth! / 100,
       minimumDamageIncrease: lastMin! / 100, maximumDamageIncrease: lastMax! / 100 },

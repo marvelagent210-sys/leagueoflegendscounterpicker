@@ -28,6 +28,7 @@
  *        npm run duel -- <your champion> <enemy> --combat-runes 9104,8299 --legend-points 950 --enemy-combat-runes 9104 --enemy-legend-points 0
  *        npm run duel -- <your champion> <enemy> --combat-runes 8021 --energized-charges 100 --enemy-combat-runes 8021 --enemy-energized-charges 0
  *        npm run duel -- <your champion> <enemy> --combat-runes 8451 --overgrowth-deaths 120 --enemy-combat-runes 8451 --enemy-overgrowth-deaths 119
+ *        npm run duel -- <your champion> <enemy> --combat-runes 8010,8304,8316 --enemy-combat-runes 8105,8139 --enemy-bounty-stacks 3
  */
 import { BUDGET_STATS, DEFAULT_BUDGET, type StatPrices, allocateBoth } from "../../engine/budget";
 import { matchupSpecs } from "../../items/equip";
@@ -130,7 +131,7 @@ function equip(you: FighterSpec, enemy: FighterSpec, gold: number, prices: StatP
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
-  const valued = new Set(["--gold", "--log", "--dataset", "--items", "--enemy-items", "--item-option", "--format", "--spells", "--enemy-spells", "--shards", "--enemy-shards", "--combat-runes", "--enemy-combat-runes", "--legend-points", "--enemy-legend-points", "--energized-charges", "--enemy-energized-charges", "--overgrowth-deaths", "--enemy-overgrowth-deaths"]);
+  const valued = new Set(["--gold", "--log", "--dataset", "--items", "--enemy-items", "--item-option", "--format", "--spells", "--enemy-spells", "--shards", "--enemy-shards", "--combat-runes", "--enemy-combat-runes", "--legend-points", "--enemy-legend-points", "--energized-charges", "--enemy-energized-charges", "--overgrowth-deaths", "--enemy-overgrowth-deaths", "--bounty-stacks", "--enemy-bounty-stacks"]);
   const switches = new Set(["--search", "--unstacked", "--sweep"]);
   for (let index = 0; index < args.length; index++) {
     const arg = args[index]!;
@@ -172,8 +173,16 @@ async function main(): Promise<void> {
   const enemyEnergizedCharges = energizedChargesOption(args, "--enemy-energized-charges", enemyRunes);
   const myOvergrowthDeaths = overgrowthDeathsOption(args, "--overgrowth-deaths", myRunes);
   const enemyOvergrowthDeaths = overgrowthDeathsOption(args, "--enemy-overgrowth-deaths", enemyRunes);
-  const myRuneOptions = { legendPoints: myLegendPoints, energizedCharges: myEnergizedCharges, overgrowthDeaths: myOvergrowthDeaths };
-  const enemyRuneOptions = { legendPoints: enemyLegendPoints, energizedCharges: enemyEnergizedCharges, overgrowthDeaths: enemyOvergrowthDeaths };
+  // Relentless Hunter's Bounty Hunter stacks before the duel (5 by default).
+  const bountyStacks = (flag: string, runes: number[] | undefined): number | undefined => {
+    const value = option(args, flag);
+    if (value === undefined) return undefined;
+    if (!runes?.includes(8105)) throw new Error(`${flag} requires selecting Relentless Hunter (8105) for that side`);
+    if (!/^\d+$/.test(value)) throw new Error(`${flag} takes a whole number of stacks`);
+    return Number(value);
+  };
+  const myRuneOptions: RuneEquipOptions = { legendPoints: myLegendPoints, energizedCharges: myEnergizedCharges, overgrowthDeaths: myOvergrowthDeaths, bountyHunterStacks: bountyStacks("--bounty-stacks", myRunes) };
+  const enemyRuneOptions: RuneEquipOptions = { legendPoints: enemyLegendPoints, energizedCharges: enemyEnergizedCharges, overgrowthDeaths: enemyOvergrowthDeaths, bountyHunterStacks: bountyStacks("--enemy-bounty-stacks", enemyRunes) };
   const myShards = runeCatalog ? shardOption(args, "--shards", runeCatalog) : undefined;
   const enemyShards = runeCatalog ? shardOption(args, "--enemy-shards", runeCatalog) : undefined;
   if (withItems) for (const flag of ["--sweep", "--gold"]) if (args.includes(flag)) throw new Error(`${flag} is for the stat budget; it doesn't go with item builds or summoner spells`);
@@ -192,6 +201,11 @@ async function main(): Promise<void> {
     catalog && myShards?.includes(5008) ? reviewAdaptiveItemBuild(catalog, myItems, { stacked: build.stacked }) : undefined,
     catalog && enemyShards?.includes(5008) ? reviewAdaptiveItemBuild(catalog, theirItems, { stacked: build.stacked }) : undefined,
   ]);
+  // Jack of All Trades and Magical Footwear read the held items. Combat runes support plain-stat
+  // duels only, where the fighters hold none: both then give nothing, and say so.
+  const itemRunes = [8304, 8316];
+  if (myRunes?.some((id) => itemRunes.includes(id))) myRuneOptions.heldItems = [];
+  if (enemyRunes?.some((id) => itemRunes.includes(id))) enemyRuneOptions.heldItems = [];
   const shardAssumptions = new Set<string>();
   const runeAssumptions = new Set<string>();
   const withRuneEffects = (spec: FighterSpec, selection: number[] | undefined, options: RuneEquipOptions): EquippedRuneEffects => {

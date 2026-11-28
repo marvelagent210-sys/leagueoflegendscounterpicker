@@ -141,6 +141,25 @@ export interface CombatRuneRules {
     missingHealthModel: "at-native-kill-credit";
   };
   coupDeGrace: { healthThreshold: number; damageIncrease: number };
+  jackOfAllTrades: {
+    /** Ability haste per Jack stack. */
+    hastePerStack: number;
+    /** Stacks for the first adaptive force grant, and that grant. */
+    firstStacks: number;
+    firstAdaptive: number;
+    /** Stacks for the full adaptive force, and the total there. */
+    secondStacks: number;
+    totalAdaptive: number;
+    /** One adaptive force point is this much AD or AP (the Adaptive force article). */
+    adaptiveADRatio: number;
+    adaptiveAPRatio: number;
+    /** The stat types whose presence on items gives a Jack stack, by the article's names. */
+    eligibleStats: string[];
+    /** Item effects whose stats count as their item's (by the article): item name to stat names. */
+    effectStats: Record<string, string[]>;
+  };
+  magicalFootwear: { bootsMoveSpeed: number };
+  relentlessHunter: { moveSpeedPerStack: number; maxStacks: number; outOfCombatSeconds: number };
   cutDown: { healthThreshold: number; damageIncrease: number };
   legendAlacrity: {
     baseAttackSpeed: number;

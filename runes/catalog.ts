@@ -28,7 +28,9 @@ export interface CatalogRune {
   longDescription: string;
   clientDescription: string;
   wiki: RuneWikiSource;
-  combatStatus: "not-implemented" | "legacy-udyr-only" | "manual-effects";
+  combatStatus: "not-implemented" | "legacy-udyr-only" | "manual-effects" | "no-duel-effect";
+  /** For "no-duel-effect": why a one-against-one duel never reaches its effects. */
+  noDuelEffect?: string;
 }
 
 export interface CatalogShard {
