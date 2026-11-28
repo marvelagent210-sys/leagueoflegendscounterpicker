@@ -33,6 +33,7 @@ import { buildManaflowBand } from "./manaflowBand";
 import { buildNimbusCloak } from "./nimbusCloak";
 import { buildHailOfBlades } from "./hailOfBlades";
 import { buildElectrocute } from "./electrocute";
+import { buildSuddenImpact } from "./suddenImpact";
 import { buildAxiomArcanist } from "./axiomArcanist";
 import type { RuneEquipOptions } from "./equipOptions";
 
@@ -68,6 +69,7 @@ export function buildRuneEffect(id: number, _form: FighterSpec, rules: CombatRun
   if (id === 8275) return buildNimbusCloak(rules);
   if (id === 9923) return buildHailOfBlades(rules);
   if (id === 8112) return buildElectrocute(rules);
+  if (id === 8143) return buildSuddenImpact(rules);
   if (id === 8401) return buildShieldBash(_form, rules);
   if (id === 8429) return buildConditioning(rules, options.matchSeconds);
   if (id === 8437) return buildGrasp(rules);

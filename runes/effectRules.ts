@@ -9,6 +9,7 @@ export interface CombatRuneRules {
   schema: 1;
   dataset: string;
   patch: string;
+  suddenImpact: { modelLevel: 20; window: number; cooldown: number; damage: number };
   electrocute: { modelLevel: 20; stacks: number; window: number; delay: number; cooldown: number; baseDamage: number; bonusAd: number; ap: number };
   hailOfBlades: { duration: number; cooldown: number; attacks: number; maxResets: number; melee: number; ranged: number; cap: number; baseDamage: number; bonusAd: number; ap: number };
   manaflowBand: { manaPerStack: number; maxMana: number; cooldown: number; restoreRatio: number; restoreInterval: number };

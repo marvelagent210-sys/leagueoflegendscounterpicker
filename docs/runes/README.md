@@ -2,8 +2,8 @@
 
 The source catalog and page validator describe the current rune system. Explicit
 manual-duel options and browser plain-stat duels apply all seven stat shards.
-Manual plain-stat duels also support thirty-five partial combat effects, including
-Electrocute, Hail of Blades, Nimbus Cloak, Celerity, Axiom Arcanist, Manaflow Band, Transcendence, Absolute Focus, Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
+Manual plain-stat duels also support thirty-six partial combat effects, including
+Sudden Impact, Electrocute, Hail of Blades, Nimbus Cloak, Celerity, Axiom Arcanist, Manaflow Band, Transcendence, Absolute Focus, Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
 The Grasp refresh recalculated all 14,878 pairings per default matrix and
 reproduced both previous results. [Grasp refresh audit](../../ACCURACY.md#grasp-of-the-undying-19-november-2026)
 The Conqueror refresh recalculated all 14,878 pairings per default matrix
@@ -119,7 +119,7 @@ npm run duel -- Kled Braum --dataset 16.21 --gold 0 --combat-runes 8437,8473 --e
 npm run duel -- Camille Malphite --dataset 16.21 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
 ```
 
-Each combat-rune flag takes comma-separated rune IDs for that side. These thirty-five effects are
+Each combat-rune flag takes comma-separated rune IDs for that side. These thirty-six effects are
 supported as partial manual selections:
 
 | Rune | ID | Implemented rule |
@@ -135,6 +135,7 @@ supported as partial manual selections:
 | Transcendence | 8210 | Grants 10 global ability haste at level 20. A credited hostile champion-body kill cuts remaining eligible basic ability cooldowns by 20%. |
 | Axiom Arcanist | 8224 | Qualifying ultimate output gains 12%, with 8% for area damage. A credited champion kill cuts 7% of each eligible running ultimate cooldown or recharge. |
 | Manaflow Band | 8226 | Eligible spell, pet and debuff events award 25 maximum mana per stack on a 15-second cooldown, to 250. At ten stacks it restores 1% of missing mana every five seconds. |
+| Sudden Impact | 8143 | A qualifying dash, blink or stealth exit readies a separate true-damage proc. |
 | Electrocute | 8112 | Three distinct casts, attacks or qualifying debuffs in three seconds trigger a separate adaptive lightning proc. |
 | Hail of Blades | 9923 | Accelerates ordinary champion attacks and grants a separate true-damage proc. Reviewed spell tags can grant extra attacks. |
 | Nimbus Cloak | 8275 | Casting a supported summoner spell grants ghosting and 15%, 35% or 45% movement speed that decays over two seconds. |
@@ -195,10 +196,10 @@ plain-stat allocation remains its no-rune reference; it does not optimize
 purchases for the selected effects. These explicit selections are not applied to precomputed
 rankings and do not add combat-rune controls to the browser.
 
-The offline compiler checks **159 complete Wiki revisions** in
+The offline compiler checks **161 complete Wiki revisions** in
 `data/16.21/rune-combat-sources.json` and the complete versioned CommunityDragon
 `perks.cdtb.bin.json`, retained as `data/16.21/rune-game-perks.json`. It checks
-full-content hashes, exact revisions and excerpts, binds the thirty-five templates to
+full-content hashes, exact revisions and excerpts, binds the thirty-six templates to
 the catalog, and cross-checks numeric rules against frozen normal-mode fields.
 Nimbus Cloak checks all three rates and cooldown cutoffs. Hail of Blades checks its timing, attack limits, speed split and true damage curve.
 Celerity adds its article and template and cross-checks the client rates.
@@ -292,6 +293,21 @@ Full pages, the remaining keystones and historical-state effects, champion-speci
 substitutions, item compatibility, separate amplifier packets and automatic rune
 selection require further implementation and validation. These catalog entries use
 `manual-effects` to identify the partial manual interface.
+
+### Sudden Impact
+
+Select `8143` in a manual plain-stat duel. An eligible dash, blink or
+exit from invisibility or camouflage readies the rune for four
+seconds. An accepted damage instance against the opposing champion
+consumes it, including accepted zero-damage instances. The simulator
+continues the client curve to `1480 / 17` raw true damage at level 20.
+The ten-second cooldown starts at consumption or ready expiry.
+
+```bash
+npm run duel -- Talon Garen --dataset 16.21 --gold 0 --combat-runes 8143 --log brawl
+```
+
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=3825916) · [Mechanics audit](MECHANICS_GAPS.md#sudden-impact-movement-and-stealth-eligibility)
 
 ### Electrocute
 

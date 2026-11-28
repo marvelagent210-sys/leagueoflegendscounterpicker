@@ -814,8 +814,19 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2026-05-03T20:15:20Z",
     sha256: "ace8fee0bbc5aceb77a355954de37888eeb2f21fd5b03b3cbc546b3dc2b8b8ea",
   },
+  "Template:Rune data Sudden Impact": {
+    revid: 3825916,
+    timestamp: "2024-11-27T23:39:24Z",
+    sha256: "6506d4e64970eb4e18ace2bd1278d0e4a0e48b1b779ad7aa131ecba8d52db89f",
+  },
+  "Sudden Impact": {
+    revid: 4091670,
+    timestamp: "2026-10-31T06:33:35Z",
+    sha256: "efe631bcf893e78f709bc899ed21b67d8ea999da1d948e7fb99dc45b5ff15af2",
+  },
 };
 const RUNE_SOURCES = [
+  { id: 8143, name: "Sudden Impact", path: 8100, slot: 1, game: "Perks/Styles/Domination/SuddenImpact" },
   { id: 8112, name: "Electrocute", path: 8100, slot: 0, game: "Perks/Styles/Domination/Electrocute" },
   { id: 9923, name: "Hail of Blades", path: 8100, slot: 0, game: "Perks/Styles/Domination/HailOfBlades" },
   { id: 8275, name: "Nimbus Cloak", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/NimbusCloak" },
@@ -952,6 +963,25 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     requireThat(typeof actual === "number" && Number.isFinite(actual) && Math.abs(actual - expected) < 1e-6,
       `${name} Wiki/game ${key} disagree`);
   };
+
+  const sudden = description("Sudden Impact");
+  const [suddenWindow, suddenStart, suddenEnd] = matchNumbers("Sudden Impact window and damage", sudden.text,
+    /within (\d+) seconds.*?\{\{pp\|(\d+) to (\d+)\}\} '''bonus''' true damage/);
+  const [suddenCooldown] = matchNumbers("Sudden Impact cooldown", sudden.page.content, /\|cooldown\s*= \{\{tt\|(\d+)\|Starts post-effect/);
+  const suddenAmounts = client("Sudden Impact");
+  for (const [key, value] of Object.entries({ ArmedDuration: suddenWindow!, Cooldown: suddenCooldown!,
+    MinDamageTooltip: suddenStart!, MaxDamageTooltip: suddenEnd! })) agree("Sudden Impact", suddenAmounts, key, value);
+  const suddenParts = record(record(clientData("Sudden Impact").mCalculations, "Sudden Impact game calculations").BaseDamage, "Sudden Impact damage calculation").mFormulaParts;
+  requireThat(Array.isArray(suddenParts) && suddenParts.length === 1 && suddenParts[0]?.__type === "ByCharLevelInterpolationCalculationPart"
+    && suddenParts[0]?.mStartValue === suddenStart && suddenParts[0]?.mEndValue === suddenEnd, "Sudden Impact client damage formula changed");
+  const suddenRune = catalog.runes.find(rune => rune.id === 8143)!;
+  for (const tooltip of [suddenRune.longDescription, suddenRune.clientDescription]) {
+    requireThat(tooltip?.includes(`${suddenStart} - ${suddenEnd} True Damage`) && tooltip.includes(`stealth for ${suddenWindow}s`)
+      && tooltip.includes(`Cooldown: ${suddenCooldown}s`), "Sudden Impact localized values disagree with the source");
+  }
+  for (const excerpt of ["includes effects that deal [[Damage#0_Damage_Instances|0 damage]]", "includes potential zero range effects",
+    "Damage is no longer affected by on-attack damage modifiers", "No longer goes on cooldown as soon as it is triggered",
+    "does not trigger on {{tip|lunge|lunges}}", "does not ready '''Sudden Impact'''"]) quote(pages.get("Sudden Impact")!, excerpt);
 
   const electro = description("Electrocute");
   const [electroStacks, electroWindow, electroDelay] = matchNumbers("Electrocute trigger", electro.text,
@@ -2389,6 +2419,8 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   requireThat(sha256(gameText) === GAME_SHA256, "complete reviewed game source changed");
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
+    suddenImpact: { modelLevel: TOP_LANE_MAX_LEVEL, window: suddenWindow!, cooldown: suddenCooldown!,
+      damage: suddenStart! + (suddenEnd! - suddenStart!) * (TOP_LANE_MAX_LEVEL - 1) / 17 },
     electrocute: { modelLevel: TOP_LANE_MAX_LEVEL, stacks: electroStacks!, window: electroWindow!, delay: electroDelay!, cooldown: electroCooldown!,
       baseDamage: electroIntercept! + electroGain! * TOP_LANE_MAX_LEVEL, bonusAd: electroAd! / 100, ap: electroAp! / 100 },
     hailOfBlades: { duration: hailDuration!, cooldown: hailCooldown!, attacks: hailStacks! + 1, maxResets: hailMaxResets!,

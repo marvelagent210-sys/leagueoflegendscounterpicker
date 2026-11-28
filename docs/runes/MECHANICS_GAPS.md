@@ -541,6 +541,24 @@ research, not an in-game measurement. Next work needs explicit packet provenance
 and fixture ledgers for stable-health Zed/Last Stand and Illaoi/Last Stand,
 followed by threshold, cap, shield, true-damage and echo-recursion cases.
 
+## Sudden Impact movement and stealth eligibility
+
+Native dashes arm at their first movement phase before hit delivery.
+Ordinary blinks and the reviewed Kalista, Rengar, Talon and Ekko moves
+also qualify. A recognized zero-distance blink can arm. Walking,
+ordinary lunges and generic forced motion are excluded. The model
+reads actual invisibility and camouflage statuses, so detection
+range and sight alone do not count as exits.
+
+Distinct qualifying moves refresh the unused four-second window.
+The model starts the ten-second cooldown at consumption or expiry.
+It extrapolates the client's ordinary level curve from levels 1–18
+to level 20. The exact live unused-window and rearm interactions and
+the level-20 extrapolation still need measurement. Stealth that starts
+and ends between observation phases, unclassified kit movement, pet
+damage, item and summoner compatibility remain open.
+[Patch template](https://wiki.leagueoflegends.com/en-us/?oldid=3825916) · [Patch article](https://wiki.leagueoflegends.com/en-us/?oldid=4091670)
+
 ## Electrocute cast identity and lightning
 
 Positive accepted damage, qualifying control, DoT application and

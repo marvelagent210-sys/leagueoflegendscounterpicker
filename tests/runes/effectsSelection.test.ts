@@ -23,6 +23,7 @@ const rules: CombatRuneRules = {
   absoluteFocus: { modelLevel: 20, healthThreshold: 0.7, adaptiveForce: 564 / 17, adRatio: 0.6, apRatio: 1 },
   transcendence: { modelLevel: 20, abilityHaste: 10, remainingCooldownRatio: 0.2 },
   manaflowBand: { manaPerStack: 25, maxMana: 250, cooldown: 15, restoreRatio: 0.01, restoreInterval: 5 },
+  suddenImpact: { modelLevel: 20, window: 4, cooldown: 10, damage: 1480 / 17 },
   electrocute: { modelLevel: 20, stacks: 3, window: 3, delay: 0.25, cooldown: 20, baseDamage: 260, bonusAd: 0.1, ap: 0.05 },
   hailOfBlades: { duration: 3, cooldown: 10, attacks: 3, maxResets: 2, melee: 0.9, ranged: 0.6, cap: 90, baseDamage: 376 / 17, bonusAd: 0.12, ap: 0.1 },
   nimbusCloak: { duration: 2, lowBoost: 0.15, mediumBoost: 0.35, highBoost: 0.45, lowMaximum: 100, mediumMaximum: 250 },
@@ -86,8 +87,8 @@ describe("explicit partial combat-rune selections", () => {
     expect(selected).toEqual([8444, 8014]);
   });
 
-  it("accepts all 30,023 compatible selections and rejects invalid extensions", () => {
-    expect(FIRST_COMBAT_RUNE_IDS).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8112, 8126, 8139, 8210, 8224, 8226, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111, 9923]);
+  it("accepts all 30,723 compatible selections and rejects invalid extensions", () => {
+    expect(FIRST_COMBAT_RUNE_IDS).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8112, 8126, 8139, 8143, 8210, 8224, 8226, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8401, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 9101, 9103, 9104, 9105, 9111, 9923]);
     let accepted = 0;
     let withGrasp = 0;
     let withBone = 0;
@@ -111,6 +112,7 @@ describe("explicit partial combat-rune selections", () => {
     let withNimbus = 0;
     let withHail = 0;
     let withElectrocute = 0;
+    let withSuddenImpact = 0;
     // An invalid prefix cannot fit a page after adding more runes.
     // Visit all valid selections and reject the first invalid extension on each path.
     function visit(selected: number[], next: number): void {
@@ -139,6 +141,7 @@ describe("explicit partial combat-rune selections", () => {
       const nimbus = selected.includes(8275);
       const hail = selected.includes(9923);
       const electrocute = selected.includes(8112);
+      const suddenImpact = selected.includes(8143);
       const resolveRowTwo = [bone, selected.includes(8444), conditioning].filter(Boolean).length;
       const resolveRowThree = [overgrowth, revitalize, unflinching].filter(Boolean).length;
       const needsPrimaryResolve = grasp || aftershock || ((shield || font) && resolveRowTwo && resolveRowThree);
@@ -146,12 +149,12 @@ describe("explicit partial combat-rune selections", () => {
       const hasResolve = grasp || aftershock || shield || font || resolveRowTwo || resolveRowThree;
       const hasPrecision = rows.some(count => count > 0);
       const sorceryRows = [manaflow || axiom || nimbus, focus || transcendence || celerity, scorch || storm].filter(Boolean).length;
-      const paths = [hasResolve, hasPrecision, cheap || taste || hail || electrocute, sorceryRows].filter(Boolean).length;
+      const paths = [hasResolve, hasPrecision, cheap || taste || suddenImpact || hail || electrocute, sorceryRows].filter(Boolean).length;
       const needsPrimaryPrecision = keystones.length > 0 || amps.length + legends.length + precisionRowOne.length === 3;
       const primaryPaths = [needsPrimaryResolve, needsPrimaryPrecision, sorceryRows === 3, hail, electrocute].filter(Boolean).length;
       const compatible = paths <= 2 && rows.every(count => count <= 1)
         && !(grasp && aftershock) && !(shield && font) && resolveRowTwo <= 1
-        && resolveRowThree <= 1 && !(cheap && taste) && !(scorch && storm) && [focus, transcendence, celerity].filter(Boolean).length <= 1 && [manaflow, axiom, nimbus].filter(Boolean).length <= 1
+        && resolveRowThree <= 1 && [cheap, taste, suddenImpact].filter(Boolean).length <= 1 && !(scorch && storm) && [focus, transcendence, celerity].filter(Boolean).length <= 1 && [manaflow, axiom, nimbus].filter(Boolean).length <= 1
         && primaryPaths <= 1;
       if (!compatible) {
         try {
@@ -188,35 +191,37 @@ describe("explicit partial combat-rune selections", () => {
       if (nimbus) withNimbus++;
       if (hail) withHail++;
       if (electrocute) withElectrocute++;
+      if (suddenImpact) withSuddenImpact++;
       if (selected.length === 6) return;
       for (let index = next; index < FIRST_COMBAT_RUNE_IDS.length; index++) {
         visit([...selected, FIRST_COMBAT_RUNE_IDS[index]!], index + 1);
       }
     }
     visit([], 0);
-    expect(accepted).toBe(30023);
-    expect(withGrasp).toBe(3264);
-    expect(withBone).toBe(4290);
-    expect(withShieldBash).toBe(5413);
-    expect(withBoth).toBe(1123);
-    expect(withOvergrowth).toBe(4290);
-    expect(withRevitalize).toBe(4290);
-    expect(withUnflinching).toBe(4290);
-    expect(withConditioning).toBe(4290);
-    expect(withAftershock).toBe(3264);
-    expect(withFont).toBe(5413);
+    expect(accepted).toBe(30723);
+    expect(withGrasp).toBe(3312);
+    expect(withBone).toBe(4338);
+    expect(withShieldBash).toBe(5475);
+    expect(withBoth).toBe(1137);
+    expect(withOvergrowth).toBe(4338);
+    expect(withRevitalize).toBe(4338);
+    expect(withUnflinching).toBe(4338);
+    expect(withConditioning).toBe(4338);
+    expect(withAftershock).toBe(3312);
+    expect(withFont).toBe(5475);
     expect(withCheapShot).toBe(700);
     expect(withTaste).toBe(700);
-    expect(withScorch).toBe(3909);
-    expect(withGatheringStorm).toBe(3909);
-    expect(withAbsoluteFocus).toBe(3234);
-    expect(withTranscendence).toBe(3234);
-    expect(withManaflow).toBe(3234);
-    expect(withAxiom).toBe(3234);
-    expect(withCelerity).toBe(3234);
-    expect(withNimbus).toBe(3234);
-    expect(withHail).toBe(285);
-    expect(withElectrocute).toBe(285);
+    expect(withScorch).toBe(3939);
+    expect(withGatheringStorm).toBe(3939);
+    expect(withAbsoluteFocus).toBe(3258);
+    expect(withTranscendence).toBe(3258);
+    expect(withManaflow).toBe(3258);
+    expect(withAxiom).toBe(3258);
+    expect(withCelerity).toBe(3258);
+    expect(withNimbus).toBe(3258);
+    expect(withHail).toBe(380);
+    expect(withElectrocute).toBe(380);
+    expect(withSuddenImpact).toBe(700);
   });
 
   it("makes Grasp primary Resolve with at most two Precision lesser rows", () => {

@@ -519,7 +519,7 @@
         "sha256": "6506d4e64970eb4e18ace2bd1278d0e4a0e48b1b779ad7aa131ecba8d52db89f",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Sudden Impact|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Domination\n|slot         = 1\n|description  = {{sbc|Passive:}} Dealing damage to an enemy {{tip|champion}} within 4 seconds of using a {{tip|dash}} or {{tip|blink}}, or exiting from {{tip|stealth}}, deals {{as|{{pp|20 to 80}} '''bonus''' true damage}} to them.\n|range        = \n|cooldown     = {{tt|10|Starts post-effect (after bonus damage is applied or expires)}}\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8210,
