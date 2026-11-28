@@ -124,8 +124,6 @@ describe("manual Fleet Footwork duels", () => {
     [["--enemy-combat-runes", "8021", "--energized-charges", "0"], /on the same side/],
     [["--energized-charges", "0"], /on the same side/],
     [["--combat-runes", "8021,8005", "--energized-charges", "0"], /same path row/],
-    [["--combat-runes", "8021", "--energized-charges", "0", "--items", "Frozen Heart"], /plain-stat duels only/],
-    [["--enemy-combat-runes", "8021", "--enemy-energized-charges", "100", "--search"], /plain-stat duels only/],
   ] as const)("rejects invalid or unsupported inputs before scoring %s", (args, error) => {
     const result = duel(["Lucian", "Sion"], ...args);
     expect(result.status, result.stderr).toBe(1);

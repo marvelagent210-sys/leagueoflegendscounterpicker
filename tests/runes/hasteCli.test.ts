@@ -191,8 +191,6 @@ describe("manual command-line duels with Legend: Haste", () => {
     [["--combat-runes", "9105", "--legend-points", "-1"], /integer|nonnegative|points/i],
     [["--combat-runes", "9105", "--legend-points", "0", "--legend-points", "1000"], /once/i],
     [["--combat-runes", "9105", "--legend-points"], /requires a value/i],
-    [["--enemy-combat-runes", "9105", "--enemy-legend-points", "0", "--items", "Frozen Heart"], /plain-stat duels only/],
-    [["--combat-runes", "9105", "--legend-points", "1000", "--search"], /plain-stat duels only/],
     [["--combat-runes", "9105", "--legend-points=0"], /Unknown option/],
   ] as const)("rejects unsupported or incomplete Haste state before displaying a score: %s", (args, error) => {
     const result = duel(["Darius", "Garen"], ...args);

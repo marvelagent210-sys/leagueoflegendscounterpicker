@@ -185,9 +185,6 @@ describe("actual manual command-line duels with Legend: Bloodline", () => {
     [["--enemy-combat-runes", "9103", "--enemy-legend-points", "0", "--enemy-legend-points", "1500"], /once/i],
     [["--combat-runes", "9103", "--legend-points"], /requires a value/i],
     [["--combat-runes", "9103", "--legend-points", "NaN"], /integer/],
-    [["--combat-runes", "9103", "--legend-points", "1500", "--items", "Frozen Heart"], /plain-stat duels only/],
-    [["--enemy-combat-runes", "9103", "--enemy-legend-points", "0", "--enemy-items", "Frozen Heart"], /plain-stat duels only/],
-    [["--combat-runes", "9103", "--legend-points", "1500", "--search"], /plain-stat duels only/],
     [["--combat-runes", "9103", "--legend-points=0"], /Unknown option/],
   ] as const)("rejects unsupported or incomplete Bloodline inputs before showing a score: %s", (args, error) => {
     const result = duel(["Darius", "Garen"], ...args);

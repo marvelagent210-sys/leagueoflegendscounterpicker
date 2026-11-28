@@ -199,9 +199,6 @@ describe("actual manual command-line duels with Triumph", () => {
     [["--combat-runes", "9111,9103", "--enemy-legend-points", "0"], /requires.*legend-points/],
     [["--combat-runes", "9111", "--legend-points"], /requires a value/],
     [["--enemy-combat-runes", "9111", "--enemy-legend-points"], /requires a value/],
-    [["--combat-runes", "9111", "--items", "Frozen Heart"], /plain-stat duels only/],
-    [["--enemy-combat-runes", "9111", "--enemy-items", "Frozen Heart"], /plain-stat duels only/],
-    [["--combat-runes", "9111", "--search"], /plain-stat duels only/],
     [["--combat-runes", "9111", "--triumph-points", "0"], /Unknown option/],
   ] as const)("rejects incompatible or unused Triumph inputs before scoring: %s", (args, error) => {
     const result = duel(["Darius", "Garen"], ...args);

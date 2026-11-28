@@ -175,8 +175,6 @@ describe("manual duels with declared Legend progress", () => {
     [["--combat-runes", "9104", "--legend-points", "0", "--legend-points", "1000"], /once/i],
     [["--combat-runes", "9104", "--legend-points"], /requires a value/i],
     [["--combat-runes", "9104", "--legend-points", "NaN"], /integer|nonnegative|points/i],
-    [["--enemy-combat-runes", "9104", "--enemy-legend-points", "0", "--items", "Frozen Heart"], /plain-stat duels only/],
-    [["--combat-runes", "9104", "--legend-points", "1000", "--search"], /plain-stat duels only/],
     [["--combat-runes", "9104", "--legend-points=0"], /Unknown option/],
   ] as const)("rejects unsupported or incomplete Legend state before displaying a score: %s", (args, error) => {
     const result = duel(["Darius", "Garen"], ...args);

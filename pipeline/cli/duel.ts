@@ -49,6 +49,7 @@ import { loadRuneCatalog } from "../runes/catalog";
 import { loadShardRules } from "../runes/shardRules";
 import { shardOption } from "../runes/shardOptions";
 import { reviewAdaptiveItemBuild, type AdaptiveItemEligibility } from "../runes/itemEligibility";
+import { HELD_ITEM_RUNE_IDS, PURCHASED_ADAPTIVE_RUNE_IDS } from "../../runes/buildReading";
 import { equipShards, type ShardSelection } from "../../runes/shards";
 import { equipRuneEffects, runeMatchupSpecs, type EquippedRuneEffects, type RuneEquipOptions } from "../../runes/effects";
 import { loadCombatRuneRules } from "../runes/effects";
@@ -162,13 +163,17 @@ async function main(): Promise<void> {
   const hasShards = args.includes("--shards") || args.includes("--enemy-shards");
   const hasRuneEffects = args.includes("--combat-runes") || args.includes("--enemy-combat-runes");
   if (hasShards && search) throw new Error("Stat shards are not supported by --search yet; use the plain-stat budget or fixed item builds");
-  if (hasRuneEffects && withItemSelection) throw new Error("Combat-rune selections currently support plain-stat duels only; item amplifier composition and --search are not reviewed yet");
   const runeCatalog = hasShards || hasRuneEffects ? await loadRuneCatalog(path.join(datasetDir(data.dataset), "rune-sources")) : undefined;
   if (runeCatalog && runeCatalog.dataset !== data.dataset) throw new Error("Rune shard sources do not match the requested dataset");
   const shardRules = hasShards && runeCatalog ? await loadShardRules(data.dataset, runeCatalog) : undefined;
   const combatRules = hasRuneEffects && runeCatalog ? await loadCombatRuneRules(data.dataset, runeCatalog) : undefined;
   const myRunes = runeCatalog ? combatRuneOption(args, "--combat-runes", runeCatalog) : undefined;
   const enemyRunes = runeCatalog ? combatRuneOption(args, "--enemy-combat-runes", runeCatalog) : undefined;
+  // A searched build is found with the runes equipped, so runes that read the build itself wait for it.
+  const buildReading = [...new Set([...(myRunes ?? []), ...(enemyRunes ?? [])])].filter((id) => PURCHASED_ADAPTIVE_RUNE_IDS.includes(id) || HELD_ITEM_RUNE_IDS.includes(id));
+  if (search && buildReading.length > 0) {
+    throw new Error(`--search doesn't support ${buildReading.map((id) => `${runeCatalog!.runes.find((rune) => rune.id === id)!.name} (${id})`).join(", ")} yet: they read the build being searched; use fixed --items builds`);
+  }
   const myLegendPoints = legendPointsOption(args, "--legend-points", myRunes);
   const enemyLegendPoints = legendPointsOption(args, "--enemy-legend-points", enemyRunes);
   const myEnergizedCharges = energizedChargesOption(args, "--energized-charges", myRunes);
@@ -219,11 +224,29 @@ async function main(): Promise<void> {
     catalog && myShards?.includes(5008) ? reviewAdaptiveItemBuild(catalog, myItems, { stacked: build.stacked }) : undefined,
     catalog && enemyShards?.includes(5008) ? reviewAdaptiveItemBuild(catalog, theirItems, { stacked: build.stacked }) : undefined,
   ]);
-  // Jack of All Trades and Magical Footwear read the held items. Combat runes support plain-stat
-  // duels only, where the fighters hold none: both then give nothing, and say so.
-  const itemRunes = [8304, 8316];
-  if (myRunes?.some((id) => itemRunes.includes(id))) myRuneOptions.heldItems = [];
-  if (enemyRunes?.some((id) => itemRunes.includes(id))) enemyRuneOptions.heldItems = [];
+  // Jack of All Trades and Magical Footwear read the held items (Tears as their stacked forms);
+  // a plain-stat duel holds none. The purchased-stat adaptive runes take the adaptive shard's
+  // reviewed fixed build, as passive AD or AP of a few items is not among the purchases.
+  const held = (names: string[]) => catalog
+    ? names.map((name) => { const record = findItem(catalog, name); return build.stacked && record.transformsInto ? findItem(catalog, record.transformsInto) : record; })
+    : [];
+  const runeNames = (ids: readonly number[]) => ids.map((id) => runeCatalog!.runes.find((rune) => rune.id === id)!.name).join(", ");
+  for (const [runes, items, options, eligibility, adaptiveType] of [
+    [myRunes, myItems, myRuneOptions, myEligibility, you.adaptiveType],
+    [enemyRunes, theirItems, enemyRuneOptions, theirEligibility, enemy.adaptiveType],
+  ] as const) {
+    if (!runes) continue;
+    if (runes.some((id) => HELD_ITEM_RUNE_IDS.includes(id))) options.heldItems = held(items);
+    const purchased = runes.filter((id) => PURCHASED_ADAPTIVE_RUNE_IDS.includes(id));
+    if (purchased.length === 0 || !catalog) continue;
+    try {
+      if (!eligibility) await reviewAdaptiveItemBuild(catalog, items, { stacked: build.stacked });
+    } catch (error) {
+      throw new Error(`${runeNames(purchased)} compare purchased AD with AP: ${(error as Error).message}`);
+    }
+    options.adaptiveType = adaptiveType;
+    options.reviewedAdaptiveBuild = true;
+  }
   const shardAssumptions = new Set<string>();
   const runeAssumptions = new Set<string>();
   const withRuneEffects = (spec: FighterSpec, selection: number[] | undefined, options: RuneEquipOptions): EquippedRuneEffects => {
@@ -243,9 +266,6 @@ async function main(): Promise<void> {
   const theirs = await loadFighter(data.dataset, enemy);
   const mineRunes = withRuneEffects(withShards(mine.spec, myShards, you.adaptiveType, myEligibility), myRunes, myRuneOptions);
   const theirRunes = withRuneEffects(withShards(theirs.spec, enemyShards, enemy.adaptiveType, theirEligibility), enemyRunes, enemyRuneOptions);
-  if (withSpells && [...mineRunes.selection, ...theirRunes.selection].some(id => id !== 8234 && id !== 8275 && id !== 8347)) {
-    throw new Error("Manual summoner duels currently support Nimbus Cloak, Celerity and Cosmic Insight");
-  }
   [mine.spec, theirs.spec] = runeMatchupSpecs(mineRunes, theirRunes);
   const describe = (name: string, kit: unknown) => (kit ? `${name} (kit)` : `${name} (base stats and basic attacks only: no kit yet)`);
   console.log(`${describe(you.name, mine.kit)} vs ${describe(enemy.name, theirs.kit)}, level 20, patch ${data.patch}`);

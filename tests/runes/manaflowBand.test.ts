@@ -50,6 +50,16 @@ function reach(world: World, tick: number): void {
 }
 
 describe("Manaflow Band starting history and mana pool", () => {
+  it.each(["summoner:Ignite", "item:Stridebreaker"])("earns no stack from Item-class damage without a debuff (%s)", (key) => {
+    const source = ability({ ...Q, key, slot: "other" });
+    const world = arena(equip(dummy([Q, source])));
+    cast(world, source);
+    expect(world.units[1].hp).toBe(9970);
+    expect(awards(world)).toEqual([]);
+    cast(world);
+    expect(awards(world)).toEqual([0]);
+  });
+
   it("loads prior stacks before native setup and preserves an explicit mana start", () => {
     const selfSpec = { ...dummy(), resourceStart: 80, hooks: { onStart(ctx) { ctx.memory.openingCap = derive(ctx.self).maxResource; } } } satisfies FighterSpec;
     const world = arena(equip(selfSpec, 6, 2), equip(dummy(), 4, 0));

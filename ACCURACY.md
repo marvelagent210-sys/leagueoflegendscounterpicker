@@ -4343,6 +4343,25 @@ champion bodies and respects terrain. This shared movement change
 requires a fresh default matrix calculation.
 [Rules](docs/runes/README.md#nimbus-cloak)
 
+## Combat runes with items, summoner spells and the build search (28 November 2026)
+
+Manual duels now accept combat runes with fixed builds, summoner spells and
+`--search`. Every implemented rune ran with items and spells for melee,
+mage and marksman matchups. Rune amplifiers share the additive outgoing
+bucket with item damage statuses, and item raw hooks chain by multiplication.
+Conqueror, Waterwalking, Absolute Focus, Gathering Storm and Jack of All
+Trades compare purchased AD with AP, so with items they take the adaptive
+shard's reviewed build; the other adaptive runes read live stats. Jack of All
+Trades and Magical Footwear read the fixed build. The search rejects those
+six runes, and its estimate does not value rune effects.
+Checking sources against the pinned descriptions found one error: Ignite (and
+item actives) ignited Scorch, and item-active and summoner damage could earn
+Manaflow Band stacks. The Damage article classes that damage as Item, not
+ability damage, so neither does now. Summon Aery's first-tick Ignite trigger
+and Electrocute's summoner-spell stacks match their pages and stay.
+Combat runes are manual-only, so no precomputed result changes.
+[Rules](docs/runes/README.md#combat-runes-with-items-summoner-spells-and-the-build-search)
+
 ### Movement, slows and cleanse in the build search's estimate: measured, left out (27 November 2026)
 
 The estimate (engine/budget.ts) has no movement: speed, slows and cleanse count nothing in it, though
