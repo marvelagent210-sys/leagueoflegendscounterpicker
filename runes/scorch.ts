@@ -3,6 +3,7 @@ import { toTicks } from "../engine/rules/time";
 import { allocateCastInstance, withCastInstance } from "../engine/sim/castInstance";
 import { applyEffect } from "../engine/sim/combat";
 import type { Effect, KitHooks } from "../engine/sim/spec";
+import { itemOrSummonerDamage } from "./damageSources";
 import type { CombatRuneRules } from "./effectRules";
 
 const LABEL = "Scorch";
@@ -22,10 +23,12 @@ export function checkedScorchRules(value: unknown): Rules {
   return { ...rules };
 }
 
-export function buildScorch(input: Pick<CombatRuneRules, "scorch">): { hooks: KitHooks; assumptions: string[] } {
+export function buildScorch(input: Pick<CombatRuneRules, "scorch">): { hooks: KitHooks; assumptions: string[]; observeDamageHealth: true } {
   const rules = checkedScorchRules(input?.scorch);
   const cooldown = toTicks(rules.cooldown);
   return {
+    // Resolved damage then names the ability it came from (item:, summoner:).
+    observeDamageHealth: true,
     hooks: {
       onDamageResolved(ctx) {
         const { world, self, enemy, damage, memory } = ctx;
@@ -34,7 +37,8 @@ export function buildScorch(input: Pick<CombatRuneRules, "scorch">): { hooks: Ki
         if (damage.source.side !== self.side || (damage.source.kind !== "champion" && damage.source.kind !== "pet")
           || damage.target.side !== enemy.side || damage.target.kind !== "champion" || !enemy.alive || enemy.hp <= 0) return;
         if (!Number.isFinite(damage.mitigated) || damage.mitigated <= 0 || damage.tick < Number(memory[READY] ?? 0)) return;
-        const scale = damage.scorchScale ?? (damage.kind === "spell" ? 1 : 0);
+        // "Dealing ability damage": item actives and summoner spells (Ignite) deal the separate Item class.
+        const scale = damage.scorchScale ?? (damage.kind === "spell" && !itemOrSummonerDamage(damage) ? 1 : 0);
         if (!Number.isFinite(scale) || scale <= 0 || scale > 1) return;
 
         const burn: Effect = { type: "damage", damageType: "magic", amount: { base: rules.damage * scale }, label: LABEL,
@@ -50,6 +54,7 @@ export function buildScorch(input: Pick<CombatRuneRules, "scorch">): { hooks: Ki
     assumptions: [
       "Scorch observes resolved positive native spell damage against the opposing champion body. Explicit Scorch effectiveness also covers reviewed packets with both basic and spell damage tags, and the scaled Azir soldier and Bel'Veth Royal Maelstrom exceptions. Native ability-classified pet packets may qualify.",
       "The simulator starts the ten-second cooldown at ignition and schedules one separate periodic magic proc one second later. It uses the normal delayed packet lifecycle, including current mitigation and protection at delivery. It applies no spell effects or life steal.",
+      "Item actives and summoner spells (Ignite) do not ignite: the Damage article classes their damage as Item, not ability damage.",
       "Ability classification beyond the native event surface, exact live timing, and simultaneous and post-death interactions still need verification.",
     ],
   };

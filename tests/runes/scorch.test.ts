@@ -53,6 +53,16 @@ function expectBurn(world: World, damage: number): number {
 }
 
 describe("Scorch in native combat", () => {
+  it.each(["summoner:Ignite", "item:Stridebreaker"])("does not ignite from the Item damage class (%s)", (key) => {
+    const world = arena();
+    const source = ability({ key, slot: "other", delivery: { kind: "target", range: 700 }, onHit: [HIT] });
+    abilityHit(world, world.units[0], world.units[1], source, [HIT]);
+    expect(world.units[1].hp).toBe(11900);
+    expect(ignitions(world)).toEqual([]);
+    hit(world);
+    expect(ignitions(world)).toEqual([0]);
+  });
+
   it("delivers one magic burn after 30 ticks and rearms 300 ticks after ignition", () => {
     const world = arena(), target = world.units[1];
     hit(world);

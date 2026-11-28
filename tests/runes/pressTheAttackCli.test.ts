@@ -161,9 +161,6 @@ describe("actual manual command-line duels with Press the Attack", () => {
     [["Lucian", "Sion"], ["--combat-runes", "8005,9104"], /requires.*legend-points/],
     [["Lucian", "Sion"], ["--enemy-combat-runes", "8005", "--enemy-legend-points", "0"], /same side/],
     [["Lucian", "Sion"], ["--combat-runes", "8005", "--pta-stacks", "2"], /Unknown option/],
-    [["Lucian", "Sion"], ["--combat-runes", "8005", "--items", "Frozen Heart"], /plain-stat duels only/],
-    [["Lucian", "Sion"], ["--enemy-combat-runes", "8005", "--enemy-items", "Frozen Heart"], /plain-stat duels only/],
-    [["Lucian", "Sion"], ["--combat-runes", "8005", "--search"], /plain-stat duels only/],
   ] as const)("rejects incompatible keystone inputs before scoring: %s %s", (names, args, error) => {
     const result = duel(names, ...args);
     expect(result.status, result.stderr).toBe(1);

@@ -127,10 +127,6 @@ describe("manual duels with partial combat-rune effects", () => {
     [["--enemy-combat-runes", "8465"], /no combat implementation/],
     [["--combat-runes", "8014,8017"], /same path row/],
     [["--combat-runes=8014"], /Unknown option/],
-    [["--combat-runes", "8014", "--items", "Frozen Heart"], /plain-stat duels only/],
-    [["--enemy-combat-runes", "8444", "--enemy-items", "Frozen Heart"], /plain-stat duels only/],
-    [["--combat-runes", "8444", "--items", ""], /plain-stat duels only/],
-    [["--enemy-combat-runes", "8017", "--search"], /plain-stat duels only/],
   ] as const)("fails unsupported or malformed inputs before presenting a score: %s", (args, expected) => {
     const result = duel(["Darius", "Garen"], ...args);
     expect(result.status, result.stderr).toBe(1);

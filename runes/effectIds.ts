@@ -17,4 +17,14 @@ export const NO_DUEL_EFFECT_RUNES: Readonly<Record<number, { name: string; quote
   8360: { name: "Unsealed Spellbook", quote: "being [[combat status|out-of-combat]] for 5 seconds, you can swap one of your equipped [[summoner spell]]s", reason: "it swaps summoner spells after five seconds out of combat; a duel's summoner spells are chosen before it starts (the loadout search), and a swapped-in spell is one of those choices" },
   8446: { name: "Demolish", quote: "Basic attacks {{tip|on-hit}} against {{tip|turrets}} apply a stack of ''Demolish''", reason: "it damages turrets, and a duel has none" },
 };
+/**
+ * Runes whose adaptive force or damage compares purchased bonus AD with AP (spec.bonus), as the
+ * adaptive shard does: Conqueror, Waterwalking, Absolute Focus, Gathering Storm and Jack of All
+ * Trades. With items they need the adaptive shard's reviewed fixed build, as passive AD or AP of
+ * some items (Rabadon's Deathcap, Overlord's Bloodmail, ...) is not in those purchases. The other
+ * adaptive runes compare the live derived stats, item passives included.
+ */
+export const PURCHASED_ADAPTIVE_RUNE_IDS: readonly number[] = [8010, 8232, 8233, 8236, 8316];
+/** Runes that read the held items: Magical Footwear and Jack of All Trades. */
+export const HELD_ITEM_RUNE_IDS: readonly number[] = [8304, 8316];
 export const NO_DUEL_EFFECT_RUNE_IDS = Object.keys(NO_DUEL_EFFECT_RUNES).map(Number) as readonly number[];

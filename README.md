@@ -11,7 +11,7 @@ Status: milestones 1 to 4 of 8 are done, milestone 5 is built and waiting for re
 - waves 1 and 2: 49 top laners, plus all 124 other champions in nineteen expansion batches, with source-backed mechanics tests;
 - the web app: picker, matchup, kit and settings pages, with a private Codespaces preview;
 - items: the item catalog, every item's effects, duels with fixed or searched builds, and the build matrix, which plays the build search for every pairing and which the app shows once built.
-- runes with a source-backed catalog, structural page validation and all seven stat shards in manual duels and browser plain-stat duels. Fifty-one partial combat effects are available in manual plain-stat duels, including Arcane Comet, Summon Aery, Deathfire Touch, First Strike, Dark Harvest, Sudden Impact, Electrocute, Hail of Blades, Nimbus Cloak, Celerity, Axiom Arcanist, Manaflow Band, Transcendence, Absolute Focus, Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Grasp of the Undying and all four Precision keystones. Full rune effects and page search remain in progress. [Rune rules and examples](docs/runes/README.md)
+- runes with a source-backed catalog, structural page validation and all seven stat shards in manual duels and browser plain-stat duels. Fifty-one partial combat effects are available in manual duels, with the stat budget, fixed item builds, summoner spells or the build search, including Arcane Comet, Summon Aery, Deathfire Touch, First Strike, Dark Harvest, Sudden Impact, Electrocute, Hail of Blades, Nimbus Cloak, Celerity, Axiom Arcanist, Manaflow Band, Transcendence, Absolute Focus, Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Grasp of the Undying and all four Precision keystones. Full rune effects and page search remain in progress. [Rune rules and examples](docs/runes/README.md)
 
 Every champion has a kit, so between any two the ranking comes from simulated duels under the displayed settings and kit assumptions. Beside it, the ledger estimates how the abilities interact without playing the fight out. The app labels these bases **Simulated** and **Interaction estimate**; neither certifies every mechanic or decision. See [PLAN.md](PLAN.md) for the plan and progress.
 
@@ -127,6 +127,8 @@ npm run duel -- Darius Garen --shards 5005,5001,5001 --enemy-shards 5008,5008,50
                                              # explicit stat shards; see docs/runes for supported modes and allocation assumptions
 npm run duel -- Darius Garen --combat-runes 8299,8444 --enemy-combat-runes 8014
                                              # partial rune effects in plain-stat duels; no inferred full page
+npm run duel -- Darius Garen --items "Black Cleaver, Sterak's Gage, Plated Steelcaps" --spells Flash,Ignite --combat-runes 8010,9111
+                                             # the same effects with fixed builds and summoner spells (or --search)
 npm run duel -- Darius Yorick --combat-runes 9101,8299
                                              # Absorb Life heals on actual hostile combat kills; no farm is assumed
 npm run duel -- Garen Darius --combat-runes 9104,8299 --legend-points 950 --enemy-combat-runes 8014,9104 --enemy-legend-points 0

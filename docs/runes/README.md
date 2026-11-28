@@ -195,9 +195,10 @@ use other runes to prove page compatibility, but those fillers are never equippe
 Omitting a side's flag applies none of these optional effects to that side. This
 does not remove Udyr's existing separately configured Triple Tonic behavior.
 
-Combat-rune flags support plain-stat duels, including `--log` and `--sweep`, and
-can accompany explicit stat shards. They reject fixed item builds and `--search`
-until item-amplifier composition and search valuation are reviewed. Each kit
+Combat-rune flags work in plain-stat duels, including `--log` and `--sweep`, with
+fixed `--items` builds, with `--spells`, and with `--search` (see
+[Combat runes with items, summoner spells and the build search](#combat-runes-with-items-summoner-spells-and-the-build-search)),
+and can accompany explicit stat shards. Each kit
 variant receives the correct side's selection before variant comparisons. The
 plain-stat allocation remains its no-rune reference; it does not optimize
 purchases for the selected effects. These explicit selections are not applied to precomputed
@@ -1096,10 +1097,9 @@ terms between selected rune amplifiers. It shares the engine's existing
 additive outgoing bucket. The retained [Damage modifier article 4050138](https://wiki.leagueoflegends.com/en-us/?oldid=4050138)
 is marked outdated; its V26.09 note describes separate amplifier instances.
 Those separate instances and interactions with pre-modifier mechanics are not
-implemented by this aggregate approximation. Existing item raw hooks retain
-their own composition, so manual combat-rune flags still reject fixed items
-and build search. Full pages, the remaining keystones, browser effect controls,
-item/rune composition and rune-aware allocation/search remain unfinished.
+implemented by this aggregate approximation. Item raw hooks chain with it by
+multiplication; fixed builds and the build search now accept combat runes
+([Combat runes with items, summoner spells and the build search](#combat-runes-with-items-summoner-spells-and-the-build-search)). Full pages, browser effect controls and rune-aware allocation remain unfinished.
 
 The Press the Attack release retained **71 complete page objects**, preserving all 63
 previous objects and adding eight full pages. The thirteen-page preparation
@@ -1183,9 +1183,9 @@ rules. The [mechanics gap audit](MECHANICS_GAPS.md) retains the distinctions.
 Exact Mana or Energy resource types are required; other types fail without
 automatic Triumph substitution. Select only one of Presence, Absorb Life and
 Triumph. One Legend is compatible with its side's explicit points; Presence
-needs no history flag. Stat shards remain available, while fixed items, build
-search, full pages, browser effect controls and rune-aware allocation/search
-remain unfinished. Allocation stays at the no-rune reference.
+needs no history flag. Stat shards remain available, and fixed items and the
+build search now accept these runes ([Combat runes with items, summoner spells and the build search](#combat-runes-with-items-summoner-spells-and-the-build-search)); full pages, browser effect controls
+and rune-aware allocation remain unfinished. Allocation stays at the no-rune reference.
 
 The native CLI checks cover these commands, including resource-limited combat
 on either selected side and Mana/Energy bodies with explicit shards:
@@ -1454,9 +1454,8 @@ interpretation because the retained sources do not establish its haste eligibili
 
 The same cooldown contract carries unconditional basic and ultimate item haste
 as separate stats, plus ability-specific conditional bonuses. This corrects
-item recharge and champion-owned timer paths without enabling combat-rune item
-mode: all combat-rune flags still reject fixed builds and item search until
-composition and valuation are reviewed. The plain-stat allocation remains its
+item recharge and champion-owned timer paths for combat runes with fixed
+builds and the build search ([Combat runes with items, summoner spells and the build search](#combat-runes-with-items-summoner-spells-and-the-build-search)). The plain-stat allocation remains its
 no-rune reference.
 
 The shared-engine and Udyr corrections changed default matchup results even
@@ -1532,8 +1531,7 @@ stat conversion.
 Runtime progress uses the existing kill-hook phase after the kit's own callback.
 The retained sources do not establish complete live-game ordering relative to
 every champion kill effect. Full farm/assist/monster progression,
-item builds, browser controls, full pages and rune-aware allocation/search remain
-unfinished.
+browser controls, full pages and rune-aware allocation remain unfinished.
 
 The [incremental refresh](https://github.com/marvelagent210-sys/leagueoflegendscounterpicker/actions/runs/42382830823)
 computed all 172 affected Garen pairings in each default matrix and reused the
@@ -1625,9 +1623,41 @@ their effects while Endless Hunger's Famine doesn't, and the patch notes naming 
   haste and adaptive force are statuses, so passives that read purchased stats (Kai'Sa's evolutions)
   leave them out, as they leave out shard stats.
 
-Jack of All Trades and Magical Footwear read the fighter's declared held items (`heldItems`).
-Combat runes run in plain-stat duels only for now, where the fighters hold no items, so both do
-nothing there yet and say why. Once item duels accept combat runes, the duel must pass its builds.
+Jack of All Trades and Magical Footwear read the fighter's declared held items (`heldItems`):
+the duel passes each side's fixed build (Tears as their stacked forms), and a plain-stat duel holds
+none, so both then do nothing and say why. Jack's adaptive force takes the adaptive shard's
+reviewed build, as below.
+
+## Combat runes with items, summoner spells and the build search
+
+Manual duels accept combat runes with fixed builds (`--items`, `--enemy-items`), summoner spells
+(`--spells`, `--enemy-spells`) and the build search (`--search`). Every implemented rune was played
+with items and spells for melee (Darius against Garen), mage (Ahri against Annie) and marksman
+(Jinx against Caitlyn) builds before the restriction was lifted.
+
+- **Damage amplifiers.** A rune's outgoing increase joins the engine's additive outgoing bucket
+  (item `damageDealt` statuses such as Liandry's Torment and Riftmaker included), as before.
+  Items that scale raw damage themselves (Shadowflame, Spear of Shojin, Actualizer, Hexoptics
+  C44; Plated Steelcaps on the receiving side) chain with it by multiplication, so the order of
+  the hooks does not change a packet.
+- **Adaptive force.** Press the Attack, Dark Harvest, Lethal Tempo, Shield Bash and Summon Aery
+  compare the live derived bonus AD and AP, item passives included. Conqueror, Waterwalking,
+  Absolute Focus, Gathering Storm and Jack of All Trades compare the purchases (`bonus`), as the
+  adaptive shard does; with items they need its reviewed fixed build, and the duel says so for the
+  five items whose passive AD or AP the purchases miss (Rabadon's Deathcap, Overlord's Bloodmail,
+  Blackfire Torch, Mejai's Soulstealer, Hubris).
+- **Summoner spells and item actives.** Each rune counts the sources its pinned description
+  names. Electrocute's names summoner spells and item effects; Summon Aery's page says it "is
+  special cased to trigger on the application of the first tick of Ignite". Scorch and Manaflow
+  Band name ability damage, and the pinned [Damage article 4084890](https://wiki.leagueoflegends.com/en-us/?oldid=4084890)
+  classes item-active and summoner-spell damage separately as Item ("Despite the name, this
+  includes summoner spell damage against champions, in addition to item abilities"): neither
+  now ignites or earns a stack from it (Ignite ignited Scorch before). Manaflow Band still counts
+  their slows and damage over time, which its notes list among the debuffs.
+- **Build search.** The searched builds and spells are fought with the selected runes, but the
+  estimate that ranks builds between fights does not value rune effects. The runes that read the
+  build being searched (the five purchased-stat adaptive runes and Magical Footwear) are rejected
+  with `--search`; use fixed builds for them.
 
 ## Runes without effects in a duel
 

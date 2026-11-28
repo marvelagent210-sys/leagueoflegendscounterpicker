@@ -2,6 +2,7 @@ import { toTicks } from "../engine/rules/time";
 import { derive } from "../engine/sim/derived";
 import type { HookContext } from "../engine/sim/spec";
 import type { Unit } from "../engine/sim/state";
+import { itemOrSummonerDamage } from "./damageSources";
 import type { CombatRuneRules } from "./effectRules";
 import type { RuneEffectBuild } from "./effectRuntime";
 import type { ManaflowHistory } from "./equipOptions";
@@ -79,6 +80,8 @@ export function buildManaflowBand(input: Pick<CombatRuneRules, "manaflowBand">, 
   }
 
   return {
+    // Resolved damage then names the ability it came from (item:, summoner:).
+    observeDamageHealth: true,
     beforeStart(ctx) {
       if (!owner(ctx) || ctx.memory[STACKS] !== undefined) return;
       ctx.memory[STACKS] = history.stacks;
@@ -92,7 +95,7 @@ export function buildManaflowBand(input: Pick<CombatRuneRules, "manaflowBand">, 
         if (damage.source.side !== ctx.self.side || damage.target.kind !== "champion"
           || damage.target.side === ctx.self.side || !(damage.mitigated > 0)) return;
         const spell = damage.source.kind === "champion" && damage.kind === "spell" && damage.castInstance !== undefined
-          && damage.abilitySlot !== undefined && damage.abilitySlot !== "I";
+          && damage.abilitySlot !== undefined && damage.abilitySlot !== "I" && !itemOrSummonerDamage(damage);
         if (spell || damage.source.kind === "pet") gain(ctx);
       },
       onEnemyDebuffApplied(ctx) {
@@ -117,6 +120,7 @@ export function buildManaflowBand(input: Pick<CombatRuneRules, "manaflowBand">, 
     assumptions: [
       "Manaflow Band uses declared starting stacks and the seconds until the next award or recovery pulse. The final stack starts a five-second recovery timer.",
       "Accepted non-innate spell damage, owned pet damage and supported native debuffs can earn a stack. The model observes positive slows, immobilization, damaging DoTs and resistance shred through native delivery.",
+      "Item-active and summoner-spell damage is the Damage article's Item class, not ability damage, so it earns no stack; their slows and damage over time still count as debuffs.",
       "The flat stack enters the normal maximum-mana conversion. Mana already at 25 or more is preserved, and the documented floor edge case can raise a smaller pool to 25. Exact live resource conversion and additional debuff tags remain open.",
     ],
   };
