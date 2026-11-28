@@ -1,6 +1,7 @@
+import { checkedDarkHarvestSouls } from "../../runes/darkHarvest";
 import type { RuneCatalog } from "../../runes/catalog";
 import { validateCombatRuneSelection } from "../../runes/effects";
-import { MATCH_CLOCK_RUNES, usesMatchClock, type RuneEquipOptions } from "../../runes/equipOptions";
+import { MATCH_CLOCK_RUNES, usesMatchClock, type ManaflowHistory, type RuneEquipOptions } from "../../runes/equipOptions";
 
 /** Explicit partial selections; a missing flag keeps the ordinary duel unchanged. */
 export function combatRuneOption(args: readonly string[], flag: string, catalog: RuneCatalog): number[] | undefined {
@@ -32,6 +33,21 @@ export function legendPointsOption(args: readonly string[], flag: string, select
   const points = Number(value);
   if (!Number.isSafeInteger(points)) throw new Error(`${flag} requires a nonnegative safe integer`);
   return points;
+}
+
+/** Dark Harvest history belongs to the selected fighter. */
+export function darkHarvestSoulsOption(args: readonly string[], flag: string, selection: readonly number[] | undefined): number | undefined {
+  const harvest = selection?.includes(8128) === true;
+  const positions = args.flatMap((value, index) => value === flag ? [index] : []);
+  if (positions.length > 1) throw new Error(`${flag} must be given once`);
+  if (positions.length === 0) {
+    if (harvest) throw new Error(`Dark Harvest (8128) requires ${flag}, including an explicit 0 for no starting Souls`);
+    return undefined;
+  }
+  if (!harvest) throw new Error(`${flag} requires Dark Harvest (8128) on the same side`);
+  const value = args[positions[0]! + 1]?.trim();
+  if (!value || !/^(0|[1-9]\d*)$/.test(value)) throw new Error(`${flag} requires a nonnegative decimal integer`);
+  return checkedDarkHarvestSouls(Number(value));
 }
 
 /** Fleet's starting charge pool is history, not an automatic full precharge. */
@@ -67,6 +83,19 @@ export function overgrowthDeathsOption(args: readonly string[], flag: string, se
   const deaths = Number(value);
   if (!Number.isSafeInteger(deaths)) throw new Error(`${flag} requires a nonnegative safe integer`);
   return deaths;
+}
+
+export function manaflowHistoryOption(args: readonly string[], flag: string, selection: readonly number[] | undefined): ManaflowHistory | undefined {
+  const positions = args.flatMap((value, index) => value === flag ? [index] : []);
+  if (positions.length > 1) throw new Error(`${flag} must be given once`);
+  if (positions.length === 0) return undefined;
+  if (!selection?.includes(8226)) throw new Error(`${flag} requires Manaflow Band (8226) on the same side`);
+  const entry = args[positions[0]! + 1]?.trim();
+  const match = /^(\d+)\s*,\s*(\d+(?:\.\d*)?|\.\d+)$/.exec(entry ?? "");
+  if (!match) throw new Error(`${flag} requires starting stacks and timer seconds, such as 9,0.5`);
+  const stacks = Number(match[1]), timerSeconds = Number(match[2]);
+  if (!Number.isSafeInteger(stacks) || !Number.isFinite(timerSeconds)) throw new Error(`${flag} requires finite starting values`);
+  return { stacks, timerSeconds };
 }
 
 /** Both duelists use one declared elapsed match time. */

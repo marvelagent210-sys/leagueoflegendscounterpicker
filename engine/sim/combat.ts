@@ -16,7 +16,7 @@ import { type DamageType, effectiveResist, mitigate } from "../rules/damage";
 import { type Shield, absorbWithShields, averageCritFactor, healingReceived } from "../rules/defense";
 import { toTicks } from "../rules/time";
 import { cooldownAfterHaste } from "../rules/timing";
-import { derive, evaluate, hasState } from "./derived";
+import { derive, evaluate, hasState, statIsActive } from "./derived";
 import { abilityOf, setForm } from "./forms";
 import { abilityForCooldown, abilityHasteFor, cooldownHasteFor, cooldownSourceSnapshot } from "./cooldowns";
 import { terrainGap, terrainLimit } from "./terrain";
@@ -26,7 +26,7 @@ import { healthProtection } from "./healthProtection";
 import { channelIn, clearChannel } from "./channelState";
 import { cancelTargetCast } from "./actions";
 import { currentCastInstance, currentCastUsesBasicDamage, markBasicDamageCast } from "./castInstance";
-import type { DamageControlSnapshot, HealthShieldSnapshot, ObservedDamageKind, ResolvedDamageSnapshot } from "./spec";
+import type { AbilityOutputEffect, DamageControlSnapshot, HealthEffectKind, HealthShieldSnapshot, HostileControlApplication, ObservedDamageKind, ResolvedDamageSnapshot } from "./spec";
 import { type AbilitySpec, type ActualMovement, type AttackSplit, type BasicAttackLaunchedSnapshot, type BuffStat, type CombatActivitySnapshot, type CombatIdentity, type DamageReport, type Effect, type HookContext, type MovementSnapshot, type PetDamageCategory, type ResolvedOnHitSnapshot, cooldownKeyOf } from "./spec";
 import { type Action, type AttackHitOptions, type Pet, type Side, type Status, type Unit, type World, other } from "./state";
 
@@ -36,6 +36,51 @@ export function log(world: World, side: Side, text: string): void {
 
 export function addStatus(unit: Unit, status: Status): void {
   unit.statuses.push(status);
+}
+
+const controlContacts = new WeakMap<Unit, HostileControlApplication[]>();
+
+/** Settle newly accepted control after all damage in the same contact. */
+export function withCrowdControlContact<T>(world: World, target: Unit, deliver: () => T): T {
+  if (!target.spec.hooks?.onHostileControlUpdated || controlContacts.has(target)) return deliver();
+  updateHostileControl(world, target);
+  const applications: HostileControlApplication[] = [];
+  controlContacts.set(target, applications);
+  try { return deliver(); }
+  finally {
+    controlContacts.delete(target);
+    target.spec.hooks?.onHostileControlUpdated?.({ world, self: target, applications });
+  }
+}
+
+/** Synchronize natural expiry and early removals from the recipient's actual status list. */
+export function updateHostileControl(world: World, target: Unit, application?: HostileControlApplication): void {
+  const update = target.spec.hooks?.onHostileControlUpdated;
+  if (!update) return;
+  const contact = controlContacts.get(target);
+  if (contact) {
+    if (application) contact.push(application);
+    return;
+  }
+  update({ world, self: target, ...(application ? { applications: [application] } : {}) });
+}
+
+const realChampion = (unit: Unit) => unit.petId === undefined && unit.spec.unitClass !== "clone"
+  && (unit.spec.targetClass === undefined || unit.spec.targetClass === "champion");
+
+function recordHostileControl(world: World, source: Unit, target: Unit, cc: CCType, strength: number, status?: Status): void {
+  if (!target.spec.hooks?.onHostileControlUpdated || source.side === target.side
+    || target !== world.units[target.side] || !realChampion(target)) return;
+  const owner = world.units[source.side];
+  if (!realChampion(owner) || source.spec.unitClass === "clone" || (source !== owner && source.petId === undefined)) return;
+  if (status) status.hostileChampionControl = true;
+  updateHostileControl(world, target, { cc, strength });
+}
+
+/** A kit can supply control after resolving its own sourced defenses and lifetime. */
+export function addCrowdControlStatus(world: World, source: Unit, target: Unit, status: Status & { kind: "cc"; key: CCType }): void {
+  addStatus(target, status);
+  recordHostileControl(world, source, target, status.key, status.value, status);
 }
 
 type MovementObservation = { target: Unit; targetPet?: Pet; movement: ActualMovement; snapshot?: MovementSnapshot };
@@ -133,7 +178,7 @@ function withBlackShieldPacket(world: World, target: Unit, apply: () => void): v
   const protectedPacket = hasBlackShield(world, target);
   if (protectedPacket) blackShieldPackets.push({ world, target });
   negatePackets.push({ world, target, negated: false });
-  try { apply(); } finally { negatePackets.pop(); if (protectedPacket) blackShieldPackets.pop(); }
+  try { withCrowdControlContact(world, target, apply); } finally { negatePackets.pop(); if (protectedPacket) blackShieldPackets.pop(); }
 }
 
 function negateImmobilization(world: World, target: Unit): boolean {
@@ -215,6 +260,7 @@ export interface DamageContext {
   observedDamageKind?: ObservedDamageKind;
   abilityKey?: string;
   observedDamageCategory?: PetDamageCategory;
+  abilitySlot?: AbilitySpec["slot"];
   scorchScale?: number;
   conquerorPerPacket?: boolean;
   attack?: boolean;
@@ -346,6 +392,13 @@ export function notifyBasicAttackLaunched(world: World, source: Unit, target: Un
   runHook(() => callback(ctx));
 }
 
+/** Clear a discarded basic attack at its cancellation tick. The caller owns the attack timer. */
+export function cancelBasicAttackWindup(world: World, source: Unit, action: Extract<Action, { kind: "windup" }>): void {
+  if (source.action === action) source.action = undefined;
+  if (source.pendingAttack === action) delete source.pendingAttack;
+  source.spec.hooks?.onAttackWindupCancelled?.({ ...hookContext(world, source), action });
+}
+
 function hasCombatActivityObserver(world: World): boolean {
   return world.units.some(unit => unit.spec.hooks?.onCombatActivity);
 }
@@ -414,6 +467,7 @@ export function observeOwnedPetAttack(world: World, pet: Pet, target: Unit, targ
 
 /** Deals one hit of damage; returns the health removed. */
 export function dealDamage(world: World, source: Unit, target: Unit, raw: number, type: DamageType, ctx: DamageContext = {}): number {
+  if (target.spec.hooks?.onHostileControlUpdated) updateHostileControl(world, target);
   if (ctx.originX === undefined) return resolveDamage(world, source, target, raw, type, ctx);
   return withDamageOrigin(world, source, ctx.originX, () => resolveDamage(world, source, target, raw, type, ctx));
 }
@@ -480,6 +534,7 @@ function resolveDamage(world: World, source: Unit, target: Unit, raw: number, ty
     observed = {
       tick: world.tick, source: combatIdentity(world, source), target: combatIdentity(world, target),
       ranged: observer.spec.attack.ranged, kind, castInstance, conquerorPerPacket: ctx.conquerorPerPacket === true,
+      ...(ctx.abilitySlot === undefined ? {} : { abilitySlot: ctx.abilitySlot }),
       ...(ctx.scorchScale === undefined ? {} : { scorchScale: ctx.scorchScale }),
       ...(observer.spec.observeDamageControl && target === world.units[target.side]
         ? { controlBeforeDamage: captureDamageControl(world, target) } : {}),
@@ -584,6 +639,7 @@ function resolveDamage(world: World, source: Unit, target: Unit, raw: number, ty
   // Sleep ends on any hit above 10 damage after mitigation, except damage over time.
   if (!ctx.persistent && resolvedDamage > 10 && target.statuses.some((st) => st.kind === "cc" && st.key === "sleep")) {
     target.statuses = target.statuses.filter((st) => st.kind !== "cc" || st.key !== "sleep");
+    updateHostileControl(world, target);
     log(world, target.side, "wakes up");
   }
   const floor = Math.max(stateStatus(target, "minimumHealth")?.value ?? 0, healthProtection(world, target).minimumHealth);
@@ -711,6 +767,7 @@ export function beginResurrection(world: World, unit: Unit, options: { duration:
   const observer = world.units[other(unit.side)];
   observer.spec.hooks?.onTargetResurrection?.({ ...hookContext(world, observer, undefined, unit), target: unit });
   log(world, unit.side, "begins attackable resurrection");
+  unit.spec.hooks?.onHostileControlUpdated?.({ world, self: unit });
   return true;
 }
 
@@ -732,6 +789,7 @@ export function beginDeathDefied(world: World, unit: Unit, options: { duration: 
   // Direct statuses retain already-launched inbound projectiles; they expire normally.
   for (const key of ["untargetable", "invulnerable", "ccImmune", "noAttacks", ...(!options.allowMovement ? ["noMovement" as const] : [])] as const) addStatus(unit, { kind: "state", key, source: unit.side, startTick: world.tick, endTick, value: 0, ability: "engine:deathDefied" });
   log(world, unit.side, options.allowMovement ? "continues moving after death" : "continues casting after death");
+  unit.spec.hooks?.onHostileControlUpdated?.({ world, self: unit });
   return true;
 }
 
@@ -746,7 +804,16 @@ export function immediateDisplace(world: World, source: Unit, target: Unit, delt
   target.x += terrainLimit(world, target, delta, false);
   notifyActualMovement(world, target, from, { kind: "forced", startTick: world.tick, endTick: world.tick, ended: true, ...(ability ? { ability } : {}) });
   notifyCCApplied(world, source, target, "airborne", ability);
+  recordHostileControl(world, source, target, "airborne", 0);
   return true;
+}
+
+/** A self grant visits its modifier once. Separate source and recipient modifiers multiply. */
+export function healthEffectMultiplier(world: World, source: Unit, target: Unit, kind: HealthEffectKind): number {
+  const outgoing = source.spec.hooks?.healthEffectMultiplier;
+  const incoming = source === target ? undefined : target.spec.hooks?.healthEffectMultiplier;
+  return (outgoing?.({ world, self: source, source, target, kind }) ?? 1)
+    * (incoming?.({ world, self: target, source, target, kind }) ?? 1);
 }
 
 /**
@@ -756,7 +823,8 @@ export function immediateDisplace(world: World, source: Unit, target: Unit, delt
  * healer's (`healer`, the healed unit by default): it doesn't strengthen regeneration, life steal
  * or omnivamp, and it multiplies the other modifiers.
  */
-export function heal(world: World, unit: Unit, amount: number, regeneration = false, lifesteal = false, healer: Unit = unit): void {
+export function heal(world: World, unit: Unit, amount: number, regeneration = false, lifesteal = false,
+  attribution: Unit | { source?: Unit; kind?: "heal" | "vamp" } = unit): void {
   const pet = unit.petId === undefined ? undefined : world.pets.find((candidate) => candidate.id === unit.petId);
   if (unit.petId !== undefined && !pet) return;
   if (pet) unit.hp = pet.hp;
@@ -768,7 +836,10 @@ export function heal(world: World, unit: Unit, amount: number, regeneration = fa
   const cap = stateStatus(unit, "healthCap");
   const absoluteCap = stateStatus(unit, "healthCapAbsolute");
   const most = Math.min(d.maxHp, cap ? cap.value * d.maxHp : Infinity, absoluteCap?.value ?? Infinity);
-  const power = regeneration || lifesteal ? 0 : derive(healer).healShieldPower;
+  const healer = "spec" in attribution ? attribution : attribution.source ?? unit;
+  const kind = ("spec" in attribution ? undefined : attribution.kind) ?? (lifesteal ? "vamp" : "heal");
+  if (!regeneration) amount *= healthEffectMultiplier(world, healer, unit, kind);
+  const power = regeneration || kind === "vamp" ? 0 : derive(healer).healShieldPower;
   const healed = Math.min(most - unit.hp, healingReceived(amount * (1 + power) * (1 + d.healingIncrease), grievous));
   if (healed <= 0) return;
   unit.hp += healed;
@@ -787,7 +858,7 @@ function interrupt(world: World, unit: Unit, type: CCType): void {
   const stopsAttack = rule.attacking === "disabled" || (rule.attacking === "uncontrollable" && type !== "taunt" && type !== "berserk");
   const pending = unit.pendingAttack;
   if (pending && stopsAttack && (!pending.uncancellable || type === "polymorph")) {
-    delete unit.pendingAttack;
+    cancelBasicAttackWindup(world, unit, pending);
     log(world, unit.side, `pending attack windup interrupted by ${type}`);
   }
   const action = unit.action;
@@ -808,7 +879,7 @@ function interrupt(world: World, unit: Unit, type: CCType): void {
     const stops = rule.attacking === "disabled" || (rule.attacking === "uncontrollable" && type !== "taunt" && type !== "berserk");
     // Uncancellable windups survive everything but polymorph (and death).
     if (stops && (!action.uncancellable || type === "polymorph")) {
-      unit.action = undefined;
+      cancelBasicAttackWindup(world, unit, action);
       log(world, unit.side, `attack windup interrupted by ${type}`);
     }
   } else if (action.kind === "channel") {
@@ -881,21 +952,29 @@ export function applyCC(world: World, source: Unit, target: Unit, type: CCType, 
   }
   const ticks = toTicks(ccDuration(duration, type, derive(target).tenacity));
   if (ticks <= 0) return false;
-  const activity = hasCombatActivityObserver(world) ? captureCombatActivity(world, source, target, { kind: "cc", cc: type, ...(ability ? { ability } : {}) }) : undefined;
+  const observesActivity = hasCombatActivityObserver(world);
+  const castInstance = observesActivity ? currentCastInstance(world, source) : undefined;
+  const activity = observesActivity ? captureCombatActivity(world, source, target, {
+    kind: "cc", cc: type, ...(type === "slow" ? { ccStrength: strength } : {}),
+    ...(castInstance === undefined ? {} : { castInstance }), ...(ability ? { ability } : {}),
+  }) : undefined;
   const controlCastInstance = target === world.units[target.side] && source.side !== target.side
     && world.units[source.side].spec.observeDamageControl ? currentCastInstance(world, source) : undefined;
   // Topping up crowd control that is still on (a field's slow, pulse after pulse) isn't logged again.
   const ongoing = target.statuses.some((s) => s.kind === "cc" && s.key === type && s.source === source.side && s.value === strength && s.endTick > world.tick);
-  addStatus(target, { kind: "cc", key: type, source: source.side, startTick: world.tick, endTick: world.tick + ticks, value: strength,
+  const status: Status = { kind: "cc", key: type, source: source.side, startTick: world.tick, endTick: world.tick + ticks, value: strength,
     ...(controlCastInstance === undefined ? {} : { controlCastInstance,
       ...(currentCastUsesBasicDamage(world, source) ? { controlFromBasic: true } : {}) }),
     ...(sticky ? { sticky } : {}), ...(ability ? { ability } : {}), ...(bypassSlowImmune ? { bypassSlowImmune: true } : {}),
-    ...(slowStackGroup ? { slowStackGroup } : {}), ...(type === "fear" && fearOriginX !== undefined ? { fearOriginX } : {}), ...(whileCC ? { whileCC } : {}) });
+    ...(slowStackGroup ? { slowStackGroup } : {}), ...(type === "fear" && fearOriginX !== undefined ? { fearOriginX } : {}), ...(whileCC ? { whileCC } : {}) };
+  addStatus(target, status);
   const shown = type === "nearsight" ? ` to ${Math.round(strength)} units` : strength ? ` ${Math.round(strength * 100)}%` : "";
   if (!ongoing) log(world, source.side, `inflicts ${type}${shown} for ${(ticks / 30).toFixed(2)} s`);
   interrupt(world, target, type);
   notifyCCApplied(world, source, target, type, ability);
   notifyCombatActivity(world, activity);
+  recordHostileControl(world, source, target, type, strength, status);
+  if (IMMOBILIZING.has(type) || (type === "slow" && strength > 0)) notifyEnemyDebuff(world, source, target, "control");
   return true;
 }
 
@@ -905,6 +984,13 @@ function notifyCCApplied(world: World, source: Unit, target: Unit, cc: CCType, a
   if (target !== world.units[target.side] || source.side === target.side || !IMMOBILIZING.has(cc)) return;
   const observer = world.units[other(target.side)];
   observer.spec.hooks?.onEnemyCCApplied?.({ ...hookContext(world, observer, undefined, target), target, cc, source, ...(ability ? { ability } : {}) });
+}
+
+function notifyEnemyDebuff(world: World, source: Unit, target: Unit, debuffKind: "control" | "stat" | "dot"): void {
+  if (source.side === target.side || target !== world.units[target.side]) return;
+  const owner = world.units[source.side];
+  const notify = owner.spec.hooks?.onEnemyDebuffApplied;
+  if (notify) runHook(() => notify({ ...hookContext(world, owner, undefined, target), source, target, debuffKind }));
 }
 
 /**
@@ -922,12 +1008,12 @@ function applyDisplacement(world: World, source: Unit, target: Unit, effect: Ext
   // Vault's recorded exception: its knockback even interrupts uncancellable windups.
   // Other displacements continue to respect the windup's ordinary protection.
   if (effect.interruptUncancellable && target.action?.kind === "windup") {
-    target.action = undefined;
+    cancelBasicAttackWindup(world, target, target.action);
     target.attackReadyTick = world.tick;
     log(world, target.side, "uncancellable attack windup interrupted by displacement");
   }
   if (effect.interruptUncancellable && target.pendingAttack) {
-    delete target.pendingAttack;
+    cancelBasicAttackWindup(world, target, target.pendingAttack);
     target.attackReadyTick = world.tick;
     log(world, target.side, "pending uncancellable attack windup interrupted by displacement");
   }
@@ -968,6 +1054,8 @@ export interface HitContext {
   originX?: number;
   petDamageCategory?: PetDamageCategory;
   ability?: AbilitySpec;
+  /** Spell attribution for amount modifiers when the legacy pet contact has no named packet. */
+  outputAbility?: AbilitySpec;
   attack?: boolean;
   /** Share of damage that counts, for skillshots resolved by expected value. */
   scale: number;
@@ -991,11 +1079,11 @@ function dropTargeting(world: World, unit: Unit, missiles = true): void {
   const action = enemy.action;
   if (action?.kind === "windup" && action.pet === undefined && (!action.hitsUntargetable || stasis)) {
     // The attack is lost and the attack timer resets, as with any cancelled windup.
-    enemy.action = undefined;
+    cancelBasicAttackWindup(world, enemy, action);
     enemy.attackReadyTick = world.tick;
   }
   if (enemy.pendingAttack && enemy.pendingAttack.pet === undefined && (!enemy.pendingAttack.hitsUntargetable || stasis)) {
-    delete enemy.pendingAttack;
+    cancelBasicAttackWindup(world, enemy, enemy.pendingAttack);
     enemy.attackReadyTick = world.tick;
   }
   if (action?.kind === "cast") {
@@ -1003,6 +1091,11 @@ function dropTargeting(world: World, unit: Unit, missiles = true): void {
     // A targeted spell whose target vanishes during its cast time is cancelled without a cooldown.
     if (ability?.delivery.kind === "target" && !ability.retainTargetOnInvalidation && !(ability.retainTargetOnVisibilityLoss && !missiles)) cancelTargetCast(world, enemy, ability, "target", action.cost);
   }
+}
+
+export function abilityEffectMultiplier(source: Unit, target: Unit, effect: AbilityOutputEffect, ability?: AbilitySpec): number {
+  const modifier = source.spec.hooks?.abilityEffectMultiplier;
+  return ability && modifier && !effect.unamplified ? modifier({ source, target, ability, effect }) : 1;
 }
 
 function abilityDamageCategory(ability: AbilitySpec): PetDamageCategory {
@@ -1016,7 +1109,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
   if (target.petId !== undefined && effect.type !== "damage") {
     const pet = world.pets.find((candidate) => candidate.id === target.petId);
     if (!pet) return false;
-    const applied = petEffects(world, caster, pet, [effect], ctx.attack ? "basic" : "singleTarget", ctx.ability?.key, ctx.scale, ctx.originX);
+    const applied = petEffects(world, caster, pet, [effect], ctx.attack ? "basic" : "singleTarget", ctx.ability?.key, ctx.scale, ctx.originX, ctx.outputAbility ?? ctx.ability);
     target.hp = pet.hp;
     target.alive = pet.hp > 0;
     target.statuses = pet.statuses ?? [];
@@ -1024,11 +1117,13 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
   }
   const tick = world.tick;
   const formulaTarget = ctx.formulaTarget ?? target;
+  const outputAbility = ctx.outputAbility ?? ctx.ability;
   switch (effect.type) {
     case "damage": {
       const d = derive(caster);
+      const abilitySlot = effect.sourceAbilitySlot ?? ctx.ability?.slot;
       const amount = Math.max(effect.amountFor?.(caster, formulaTarget) ?? evaluate(effect.amount, caster, formulaTarget, ctx.critChance), effect.minimum ? evaluate(effect.minimum, caster, formulaTarget, ctx.critChance) : 0);
-      dealDamage(world, caster, target, amount * ctx.scale, effect.damageType, {
+      dealDamage(world, caster, target, amount * ctx.scale * abilityEffectMultiplier(caster, target, effect, outputAbility), effect.damageType, {
         ...(ctx.originX !== undefined ? { originX: ctx.originX } : {}),
         ...(effect.canCrit ? { crit: { chance: ctx.critChance ?? d.critChance, multiplier: effect.critMultiplier ?? d.critDamage } } : {}),
         ...(ctx.attack || ctx.ability?.flags?.basicDamage ? { attack: true } : {}),
@@ -1046,6 +1141,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
               : ctx.ability ? "spell" : "unclassified"),
           ...(effect.scorchScale === undefined ? {} : { scorchScale: effect.scorchScale }),
           ...(ctx.ability?.flags?.conquerorPerPacket ? { conquerorPerPacket: true } : {}),
+          ...(abilitySlot === undefined ? {} : { abilitySlot }),
           ...(ctx.ability && world.units[caster.side].spec.observeDamageHealth ? {
             abilityKey: ctx.ability.key,
             observedDamageCategory: effect.petDamageCategory ?? ctx.petDamageCategory ?? abilityDamageCategory(ctx.ability),
@@ -1084,14 +1180,17 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
     }
     case "displace":
       return displace(world, caster, target, effect, ctx.ability?.key);
-    case "shield":
+    case "shield": {
+      const multiplier = (1 + derive(caster).healShieldPower)
+        * (effect.ignoreHealthEffectModifiers ? 1 : healthEffectMultiplier(world, caster, target, "shield") * abilityEffectMultiplier(caster, target, effect, outputAbility));
       addStatus(target, {
         kind: "shield",
         key: ctx.ability?.key ?? "shield",
         source: caster.side,
         startTick: tick,
         endTick: tick + toTicks(effect.duration),
-        value: evaluate(effect.amount, caster, formulaTarget) * (1 + derive(caster).healShieldPower),
+        value: evaluate(effect.amount, caster, formulaTarget) * multiplier,
+        ...(multiplier === 1 ? {} : { shieldMultiplier: multiplier }),
         shieldType: effect.shieldType ?? "normal",
         ...(effect.priority ? { priority: true } : {}),
         ...(effect.blackShield ? { blackShield: true } : {}),
@@ -1099,8 +1198,10 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
       });
       observeHealthShields(world, target);
       return;
+    }
     case "heal":
-      heal(world, target, evaluate(effect.amount, caster, formulaTarget) * ctx.scale, false, false, caster);
+      heal(world, target, evaluate(effect.amount, caster, formulaTarget) * ctx.scale * abilityEffectMultiplier(caster, target, effect, outputAbility),
+        false, false, caster);
       return;
     case "state":
       addStatus(target, {
@@ -1132,15 +1233,23 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
       if (previous) {
         target.statuses = target.statuses.filter((s) => !(s.kind === "stat" && s.source === caster.side && s.memoKey === memoKey));
       }
-      addStatus(target, { kind: "stat", key: effect.stat, source: caster.side, startTick: tick, endTick: tick + toTicks(effect.duration), value, memoKey,
+      const status: Status = { kind: "stat", key: effect.stat, source: caster.side, startTick: tick, endTick: tick + toTicks(effect.duration), value, memoKey,
         ...(effect.requiresShield ? { requiresShield: true, ability: ctx.ability?.key } : {}),
         ...(effect.whileCC ? { whileCC: effect.whileCC, ability: ctx.ability?.key } : {}),
-      });
+      };
+      addStatus(target, status);
       // Only newly gained maximum health grants current health; a refresh cannot heal twice.
       if (effect.stat === "health") target.hp = Math.min(derive(target).maxHp, target.hp + Math.max(0, value - (previous?.value ?? 0)));
+      if (value > 0 && status.endTick > tick && ctx.scale > 0
+        && (effect.stat === "armorReduction" || effect.stat === "armorReductionPercent"
+          || effect.stat === "mrReduction" || effect.stat === "mrReductionPercent")
+        && statIsActive(status, target.statuses)) {
+        notifyEnemyDebuff(world, caster, target, "stat");
+      }
       return;
     }
     case "dot": {
+      const abilitySlot = effect.sourceAbilitySlot ?? ctx.ability?.slot;
       const intervalTicks = Math.max(1, toTicks(effect.interval));
       const hits = Math.max(1, Math.round(effect.duration / effect.interval));
       const source = ctx.ability?.key ?? (ctx.attack ? "attack" : "dot");
@@ -1151,6 +1260,8 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
       if (old) target.statuses = target.statuses.filter((st) => st !== old);
       const first = old?.dot && old.dot.nextTick >= tick ? old.dot.nextTick : tick + intervalTicks;
       const castInstance = currentCastInstance(world, caster);
+      const perHit = (evaluate(effect.total, caster, formulaTarget) * ctx.scale
+        * abilityEffectMultiplier(caster, target, effect, outputAbility)) / hits;
       addStatus(target, {
         kind: "dot",
         key,
@@ -1164,15 +1275,17 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
         dot: {
           ...((ctx.originX ?? damageOrigins.findLast(entry => entry.world === world && entry.source === caster)?.x) !== undefined ? { originX: packetOrigin(world, caster, ctx.originX) } : {}),
           damageType: effect.damageType,
-          perHit: (evaluate(effect.total, caster, formulaTarget) * ctx.scale) / hits,
+          perHit,
           intervalTicks,
           nextTick: first,
           ...(castInstance !== undefined ? { castInstance, observedDamageKind: effect.observedDamageKind ?? (ctx.ability ? "spell" : ctx.attack ? "proc" : "unclassified") } : {}),
+          ...(castInstance !== undefined && abilitySlot !== undefined ? { abilitySlot } : {}),
           ...(effect.label || ctx.ability ? { label: effect.label ?? ctx.ability?.name } : {}),
           ...(ctx.ability && world.units[caster.side].spec.observeDamageHealth ? { abilityKey: ctx.ability.key } : {}),
           ...(effect.unamplified ? { unamplified: true } : {}),
         },
       });
+      if (perHit > 0) notifyEnemyDebuff(world, caster, target, "dot");
       return;
     }
     case "grievousWounds":
@@ -1185,6 +1298,7 @@ export function applyEffect(world: World, caster: Unit, target: Unit, effect: Ef
       const removedCC = target.statuses.some((s) => s.kind === "cc" && removable(s));
       target.statuses = target.statuses.filter((s) => !((s.kind === "cc" || (s.kind === "state" && s.cleanseWithCC && effect.types === undefined)) && removable(s)));
       if (target.statuses.length < before) {
+        if (removedCC) updateHostileControl(world, target);
         if (removedCC && !target.statuses.some((s) => s.kind === "cc" && s.key === "airborne")) endForcedMovement(world, target);
         log(world, target.side, "cleanses crowd control");
       }
@@ -1322,8 +1436,12 @@ function reportParry(world: World, source: Unit, target: Unit, effects: Effect[]
 
 /** An ability's effects reaching the enemy, after spell shields, parries, dodges and blocks. */
 export function abilityHit(world: World, caster: Unit, target: Unit, ability: AbilitySpec, effects: Effect[], scale = 1, originX?: number, petDamageCategory?: PetDamageCategory): void {
-  if (originX === undefined) return resolveAbilityHit(world, caster, target, ability, effects, scale, petDamageCategory);
-  return withDamageOrigin(world, caster, originX, () => resolveAbilityHit(world, caster, target, ability, effects, scale, petDamageCategory));
+  const observesControl = target.spec.hooks?.onHostileControlUpdated;
+  if (originX === undefined && !observesControl) return resolveAbilityHit(world, caster, target, ability, effects, scale, petDamageCategory);
+  const apply = () => resolveAbilityHit(world, caster, target, ability, effects, scale, petDamageCategory);
+  const contact = observesControl ? () => withCrowdControlContact(world, target, apply) : apply;
+  if (originX === undefined) return contact();
+  return withDamageOrigin(world, caster, originX, contact);
 }
 function resolveAbilityHit(world: World, caster: Unit, target: Unit, ability: AbilitySpec, effects: Effect[], scale: number, petDamageCategory?: PetDamageCategory): void {
   if (!target.alive || effects.length === 0) return;
@@ -1410,7 +1528,7 @@ function falloffShare(world: World, target: Unit, falloff: NonNullable<AbilitySp
 export function abilityHitPet(world: World, caster: Unit, pet: Pet, ability: AbilitySpec, effects: Effect[], category: PetDamageCategory = "singleTarget", scale = 1, originX?: number): void {
   if (!world.pets.includes(pet) || pet.spec.untargetable) return;
   const target = petFormulaTarget(pet, caster, world.tick);
-  if (!ability.flags?.petContactHooks) { petEffects(world, caster, pet, effects, category, ability.key, scale, originX); return; }
+  if (!ability.flags?.petContactHooks) { petEffects(world, caster, pet, effects, category, ability.key, scale, originX, ability); return; }
   // Hooks may use either the actual summon or this contact view. Share their memory
   // during the packet so a direct pet update is not replaced by the older view.
   pet.memory = target.memory;
@@ -1585,6 +1703,9 @@ function resolveAttackHit(world: World, attacker: Unit, target: Unit, blinded: b
   if (parried) {
     resolved(true, false);
     return;
+  }
+  if (!blocked && options.procOnHit) {
+    for (const proc of options.procOnHit) applyEffect(world, attacker, target, proc, { scale });
   }
   // Damage returned to attackers (Defensive Ball Curl): the state's value is the damage per attack.
   const reflect = stateStatus(target, "reflectAttacks");

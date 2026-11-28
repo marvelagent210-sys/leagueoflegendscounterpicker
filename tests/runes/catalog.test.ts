@@ -78,15 +78,23 @@ describe("patch 26.21 rune source catalog", () => {
 
   it("distinguishes partial manual effects, runes without duel effects, unimplemented runes and the narrow Triple Tonic status", () => {
     const catalog = build();
-    expect(catalog.runes.filter((entry) => entry.combatStatus === "not-implemented")).toHaveLength(15);
+    expect(catalog.runes.filter((entry) => entry.combatStatus === "not-implemented")).toHaveLength(1);
     expect(catalog.runes.filter((entry) => entry.combatStatus === "no-duel-effect").map((entry) => entry.id).sort((a, b) => a - b)).toEqual([8135, 8137, 8140, 8141, 8306, 8321, 8352, 8360, 8446]);
-    expect(catalog.runes.filter((entry) => entry.combatStatus === "manual-effects").map((entry) => entry.id).sort((a, b) => a - b)).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8105, 8106, 8126, 8139, 8214, 8229, 8230, 8232, 8237, 8299, 8304, 8316, 8345, 8347, 8351, 8369, 8401, 8410, 8437, 8439, 8444, 8451, 8463, 8473, 8992, 9101, 9103, 9104, 9105, 9111]);
+    expect(catalog.runes.filter((entry) => entry.combatStatus === "manual-effects").map((entry) => entry.id).sort((a, b) => a - b)).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8105, 8106, 8112, 8126, 8128, 8139, 8143, 8210, 8214, 8224, 8226, 8229, 8230, 8232, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8304, 8316, 8345, 8347, 8351, 8369, 8401, 8410, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 8992, 9101, 9103, 9104, 9105, 9111, 9923]);
     expect(catalog.runes.find((entry) => entry.id === 8401)).toMatchObject({ name: "Shield Bash", pathId: 8400, slot: 1, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8451)).toMatchObject({ name: "Overgrowth", pathId: 8400, slot: 3, combatStatus: "manual-effects" });
+    expect(catalog.runes.find((entry) => entry.id === 8453)).toMatchObject({ name: "Revitalize", pathId: 8400, slot: 3, combatStatus: "manual-effects" });
+    expect(catalog.runes.find((entry) => entry.id === 8242)).toMatchObject({ name: "Unflinching", pathId: 8400, slot: 3, combatStatus: "manual-effects" });
+    expect(catalog.runes.find((entry) => entry.id === 8429)).toMatchObject({ name: "Conditioning", pathId: 8400, slot: 2, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8439)).toMatchObject({ name: "Aftershock", pathId: 8400, slot: 0, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8463)).toMatchObject({ name: "Font of Life", pathId: 8400, slot: 1, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8126)).toMatchObject({ name: "Cheap Shot", pathId: 8100, slot: 1, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8139)).toMatchObject({ name: "Taste of Blood", pathId: 8100, slot: 1, combatStatus: "manual-effects" });
+    expect(catalog.runes.find((entry) => entry.id === 8226)).toMatchObject({ name: "Manaflow Band", pathId: 8200, slot: 1, combatStatus: "manual-effects" });
+    expect(catalog.runes.find((entry) => entry.id === 8224)).toMatchObject({ name: "Axiom Arcanist", pathId: 8200, slot: 1, combatStatus: "manual-effects" });
+    expect(catalog.runes.find((entry) => entry.id === 8210)).toMatchObject({ name: "Transcendence", pathId: 8200, slot: 2, combatStatus: "manual-effects" });
+    expect(catalog.runes.find((entry) => entry.id === 8233)).toMatchObject({ name: "Absolute Focus", pathId: 8200, slot: 2, combatStatus: "manual-effects" });
+    expect(catalog.runes.find((entry) => entry.id === 8236)).toMatchObject({ name: "Gathering Storm", pathId: 8200, slot: 3, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8237)).toMatchObject({ name: "Scorch", pathId: 8200, slot: 3, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8437)).toMatchObject({ name: "Grasp of the Undying", pathId: 8400, slot: 0, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8473)).toMatchObject({ name: "Bone Plating", pathId: 8400, slot: 2, combatStatus: "manual-effects" });

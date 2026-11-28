@@ -60,7 +60,7 @@ function hitPet(world: World, missile: Missile, pet: Pet, effects: Effect[]): vo
   // Champion sidestep branches do not make a stationary pet miss or reduce its packet.
   const ability = abilityOf(owner, missile.source);
   if (ability?.flags?.petContactHooks) abilityHitPet(world, owner, pet, ability, effects, "area");
-  else petEffects(world, owner, pet, effects, "area", missile.source);
+  else petEffects(world, owner, pet, effects, "area", missile.source, 1, undefined, ability);
 }
 
 function accelerate(missile: Missile): void {

@@ -367,7 +367,7 @@
         "sha256": "767320bab00f40fde2af1a8f25bfe37b5b15914d7d27499e1920690fe26a4c59",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Electrocute|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Domination\n|slot         = Keystone\n|description  = {{sbc|Passive:}} Damaging {{tip|basic attacks}}, {{tip|abilities}}, [[Named item effect|item effects]], and [[summoner spell]]s, as well as the application of {{tip|crowd control}} and {{tip|damage over time}} effects, apply {{tip|stacks}} against enemy {{tip|champion|champions}}, up to one per {{tip|cast instance}} per champion. Applying 3 stacks to a target within a 3 second period causes them to be struck by lightning after a {{fd|0.25}}-second delay, dealing them {{pp|60 + 10 * x|1 to 20 by 1}} {{as|(+ 10% '''bonus''' AD)}} {{as|(+ 5% AP)}} of either {{as|physical|physical damage}} or {{as|magic damage}}.\n|description2 = {{sbc|Variable Damage:}} This effect deals either {{as|physical|physical damage}} or {{as|magic damage}} depending on the damage contribution from your {{as|{{sti|attack damage}}}} and {{as|{{sti|ability power}}}} to the effect's damage formula.<ul><li>Greater '''bonus damage''' from the {{as|{{sti|AD ratio}}}} → {{as|Physical damage}}</li><li>Greater '''bonus damage''' from the {{as|{{sti|AP ratio}}}} → {{as|Magic damage}}</li></ul>If the damage contribution of {{as|{{sti|AD}}}} and {{as|{{sti|AP}}}} are zero or otherwise equal, the damage type defaults to {{as|magic damage}}.\n|cooldown     = 20\n|caption      = {{quote|\"We called them the Thunderlords, for to speak of their lightning was to invite disaster.\"|''Rune caption''}}\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8126,
@@ -405,7 +405,7 @@
         "sha256": "f4574fc2018c1163f4cac48bb10a629dfcfb1079590dec69b752c27e363c1458",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Dark Harvest|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Domination\n|slot         = Keystone\n|description  = {{sbc|Passive:}} Dealing {{tip|pet damage|pet}} or non-{{tip|proc damage|proc}} damage against enemy {{tip|champions}} below {{as|50% of their '''maximum''' health}} deals 30 {{as|(+ 11 per Soul)}} {{as|(+ 10% '''bonus''' AD)}} {{as|(+ 5% AP)}} '''bonus''' {{tip|adaptive damage}} and, after a {{fd|1.75}}-second delay, reap {{as|1 Soul}}. This cannot occur again for 35 seconds, resetting to 1 second upon scoring a {{tip|takedown}} against an enemy champion.\n|description2 = While not on cooldown, also reap {{as|1 Soul}} from receiving the kill credit of a champion killed by a {{tip|minion}}, {{tip|monster}}, or {{tip|turret}}.\n|description3 = {{Tip data/Adaptive damage|pst2|description}}\n|range        = \n|cooldown     = 35\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8135,
@@ -523,7 +523,7 @@
         "sha256": "6506d4e64970eb4e18ace2bd1278d0e4a0e48b1b779ad7aa131ecba8d52db89f",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Sudden Impact|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Domination\n|slot         = 1\n|description  = {{sbc|Passive:}} Dealing damage to an enemy {{tip|champion}} within 4 seconds of using a {{tip|dash}} or {{tip|blink}}, or exiting from {{tip|stealth}}, deals {{as|{{pp|20 to 80}} '''bonus''' true damage}} to them.\n|range        = \n|cooldown     = {{tt|10|Starts post-effect (after bonus damage is applied or expires)}}\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8210,
@@ -542,7 +542,7 @@
         "sha256": "a0d710c34868e53e173cd732ccc5b194cec69b0006e7d8cdfcca7e3cf3192898",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Transcendence|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = 2\n|description  = {{sbc|Passive:}} Gain '''bonuses''' upon reaching the following levels:\n* Level 5: + 5 [[ability haste]].\n* Level 8: + 5 [[ability haste]].\n* Level 11: Scoring a {{tip|takedown}} against an enemy {{tip|champion}} reduces the '''current''' cooldowns of your basic [[champion ability|abilities]] by 20%.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8214,
@@ -580,7 +580,7 @@
         "sha256": "9eaf3b15f2246891146eb99bc056e2661c1e9ba62841ab48d8f6e91528b2ed6a",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Axiom Arcanist|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = 2025 Annual Cycle\n|path         = Sorcery\n|slot         = 1\n|description  = {{sbc|Passive:}} Your ultimate has 12% increased damage (reduced to 8% for [[area of effect]] abilities), {{tip|heal|healing}} and {{tip|shield|shielding}}.\n|description2 = Scoring an enemy champion {{tip|takedown}} reduces your ultimate ability's '''current''' cooldown by 7%.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8226,
@@ -599,7 +599,7 @@
         "sha256": "f4bea209285070765cbe6df8daf3abf845f3f9070ca6b0bc5ee4e22e89c5039b",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Manaflow Band|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = 1\n|description  = {{sbc|Passive:}} Dealing {{tip|ability damage}} to an enemy {{tip|champion}} with a non-innate {{tip|ability}} {{tip|cast instance}}, or dealing them {{tip|pet damage}}, or applying them certain [[debuff]]s, permanently increases your {{sti|mana|{{as|'''maximum''' mana by 25}}}}, up to {{as|250 mana}}. {{as|Mana}} gained from this effect preserves your {{as|'''current''' mana}}.\n|description2 = After reaching {{as|250 '''bonus''' mana}}, permanently restore {{as|1% of your '''missing''' mana}} every 5 seconds.\n|range        = \n|cooldown     = 15\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8229,
@@ -675,7 +675,7 @@
         "sha256": "e96a35bf7d013dd9c74be55c3e192da93cff7e89c407d5235095d7a036d34eb2",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Absolute Focus|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = 2\n|description  = {{sbc|Passive:}} Gain {{adaptive|3 + (30-3)/17*(x-1)|20}} while above {{as|70% of your '''maximum''' health}}.\n|description2 = {{sbc|Adaptive:}} Grants bonuses based on which stat you already have the most bonuses for. ''Defaults to the first listed.''\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8234,
@@ -694,7 +694,7 @@
         "sha256": "186f76311734d2f2e41d1db96aab5d550def91f5859d3b9666760b6733d55a64",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Celerity|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = 2\n|description  = {{sbc|Passive:}} All [[movement speed]] '''bonuses''' increase in effectiveness by 7%.\n|description2 = Additionally, you gain {{sti|{{as|1% '''bonus''' movement speed}}}}.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8236,
@@ -713,7 +713,7 @@
         "sha256": "512c7bd971e25de8ac5cae0949fc225171bf47d53befda09783a31d587d475e2",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Gathering Storm|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = 3\n|description  = {{sbc|Passive:}} Gain increasing {{tip|adaptive Force}} every 10 minutes that grants a total of {{as|{{pp|(4*0.6)*x*(x-1);∞|0 to 70 for 8;∞|type=minutes|formula=2.4 * m * (m-1), where m = 1 + (1 per 10 minutes of game time)|changedisplay=true}} '''bonus''' Attack Damage}} or {{as|{{pp|4*x*(x-1);∞|0 to 70 for 8;∞|type=minutes|formula=4 * m * (m-1), where m = 1 + (1 per 10 minutes of game time)|changedisplay=true}} Ability Power}}.\n|description2 = {{sbc|Adaptive:}} Grants bonuses based on which stat you already have the most bonuses for. ''Defaults to the first listed.''\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8237,
@@ -751,7 +751,7 @@
         "sha256": "2de8704b788ca75740cd0ab0081e75b25d23fbd60ba7904f8034ca5c4a8c9c10",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Unflinching|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Resolve\n|slot         = 3\n|description  = {{sbc|Passive:}} While afflicted with {{tip|crowd control}} sourced from enemy {{tip|champion|champions}}, gain {{as|{{#vardefineecho:armorunflinching|10}} '''bonus''' armor}} and {{as|{{#vardefineecho:mrunflinching|10}} '''bonus''' magic resistance}}, lingering for 2 seconds after the impairment ends.\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8275,
@@ -770,7 +770,7 @@
         "sha256": "957f33a92de90cdd0dd6d2113e8c9515281aed989721f15d031e2b99054d8b2f",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Nimbus Cloak|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Sorcery\n|slot         = 1\n|description  = {{sbc|Passive:}} Using a [[summoner spell]] grants {{tip|ghosted|ghosting}} and {{sti|ms|{{pp|type=summoner spell cooldown|key=%|15;35;45|0;100;250|color=ms|showtype=false|changedisplay=true}}}} {{as|(based on summoner spell cooldown)|ms}} {{as|'''bonus''' movement speed}} decaying over 2 seconds.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8299,
@@ -1059,7 +1059,7 @@
         "sha256": "063e3a352086ebae810285fd0ddb09118d6b5dff628d4eea83289c2253ca14fb",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Conditioning|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Resolve\n|slot         = 2\n|description  = {{sbc|Passive:}} After 12 minutes, gain {{sti|armor|{{as|8 '''bonus''' armor}}}} and {{sti|mr|{{as|8 '''bonus''' magic resistance}}}} and your {{as|'''total''' armor}} and {{as|'''total''' magic resistance}} are increased by 3%.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8437,
@@ -1174,7 +1174,7 @@
         "sha256": "7b3651b2733853e3dfc1afec2fb908078fa5840f46cfc2c1d122c7b8277517c0",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Revitalize|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Resolve\n|slot         = 3\n|description  = {{sbc|Passive:}} Grants {{sti|heal and shield power|5% [[Heal and shield power]]}}.\n|description2 = Outgoing {{tip|heal|healing}} and outgoing {{tip|shield|shielding}} are increased by 10% on targets {{as|below 40% of their '''maximum''' health}}.\n|description3 = Incoming healing, incoming shielding, self-healing and self-shielding are increased by 10% while '''you''' are {{as|below 40% of your '''maximum''' health}}.\n|range        = \n|cooldown     = \n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     },
     {
       "id": 8463,
@@ -1364,7 +1364,7 @@
         "sha256": "317c008f2e4555a1d360aea2558e06a5954c461f454a4daa040b0deb05e06132",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Hail of Blades|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Domination\n|slot         = Keystone\n|description  = {{sbc|Passive:}} Starting an {{tip|attack windup}} against an enemy {{tip|champion}} triggers ''Hail of Blades'', and if the windup completes, you gain 2 stacks of the effect for 3 seconds, with the duration refreshing on basic attacks {{tip|on-attack}} against enemy champions until all stacks are consumed. Stacks are consumed per basic attack on-attack and you generate an additional stack of the effect each time you activate an effect that has a {{tip|basic attack reset}}, up to 2 times.\n|description2 = While ''Hail of Blades'' is active, you gain {{as|{{rd|90%|60%}} {{sti|'''bonus''' attack speed}}|as}}, are allowed to exceed the {{tt|attack speed cap|normally 3.003 attacks per second}}, and basic attacks deal {{pp|2 + (20-2)/17*(x-1) for 20|color=true damage}} {{as|(+ 12% '''bonus''' AD)}} {{as|(+ 10% AP)}} {{as|{{sti|'''bonus''' true damage}}}}.<br><br>''The triggering attack benefits from Hail of Blades.''\n|cooldown     = {{tt|10|Starts after the effect ends.}}\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "manual-effects"
     }
   ],
   "shardSlots": [

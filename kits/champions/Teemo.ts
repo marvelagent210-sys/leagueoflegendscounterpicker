@@ -45,8 +45,8 @@ const teemo: KitModule = {
     return {
       attack: {
         onHit: [
-          { type: "damage", damageType: "magic", amount: e.formula("Magic Damage On-Hit") },
-          { type: "dot", damageType: "magic", total: e.formula("Total Poison Damage"), duration: poisonSeconds, interval: 1 },
+          { type: "damage", damageType: "magic", amount: e.formula("Magic Damage On-Hit"), sourceAbilitySlot: "E" },
+          { type: "dot", damageType: "magic", total: e.formula("Total Poison Damage"), duration: poisonSeconds, interval: 1, sourceAbilitySlot: "E" },
         ],
       },
       hooks: {

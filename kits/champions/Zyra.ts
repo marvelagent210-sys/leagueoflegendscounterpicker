@@ -4,7 +4,7 @@ import { abilityHasteFor } from "../../engine/sim/cooldowns";
 import { cooldownAfterHaste } from "../../engine/rules/timing";
 import { canCast } from "../../engine/sim/actions";
 import { type Behavior, defaultBehavior } from "../../engine/sim/behavior";
-import { applyEffect, canTarget, directionTo } from "../../engine/sim/combat";
+import { addCrowdControlStatus, applyEffect, canTarget, directionTo } from "../../engine/sim/combat";
 import { derive } from "../../engine/sim/derived";
 import { canTargetPet, destroyPet, nearestPetTarget, petsOf, spawnPet } from "../../engine/sim/pets";
 import { petFormulaTarget } from "../../engine/sim/petTarget";
@@ -95,7 +95,7 @@ const zyra: KitModule = {
     const aggregateSlow = (world: World, owner: Unit, target: Unit) => {
       const contributors = target.statuses.filter((status) => status.kind === "mark" && status.key.startsWith("zyra-lasher:") && status.source === owner.side && status.endTick > world.tick && world.pets.some((plant) => plant.id === Number(status.key.split(":")[1]) && plant.hp > 0 && plant.endTick > world.tick));
       target.statuses = target.statuses.filter((status) => !(status.kind === "cc" && status.key === "slow" && status.memoKey === "zyra-vine-slow" && status.source === owner.side));
-      if (contributors.length) target.statuses.push({ kind: "cc", key: "slow", memoKey: "zyra-vine-slow", source: owner.side, startTick: world.tick, endTick: Math.max(...contributors.map((status) => status.endTick)), value: Math.min(2, contributors.length) * slow });
+      if (contributors.length) addCrowdControlStatus(world, owner, target, { kind: "cc", key: "slow", memoKey: "zyra-vine-slow", source: owner.side, startTick: world.tick, endTick: Math.max(...contributors.map((status) => status.endTick)), value: Math.min(2, contributors.length) * slow });
     };
     const applyPlantSlow = (world: World, owner: Unit, target: Unit, pet: Pet) => {
       const key = `zyra-lasher:${pet.id}`;

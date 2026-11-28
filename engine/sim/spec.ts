@@ -6,6 +6,7 @@
 import type { CCType } from "../rules/crowdControl";
 import type { DamageType } from "../rules/damage";
 import type { ShieldType } from "../rules/defense";
+import type { AbilityRecord } from "../abilities";
 import type { Behavior } from "./behavior";
 import type { Action, Aim, AttackHitOptions, Missile, Pet, Side, Status, Unit, World, Zone } from "./state";
 import type { PendingSplit } from "./actions";
@@ -233,7 +234,9 @@ export type Effect =
   /** `unamplified`: damage amplifiers don't raise it, on either side; reductions still apply (Ignite: "Ignite's damage cannot be amplified by damage amplifiers"). */
   | { type: "damage"; damageType: DamageType; amount: Formula; amountFor?: (caster: Unit, target: Unit) => number; canCrit?: boolean; critMultiplier?: number; lifesteal?: number; label?: string; minimum?: Formula; noLifeSteal?: boolean; appliesLifeSteal?: boolean; persistent?: boolean; petDamageCategory?: PetDamageCategory; observedDamageKind?: ObservedDamageKind; unamplified?: boolean;
       /** Explicit Scorch effectiveness for a packet with reviewed special eligibility or scaling. */
-      scorchScale?: number }
+      scorchScale?: number;
+      /** Origin for an on-hit component supplied by a passive ability. */
+      sourceAbilitySlot?: AbilitySpec["slot"] }
   /** `strength`: a slow's fraction, or for nearsight the sight radius left (Blinding Assault's 350). */
   /** `sticky`: non-dispellable, so most cleanses leave it (Mega Adhesive's slow and ground). */
   | { type: "cc"; cc: CCType; duration: number; strength?: number; sticky?: boolean; spellShield?: boolean; bypassSlowImmune?: boolean; slowStackGroup?: string;
@@ -256,7 +259,9 @@ export type Effect =
    * `distance` units from where it was (Fling), over terrain too.
    */
   | { type: "displace"; direction: "away" | "toward"; distance: number; duration: number; airborneDuration?: number; to?: number; wallStun?: number; wallEffects?: Effect[]; over?: boolean; interruptUncancellable?: boolean; originX?: number; stopAtWall?: boolean; ignoreUnitCollision?: boolean }
-  | { type: "shield"; amount: Formula; duration: number; shieldType?: ShieldType; priority?: boolean; blackShield?: boolean; firstDamageBypass?: number }
+  | { type: "shield"; amount: Formula; duration: number; shieldType?: ShieldType; priority?: boolean; blackShield?: boolean; firstDamageBypass?: number;
+      /** Reviewed exception to the native health-effect multipliers. */
+      ignoreHealthEffectModifiers?: true }
   | { type: "heal"; amount: Formula }
   /**
    * `value`: hit points for minimumHealth, a fraction for damageReduction and tenacity, a
@@ -271,7 +276,7 @@ export type Effect =
       whileCC?: CCType;
     }
   /** `stacks`: a new application runs alongside the old one instead of refreshing it (Trial by Fire). */
-  | { type: "dot"; damageType: DamageType; total: Formula; duration: number; interval: number; label?: string; stacks?: boolean; observedDamageKind?: ObservedDamageKind; unamplified?: boolean }
+  | { type: "dot"; damageType: DamageType; total: Formula; duration: number; interval: number; label?: string; stacks?: boolean; observedDamageKind?: ObservedDamageKind; sourceAbilitySlot?: AbilitySpec["slot"]; unamplified?: boolean }
   | { type: "grievousWounds"; duration: number }
   /** Removes the listed crowd control types from the caster, or every type when none are listed. */
   /** `sticky`: also removes non-dispellable crowd control, as cleanses that grant immunity do (Ragnarok). */
@@ -329,6 +334,14 @@ export type Effect =
   | { type: "attach"; offset: number; duration: number }
   /** The target reappears `distance` units away from its enemy, or toward it (Grand Starfall's landing). */
   | { type: "reposition"; direction: "away" | "toward"; distance: number };
+
+/** Source information used by ability output modifiers, including attack bolts. */
+export interface AbilityOutputEffect {
+  readonly type: "damage" | "dot" | "heal" | "shield";
+  readonly label?: string;
+  readonly regeneration?: true;
+  readonly unamplified?: boolean;
+}
 
 export type Delivery =
   /** Effects on the caster only (onSelf). */
@@ -1007,6 +1020,7 @@ export interface ResolvedDamageSnapshot {
   readonly damageCategory?: PetDamageCategory;
   readonly persistent?: boolean;
   readonly castInstance?: number;
+  readonly abilitySlot?: AbilitySpec["slot"];
   readonly conquerorPerPacket: boolean;
   /** The native mitigated packet, including absorption and before health floors. */
   readonly mitigated: number;
@@ -1026,14 +1040,35 @@ export interface CombatActivitySnapshot {
   readonly damageType?: DamageType;
   readonly raw?: number;
   readonly cc?: CCType;
+  readonly ccStrength?: number;
+  readonly castInstance?: number;
+}
+
+export type HealthEffectKind = "heal" | "vamp" | "shield";
+
+export interface HealthEffectContext {
+  readonly world: World;
+  readonly self: Unit;
+  readonly source: Unit;
+  readonly target: Unit;
+  readonly kind: HealthEffectKind;
+}
+
+export interface HostileControlApplication {
+  readonly cc: CCType;
+  readonly strength: number;
 }
 
 export interface KitHooks {
-  /** Once, before the first tick. */
-  onStart?(ctx: HookContext): void;
-  /** After a successful form switch and its health adjustment. */
-  /** Native clock updates before combat events at this tick. */
+  /** Pure multiplier for an explicitly attributed spell output. Used by resolution and forecasts. */
+  abilityEffectMultiplier?(ctx: { source: Unit; target: Unit; ability: AbilitySpec; effect: AbilityOutputEffect }): number;
+  /** A pure multiplier for a grant by or to this fighter, sampled before application. */
+  healthEffectMultiplier?(ctx: HealthEffectContext): number;
+  /** Once, before the first tick. World initialization supplies the declared starting health share. */
+  onStart?(ctx: HookContext & { startingHealthShare?: number }): void;
+  /** Native clock updates before any combat event at this tick. */
   onTickStart?(ctx: HookContext): void;
+  /** After a successful form switch and its health adjustment. */
   onFormChanged?(ctx: HookContext): void;
   onTick?(ctx: HookContext): void;
   /** Opt-in upkeep for already released effects on actual surviving recipients; no new actions. */
@@ -1049,6 +1084,9 @@ export interface KitHooks {
   ownedPetEventsAfterDeath?: boolean;
   /** Pure declaration-time target restriction. Already declared or launched attacks keep their entitlement. */
   canAttackTarget?(ctx: HookContext & { target: Unit; targetPet?: Pet }): boolean;
+  /** An accepted attack declaration before the attack timer is sampled. */
+  onAttackWindup?(ctx: HookContext & { targetPet?: Pet }): void;
+  onAttackWindupCancelled?(ctx: HookContext & { action: Extract<Action, { kind: "windup" }> }): void;
   /** A basic attack is declared (its windup starts). */
   onAttack?(ctx: HookContext & { action: Extract<Action, { kind: "windup" }>; targetPet?: Pet }): void;
   /** Completed windup before custom/basic launch callbacks or contact defenses.
@@ -1056,6 +1094,8 @@ export interface KitHooks {
   onBasicAttackLaunched?(ctx: HookContext & { readonly launch: BasicAttackLaunchedSnapshot }): void;
   /** The windup ends. False replaces the default launch; a returned split also branches on the replacement missile. */
   onAttackLaunch?(ctx: HookContext & { action: Extract<Action, { kind: "windup" }>; targetPet?: Pet }): boolean | PendingSplit | void;
+  /** Observe native release after kit launch replacements. Attach procs to accepted ordinary attacks. */
+  onAttackRelease?(ctx: HookContext & { action: Extract<Action, { kind: "windup" }>; accepted: boolean; procs: Effect[]; targetPet?: Pet }): void;
   /** A connected basic's target-local packet before ordinary on-hits and physical damage.
    * Blind, dodge, parry and whole-attack spell shields deny this callback. A damage
    * block is supplied explicitly; each passive decides whether it can still apply. */
@@ -1085,16 +1125,22 @@ export interface KitHooks {
   onCastStart?(ctx: HookContext & { ability: AbilitySpec; aim?: Aim }): void;
   /** One of this unit's casts completes. */
   onCast?(ctx: HookContext & { ability: AbilitySpec; aim?: Aim }): void;
+  /** A completed loadout summoner cast, independent of ordinary kit ability callbacks. */
+  onSummonerCast?(ctx: HookContext & { ability: AbilitySpec }): void;
   /** A completion-time target cancellation, after its explicit free/paid policy resolves. */
   onCastCancelled?(ctx: HookContext & { ability: AbilitySpec; reason: "range" | "target"; paid: boolean }): void;
   onEnemyCast?(ctx: HookContext & { ability: AbilitySpec; caster: Unit }): void;
   onChannelInterrupt?(ctx: HookContext & { ability: AbilitySpec; reason: "cc" | "recast" | "cast" | "move" | "attack" | "resurrection" | "death"; cc?: CCType }): void;
   onCCAttempt?(ctx: HookContext & { cc: CCType; source: Unit; ability?: string }): void;
   onCCApplied?(ctx: HookContext & { cc: CCType; source: Unit; ability?: string }): void;
+  /** Settled control on this body and any accepted applications in the incoming packet. */
+  onHostileControlUpdated?(ctx: { readonly world: World; readonly self: Unit; readonly applications?: readonly HostileControlApplication[] }): void;
   /** Accepted channel disruption, including kit-owned mobile channels without an Action. */
   onDisrupted?(ctx: HookContext & { source: Unit; ability?: string }): void;
   /** An enemy champion received hostile immobilization, after its own accepted-CC callback. */
   onEnemyCCApplied?(ctx: HookContext & { target: Unit; cc: CCType; source: Unit; ability?: string }): void;
+  /** Accepted hostile immobilization, positive slow, damaging DoT or resistance shred on the real enemy body. */
+  onEnemyDebuffApplied?(ctx: HookContext & { target: Unit; source: Unit; debuffKind: "control" | "stat" | "dot" }): void;
   onTargetResurrection?(ctx: HookContext & { target: Unit }): void;
   /** Native notifications always supply frozen killCredit facts. Optional only
    * for callers constructing a manual hook context; snapshot consumers must not
@@ -1149,6 +1195,8 @@ export interface KitHooks {
    * precede that chain; each observer chooses its own body and lifecycle eligibility. */
   onCombatActivity?(ctx: HookContext & { readonly combatActivity: CombatActivitySnapshot }): void;
   /** Immediately before a live dash moves, after this tick's cast completions. */
+  /** A native dash is installed after successful cast completion. */
+  onDashStarted?(ctx: HookContext & { ability: AbilitySpec; action: Extract<Action, { kind: "dash" }> }): void;
   onDashTick?(ctx: HookContext & { ability: AbilitySpec; action: Extract<Action, { kind: "dash" }> }): void;
   /** A dash ends at its actual completion/interrupt tick, after its contact effects. */
   onDashEnd?(ctx: HookContext & { ability: AbilitySpec; interrupted: boolean }): void;
@@ -1279,6 +1327,12 @@ export interface BudgetCalibration {
   schedule?: ReadonlyArray<ReadonlyArray<{ at: number; ability: string }>>;
 }
 
+/** Live share for a specific champion passive that recursively interacts with Conditioning. */
+export interface ConditioningRecursion {
+  readonly statusKey: string;
+  readonly share: (unit: Unit, maxHealth: number) => number;
+}
+
 export interface FighterSpec {
   /** Target metadata of a real pet contact view; ordinary fighters are champions. */
   targetClass?: PetSpec["targetClass"];
@@ -1287,6 +1341,8 @@ export interface FighterSpec {
   structureClass?: PetSpec["structureClass"];
   /** Pinned targeting classes keyed by exact summoned-unit name. */
   petTargetClasses?: Record<string, NonNullable<PetSpec["targetClass"]>>;
+  /** Data Dragon champion identity, independent of the active form's ID. */
+  championId?: string;
   id: string;
   name: string;
   resourceType?: string;
@@ -1294,6 +1350,8 @@ export interface FighterSpec {
   adaptiveType?: "Physical" | "Magic";
   /** Simultaneous passive conversions, without recursive gains or direct healing. */
   statConversions?: {
+    /** Celerity amplifies each movement bonus bucket before slows and caps. */
+    celerity?: Readonly<{ effectiveness: number; additiveBonus: number; additiveThreshold: number; baseMoveSpeed: number }>;
     healthToAP?: number; apToHealth?: number; moveSpeedBonusEffectiveness?: number;
     /** Direct external bonus-health awards, separate from setup's purchased stats. */
     directBonusHealthMultiplier?: number;
@@ -1309,11 +1367,15 @@ export interface FighterSpec {
     attackDamageMultiplier?: { base: number; critChance: number; bonusAttackSpeed: number };
     /** Only base and growth attack speed affect attacks; bonus AS remains available to formulas. */
     fixedAttackSpeed?: boolean;
+    /** Reviewed champion interactions with Conditioning's source-qualified resistance. */
+    conditioningResistance?: Readonly<{ armor?: ConditioningRecursion; mr?: ConditioningRecursion; flatBonusMultiplier?: number }>;
   };
   base: BaseStats;
   bonus?: BonusStats;
   attack: AttackSpec;
   abilities: AbilitySpec[];
+  /** Reviewed source classifications keyed by spell name, shared across this kit's forms. */
+  sourceSpells?: Readonly<Record<string, { readonly kind: AbilityRecord["kind"]; readonly spellEffects?: string }>>;
   hooks?: KitHooks;
   /** Include active control from before damage callbacks in this fighter's outgoing observations. */
   observeDamageControl?: true;

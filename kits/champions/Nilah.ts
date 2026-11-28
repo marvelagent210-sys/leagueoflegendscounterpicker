@@ -8,6 +8,7 @@
 import type { Series } from "../../engine/abilities";
 import type { KitModule } from "../../engine/kits/compile";
 import { averageCritFactor, healingReceived } from "../../engine/rules/defense";
+import { healthEffectMultiplier } from "../../engine/sim/combat";
 import { canCast, inAttackRange } from "../../engine/sim/actions";
 import { type Behavior, defaultBehavior } from "../../engine/sim/behavior";
 import { derive, evaluate, hasState } from "../../engine/sim/derived";
@@ -153,7 +154,8 @@ const nilah: KitModule = {
       const self = ctx.self;
       if (amount <= 0 || !self.alive || hasState(self, "noHealing")) return;
       const d = derive(self);
-      const received = healingReceived(amount * (1 + d.healingIncrease), self.statuses.some((s) => s.kind === "grievousWounds"));
+      const multiplier = healthEffectMultiplier(ctx.world, self, self, "heal");
+      const received = healingReceived(amount * multiplier * (1 + d.healingIncrease), self.statuses.some((s) => s.kind === "grievousWounds"));
       const beyond = received - (d.maxHp - self.hp);
       ctx.apply({ type: "heal", amount: { base: amount } }, true);
       if (beyond > 0) ctx.apply({ type: "shield", amount: { base: beyond }, duration: overflowSeconds }, true);

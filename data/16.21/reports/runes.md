@@ -23,12 +23,12 @@ This inventory does not add rune effects to the counter picker. Existing duel re
 | Precision | 3 | Coup de Grace | 8014 | Explicit partial manual selection | [3859780](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Coup_de_Grace?oldid=3859780) |
 | Precision | 3 | Cut Down | 8017 | Explicit partial manual selection | [3859781](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Cut_Down?oldid=3859781) |
 | Precision | 3 | Last Stand | 8299 | Explicit partial manual selection | [3859782](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Last_Stand?oldid=3859782) |
-| Domination | Keystone | Electrocute | 8112 | Not implemented | [4060699](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Electrocute?oldid=4060699) |
-| Domination | Keystone | Dark Harvest | 8128 | Not implemented | [4046509](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Dark_Harvest?oldid=4046509) |
-| Domination | Keystone | Hail of Blades | 9923 | Not implemented | [4060661](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Hail_of_Blades?oldid=4060661) |
+| Domination | Keystone | Electrocute | 8112 | Explicit partial manual selection | [4060699](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Electrocute?oldid=4060699) |
+| Domination | Keystone | Dark Harvest | 8128 | Explicit partial manual selection | [4046509](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Dark_Harvest?oldid=4046509) |
+| Domination | Keystone | Hail of Blades | 9923 | Explicit partial manual selection | [4060661](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Hail_of_Blades?oldid=4060661) |
 | Domination | 1 | Cheap Shot | 8126 | Explicit partial manual selection | [3992989](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Cheap_Shot?oldid=3992989) |
 | Domination | 1 | Taste of Blood | 8139 | Explicit partial manual selection | [3997097](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Taste_of_Blood?oldid=3997097) |
-| Domination | 1 | Sudden Impact | 8143 | Not implemented | [3825916](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Sudden_Impact?oldid=3825916) |
+| Domination | 1 | Sudden Impact | 8143 | Explicit partial manual selection | [3825916](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Sudden_Impact?oldid=3825916) |
 | Domination | 2 | Sixth Sense | 8137 | No effect in a duel: it tracks and reveals wards, and a duel has none | [4017988](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Sixth_Sense?oldid=4017988) |
 | Domination | 2 | Grisly Mementos | 8140 | No effect in a duel: it gives trinket haste, and a duel has no trinkets | [3855346](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Grisly_Mementos?oldid=3855346) |
 | Domination | 2 | Deep Ward | 8141 | No effect in a duel: it strengthens wards, and a duel has none | [3855345](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Deep_Ward?oldid=3855345) |
@@ -39,15 +39,15 @@ This inventory does not add rune effects to the counter picker. Existing duel re
 | Sorcery | Keystone | Arcane Comet | 8229 | Explicit partial manual selection | [4060639](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Arcane_Comet?oldid=4060639) |
 | Sorcery | Keystone | Stormraider's Surge | 8230 | Explicit partial manual selection | [4042210](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Stormraider's_Surge?oldid=4042210) |
 | Sorcery | Keystone | Deathfire Touch | 8992 | Explicit partial manual selection | [4023190](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Deathfire_Touch?oldid=4023190) |
-| Sorcery | 1 | Axiom Arcanist | 8224 | Not implemented | [3948848](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Axiom_Arcanist?oldid=3948848) |
-| Sorcery | 1 | Manaflow Band | 8226 | Not implemented | [4058510](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Manaflow_Band?oldid=4058510) |
-| Sorcery | 1 | Nimbus Cloak | 8275 | Not implemented | [4023241](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Nimbus_Cloak?oldid=4023241) |
-| Sorcery | 2 | Transcendence | 8210 | Not implemented | [3825921](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Transcendence?oldid=3825921) |
-| Sorcery | 2 | Celerity | 8234 | Not implemented | [3825860](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Celerity?oldid=3825860) |
-| Sorcery | 2 | Absolute Focus | 8233 | Not implemented | [3986945](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Absolute_Focus?oldid=3986945) |
+| Sorcery | 1 | Axiom Arcanist | 8224 | Explicit partial manual selection | [3948848](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Axiom_Arcanist?oldid=3948848) |
+| Sorcery | 1 | Manaflow Band | 8226 | Explicit partial manual selection | [4058510](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Manaflow_Band?oldid=4058510) |
+| Sorcery | 1 | Nimbus Cloak | 8275 | Explicit partial manual selection | [4023241](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Nimbus_Cloak?oldid=4023241) |
+| Sorcery | 2 | Transcendence | 8210 | Explicit partial manual selection | [3825921](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Transcendence?oldid=3825921) |
+| Sorcery | 2 | Celerity | 8234 | Explicit partial manual selection | [3825860](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Celerity?oldid=3825860) |
+| Sorcery | 2 | Absolute Focus | 8233 | Explicit partial manual selection | [3986945](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Absolute_Focus?oldid=3986945) |
 | Sorcery | 3 | Scorch | 8237 | Explicit partial manual selection | [3985169](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Scorch?oldid=3985169) |
 | Sorcery | 3 | Waterwalking | 8232 | Explicit partial manual selection | [3986946](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Waterwalking?oldid=3986946) |
-| Sorcery | 3 | Gathering Storm | 8236 | Not implemented | [4011483](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Gathering_Storm?oldid=4011483) |
+| Sorcery | 3 | Gathering Storm | 8236 | Explicit partial manual selection | [4011483](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Gathering_Storm?oldid=4011483) |
 | Inspiration | Keystone | Glacial Augment | 8351 | Explicit partial manual selection | [4033154](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Glacial_Augment?oldid=4033154) |
 | Inspiration | Keystone | Unsealed Spellbook | 8360 | No effect in a duel: it swaps summoner spells after five seconds out of combat; a duel's summoner spells are chosen before it starts (the loadout search), and a swapped-in spell is one of those choices | [3960876](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Unsealed_Spellbook?oldid=3960876) |
 | Inspiration | Keystone | First Strike | 8369 | Explicit partial manual selection | [4058238](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_First_Strike?oldid=4058238) |
@@ -66,12 +66,12 @@ This inventory does not add rune effects to the counter picker. Existing duel re
 | Resolve | 1 | Demolish | 8446 | No effect in a duel: it damages turrets, and a duel has none | [4058470](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Demolish?oldid=4058470) |
 | Resolve | 1 | Font of Life | 8463 | Explicit partial manual selection | [3996429](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Font_of_Life?oldid=3996429) |
 | Resolve | 1 | Shield Bash | 8401 | Explicit partial manual selection | [4044093](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Shield_Bash?oldid=4044093) |
-| Resolve | 2 | Conditioning | 8429 | Not implemented | [3825864](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Conditioning?oldid=3825864) |
+| Resolve | 2 | Conditioning | 8429 | Explicit partial manual selection | [3825864](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Conditioning?oldid=3825864) |
 | Resolve | 2 | Second Wind | 8444 | Explicit partial manual selection | [3960974](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Second_Wind?oldid=3960974) |
 | Resolve | 2 | Bone Plating | 8473 | Explicit partial manual selection | [3985159](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Bone_Plating?oldid=3985159) |
 | Resolve | 3 | Overgrowth | 8451 | Explicit partial manual selection | [3825902](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Overgrowth?oldid=3825902) |
-| Resolve | 3 | Revitalize | 8453 | Not implemented | [3825912](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Revitalize?oldid=3825912) |
-| Resolve | 3 | Unflinching | 8242 | Not implemented | [3958701](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Unflinching?oldid=3958701) |
+| Resolve | 3 | Revitalize | 8453 | Explicit partial manual selection | [3825912](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Revitalize?oldid=3825912) |
+| Resolve | 3 | Unflinching | 8242 | Explicit partial manual selection | [3958701](https://wiki.leagueoflegends.com/en-us/Template%3ARune_data_Unflinching?oldid=3958701) |
 
 ## Stat shards
 

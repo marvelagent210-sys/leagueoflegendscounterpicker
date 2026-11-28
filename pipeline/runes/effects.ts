@@ -649,7 +649,8 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     revid: 4046605,
     timestamp: "2026-07-28T20:21:57Z",
     sha256: "2d4a90f48b9226a06f0ce34af1233d2b6bcf9d7beae9d2fd2a021e5f1ce8aada",
-  },  "Template:Rune data Jack of All Trades": {
+  },
+  "Template:Rune data Jack of All Trades": {
     revid: 4046578,
     timestamp: "2026-07-28T19:57:30Z",
     sha256: "566185c98adc2ac0a24f5715c62283a00af0d7244c1592162dea5f517a35428f",
@@ -689,6 +690,181 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     timestamp: "2026-05-29T16:28:17Z",
     sha256: "8e40041283249c5dbf9545ed0ab37b71aca024a9dfd38af2387f289b7c876fd7",
   },
+  "Template:Rune data Revitalize": {
+    revid: 3825912,
+    timestamp: "2024-11-27T23:39:10Z",
+    sha256: "7b3651b2733853e3dfc1afec2fb908078fa5840f46cfc2c1d122c7b8277517c0",
+  },
+  "Revitalize": {
+    revid: 3997189,
+    timestamp: "2026-03-06T23:50:37Z",
+    sha256: "22788e4e3ffefd5abc8f0fa35a413f1bf43674ee475b2bd56708ed837f2c44ec",
+  },
+  "Template:Data Rakan/Fey Feathers": {
+    revid: 4016025,
+    timestamp: "2026-05-08T17:35:55Z",
+    sha256: "d3ae1374cdd088815c08f8c9cb44ec2de231c6e4b03e98b7732ddf71ff4e4e0e",
+  },
+  "Template:Data Tahm Kench/Thick Skin": {
+    revid: 4021898,
+    timestamp: "2026-05-21T19:49:09Z",
+    sha256: "cefe9100c2669fe80e619bcfe16fac53c7104c8ae1bdd2c01f9c6fb79404c924",
+  },
+  "Template:Rune data Unflinching": {
+    revid: 3958701,
+    timestamp: "2025-10-10T09:32:20Z",
+    sha256: "2de8704b788ca75740cd0ab0081e75b25d23fbd60ba7904f8034ca5c4a8c9c10",
+  },
+  "Unflinching": {
+    revid: 4053306,
+    timestamp: "2026-08-23T18:44:37Z",
+    sha256: "518c9805c373febc942d3f8bf2afebac4cf68673fb7dcd7bbb04ec20a8c9efe4",
+  },
+  "Template:Rune data Conditioning": {
+    revid: 3825864,
+    timestamp: "2024-11-27T23:35:44Z",
+    sha256: "063e3a352086ebae810285fd0ddb09118d6b5dff628d4eea83289c2253ca14fb",
+  },
+  "Conditioning": {
+    revid: 3980942,
+    timestamp: "2026-01-02T12:59:45Z",
+    sha256: "2ecc131d65c4a27dc12e4efc11de83270bd8d787e910e4d1e7596ce1c10d9ad0",
+  },
+  "Recursion": {
+    revid: 4060420,
+    timestamp: "2026-09-09T22:48:33Z",
+    sha256: "47576d4af9f5fdd0a8fa33505752f380616b4481b947dd87183964114dfaafd2",
+  },
+  "Template:Data Poppy/Steadfast Presence": {
+    revid: 4051176,
+    timestamp: "2026-08-11T20:34:04Z",
+    sha256: "188dfbdc793f73dde2c8a2434b46137106e144c496b5012d5b8419b12f6c4f4e",
+  },
+  "Template:Data Malphite/Thunderclap": {
+    revid: 4091409,
+    timestamp: "2026-10-30T15:25:24Z",
+    sha256: "4aae6056963e13bf060ef49c0009370a69949d7e90d82b4e280738cc6f3a8ae8",
+  },
+  "Template:Data Rammus/Defensive Ball Curl": {
+    revid: 4088354,
+    timestamp: "2026-10-20T23:34:20Z",
+    sha256: "32211d6e7ebb6ec732292258a03cc538148e2aeea06b7a8e84a9c1a276ba8980",
+  },
+  "Template:Rune data Gathering Storm": {
+    revid: 4011483,
+    timestamp: "2026-04-22T10:07:16Z",
+    sha256: "512c7bd971e25de8ac5cae0949fc225171bf47d53befda09783a31d587d475e2",
+  },
+  "Gathering Storm": {
+    revid: 3980933,
+    timestamp: "2026-01-02T12:47:30Z",
+    sha256: "416d90618d59fb4f9991bd8c059488c1d5f2a98c24c7637a7d65ac927a2589c6",
+  },
+  "Template:Rune data Absolute Focus": {
+    revid: 3986945,
+    timestamp: "2026-01-23T16:32:14Z",
+    sha256: "e96a35bf7d013dd9c74be55c3e192da93cff7e89c407d5235095d7a036d34eb2",
+  },
+  "Absolute Focus": {
+    revid: 3813854,
+    timestamp: "2024-11-14T13:14:37Z",
+    sha256: "cf66415679a78c251adcf7b55eca64e547fbfea48aaf83ce9100a635ad359231",
+  },
+  "Template:Rune data Transcendence": {
+    revid: 3825921,
+    timestamp: "2024-11-27T23:39:41Z",
+    sha256: "a0d710c34868e53e173cd732ccc5b194cec69b0006e7d8cdfcca7e3cf3192898",
+  },
+  "Transcendence": {
+    revid: 3813921,
+    timestamp: "2024-11-14T13:17:18Z",
+    sha256: "0b6333e826b44ad6c4ab591f558590a59e3a46a9f3badec6816755dd9606005a",
+  },
+  "Template:Rune data Manaflow Band": {
+    revid: 4058510,
+    timestamp: "2026-09-03T22:37:00Z",
+    sha256: "f4bea209285070765cbe6df8daf3abf845f3f9070ca6b0bc5ee4e22e89c5039b",
+  },
+  "Manaflow Band": {
+    revid: 4058511,
+    timestamp: "2026-09-03T22:37:51Z",
+    sha256: "de4b152df1bee0545d8175291bbfcc4e5b69e266a090f6b3e0e43581ffd2c931",
+  },
+  "Template:Rune data Axiom Arcanist": {
+    revid: 3948848,
+    timestamp: "2025-08-20T05:39:40Z",
+    sha256: "9eaf3b15f2246891146eb99bc056e2661c1e9ba62841ab48d8f6e91528b2ed6a",
+  },
+  "Axiom Arcanist": {
+    revid: 4050881,
+    timestamp: "2026-08-10T01:52:58Z",
+    sha256: "0f2c87e0afa1f7b8536f42e174dbdd79449c06bbf3ba772ebeb7d5072ca9b86d",
+  },
+  "Area of effect": {
+    revid: 4056271,
+    timestamp: "2026-08-24T23:04:13Z",
+    sha256: "076791f315e85027fe482366174fd5f01f095061397ee7459283c9519240dce4",
+  },
+  "Template:Rune data Celerity": {
+    revid: 3825860,
+    timestamp: "2024-11-27T23:35:36Z",
+    sha256: "186f76311734d2f2e41d1db96aab5d550def91f5859d3b9666760b6733d55a64",
+  },
+  "Celerity": {
+    revid: 4047756,
+    timestamp: "2026-07-30T20:39:22Z",
+    sha256: "f614443475a3d0d7373a6005ec7ee15c1e4e8c2b417d86560c829b500518cbc8",
+  },
+  "Template:Rune data Nimbus Cloak": {
+    "revid": 4023241,
+    "timestamp": "2026-05-28T09:20:39Z",
+    "sha256": "957f33a92de90cdd0dd6d2113e8c9515281aed989721f15d031e2b99054d8b2f"
+  },
+  "Nimbus Cloak": {
+    "revid": 4023242,
+    "timestamp": "2026-05-28T09:21:37Z",
+    "sha256": "44a3b328da550fae8beba66a71c0962a81888faaec7b31544ccd43fac063b511"
+  },
+  "Template:Rune data Hail of Blades": {
+    revid: 4060661,
+    timestamp: "2026-09-10T03:45:47Z",
+    sha256: "317c008f2e4555a1d360aea2558e06a5954c461f454a4daa040b0deb05e06132",
+  },
+  "Hail of Blades": {
+    revid: 4088333,
+    timestamp: "2026-10-20T23:25:02Z",
+    sha256: "5587a34d1d65c285e1c337c3a8f5e948494e7f6a1babf1a0514860ea0499628b",
+  },
+  "Template:Rune data Electrocute": {
+    revid: 4060699,
+    timestamp: "2026-09-10T03:46:00Z",
+    sha256: "767320bab00f40fde2af1a8f25bfe37b5b15914d7d27499e1920690fe26a4c59",
+  },
+  "Electrocute": {
+    revid: 4015230,
+    timestamp: "2026-05-03T20:15:20Z",
+    sha256: "ace8fee0bbc5aceb77a355954de37888eeb2f21fd5b03b3cbc546b3dc2b8b8ea",
+  },
+  "Template:Rune data Sudden Impact": {
+    revid: 3825916,
+    timestamp: "2024-11-27T23:39:24Z",
+    sha256: "6506d4e64970eb4e18ace2bd1278d0e4a0e48b1b779ad7aa131ecba8d52db89f",
+  },
+  "Sudden Impact": {
+    revid: 4091670,
+    timestamp: "2026-10-31T06:33:35Z",
+    sha256: "efe631bcf893e78f709bc899ed21b67d8ea999da1d948e7fb99dc45b5ff15af2",
+  },
+  "Template:Rune data Dark Harvest": {
+    revid: 4046509,
+    timestamp: "2026-07-28T15:00:23Z",
+    sha256: "f4574fc2018c1163f4cac48bb10a629dfcfb1079590dec69b752c27e363c1458",
+  },
+  "Dark Harvest": {
+    revid: 4015232,
+    timestamp: "2026-05-03T20:16:34Z",
+    sha256: "d84a5f3c1cfcdbbec98be6a02cc61dd6d19fd207fd4c691f426ad798c2edcb41",
+  },
   "Template:Rune data Ultimate Hunter": { revid: 3825925, timestamp: "2024-11-27T23:39:50Z", sha256: "c0fbac905cf32b510073afe59656707654afd13d3e034ccd43dd1e40f2323360" },
   "Ultimate Hunter": { revid: 4000983, timestamp: "2026-03-19T03:23:13Z", sha256: "6f378c46e5f7ef137b39a7543f526021b7c9e9f83116734d50d72b31d5ec06c2" },
   "Template:Rune data Summon Aery": { revid: 4062237, timestamp: "2026-09-13T07:33:43Z", sha256: "96764b8042693c22bc21a2487b1f061fdf15b49eeca08de4897e578eefe6661c" },
@@ -726,6 +902,20 @@ const RUNE_SOURCES = [
   { id: 8369, name: "First Strike", path: 8300, slot: 0, game: "Perks/Styles/Inspiration/FirstStrike" },
   { id: 8410, name: "Approach Velocity", path: 8300, slot: 3, game: "Perks/Styles/Inspiration/ApproachVelocity" },
   { id: 8992, name: "Deathfire Touch", path: 8200, slot: 0, game: "Perks/Styles/Sorcery/DeathfireTouch" },
+  { id: 8128, name: "Dark Harvest", path: 8100, slot: 0, game: "Perks/Styles/Domination/DarkHarvest" },
+  { id: 8143, name: "Sudden Impact", path: 8100, slot: 1, game: "Perks/Styles/Domination/SuddenImpact" },
+  { id: 8112, name: "Electrocute", path: 8100, slot: 0, game: "Perks/Styles/Domination/Electrocute" },
+  { id: 9923, name: "Hail of Blades", path: 8100, slot: 0, game: "Perks/Styles/Domination/HailOfBlades" },
+  { id: 8275, name: "Nimbus Cloak", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/NimbusCloak" },
+  { id: 8234, name: "Celerity", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/Celerity" },
+  { id: 8224, name: "Axiom Arcanist", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/NullifyingOrb" },
+  { id: 8226, name: "Manaflow Band", path: 8200, slot: 1, game: "Perks/Styles/Sorcery/ManaflowBand" },
+  { id: 8210, name: "Transcendence", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/Transcendence" },
+  { id: 8233, name: "Absolute Focus", path: 8200, slot: 2, game: "Perks/Styles/Sorcery/AbsoluteFocus" },
+  { id: 8236, name: "Gathering Storm", path: 8200, slot: 3, game: "Perks/Styles/Sorcery/GatheringStorm" },
+  { id: 8429, name: "Conditioning", path: 8400, slot: 2, game: "Perks/Styles/Resolve/Conditioning" },
+  { id: 8242, name: "Unflinching", path: 8400, slot: 3, game: "Perks/Styles/Resolve/Unflinching" },
+  { id: 8453, name: "Revitalize", path: 8400, slot: 3, game: "Perks/Styles/Resolve/Revitalize" },
   { id: 8126, name: "Cheap Shot", path: 8100, slot: 1, game: "Perks/Styles/Domination/CheapShot" },
   { id: 8237, name: "Scorch", path: 8200, slot: 3, game: "Perks/Styles/Sorcery/Scorch" },
   { id: 8139, name: "Taste of Blood", path: 8100, slot: 1, game: "Perks/Styles/Domination/TasteOfBlood" },
@@ -861,6 +1051,343 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     && strikeCalc[0]?.mPart1?.mStartValue === 25 && strikeCalc[0]?.mPart1?.mEndValue === 15,
     "First Strike client cooldown curve changed");
   const groupOne = compileGroupOne(client, agree, (title, excerpt) => quote(pages.get(title)!, excerpt), TOP_LANE_MAX_LEVEL);
+
+  const harvest = description("Dark Harvest");
+  const [harvestThreshold, harvestBase, harvestSoul, harvestAd, harvestAp, harvestDelay, harvestCooldown, harvestReset] =
+    matchNumbers("Dark Harvest trigger and damage", harvest.text,
+      /below \{\{as\|(\d+)% of their '''maximum''' health\}\} deals (\d+) \{\{as\|\(\+ (\d+) per Soul\)\}\} \{\{as\|\(\+ (\d+)% '''bonus''' AD\)\}\} \{\{as\|\(\+ (\d+)% AP\)\}\}.*after a \{\{fd\|(\d+\.\d+)\}\}-second delay.*again for (\d+) seconds, resetting to (\d+) second/);
+  const [harvestMinimum] = matchNumbers("Dark Harvest minimum damage", pages.get("Dark Harvest")!.content, /does not trigger on damage lower than (\d+)/);
+  const harvestAmounts = client("Dark Harvest");
+  for (const [key, value] of Object.entries({ HarvestThreshold: harvestThreshold! / 100, BaseDamage: harvestBase!,
+    DamagePerSoulEssence: harvestSoul!, ADRatio: harvestAd! / 100, APRatio: harvestAp! / 100, Cooldown: harvestCooldown!, CooldownResetValue: harvestReset! })) {
+    agree("Dark Harvest", harvestAmounts, key, value);
+  }
+  const harvestParts = record(record(clientData("Dark Harvest").mCalculations, "Dark Harvest game calculations").TotalDamage, "Dark Harvest damage calculation").mFormulaParts;
+  requireThat(Array.isArray(harvestParts) && harvestParts.length === 3
+    && harvestParts[0]?.mDataValue === "BaseDamage" && harvestParts[1]?.mDataValue === "APRatio" && harvestParts[2]?.mDataValue === "ADRatio"
+    && harvestParts[2]?.mStat === 2 && harvestParts[2]?.mStatFormula === 2, "Dark Harvest client damage formula changed");
+  const harvestRune = catalog.runes.find(rune => rune.id === 8128)!;
+  for (const tooltip of [harvestRune.longDescription, harvestRune.clientDescription]) {
+    requireThat(tooltip?.includes(`below ${harvestThreshold}% health`)
+      && tooltip.includes(`Dark Harvest damage: ${harvestBase} (+${harvestSoul} damage per soul) (+${harvestAd! / 100} bonus AD) (+${harvestAp! / 100} AP)`)
+      && tooltip.includes(`Cooldown: ${harvestCooldown}s (resets to ${harvestReset!.toFixed(1)}s on takedown)`),
+      "Dark Harvest localized values disagree with the source");
+  }
+  quote(harvest.page, "{{Tip data/Adaptive damage|pst2|description}}");
+  quote(pages.get("Adaptive force")!, "* {{ri|Dark Harvest}}");
+  quote(pages.get("Template:Tip data/Adaptive damage")!, "→ {{as|Physical damage}}</li><li>Greater");
+  quote(harvest.page, "kill credit of a champion killed by a {{tip|minion}}, {{tip|monster}}, or {{tip|turret}}");
+  for (const excerpt of ["during the delay before a {{as|Soul}} is gained", "will trigger on {{tip|clone|clones}}, but not {{tip|zombie state|zombies}}",
+    "excluding {{cai|I|Brand}}", "excluding {{cai|E|Teemo}}", "deals {{tip|proc damage}}"]) quote(pages.get("Dark Harvest")!, excerpt);
+
+  const sudden = description("Sudden Impact");
+  const [suddenWindow, suddenStart, suddenEnd] = matchNumbers("Sudden Impact window and damage", sudden.text,
+    /within (\d+) seconds.*?\{\{pp\|(\d+) to (\d+)\}\} '''bonus''' true damage/);
+  const [suddenCooldown] = matchNumbers("Sudden Impact cooldown", sudden.page.content, /\|cooldown\s*= \{\{tt\|(\d+)\|Starts post-effect/);
+  const suddenAmounts = client("Sudden Impact");
+  for (const [key, value] of Object.entries({ ArmedDuration: suddenWindow!, Cooldown: suddenCooldown!,
+    MinDamageTooltip: suddenStart!, MaxDamageTooltip: suddenEnd! })) agree("Sudden Impact", suddenAmounts, key, value);
+  const suddenParts = record(record(clientData("Sudden Impact").mCalculations, "Sudden Impact game calculations").BaseDamage, "Sudden Impact damage calculation").mFormulaParts;
+  requireThat(Array.isArray(suddenParts) && suddenParts.length === 1 && suddenParts[0]?.__type === "ByCharLevelInterpolationCalculationPart"
+    && suddenParts[0]?.mStartValue === suddenStart && suddenParts[0]?.mEndValue === suddenEnd, "Sudden Impact client damage formula changed");
+  const suddenRune = catalog.runes.find(rune => rune.id === 8143)!;
+  for (const tooltip of [suddenRune.longDescription, suddenRune.clientDescription]) {
+    requireThat(tooltip?.includes(`${suddenStart} - ${suddenEnd} True Damage`) && tooltip.includes(`stealth for ${suddenWindow}s`)
+      && tooltip.includes(`Cooldown: ${suddenCooldown}s`), "Sudden Impact localized values disagree with the source");
+  }
+  for (const excerpt of ["includes effects that deal [[Damage#0_Damage_Instances|0 damage]]", "includes potential zero range effects",
+    "Damage is no longer affected by on-attack damage modifiers", "No longer goes on cooldown as soon as it is triggered",
+    "does not trigger on {{tip|lunge|lunges}}", "does not ready '''Sudden Impact'''"]) quote(pages.get("Sudden Impact")!, excerpt);
+
+  const electro = description("Electrocute");
+  const [electroStacks, electroWindow, electroDelay] = matchNumbers("Electrocute trigger", electro.text,
+    /Applying (\d+) stacks to a target within a (\d+) second period.*?\{\{fd\|(\d+\.\d+)\}\}-second delay/);
+  const [electroIntercept, electroGain, electroFirstLevel, electroLastLevel, electroLevelStep, electroAd, electroAp] = matchNumbers(
+    "Electrocute level curve", electro.text, /\{\{pp\|(\d+) \+ (\d+) \* x\|(\d+) to (\d+) by (\d+)\}\} \{\{as\|\(\+ (\d+)% '''bonus''' AD\)\}\} \{\{as\|\(\+ (\d+)% AP\)\}\}/);
+  const [electroCooldown] = matchNumbers("Electrocute cooldown", electro.page.content, /\|cooldown\s*= (\d+)/);
+  requireThat(electroFirstLevel === 1 && electroLastLevel === TOP_LANE_MAX_LEVEL && electroLevelStep === 1, "Electrocute level range needs review");
+  const electroFirst = electroIntercept! + electroGain!, electroEighteen = electroIntercept! + 18 * electroGain!;
+  const electroAmounts = client("Electrocute");
+  for (const [key, value] of Object.entries({ DamageBase: electroFirst, DamageMax: electroEighteen, BonusADRatio: electroAd! / 100,
+    APRatio: electroAp! / 100, WindowDuration: electroWindow!, Cooldown: electroCooldown!, CooldownMin: electroCooldown! })) agree("Electrocute", electroAmounts, key, value);
+  const electroParts = record(record(clientData("Electrocute").mCalculations, "Electrocute game calculations").TotalDamage, "Electrocute damage calculation").mFormulaParts;
+  requireThat(Array.isArray(electroParts) && electroParts.length === 3
+    && electroParts[0]?.__type === "ByCharLevelInterpolationCalculationPart" && electroParts[0]?.mStartValue === electroFirst && electroParts[0]?.mEndValue === electroEighteen
+    && electroParts[1]?.mDataValue === "APRatio" && electroParts[2]?.mDataValue === "BonusADRatio"
+    && electroParts[2]?.mStat === 2 && electroParts[2]?.mStatFormula === 2, "Electrocute client damage formula changed");
+  const electroRune = catalog.runes.find(rune => rune.id === 8112)!;
+  for (const tooltip of [electroRune.longDescription, electroRune.clientDescription]) {
+    requireThat(tooltip?.includes(`with ${electroStacks} <b>separate</b> attacks or abilities within ${electroWindow}s`)
+      && tooltip.includes(`Damage: ${electroFirst} - ${electroEighteen} (+${electroAd! / 100} bonus AD, +${electroAp! / 100} AP)`)
+      && tooltip.includes(`Cooldown: ${electroCooldown}s`), "Electrocute localized values disagree with the source");
+  }
+  quote(electro.page, "are zero or otherwise equal, the damage type defaults to {{as|magic damage}}.");
+  const electroArticle = pages.get("Electrocute")!;
+  for (const excerpt of ["The 3 second timer is non-refreshing", "apply a stack for the suppression application and the damage dealt",
+    "can trigger while [[death|dead]]", "delay will '''not''' prevent the effect", "unless it is also tagged as {{tip|pet damage}}",
+    "{{tip|Blind}}, {{tip|Cripple}}, {{tip|Drowsy}}, {{tip|Kinematics}}, {{tip|Nearsight}}, and {{tip|Stasis}} do not count"]) quote(electroArticle, excerpt);
+
+  const hail = description("Hail of Blades");
+  const hailArticle = pages.get("Hail of Blades")!;
+  const [hailStacks, hailDuration, hailMaxResets] = matchNumbers("Hail of Blades attack window", hail.text,
+    /gain (\d+) stacks of the effect for (\d+) seconds,.*?up to (\d+) times/);
+  const [hailMelee, hailRanged] = matchNumbers("Hail of Blades attack speed", hail.page.content, /\{\{rd\|(\d+)%\|(\d+)%\}\}/);
+  const [hailMinimumDamage, hailMaximumDamage, hailDamageSteps, hailLevel, hailBonusAd, hailAp] = matchNumbers(
+    "Hail of Blades true damage", hail.page.content,
+    /\{\{pp\|(\d+) \+ \((\d+)-\1\)\/(\d+)\*\(x-1\) for (\d+)\|color=true damage\}\} \{\{as\|\(\+ (\d+)% '''bonus''' AD\)\}\} \{\{as\|\(\+ (\d+)% AP\)\}\}/);
+  const [hailCooldown] = matchNumbers("Hail of Blades cooldown", hail.page.content, /\|cooldown\s*= \{\{tt\|(\d+)\|Starts after the effect ends\./);
+  const [hailCap] = matchNumbers("Hail of Blades attack speed cap", hailArticle.content, /speed cap'' is increased to \{\{fd\|(\d+\.\d+)\}\}/);
+  requireThat(hailLevel === TOP_LANE_MAX_LEVEL && hailDamageSteps === 17 && hailMaximumDamage! > hailMinimumDamage!,
+    "Hail of Blades damage curve needs review");
+  const hailDamageAtLevel = hailMinimumDamage! + (hailMaximumDamage! - hailMinimumDamage!) * (hailLevel - 1) / hailDamageSteps;
+  const hailAmounts = client("Hail of Blades");
+  for (const [key, value] of Object.entries({ NumHits: hailStacks! + 1, Duration: hailDuration!, ASBoost: hailMelee! / 100,
+    Cooldown: hailCooldown!, ASBoostRanged: hailRanged! / 100, BonusDamageMin: hailMinimumDamage!, BonusDamageMax: hailMaximumDamage!,
+    BonusADRatio: hailBonusAd! / 100, APRatio: hailAp! / 100, MaxBonusHits: hailMaxResets! })) agree("Hail of Blades", hailAmounts, key, value);
+  const hailDamage = record(record(clientData("Hail of Blades").mCalculations, "Hail of Blades game calculations").BonusDamage, "Hail of Blades damage calculation").mFormulaParts;
+  requireThat(Array.isArray(hailDamage) && hailDamage.length === 3
+    && hailDamage[0]?.StartDataValue === "BonusDamageMin" && hailDamage[0]?.EndDataValue === "BonusDamageMax"
+    && hailDamage[1]?.mDataValue === "APRatio" && hailDamage[2]?.mDataValue === "BonusADRatio"
+    && hailDamage[2]?.mStat === 2 && hailDamage[2]?.mStatFormula === 2, "Hail of Blades client damage formula changed");
+  const hailRune = catalog.runes.find(rune => rune.id === 9923)!;
+  for (const tooltip of [hailRune.longDescription, hailRune.clientDescription]) {
+    requireThat(tooltip?.includes(`${hailMelee}% (${hailRanged}% for ranged champions) Attack Speed`)
+      && tooltip.includes(`up to ${hailStacks! + 1} attacks`) && tooltip.includes(`No more than ${hailDuration}s`)
+      && tooltip.includes(`Cooldown: ${hailCooldown}s`) && tooltip.includes(`${hailMinimumDamage} - ${hailMaximumDamage} (+${hailBonusAd! / 100} bonus AD, +${hailAp! / 100} AP)`),
+      "Hail of Blades localized values disagree with the source");
+  }
+  for (const excerpt of ["deals {{tip|proc damage}}", "<code>Trait_AttackReset</code>",
+    "The duration of the stacks is not refreshed", "the user's next basic attack on-attack against an enemy champion will not be eligible for refreshing the duration",
+    "Fixed a bug where it does not trigger on auto resets if the first attack was cancelled."]) quote(hailArticle, excerpt);
+
+  const nimbus = description("Nimbus Cloak");
+  const [nimbusLow, nimbusMedium, nimbusHigh, nimbusLowMax, nimbusMediumMax] = matchNumbers(
+    "Nimbus Cloak cooldown brackets", nimbus.text, /key=%\|(\d+);(\d+);(\d+)\|0;(\d+);(\d+)\|color=ms/);
+  const [nimbusDuration] = matchNumbers("Nimbus Cloak decay duration", nimbus.text, /decaying over (\d+) seconds/);
+  const nimbusAmounts = client("Nimbus Cloak");
+  for (const [key, value] of Object.entries({
+    Duration: nimbusDuration!, LowCDMSBoost: nimbusLow! / 100, "{1c32110c}": nimbusMedium! / 100,
+    HighCDMSBoost: nimbusHigh! / 100, "{2fd68801}": nimbusLowMax!, "{b0d06764}": nimbusMediumMax!,
+  })) agree("Nimbus Cloak", nimbusAmounts, key, value);
+  const nimbusRune = catalog.runes.find(rune => rune.id === 8275)!;
+  for (const tooltip of [nimbusRune.longDescription, nimbusRune.clientDescription]) {
+    requireThat(typeof tooltip === "string", "Nimbus Cloak localized values are required");
+    const text = tooltip.replace(/<[^>]+>/g, "");
+    requireThat(text.includes(`lasts for ${nimbusDuration}s`) && text.includes(`${nimbusLow}% - ${nimbusHigh}% Move Speed`),
+      "Nimbus Cloak localized values disagree with the source");
+  }
+  for (const excerpt of [
+    "will always use the ability's cooldown, which falls into the lowest bracket",
+    "only consider the one granting the strongest",
+    "once the strongest one's duration ends, the lesser one will take its place",
+    "activates once their {{tip|channel}} completes or is {{tip|interrupt|interrupted}}",
+    "Hexflash}} has to have channeled until",
+    "Teleport}} cooldown is specially handled to always be in the highest bracket",
+  ]) quote(pages.get("Nimbus Cloak")!, excerpt);
+
+  const celerity = description("Celerity");
+  const [celerityEffectiveness] = matchNumbers("Celerity movement effectiveness", celerity.text, /increase in effectiveness by (\d+)%/);
+  const [celerityBonus] = matchNumbers("Celerity additive bonus", celerity.page.content, /^\|description2.*?(\d+)% '''bonus''' movement speed/m);
+  const celerityNotes = pages.get("Celerity")!;
+  const [celerityThreshold] = matchNumbers("Celerity additive threshold", celerityNotes.content, /from other sources is greater than (\d+)%/);
+  const celerityAmounts = client("Celerity");
+  agree("Celerity", celerityAmounts, "PercentHasteMod", celerityEffectiveness! / 100);
+  agree("Celerity", celerityAmounts, "PercentMS", celerityBonus! / 100);
+  const celerityRune = catalog.runes.find(rune => rune.id === 8234)!;
+  for (const tooltip of [celerityRune.longDescription, celerityRune.clientDescription]) {
+    requireThat(typeof tooltip === "string", "Celerity localized values are required");
+    const text = tooltip.replace(/<[^>]+>/g, "");
+    requireThat(text.includes(`All movement bonuses are ${celerityEffectiveness}% more effective on you and gain ${celerityBonus}% Move Speed.`),
+      "Celerity localized values disagree with the source");
+  }
+  quote(celerity.page, celerity.page.content.split("\n").find(line => line.startsWith("|description2"))!);
+  for (const excerpt of [
+    "equal to 7% of your other ''flat'' bonuses",
+    "include bonuses with negative values",
+    "of your other ''additive'' bonuses, including itself",
+    "from other sources is greater than 5%",
+    "of the '''sum''' of your other ''multiplicative'' bonuses",
+    "Now properly stacks with sources of multiplicative movement speed bonuses",
+    "in ''stat updates'' every {{fd|0.25}} seconds",
+  ]) quote(celerityNotes, excerpt);
+
+  const axiom = description("Axiom Arcanist");
+  const [axiomAmp, axiomAreaAmp] = matchNumbers("Axiom Arcanist output", axiom.text,
+    /ultimate has (\d+)% increased damage \(reduced to (\d+)% for \[\[area of effect\]\] abilities\), \{\{tip\|heal\|healing\}\} and \{\{tip\|shield\|shielding\}\}/);
+  const [axiomRefund] = matchNumbers("Axiom Arcanist cooldown", axiom.page.content,
+    /^\|description2\s*= Scoring an enemy champion \{\{tip\|takedown\}\} reduces your ultimate ability's '''current''' cooldown by (\d+)%\.$/m);
+  requireThat(axiomAreaAmp! > 0 && axiomAreaAmp! <= axiomAmp! && axiomAmp! < 100
+    && axiomRefund! > 0 && axiomRefund! < 100, "Axiom Arcanist needs valid output and current cooldown ratios");
+  const axiomAmounts = client("Axiom Arcanist");
+  agree("Axiom Arcanist", axiomAmounts, "DamageAmp", axiomAmp! / 100);
+  agree("Axiom Arcanist", axiomAmounts, "AOEAmp", axiomAreaAmp! / 100);
+  agree("Axiom Arcanist", axiomAmounts, "UltimateRefundBase", axiomRefund!);
+  const axiomRune = catalog.runes.find(rune => rune.id === 8224)!;
+  for (const tooltip of [axiomRune.longDescription, axiomRune.clientDescription]) {
+    requireThat(typeof tooltip === "string", "Axiom Arcanist localized values are required");
+    const text = tooltip.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const expected = `Your Ultimate has ${axiomAmp}% increased damage, healing, and shielding. (AoE damage is reduced to a ${axiomAreaAmp}% increase) Scoring a takedown on an enemy champion reduces your Ultimate's current cooldown by ${axiomRefund}%.`;
+    requireThat(text.includes(expected), "Axiom Arcanist localized values disagree with the source");
+  }
+  quote(axiom.page, axiom.page.content.split("\n").find(line => line.startsWith("|description2"))!);
+  const axiomNotes = pages.get("Axiom Arcanist")!;
+  for (const excerpt of [
+    "On {{ci|Elise}}, {{ci|Jayce}}, {{ci|Nidalee}} and {{ci|Zoe}}, '''Axiom Arcanist''' is exchanged with {{ri|Nimbus Cloak}}.",
+    "will affect the damaging passive effects of the user's ultimate ability.",
+    "will <u>not</u> amplify {{tip|healing|self-healing}} effects.",
+    "will</u> amplify the healing via {{as|{{sti|life steal}}}}",
+    "regeneration granted by {{cai|Maximum Dosage|Dr. Mundo}} specifically.",
+    "empowered abilities of {{cai|R|Heimerdinger}}",
+    "and {{cai|R|Karma}}",
+    "{{ci|Sion}} does not benefit from '''Axiom Arcanist's''' cooldown refund during {{ai|Glory in Death|Sion}}.",
+    "bolts are special-cased to benefit from '''Axiom Arcanist''' as {{tip|area of effect}} damage.",
+    "On {{ci|Udyr}}, '''Axiom Arcanist''' will affect all ''{{ai|Bridge Between|Udyr|Awakened}}'' abilities respectively.",
+    "The cooldown of ''Awakened Spirit'' however will not be refunded when he scores a takedown.",
+    "Now properly refunds the cooldown of Ultimate abilities that have recasts or charges.",
+    "No longer modifies the user's ultimate ability cooldown to {{fd|0.5}} seconds if triggered while the remaining cooldown was less than that.",
+    "pets]] summoned from the user's ultimate ability (except {{cai|R|Illaoi}}",
+  ]) quote(axiomNotes, excerpt);
+  quote(pages.get("Area of effect")!, "Area of effects often affect multiple units, but may also be designated for a single unit.");
+
+  const manaflow = description("Manaflow Band");
+  const [manaPerStack, manaCap] = matchNumbers("Manaflow Band mana grant and cap", manaflow.text,
+    /mana by (\d+)\}{4}, up to \{\{as\|(\d+)\s+mana\}\}/);
+  const [manaflowCooldown] = matchNumbers("Manaflow Band stack cooldown", manaflow.page.content, /^\|cooldown\s*=\s*(\d+)[ \t]*$/m);
+  const [restoreCap, restorePct, restoreInterval] = matchNumbers("Manaflow Band recovery", manaflow.page.content,
+    /After reaching \{\{as\|(\d+) '''bonus''' mana\}\}, permanently restore \{\{as\|(\d+)% of your '''missing''' mana\}\} every (\d+)\s+seconds\./);
+  requireThat(manaPerStack! > 0 && manaCap! >= manaPerStack! && manaCap! % manaPerStack! === 0 && manaCap === restoreCap
+    && manaflowCooldown! > 0 && restorePct! > 0 && restorePct! <= 100 && restoreInterval! > 0,
+  "Manaflow Band needs a consistent mana cap and native timers");
+  const manaAmounts = client("Manaflow Band");
+  for (const [field, amount] of Object.entries({ ManaIncrease: manaPerStack!, MaxManaIncrease: manaCap!,
+    Cooldown: manaflowCooldown!, PercentManaRestore: restorePct! / 100, PercentManaRestoreCooldown: restoreInterval! })) {
+    agree("Manaflow Band", manaAmounts, field, amount);
+  }
+  const manaRune = catalog.runes.find(rune => rune.id === 8226)!;
+  for (const tooltip of [manaRune.longDescription, manaRune.clientDescription]) {
+    requireThat(typeof tooltip === "string", "Manaflow Band localized values are required");
+    const text = tooltip.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const expected = `maximum mana by ${manaPerStack}, up to ${manaCap} mana. After reaching ${manaCap} bonus mana, restore ${restorePct}% of your missing mana every ${restoreInterval} seconds. Cooldown: ${manaflowCooldown} seconds`;
+    requireThat(text.includes(expected), "Manaflow Band localized values disagree with the source");
+  }
+  for (const line of manaflow.page.content.split("\n").filter(value => /^\|(description2|cooldown)\s*=/.test(value))) quote(manaflow.page, line);
+  const manaNotes = pages.get("Manaflow Band")!;
+  for (const excerpt of [
+    "for champions without mana, '''Manaflow Band''' is exchanged with {{ri|Axiom Arcanist}}.",
+    "{{tip|immobilize|Immobilizing}} crowd control and {{tip|slow|slows}} (potentially more)",
+    "** {{tip|DoT}}", "** {{tip|Poison}}", "** Shred",
+    "This effect is considered ''mana expenditure'' for effects that trigger upon expending mana.",
+    "If the deduction in mana leads to a negative amount, '''Manaflow Band''' will actually increase '''current''' mana, since the floor of the stat is 0.",
+  ]) quote(manaNotes, excerpt);
+
+  const transcendenceTemplate = description("Transcendence").page;
+  const [firstLevel, firstHaste, secondLevel, secondHaste, killLevel, reduction] = matchNumbers("Transcendence level bonuses", transcendenceTemplate.content,
+    /\* Level (\d+): \+ (\d+) \[\[ability haste\]\]\.\n\* Level (\d+): \+ (\d+) \[\[ability haste\]\]\.\n\* Level (\d+): Scoring a \{\{tip\|takedown\}\} against an enemy \{\{tip\|champion\}\} reduces the '''current''' cooldowns of your basic \[\[champion ability\|abilities\]\] by (\d+)%\./);
+  requireThat(firstLevel === 5 && secondLevel === 8 && killLevel === 11 && TOP_LANE_MAX_LEVEL >= killLevel
+    && firstHaste! > 0 && secondHaste! > 0 && reduction! > 0 && reduction! < 100, "Transcendence needs the reviewed level bonuses");
+  const transcendenceAmounts = client("Transcendence");
+  for (const [field, amount] of Object.entries({
+    LevelToTurnOn: firstLevel, LevelToTurnOn2: secondLevel, LevelToTurnOn3: killLevel,
+    HasteBonus1: firstHaste! / 100, HasteBonus2: secondHaste! / 100, KillCooldownRefund: reduction! / 100,
+  })) agree("Transcendence", transcendenceAmounts, field, amount);
+  const transcendenceRune = catalog.runes.find(rune => rune.id === 8210)!;
+  for (const tooltip of [transcendenceRune.longDescription, transcendenceRune.clientDescription]) {
+    requireThat(typeof tooltip === "string", "Transcendence localized level bonuses are required");
+    const text = tooltip.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const expected = `Level ${firstLevel}: +${firstHaste} Ability Haste Level ${secondLevel}: +${secondHaste} Ability Haste Level ${killLevel}: On Champion takedown, reduce the remaining cooldown of basic abilities by ${reduction}%.`;
+    requireThat(text.includes(expected), "Transcendence localized level bonuses disagree with the source");
+  }
+  for (const line of transcendenceTemplate.content.split("\n").filter(line => line.startsWith("* Level "))) quote(transcendenceTemplate, line);
+  quote(pages.get("Transcendence")!, "** Level 11: On champion {{tip|takedown|takedowns}}, reduce the remaining cooldown of your basic abilities by 20%.");
+  quote(pages.get("Haste")!, "{{ri|Transcendence|10}}");
+  quote(pages.get("Cooldown")!, "''Static Cooldowns'' are cooldowns that can not be reduced by any means of ability haste, unless it has a way to reduce itself or by an associated effect.");
+  quote(pages.get("Cooldown")!, "''Recharge'' is not technically a cooldown but is usually affected by ability haste.");
+  quote(pages.get("Takedown")!, "either a [[kill]] or an [[assist]] is acceptable");
+
+  const conditioning = description("Conditioning");
+  const [conditioningMinutes] = matchNumbers("Conditioning activation time", conditioning.text, /After (\d+) minutes/);
+  const [conditioningArmor, conditioningMr] = matchNumbers("Conditioning flat resistances", conditioning.text,
+    /\{\{as\|(\d+) '''bonus''' armor\}\}\}\} and \{\{sti\|mr\|\{\{as\|(\d+) '''bonus''' magic resistance\}\}\}\}/);
+  const [conditioningPct] = matchNumbers("Conditioning total resistances", conditioning.text,
+    /\{\{as\|'''total''' armor\}\} and \{\{as\|'''total''' magic resistance\}\} are increased by (\d+)%/);
+  const conditioningAmounts = client("Conditioning");
+  for (const [field, value] of Object.entries({ ArmorBase: conditioningArmor!, MRBase: conditioningMr!,
+    MinutesRequired: conditioningMinutes!, ExtraResist: conditioningPct! / 100 })) agree("Conditioning", conditioningAmounts, field, value);
+  const conditioningNotes = pages.get("Conditioning")!;
+  quote(conditioningNotes, "The 3% increased '''base''' armor and magic resistance do not count as '''bonus''' armor/magic resistance");
+  quote(conditioningNotes, "unable to be determined whether the 3% bonus to base resistance stats counts as '''base''' armor/magic resistance or not");
+  quote(conditioningNotes, "stacks with an instance of [[recursion]]");
+  const recursion = pages.get("Recursion")!;
+  quote(recursion, "<math>(1 - A \\times B)</math>");
+  quote(recursion, "{{cai|Steadfast Presence|Poppy}} / {{cai|Thunderclap|Malphite}} and {{ri|Conditioning}}");
+  quote(recursion, "or if the stat is gained on cast");
+  quote(pages.get("Template:Data Poppy/Steadfast Presence")!, "by 16%, doubled to 32% while she is {{as|below 40% '''maximum''' health}}");
+  const thunderclap = pages.get("Template:Data Malphite/Thunderclap")!;
+  quote(thunderclap, "tripled while ''{{ai|Granite Shield|Malphite}}'' is active");
+  quote(thunderclap, "stacks [[recursion|recursively]] with {{ri|Conditioning}}.<!--this last one may be outdated-->");
+  quote(pages.get("Armor")!, "(1+ {{ri|Conditioning|{{fd|0.03}}}} ){{times}} (1 + {{ai|Thunderclap|Malphite|0.90}}) = {{fd|2.3484}}");
+  quote(pages.get("Magic resistance")!, "(1 + {{ri|Conditioning|{{fd|0.03}}}}) {{times}} (1 + {{ai|Defensive Ball Curl|Rammus|0.60}})= {{fd|1.9776}}");
+  quote(pages.get("Template:Data Rammus/Defensive Ball Curl")!, "combined with the total resists (excluding the stats from {{bi|Mountainous Vigor}}) multiplied by the ability's percentage total resistances increase");
+  quote(pages.get("Template:Data Ornn/Living Forge")!, "'''Ornn''' gains increased {{sti|{{as|'''bonus''' health}}}}, {{sti|{{as|'''bonus''' armor}}}}, and {{sti|{{as|'''bonus''' magic resistance}}}} from all sources");
+
+  const unflinching = description("Unflinching");
+  quote(unflinching.page, "While afflicted with {{tip|crowd control}} sourced from enemy {{tip|champion|champions}}");
+  const [unflinchingArmor, unflinchingMr, unflinchingLinger] = matchNumbers("Unflinching armor, magic resistance and linger", unflinching.text,
+    /\{\{#vardefineecho:armorunflinching\|(\d+)\}\} '''bonus''' armor\}\} and \{\{as\|\{\{#vardefineecho:mrunflinching\|(\d+)\}\} '''bonus''' magic resistance\}\}, lingering for ([\d.]+) seconds after the impairment ends/);
+  const unflinchingAmounts = client("Unflinching");
+  for (const field of ["ResistMin", "ResistMax"]) {
+    agree("Unflinching", unflinchingAmounts, field, unflinchingArmor!);
+    agree("Unflinching", unflinchingAmounts, field, unflinchingMr!);
+  }
+  agree("Unflinching", unflinchingAmounts, "Duration", unflinchingLinger!);
+  const unflinchingNotes = pages.get("Unflinching")!;
+  quote(unflinchingNotes, "triggers from all forms of crowd control, except for {{tip|kinematics}} and {{tip|disrupt|disruption}}");
+  quote(unflinchingNotes, "For effects that deal damage and apply crowd control simultaneously, '''Unflinching''' will activate after taking the damage and thus the user will not benefit from the increased resistances against that damage instance.");
+  quote(unflinchingNotes, "Bonus resistances changed to 10 at all levels");
+
+  const revitalize = description("Revitalize");
+  const [revitalizePower] = matchNumbers("Revitalize heal and shield power", revitalize.text,
+    /Grants \{\{sti\|heal and shield power\|(\d+)% \[\[Heal and shield power\]\]\}\}/);
+  const outgoing = "Outgoing {{tip|heal|healing}} and outgoing {{tip|shield|shielding}}";
+  const incoming = "Incoming healing, incoming shielding, self-healing and self-shielding";
+  for (const prefix of [outgoing, incoming]) {
+    const row = revitalize.page.content.split("\n").find(line => line.includes(prefix));
+    requireThat(row !== undefined, `Revitalize needs the ${prefix} description`);
+    quote(revitalize.page, row);
+  }
+  const [revitalizeIncrease, revitalizeThreshold] = matchNumbers("Revitalize outgoing threshold", revitalize.page.content,
+    /are increased by (\d+)% on targets \{\{as\|below (\d+)% of their '''maximum''' health\}\}/);
+  const [incomingIncrease, incomingThreshold] = matchNumbers("Revitalize incoming threshold", revitalize.page.content,
+    /are increased by (\d+)% while '''you''' are \{\{as\|below (\d+)% of your '''maximum''' health\}\}/);
+  requireThat(incomingIncrease === revitalizeIncrease && incomingThreshold === revitalizeThreshold,
+    "Revitalize incoming and outgoing amounts differ");
+  const revitalizeAmounts = client("Revitalize");
+  agree("Revitalize", revitalizeAmounts, "HealShieldPower", revitalizePower! / 100);
+  agree("Revitalize", revitalizeAmounts, "HealthCutOff", revitalizeThreshold!);
+  agree("Revitalize", revitalizeAmounts, "ExtraAmp", revitalizeIncrease!);
+  const revitalizeNotes = pages.get("Revitalize")!;
+  for (const excerpt of [
+    "bonus 10% {{tip|stacks multiplicatively}} with {{sti|Heal Power}}, but it has an instance of [[recursion]] when stacking with {{sti|Shield Power}}",
+    "{{ap|(0.05+1.05*0.1)*100}}",
+    "{{ap|(0.05+1.05*0.1+1.05*0.1*0.05)*100}}",
+    "with the affected ally's '''Revitalize''' (10%)",
+    "also amps Magic Shields",
+  ]) quote(revitalizeNotes, excerpt);
+  const healingModifiers = pages.get("Template:Healing modifiers")!;
+  for (const excerpt of [
+    "{{tt|*|the 10% healing increase}}",
+    "| {{stil|Health regeneration}} || {{a|No}} || {{a|Yes}} || {{a|No}}",
+    "| {{stil|Life steal}} || {{a|No}} || {{tt|{{a|Yes}}*|does not actually amplify healing from this stat, but directly multiplies its value instead}}",
+    "| {{tip|Omnivamp}} || {{a|No}} || {{tt|{{a|Yes}}*|does not actually amplify healing from this stat, but directly multiplies its value instead}}",
+    "| {{tip|Drain|Drain effects}} || {{a|Yes}} || {{a|Yes}} || {{a|Yes}}",
+    "| Incoming heals || {{a|No}} || {{a|Yes}} || {{a|Yes}}",
+    "| Incoming shields || {{a|No}} || {{a|Yes}} || {{a|Yes}}",
+  ]) quote(healingModifiers, excerpt);
+  quote(pages.get("Heal and shield power")!, "increases the effectiveness of self and outgoing [[Healing|heal]]s and [[shield]]s");
+  quote(pages.get("Template:Data Rakan/Fey Feathers")!,
+    "{{ri|Revitalize}} will record bonus shielding when a new shield is created, but not when it regenerates. In either case, there is no bonus shielding received.");
+  quote(pages.get("Template:Data Tahm Kench/Thick Skin")!,
+    "''Thick Skin'' shield value and ''grey health'' percentage heal are both boosted by effects that increase heal and shield power.");
 
   const cheap = description("Cheap Shot");
   quote(cheap.page, "Non-{{tip|proc damage|proc}} damage sources deal");
@@ -1203,14 +1730,75 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   const [conqHeal, conqRangedHeal] = matchNumbers("Conqueror healing", conqStatRow, /\{\{tip\|heal\}\} for \{\{rd\|(\d+)%\|(\d+)%\}\}/);
   const adaptiveSource = pages.get("Adaptive force")!;
   const conversion = adaptiveSource.content.split("\n").filter(line => line.includes("point of Adaptive Force provides"));
-  requireThat(conversion.length === 1, "Conqueror requires the exact adaptive force conversion");
+  requireThat(conversion.length === 1, "The exact adaptive force conversion is required");
   quote(adaptiveSource, conversion[0]!);
-  const [conqAD, conqAP] = matchNumbers("Conqueror adaptive force conversion", conversion[0]!,
+  const [adaptiveAD, adaptiveAP] = matchNumbers("Adaptive force conversion", conversion[0]!,
     /adaptiveAdRatio\|([\d.]+).*adaptiveApRatio\|([\d.]+)/);
+
+  const focus = description("Absolute Focus");
+  const [focusMin, focusMax, focusSteps, focusStart, focusLevel, focusThresholdPct] = matchNumbers("Absolute Focus level and health threshold", focus.text,
+    /\{\{adaptive\|(\d+) \+ \((\d+)-\1\)\/(\d+)\*\(x-(\d+)\)\|(\d+)\}\} while above \{\{as\|(\d+)% of your '''maximum''' health\}\}/);
+  requireThat(focusThresholdPct === 70 && focusLevel === TOP_LANE_MAX_LEVEL && focusStart === 1 && focusSteps === 17
+    && focusMin! > 0 && focusMax! > focusMin!, "Absolute Focus needs the reviewed level curve and strict health threshold");
+  const focusThreshold = focusThresholdPct / 100;
+  const focusAmounts = client("Absolute Focus");
+  agree("Absolute Focus", focusAmounts, "HealthPercent", focusThreshold);
+  agree("Absolute Focus", focusAmounts, "MinAdaptive", focusMin!);
+  agree("Absolute Focus", focusAmounts, "MaxAdaptive", focusMax!);
+  const focusCalculations = record(clientData("Absolute Focus").mCalculations, "Absolute Focus client calculations");
+  const focusParts = record(focusCalculations.AdaptiveForceCalc, "Absolute Focus AdaptiveForceCalc").mFormulaParts;
+  requireThat(Array.isArray(focusParts) && focusParts.length === 1, "Absolute Focus needs one level interpolation");
+  const focusCurve = record(focusParts[0], "Absolute Focus level interpolation");
+  requireThat(focusCurve.__type === "ByCharLevelInterpolationCalculationPart" && focusCurve.mStartValue === focusMin
+    && focusCurve.mEndValue === focusMax, "Absolute Focus client level interpolation changed");
+  const focusRune = catalog.runes.find(rune => rune.id === 8233)!;
+  for (const tooltip of [focusRune.longDescription, focusRune.clientDescription]) {
+    requireThat(typeof tooltip === "string", "Absolute Focus localized curve is required");
+    const [threshold, maximumAD, maximumAP, minimumAD, minimumAP] = matchNumbers("Absolute Focus localized endpoints", tooltip,
+      /While above (\d+)% health.*up to (\d+) Attack Damage or (\d+) Ability Power.*Grants ([\d.]+) Attack Damage or (\d+) Ability Power at level 1/);
+    requireThat(threshold === focusThresholdPct && maximumAD === focusMax! * adaptiveAD! && maximumAP === focusMax! * adaptiveAP!
+      && minimumAD === Number((focusMin! * adaptiveAD!).toFixed(1)) && minimumAP === focusMin! * adaptiveAP!,
+    "Absolute Focus localized endpoints disagree with its adaptive force curve");
+  }
+  quote(focus.page, "Grants bonuses based on which stat you already have the most bonuses for. ''Defaults to the first listed.''");
+  quote(pages.get("Absolute Focus")!, "Fixed a bug where champions falling under 70% health during their attack animation would have the attacks canceled and reset.");
+
+  const storm = description("Gathering Storm");
+  const [stormMinutes, stormAD, stormADMinutes, stormAP, stormAPMinutes] = matchNumbers("Gathering Storm interval and total", storm.text,
+    /every (\d+) minutes.*formula=([\d.]+) \* m \* \(m-1\), where m = 1 \+ \(1 per (\d+) minutes of game time\).*formula=([\d.]+) \* m \* \(m-1\), where m = 1 \+ \(1 per (\d+) minutes of game time\)/);
+  const stormCoefficient = stormAP! / adaptiveAP!;
+  requireThat(stormMinutes === 10 && stormADMinutes === stormMinutes && stormAPMinutes === stormMinutes
+    && stormCoefficient > 0 && stormAD === stormCoefficient * adaptiveAD!, "Gathering Storm needs a consistent interval and adaptive scaling");
+  quote(storm.page, "Grants bonuses based on which stat you already have the most bonuses for. ''Defaults to the first listed.''");
+  quote(adaptiveSource, "the stat granted depends on the [[File:Rune_shard_Adaptive_Force.png|16px]] '''adaptive type''' of the champion");
+  quote(adaptiveSource, "Attack damage and ability power granted by '''item''' [[passive]] effects <u>do</u> contribute");
+  quote(adaptiveSource, "Attack damage and ability power granted by '''champion''' [[passive]] effects <u>do not</u> contribute");
+  const stormNotes = pages.get("Gathering Storm")!;
+  quote(stormNotes, "Each stack grants {{as|8 ability power}} or {{as|{{fd|4.8}} attack damage}} (Adaptive).");
+  quote(stormNotes, "This stacks with no upper limit");
+  quote(stormNotes, "| 240 || {{g|{{#expr:{{#var:ad}}*360*0.6}}}}");
+  quote(stormNotes, "| 288 || {{g|{{#expr:{{#var:ad}}*440*0.6}}}}");
+  const stormClient = client("Gathering Storm");
+  agree("Gathering Storm", stormClient, "UpdateAfterMinutes", stormMinutes);
+  agree("Gathering Storm", stormClient, "AdaptiveAP", 2 * stormAP!);
+  // The frozen AD field disagrees with the formula and both localized progressions.
+  agree("Gathering Storm", stormClient, "AdaptiveAD", 6);
+  const stormRune = catalog.runes.find(rune => rune.id === 8236)!;
+  for (const tooltip of [stormRune.longDescription, stormRune.clientDescription]) {
+    requireThat(typeof tooltip === "string", "Gathering Storm localized progression is required");
+    const rows = [...tooltip.matchAll(/<i>(\d+) min<\/i>:\s*\+\s*(\d+) AP or (\d+) AD/g)];
+    requireThat(rows.length === 6 && rows.every(([, minutes, ap, ad], index) => {
+      const step = index + 1;
+      const force = stormCoefficient * step * (step + 1);
+      return Number(minutes) === step * stormMinutes && Number(ap) === force * adaptiveAP!
+        && Number(ad) === Math.round(force * adaptiveAD!);
+    }), "Gathering Storm localized progression disagrees with the adaptive formula");
+  }
+
   requireThat(conqCap === 12 && conqMelee === 2 && conqRanged === 1 && conqSpell === 2
     && conqLevel === TOP_LANE_MAX_LEVEL && conqStart === 1 && conqGrowth === 17 && conqMin! > 0 && conqMax! > conqMin!
     && conqCooldown! > 0 && conqCooldown! < conqDuration! && conqHeal! >= conqRangedHeal! && conqRangedHeal! > 0
-    && conqAD === 0.6 && conqAP === 1, "Conqueror needs consistent stack, adaptive force and healing values");
+    && adaptiveAD === 0.6 && adaptiveAP === 1, "Conqueror needs consistent stack, adaptive force and healing values");
   const conqClient = client("Conqueror");
   for (const [key, value] of Object.entries({ MinAdaptivePerStack: conqMin!, MaxAdaptivePerStack: conqMax!,
     MaxStacks: conqCap, BuffDuration: conqDuration!, TimeUntilNextStackFromSameSpell: conqCooldown!,
@@ -1991,7 +2579,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   quote(jackPage, "* {{sbc|Bug Fix:}} Now correctly accounts for {{iis|Yun Tal Wildarrows}} Practice Makes Lethal critical strike chance.");
   const jackOfAllTrades = {
     hastePerStack: jackHaste!, firstStacks: jackFirst!, firstAdaptive: jackFirstAdaptive!, secondStacks: jackSecond!, totalAdaptive: jackTotal!,
-    adaptiveADRatio: conqAD!, adaptiveAPRatio: conqAP!, eligibleStats,
+    adaptiveADRatio: adaptiveAD!, adaptiveAPRatio: adaptiveAP!, eligibleStats,
     effectStats: { "Sterak's Gage": ["Attack damage"], "Yun Tal Wildarrows": ["Critical strike chance"] },
   };
 
@@ -2019,6 +2607,31 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   return {
     schema: 1, dataset: "16.21", patch: "26.21",
     groupOne,
+    darkHarvest: { threshold: harvestThreshold! / 100, baseDamage: harvestBase!, soulDamage: harvestSoul!, bonusAd: harvestAd! / 100,
+      ap: harvestAp! / 100, soulDelay: harvestDelay!, cooldown: harvestCooldown!, reset: harvestReset!, minimum: harvestMinimum! },
+    suddenImpact: { modelLevel: TOP_LANE_MAX_LEVEL, window: suddenWindow!, cooldown: suddenCooldown!,
+      damage: suddenStart! + (suddenEnd! - suddenStart!) * (TOP_LANE_MAX_LEVEL - 1) / 17 },
+    electrocute: { modelLevel: TOP_LANE_MAX_LEVEL, stacks: electroStacks!, window: electroWindow!, delay: electroDelay!, cooldown: electroCooldown!,
+      baseDamage: electroIntercept! + electroGain! * TOP_LANE_MAX_LEVEL, bonusAd: electroAd! / 100, ap: electroAp! / 100 },
+    hailOfBlades: { duration: hailDuration!, cooldown: hailCooldown!, attacks: hailStacks! + 1, maxResets: hailMaxResets!,
+      melee: hailMelee! / 100, ranged: hailRanged! / 100, cap: hailCap!, baseDamage: hailDamageAtLevel, bonusAd: hailBonusAd! / 100, ap: hailAp! / 100 },
+    nimbusCloak: { duration: nimbusDuration!, lowBoost: nimbusLow! / 100, mediumBoost: nimbusMedium! / 100,
+      highBoost: nimbusHigh! / 100, lowMaximum: nimbusLowMax!, mediumMaximum: nimbusMediumMax! },
+    celerity: { effectiveness: celerityEffectiveness! / 100, additiveBonus: celerityBonus! / 100, additiveThreshold: celerityThreshold! / 100 },
+    axiomArcanist: { amplification: axiomAmp! / 100, areaDamageAmplification: axiomAreaAmp! / 100, remainingCooldownRatio: axiomRefund! / 100 },
+    manaflowBand: { manaPerStack: manaPerStack!, maxMana: manaCap!, cooldown: manaflowCooldown!,
+      restoreRatio: restorePct! / 100, restoreInterval: restoreInterval! },
+    transcendence: { modelLevel: TOP_LANE_MAX_LEVEL, abilityHaste: firstHaste! + secondHaste!, remainingCooldownRatio: reduction! / 100 },
+    absoluteFocus: { modelLevel: TOP_LANE_MAX_LEVEL, healthThreshold: focusThreshold,
+      adaptiveForce: focusMin! + (focusMax! - focusMin!) * (TOP_LANE_MAX_LEVEL - focusStart) / focusSteps,
+      adRatio: adaptiveAD, apRatio: adaptiveAP },
+    gatheringStorm: { intervalSeconds: 60 * stormMinutes, forceCoefficient: stormCoefficient,
+      adRatio: adaptiveAD, apRatio: adaptiveAP },
+    conditioning: { armor: conditioningArmor!, magicResistance: conditioningMr!, totalRatio: conditioningPct! / 100,
+      unlockSeconds: 60 * conditioningMinutes! },
+    unflinching: { armor: unflinchingArmor!, magicResistance: unflinchingMr!, linger: unflinchingLinger! },
+    revitalize: { healShieldPower: revitalizePower! / 100, healthThreshold: revitalizeThreshold! / 100,
+      lowHealthIncrease: revitalizeIncrease! / 100 },
     cheapShot: { modelLevel: 20, damage: (cheapMin! * cheapSteps + (cheapMax! - cheapMin!) * (cheapLevel - 1)) / cheapSteps, cooldown: cheapCooldown! },
     scorch: { modelLevel: 20, damage: (scorchMin! * scorchSteps + (scorchMax! - scorchMin!) * (scorchLevel - 1)) / scorchSteps,
       delay: scorchDelay!, cooldown: scorchCooldown! },
@@ -2040,7 +2653,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
       meleeHealth: graspMeleeHealth!, rangedHealth: graspRangedHealth!, healDelay: graspHealDelay },
     conqueror: { modelLevel: 20, maxStacks: conqCap, stackDuration: conqDuration!, castCooldown: conqCooldown!,
       meleeBasicStacks: conqMelee, rangedBasicStacks: conqRanged, spellStacks: conqSpell,
-      adaptiveForcePerStack: conqForce, adaptiveADRatio: conqAD, adaptiveAPRatio: conqAP,
+      adaptiveForcePerStack: conqForce, adaptiveADRatio: adaptiveAD, adaptiveAPRatio: adaptiveAP,
       meleeHealingRatio: conqHeal! / 100, rangedHealingRatio: conqRangedHeal! / 100 },
     lethalTempo: { modelLevel: 20, maxStacks: tempoCap, stackDuration: tempoDuration!, decayInterval: tempoDecay!,
       attackSpeedPerStack: tempoAS! / 100, rangedAttackSpeedRatio: tempoRangedAS!, boltDamage: tempoBoltDamage,

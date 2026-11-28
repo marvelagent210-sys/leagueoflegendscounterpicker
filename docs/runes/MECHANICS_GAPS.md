@@ -8,6 +8,22 @@ The Bloodline follow-up began on 8 November; its genuine full refresh and
 checkpoint audit completed on 10 November. The mechanics proof limits below
 remain in force.
 
+## Revitalize
+
+The pinned sources distinguish self and outgoing heal and shield power from the
+conditional increase on low-health recipients. The model applies the documented
+shield recursion and the separate rule for vamp. It samples current health before
+each fresh application. The timing of live effects that cross the threshold in
+the same tick still needs measurement. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3825912) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3997189) · [Healing modifiers](https://wiki.leagueoflegends.com/en-us/?oldid=4021803)
+
+Hwei's continuing pool uses its first grant's factor through replenishment.
+Kled's distinct charge increments each use the current factor. A fresh Granite
+Shield uses the current factor after the native damage cooldown. Fey Feathers
+keeps its source cap. Severum and Nilah use eligible healing to calculate overflow,
+then apply shield power to the newly granted portion. Live replenishment, overflow
+and replacement order still need confirmation, as do summoned recipients, team
+heals and item interactions. [Fey Feathers](https://wiki.leagueoflegends.com/en-us/?oldid=4016025) · [Pool of Reflection](https://wiki.leagueoflegends.com/en-us/?oldid=3992645) · [Chaaaaaaaarge!!!](https://wiki.leagueoflegends.com/en-us/?oldid=4070347) · [Severum](https://wiki.leagueoflegends.com/en-us/?oldid=4064839) · [Manual duel rules](README.md#revitalize)
+
 ## Cheap Shot
 
 The template and client support the level curve and four-second cooldown.
@@ -525,13 +541,220 @@ research, not an in-game measurement. Next work needs explicit packet provenance
 and fixture ledgers for stable-health Zed/Last Stand and Illaoi/Last Stand,
 followed by threshold, cap, shield, true-damage and echo-recursion cases.
 
+## Sudden Impact movement and stealth eligibility
+
+Native dashes arm when the dash is installed after cast completion.
+Ordinary blinks and the reviewed Kalista, Rengar, Talon and Ekko moves
+also qualify. A recognized zero-distance blink can arm. Walking,
+ordinary lunges and generic forced motion are excluded. The model
+reads actual invisibility and camouflage statuses, so detection
+range and sight alone do not count as exits.
+
+Distinct qualifying moves refresh the unused four-second window.
+The model starts the ten-second cooldown at consumption or expiry.
+It extrapolates the client's ordinary level curve from levels 1–18
+to level 20. The exact live unused-window and rearm interactions and
+the level-20 extrapolation still need measurement. Stealth that starts
+and ends between observation phases, unclassified kit movement, pet
+damage, item and summoner compatibility remain open.
+[Patch template](https://wiki.leagueoflegends.com/en-us/?oldid=3825916) · [Patch article](https://wiki.leagueoflegends.com/en-us/?oldid=4091670)
+
+## Electrocute cast identity and lightning
+
+Positive accepted damage, qualifying control, DoT application and
+native resistance reductions share the existing cast identity.
+Old pulses retain that identity across windows. Blind, cripple,
+drowsy, kinematics, nearsight, stasis and zero-strength slows
+cannot supply a control stack. Ordinary proc damage needs a
+qualifying debuff or an attributed pet packet.
+
+The three-second window ends before a new event at its deadline.
+The lightning samples AD, AP and damage type on the third stack,
+then uses current mitigation and protection when it lands. It can
+finish after its owner dies and hit an enemy that became untargetable.
+Exact stat-sampling and same-tick boundary behavior need live checks.
+Unbound pet or delayed kit effects, Zed's shadow exceptions and
+Nami's ally buff still need separate attribution. Item and summoner
+composition remain outside the manual selection.
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=4060699) · [Article](https://wiki.leagueoflegends.com/en-us/?oldid=4015230)
+
+## Hail of Blades windup and reset eligibility
+
+The simulator applies speed before timing the ordinary windup and spends
+a charge on its accepted launch. The true-damage proc follows that
+attack through the projectile path and respects its contact defenses.
+The current damage policy samples bonus AD and AP at release. The
+ordinary attack speed cap is lifted while active, with Jhin, Graves and
+Zeri retaining their native restrictions. Jhin's first shot keeps its
+pre-rune AD. The following shots sample AD after the conversion.
+
+Verified reset cast keys include Sett E and Sylas W. The client spell tag
+by itself can give misleading results. K'Sante Q and mounted Rell W
+remain excluded because the patch article records their failed procs.
+Twisted Fate's card lock and Warwick's howl recast lack the tag. An
+observed cancellation while active refreshes once per available stack,
+with the next accepted launch keeping that refreshed deadline. The
+brief live lockout after a cancelled first windup still needs a
+measurement, so the current model re-arms immediately.
+
+Custom attack replacements, pet and clone targets, Yasuo and Yone Q,
+Ekko's patch 26.21 consistency and unreviewed reset tags remain open.
+Sion's post-death form has a fixed attack speed in the native kit, so
+the rune's documented cap exception still needs a resolved stat model.
+The exact live stat-sampling phase also needs a direct measurement.
+[Patch template](https://wiki.leagueoflegends.com/en-us/?oldid=4060661) · [Patch article](https://wiki.leagueoflegends.com/en-us/?oldid=4088333)
+
+## Nimbus Cloak activation and decay
+
+Cooldown brackets use the cast's native cooldown after summoner haste.
+The duration begins with successful activation. The simulator decays
+each bracket linearly on its tick clock, selects the strongest current
+grant, and lets surviving lower grants take effect. A new cast in the
+same bracket refreshes that bracket. The exact live curve and overlap
+priority as magnitudes cross need measurement. Ghosting bypasses
+native walking collision and uses normal terrain restrictions.
+
+Zoe's collected Flash uses the low bracket. Teleport and Hexflash need
+their native channels, including the source's conditions for
+interruption. The article's current patch rates match the client.
+The 20% example in its notes is historical.
+[Article](https://wiki.leagueoflegends.com/en-us/?oldid=4023242)
+
+## Celerity movement pools
+
+The simulator scales the current signed flat pool, including the speed
+difference from the primary form. The additive grant scales the 1%
+rune bonus along with the other additive amounts once those amounts
+exceed 5%. Multiplicative sources retain their original factors and
+the rune adds one factor based on their sum. The rune uses the native
+pool after Cassiopeia's conversion. Slow resistance, movement overrides,
+floors and soft caps remain part of native speed resolution.
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=3825860)
+
+The current derivation updates immediately. The documented
+quarter-second stat sampling and the historical multiplicative
+oscillation need live timing measurements. The pinned article
+records a multiplicative stacking fix in V14.17.
+[Article](https://wiki.leagueoflegends.com/en-us/?oldid=4047756)
+
+## Axiom Arcanist ultimate output and timers
+
+The frozen client and template agree on 12% ultimate amplification,
+8% for area damage and a 7% cut to the current ultimate cooldown. Area
+damage uses the spell's source classification even in a duel against
+one opponent. Known mixed spells use their packet's class, such as
+Nether Grasp's single-target tether and its area effect Null Zone.
+[Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3948848) · [Area effects](https://wiki.leagueoflegends.com/en-us/?oldid=4056271) · [Nether Grasp](https://wiki.leagueoflegends.com/en-us/?oldid=4015186)
+
+The simulator keeps ordinary self-healing at its native amount and
+uses the documented Maximum Dosage regeneration exception for Dr. Mundo.
+Twitch's ultimate multiplier enters the bolt's native piercing falloff.
+The damage estimate and delivered packet share the same source check.
+Reviewed cases include Karma's empowered impact and rupture, Blitzcrank's
+passive lightning and Udyr's awakened shield and storm.
+[Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4050881)
+
+Cooldown cuts use native champion-body kill credit and a finite current
+timer. A charged ultimate cuts the next recharge rather than its
+intercast lockout. Recast windows keep their existing schedule. Sion's
+Glory in Death left no refund in the pinned source. Further checks cover
+held and multi-stage timers, assists, summoning-spell attribution for
+standalone pet attacks, exact lifesteal ordering, and special or
+untagged ultimate damage. The current implementation leaves those
+unclassified output packets at their native amount.
+[Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4050881)
+
+## Manaflow Band mana and debuff timing
+
+The template and frozen client agree on 25 maximum mana every 15
+seconds to a cap of 250. The retained article documents a zero-floor
+deduction before the grant. A pool of at least 25 mana is preserved,
+and a smaller pool can rise to 25. The duel sends the flat stack
+through the native maximum-mana stat, including Ryze's AP conversion.
+The live interaction with that conversion and the deduction's mana
+expenditure classification remain open. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=4058510) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4058511)
+
+The known debuffs are immobilization, slows, damage over time, poison
+and shred. The model observes accepted native applications and gives
+qualifying poison covered by the native DoT delivery the same treatment
+as other damaging DoTs. The article leaves the debuff list open. Kit-owned
+marks and indirect application paths, projectile or deferred damage
+without cast metadata, drowsy ramps, and exact live event order need
+separate source or measurement. The first recovery pulse after the tenth
+stack uses a five-second delay. [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4058511) · [Manual duel rules](README.md#manaflow-band)
+
+## Transcendence timer scope and kill credit
+
+The frozen sources agree on 5 global ability haste at each of levels
+5 and 8, then a 20% reduction to current basic ability cooldowns on
+enemy champion takedowns from level 11. The client stores the haste
+fields as 0.05 each. The localized schedules and the Wiki's haste example
+confirm the 10 ability haste total used for level 20. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3825921) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3813921) · [Haste](https://wiki.leagueoflegends.com/en-us/?oldid=4070414)
+
+The cooldown article distinguishes direct changes from the ability haste
+rules for static timers and calls recharge a separate clock. The duel
+applies the explicit cut to finite, running basic timers including static
+ones. Engine charge recovery, held cooldowns and unrelated kit clocks
+keep their native behavior. The exact live eligibility of these clocks
+and tick rounding remain open. [Cooldown rules](https://wiki.leagueoflegends.com/en-us/?oldid=4050188)
+
+Native kill credit captures the victim before callbacks. The rune uses
+that credit and applies its cut after the kit's `onKill` handler. Later
+hit effects read the reduced timer. Master Yi's
+Highlander adjustment is delivered through a later hit callback, so
+each cut rounds independently in native order. Protected resurrection
+entry, clone kills and the associated duplicate notifications leave the
+refund inactive. The live ordering and team-assist paths still need
+measurement. [Takedown](https://wiki.leagueoflegends.com/en-us/?oldid=4081718) · [Manual duel rules](README.md#transcendence)
+
+## Absolute Focus: health threshold and timing
+
+The template's level-20 curve yields `564/17` adaptive force. The two
+client tooltips advertise 18 bonus AD or 30 AP at the 18-level endpoint.
+The reviewed template extends its interpolation for the level-20
+duel. The compiler checks the client's float32 threshold and normalizes
+it to the template's strict 70% boundary. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3986945) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3813854)
+
+The article records a fix for attacks canceled or reset when the
+owner crosses below 70% during their windup. The native model leaves
+an ongoing attack intact and uses the engine's ordinary stat sampling
+for its damage. An effect earlier on the same tick can change stats read
+by a later effect. The exact live sample at launch or impact still
+needs measurement. [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3813854)
+
+Crimson Pact turns the AP into maximum health without raising current
+health in combat. For Vladimir the duel requires current health to
+exceed 70% of the maximum he would have with the prospective grant. This
+keeps eligibility stable when the rune increases that maximum. Live
+behavior in the interval between the two thresholds remains open.
+Kai’Sa receives the combat bonus through derived stats and calculates
+Living Weapon eligibility from its separate item and growth inputs.
+[Crimson Pact](https://wiki.leagueoflegends.com/en-us/?oldid=4073468) · [Manual duel rules](README.md#absolute-focus)
+
+## Gathering Storm: adaptive eligibility and timing
+
+The template specifies the unrounded ten-minute progression. Both retained
+patch 26.21 tooltips display rounded AD totals of 5, 14, 29, 48, 72 and 101
+through 60 minutes. The raw normal-mode client field `AdaptiveAD=6` disagrees
+with the 4.8 AD first award given by the formula. The article's 90- and
+100-minute AD cells display 240 and 288. The formulas on those same rows
+give 216 and 264. The duel uses the formula and retains all discrepancies
+in its source checks. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=4011483) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3980933)
+
+The rune template displays AD first and says to default to the first
+listed stat. The Adaptive force article prescribes the champion's recorded
+preference in a tie, which the duel uses. Type is checked against the raw
+eligible purchase pool at awards and form changes. The grant stays in a
+separate combat stat, so it cannot qualify for Kai’Sa’s Living Weapon.
+Live conversion timing around purchases and transforms, exact same-tick
+ordering, and alternative map timers require measurement. [Adaptive force](https://wiki.leagueoflegends.com/en-us/?oldid=4063874) · [Manual duel rules](README.md#gathering-storm)
+
 ## Conditioning: classification, timing and recursion
 
 [Conditioning template 3825864](https://wiki.leagueoflegends.com/en-us/?oldid=3825864)
 and the 16.21 client agree on 8 armor and 8 magic resistance after 12 minutes,
-then a 3% increase to total resistances. Level 20 does not establish elapsed game
-time. A future implementation needs an explicit game clock or a declared frozen
-pre-fight state, with threshold-crossing behavior stated.
+then a 3% increase to total resistances. The manual duel takes elapsed match time
+from the shared clock, including when the fight starts at level 20.
 
 The [full article 3980942](https://wiki.leagueoflegends.com/en-us/?oldid=3980942)
 says the increase to base resistance does not count as bonus resistance, without
@@ -553,8 +776,14 @@ Poppy's health threshold, Malphite's shield state and Rammus W can change the
 relevant multipliers during combat. A start-only snapshot misses those changes;
 a compensating per-tick flat grant can be stale inside synchronous effects.
 Ornn also needs source-qualified rune stats before innate initialization.
-Conditioning remains unimplemented until resistance classes, ordering and
-pair-specific recursion are supported and verified.
+The manual model now uses one declared match clock and begins the permanent
+grant before the first combat event at the eligible tick. It keeps the rune's
+base-origin share outside bonus-only penetration and evaluates the selected
+reciprocal model against Poppy's current health and Malphite's current shield.
+The general resistance examples supply the ordinary multiplicative case.
+Live bonus-resistance classification, recursion and item composition remain
+open. Malphite's retained ability revision includes an editor note about the
+recursion claim's age. [Thunderclap](https://wiki.leagueoflegends.com/en-us/?oldid=4091409) · [Manual duel rules](README.md#conditioning)
 
 ## Unflinching: damage and crowd-control phases
 
@@ -565,12 +794,17 @@ hostile champion crowd control and for two seconds afterward. The article
 includes all crowd control except kinematics/disruption, and explicitly puts
 simultaneous damage before activation of the resistance buff.
 
-Installing the buff immediately in `onCCApplied` can incorrectly reduce damage
-that follows in the same ability payload. Deferring a whole tick can wrongly
-omit resistance against other same-tick packets. The two-second tail must also
-follow actual cleanse or early termination rather than the originally scheduled
-expiry. A source-qualified event-phase contract and CC-removal notification are
-needed. Unflinching remains unimplemented.
+The manual model settles accepted control at the end of each native spell,
+attack, trap, summon or scheduled contact. The next separate contact can use
+the grant in the same tick. The model tracks the latest active eligible
+impairment and starts the two-second linger at natural expiry or observed
+early termination. Native resurrection entry resets the current window.
+
+Live timing of child damage, custom kit callbacks and successive impacts
+still needs measurement. The source-qualified manual scope covers champion
+bodies and ordinary champion-owned combat summons. Clone, neutral and
+multiplayer attribution and item composition need separate validation.
+[Manual duel rules](README.md#unflinching)
 
 ## Legend runes and Garen attack-speed eligibility
 
@@ -771,6 +1005,26 @@ are recorded in the [accuracy log](../../ACCURACY.md). These remaining gaps keep
 step 1 of the [roadmap](../IMPROVEMENT_ROADMAP.md) in progress; the eight manual
 effects do not establish full rune-page fidelity or make deferred runes ineffective
 in the game.
+
+## Dark Harvest health sampling and Soul credit
+
+The model samples the opposing champion's health before the triggering
+packet. Damage qualifies at exactly two mitigated points and includes
+damage absorbed by shields. It uses normal mitigation for the separate
+adaptive packet after the trigger. Qualifying pet damage, small positive
+Blaze ticks and Toxic Shot's hit and poison use their native provenance.
+At 30 ticks per second, a new Soul arrives on the 53rd tick after the
+trigger. A pending Soul prevents another proc even if the cooldown was
+shortened by a takedown.
+
+Live tests could resolve the health sampling frame, shield-only and lethal
+hits, and whether a reset ever extends a shorter cooldown. The current
+model covers living champion targets, while native clone-victim attribution
+and indirect champion kills from minions, monsters and turrets need their
+own damage or kill-credit events. Exact adaptive ties follow the
+champion's recorded adaptive damage type.
+
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=4046509) · [Rune notes](https://wiki.leagueoflegends.com/en-us/?oldid=4015232)
 
 ## Group 1 duel coverage
 

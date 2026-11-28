@@ -23,6 +23,7 @@ export function baseFighter(champion: Champion, form: ChampionForm | undefined =
   const s = form.stats;
   const ranged = rangedAttack(champion, s.attackRange);
   return {
+    championId: champion.id,
     id: form.id,
     name: form.name,
     resourceType: champion.resource,

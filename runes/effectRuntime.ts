@@ -25,6 +25,19 @@ import { buildFontOfLife } from "./fontOfLife";
 import { buildTasteOfBlood } from "./tasteOfBlood";
 import { buildScorch } from "./scorch";
 import { buildCheapShot } from "./cheapShot";
+import { buildRevitalize } from "./revitalize";
+import { buildUnflinching } from "./unflinching";
+import { buildConditioning } from "./conditioning";
+import { buildGatheringStorm } from "./gatheringStorm";
+import { buildAbsoluteFocus } from "./absoluteFocus";
+import { buildTranscendence } from "./transcendence";
+import { buildManaflowBand } from "./manaflowBand";
+import { buildNimbusCloak } from "./nimbusCloak";
+import { buildHailOfBlades } from "./hailOfBlades";
+import { buildElectrocute } from "./electrocute";
+import { buildDarkHarvest } from "./darkHarvest";
+import { buildSuddenImpact } from "./suddenImpact";
+import { buildAxiomArcanist } from "./axiomArcanist";
 import type { RuneEquipOptions } from "./equipOptions";
 
 import { buildArcaneComet } from "./arcaneComet";
@@ -37,6 +50,7 @@ import { buildGlacialAugment } from "./glacialAugment";
 import { buildBiscuitDelivery } from "./biscuitDelivery";
 
 export interface RuneEffectBuild {
+  celerity?: CombatRuneRules["celerity"];
   beforeStart?: NonNullable<KitHooks["onStart"]>;
   hooks?: KitHooks;
   abilities?: readonly AbilitySpec[];
@@ -74,11 +88,28 @@ export function buildRuneEffect(id: number, _form: FighterSpec, rules: CombatRun
   if (id === 8010) return buildConqueror(_form, rules);
   if (id === 8126) return buildCheapShot(_form, rules);
   if (id === 8139) return buildTasteOfBlood(rules);
+  if (id === 8210) return buildTranscendence(rules);
+  if (id === 8224) return buildAxiomArcanist(rules);
+  if (id === 8226) return buildManaflowBand(rules, options.manaflowHistory);
+  if (id === 8233) return buildAbsoluteFocus(_form, rules);
+  if (id === 8234) return { celerity: rules.celerity, assumptions: [
+    "Celerity supplies 1% additive movement speed and scales qualifying flat, additive and multiplicative bonuses before slows and caps.",
+    "Celerity reads the current native stats. Live quarter-second sampling and the historical multiplicative oscillation are not simulated.",
+  ] };
+  if (id === 8236) return buildGatheringStorm(_form, rules, options.matchSeconds);
   if (id === 8237) return buildScorch(rules);
+  if (id === 8242) return buildUnflinching(rules);
+  if (id === 8275) return buildNimbusCloak(rules);
+  if (id === 9923) return buildHailOfBlades(rules);
+  if (id === 8112) return buildElectrocute(rules);
+  if (id === 8128) return buildDarkHarvest(_form, rules, options.darkHarvestSouls);
+  if (id === 8143) return buildSuddenImpact(rules);
   if (id === 8401) return buildShieldBash(_form, rules);
+  if (id === 8429) return buildConditioning(rules, options.matchSeconds);
   if (id === 8437) return buildGrasp(rules);
   if (id === 8439) return buildAftershock(_form, rules);
   if (id === 8451) return buildOvergrowth(rules, options.overgrowthDeaths);
+  if (id === 8453) return buildRevitalize(rules);
   if (id === 8463) return buildFontOfLife(_form, rules);
   if (id === 8473) return buildBonePlating(rules);
   if (id === 8021) {

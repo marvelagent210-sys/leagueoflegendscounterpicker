@@ -1,5 +1,5 @@
 /** K'Sante: every number is read from the wiki's ability data at level 20 (see engine/kits/context.ts). */
-import { observeMovementSegment } from "../../engine/sim/combat";
+import { heal, observeMovementSegment } from "../../engine/sim/combat";
 import type { KitModule } from "../../engine/kits/compile";
 import type { Series } from "../../engine/abilities";
 import { derive, evaluate } from "../../engine/sim/derived";
@@ -255,7 +255,7 @@ const ksante: KitModule = {
         },
         onDamageDealt(ctx) {
           // All Out's omnivamp (held under its health threshold).
-          if (allOut(ctx.self)) ctx.apply({ type: "heal", amount: flat(omnivamp * ctx.mitigated) }, true);
+          if (allOut(ctx.self)) heal(ctx.world, ctx.self, omnivamp * ctx.mitigated, false, false, { kind: "vamp" });
         },
       },
     };

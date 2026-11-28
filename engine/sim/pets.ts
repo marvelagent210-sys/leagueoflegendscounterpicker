@@ -13,7 +13,7 @@ import { toTicks } from "../rules/time";
 /** Rounding allowed in a pet's reach (the engine's EPSILON, engine/sim/actions.ts). */
 const REACH_EPSILON = 1e-6;
 import { allocateCastInstance } from "./castInstance";
-import { applyEffect, canTarget, endForcedMovement, heal, hookContext, inStasis, isUntargetable, log, notifyActualMovement, notifyKill, observeBeforeDamage, observeDamage, observeOwnedPetAttack, withMovementTransition } from "./combat";
+import { abilityEffectMultiplier, applyEffect, canTarget, endForcedMovement, heal, hookContext, inStasis, isUntargetable, log, notifyActualMovement, notifyKill, observeBeforeDamage, observeDamage, observeOwnedPetAttack, withMovementTransition } from "./combat";
 import type { VisibilityPolicy } from "./combat";
 import { healthProtection } from "./healthProtection";
 import { CC_RULES, type CCType } from "../rules/crowdControl";
@@ -22,7 +22,7 @@ import { petAttackEffects, petCombatHit } from "./petCombat";
 import { petFormulaTarget } from "./petTarget";
 import { projectileAuraBlocked, projectileBlockPoint, projectileInterceptPoint } from "./projectileBlock";
 import { terrainLimit } from "./terrain";
-import type { DamageReport, Effect, PetDamageCategory, PetSpec } from "./spec";
+import type { AbilitySpec, DamageReport, Effect, PetDamageCategory, PetSpec } from "./spec";
 import { type Pet, type PetMissile, type Side, type Unit, type World, other } from "./state";
 
 /** Places a pet of `owner`'s at `x`; `text` says who placed it when that isn't the owner (a Spirit pulled out of its champion). */
@@ -158,9 +158,11 @@ function dropPetTargeting(world: World, pet: Pet, dropMissiles: boolean, stasis:
 }
 
 /** Effects applied to the actual pet: its CC and clocks never belong to its owner. */
-export function petEffects(world: World, caster: Unit, pet: Pet, effects: readonly Effect[], category: PetDamageCategory = "singleTarget", ability?: string, scale = 1, originX?: number): boolean | void {
+export function petEffects(world: World, caster: Unit, pet: Pet, effects: readonly Effect[], category: PetDamageCategory = "singleTarget", ability?: string, scale = 1, originX?: number, outputAbility?: AbilitySpec): boolean | void {
   const sourceAbility = caster.spec.abilities.find((spec) => spec.key === ability || spec.name === ability);
-  const context = { scale, ...(sourceAbility ? { ability: sourceAbility } : {}), ...(originX !== undefined ? { originX } : {}) };
+  const outputSource = outputAbility ?? sourceAbility;
+  const context = { scale, ...(sourceAbility ? { ability: sourceAbility } : {}), ...(outputAbility ? { outputAbility } : {}),
+    ...(originX !== undefined ? { originX } : {}) };
   let ccAccepted: boolean | undefined;
   for (const effect of effects) {
     if (!world.pets.includes(pet) || pet.spec.untargetable) break;
@@ -171,7 +173,8 @@ export function petEffects(world: World, caster: Unit, pet: Pet, effects: readon
       const amount = Math.max(effect.amountFor?.(caster, target) ?? evaluate(effect.amount, caster, target), effect.minimum ? evaluate(effect.minimum, caster, target) : 0);
       const packetCategory = effect.petDamageCategory ?? (effect.persistent ? "persistent" : category);
       const areaScale = packetCategory === "area" || packetCategory === "persistent" ? pet.spec.areaTaken ?? 1 : 1;
-      if (amount > 0) damagePet(world, caster, pet, amount * areaScale * scale, effect.damageType, false, effect.label ?? ability, packetCategory, scale);
+      if (amount > 0) damagePet(world, caster, pet, amount * areaScale * scale * abilityEffectMultiplier(caster, target, effect, outputSource),
+        effect.damageType, false, effect.label ?? ability, packetCategory, scale);
     } else if (effect.type === "cc") {
       if (pet.spec.ccImmune?.includes(effect.cc)) { ccAccepted = false; continue; }
       delete target.petId;
@@ -200,7 +203,7 @@ export function petEffects(world: World, caster: Unit, pet: Pet, effects: readon
       applyEffect(world, caster, target, effect, context);
       pet.statuses = target.statuses;
     } else if (effect.type === "heal") {
-      heal(world, target, evaluate(effect.amount, caster, target) * scale, false, false, caster);
+      heal(world, target, evaluate(effect.amount, caster, target) * scale * abilityEffectMultiplier(caster, target, effect, outputSource), false, false, caster);
     } else if (effect.type === "execute") {
       const protection = healthProtection(world, pet);
       if (hasState(target, "invulnerable") || protection.invulnerable) continue;
@@ -237,14 +240,14 @@ export function petEffects(world: World, caster: Unit, pet: Pet, effects: readon
  * stats, times its share of area damage. Pets that count hits (Tentacles,
  * Powder Kegs) and untargetable ones aren't hurt.
  */
-export function areaOnPets(world: World, caster: Unit, from: number, to: number, effects: Effect[], scale = 1, originX?: number): void {
+export function areaOnPets(world: World, caster: Unit, from: number, to: number, effects: Effect[], scale = 1, originX?: number, ability?: AbilitySpec): void {
   if (world.pets.length === 0) return;
   const lo = Math.min(from, to);
   const hi = Math.max(from, to);
   for (const pet of [...world.pets]) {
     if (pet.owner === caster.side || pet.spec.hitPoints || pet.spec.untargetable) continue;
     if (pet.x + pet.spec.radius < lo || pet.x - pet.spec.radius > hi) continue;
-    petEffects(world, caster, pet, effects, "area", undefined, scale, originX);
+    petEffects(world, caster, pet, effects, "area", undefined, scale, originX, ability);
   }
 }
 

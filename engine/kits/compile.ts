@@ -86,6 +86,8 @@ export function compileKit(
   const options = Object.fromEntries(Object.entries(module.options ?? {}).map(([key, option]) => [key, overrides[key] ?? option.default]));
   for (const [key, option] of Object.entries(module.options ?? {})) kit.assume(`${option.label}: ${options[key]}.`);
   const definition = module.build(kit, options);
+  const sourceSpells = Object.fromEntries(records.map(({ name, kind, flags }) =>
+    [name, { kind, spellEffects: flags.spellEffects }]));
   const petTargetClasses: NonNullable<FighterSpec["petTargetClasses"]> = {};
   for (const record of pets) {
     const targeting = record.text.targeting;
@@ -107,6 +109,7 @@ export function compileKit(
     base: { ...base.base, ...definition.base },
     attack: { ...base.attack, ...definition.attack },
     abilities: definition.abilities,
+    ...(records.length > 0 ? { sourceSpells } : {}),
     ...(definition.statConversions ? { statConversions: definition.statConversions } : {}),
     ...(definition.hooks ? { hooks: definition.hooks } : {}),
     ...(definition.start ? { start: definition.start } : {}),

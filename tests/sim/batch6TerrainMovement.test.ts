@@ -9,12 +9,17 @@ import { idle, lasting } from "./helpers";
 const arena = () => createWorld({ fighters: [fighter(), fighter()], distance: 1000, modes: ["idle", "idle"], settings: { environment: { ...DEFAULT_ENVIRONMENT, walls: false, minions: false } } });
 
 describe("terrain-crossing flight boundaries", () => {
-  it.each([false, true])("flight=%s scopes ghosting through champion collision", (flying) => {
+  it.each([
+    { flying: false, ghosted: false },
+    { flying: false, ghosted: true },
+    { flying: true, ghosted: false },
+    { flying: true, ghosted: true },
+  ])("applies champion collision with flight=$flying and ghosting=$ghosted", ({ flying, ghosted }) => {
     const w = arena(), self = w.units[0]; w.units[1].x = 200;
-    self.statuses.push(lasting("state", "ghosted"));
+    if (ghosted) self.statuses.push(lasting("state", "ghosted"));
     if (flying) self.statuses.push(lasting("state", "terrainIgnore"));
     for (let tick = 0; tick < 15; tick++) step(w, [() => ({ kind: "move", direction: 1 }), idle]);
-    expect(self.x).toBeCloseTo(flying ? 350 / 30 * 15 : 130, 8);
+    expect(self.x).toBeCloseTo(ghosted ? 350 / 30 * 15 : 130, 8);
   });
   it("crosses blocking terrain only for opted-in voluntary walking", () => {
     const w = arena(), self = w.units[0];

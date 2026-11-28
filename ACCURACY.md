@@ -3617,6 +3617,128 @@ damage callbacks and delivers its proc after the accepted hit. Smolder's
 burn carries its source-backed proc tag and Bel'Veth's slashes can use
 the full rune value. [Open mechanics questions](docs/runes/MECHANICS_GAPS.md#cheap-shot)
 
+## Revitalize (20 November 2026)
+
+Rune 8453 is the twenty-fourth partial manual combat effect. The compiler
+retains 132 complete Wiki revisions and checks three normal-mode client values.
+The selection audit accepts 9,576 of the 190,051 subsets of up to six combat
+runes, including 2,495 containing Revitalize. It shares Resolve's final row
+with Overgrowth. [Rune rules and sources](docs/runes/README.md#revitalize)
+
+Native fixtures exercise the strict 40% boundary, ordinary healing, vamp,
+typed shields, the self and incoming composition rules, and Shield Bash's
+adjusted shield peak. They exercise actual champion abilities and their
+exceptions, including Rakan's Fey Feathers, Hwei's continuing pool, Kled's
+charge increments, Tahm Kench's Thick Skin and Kindred's shared heal.
+Shield growth and overflow timing still require live measurements. [Open mechanics questions](docs/runes/MECHANICS_GAPS.md#revitalize)
+
+## Unflinching (20 November 2026)
+
+Rune 8242 is the twenty-fifth partial manual effect. The compiler retains
+134 complete Wiki revisions and checks the frozen client resistance values
+and two-second linger. The exhaustive selection check accepts 12,071 of
+245,506 subsets of up to six runes, including 2,495 with Unflinching.
+[Rune rules and example](docs/runes/README.md#unflinching)
+
+Native verification covers both orders of damage and control within a
+contact, an independent impact in the same tick, immunity, tenacity,
+overlap, early removal, owned-summon control and Aftershock's bonus-resistance
+snapshot. Nocturne's nearsight and Zyra's composite plant slow are verified
+as actual kit effects. Exact live timing, neutral and clone attribution
+and item interactions still need measurements.
+[Open mechanics questions](docs/runes/MECHANICS_GAPS.md#unflinching-damage-and-crowd-control-phases)
+
+## Conditioning (20 November 2026)
+
+Rune 8429 is the twenty-sixth partial manual effect. The compiler retains
+140 complete Wiki revisions and checks the normal-mode 12-minute unlock,
+8 armor, 8 magic resistance and 3% total increase. The selection audit accepts
+15,209 of 313,912 subsets of up to six runes, including 3,138 with Conditioning.
+[Rune rules and example](docs/runes/README.md#conditioning)
+
+Explicit elapsed match time determines activation. Tests exercise native
+damage on the unlock tick, the non-bonus classification of base-origin gains,
+Aftershock and Unflinching, and the actual Poppy, Malphite, Rammus and Ornn
+mechanics. The model applies a reciprocal formula to Poppy and Malphite.
+The retained Armor example gives a different result for shielded Malphite.
+The source disagreement and exact live classification remain open.
+[Mechanics audit](docs/runes/MECHANICS_GAPS.md#conditioning-classification-timing-and-recursion)
+
+## Gathering Storm (20 November 2026)
+
+Rune 8236 brings the manual inventory to twenty-seven effects. The compiler
+retains 142 complete Wiki revisions and cross-checks the award interval,
+the adaptive conversion and both localized progressions. The selection audit
+accepts 15,674 of the 397,594 subsets of up to six runes, including 465
+with Gathering Storm. [Rune rules and example](docs/runes/README.md#gathering-storm)
+
+Native regressions cover pre-start awards, a two-sided scheduled damage
+boundary, in-place stat updates, resurrection, form transitions, build
+stat origins, stat shard equipment order and Kai’Sa’s item-only AP
+evolution. The model uses the documented adaptive formula for late awards
+and the champion preference on ties. Exact live conversion timing remains
+open. [Mechanics audit](docs/runes/MECHANICS_GAPS.md#gathering-storm-adaptive-eligibility-and-timing)
+
+## Absolute Focus (21 November 2026)
+
+Rune 8233 is the twenty-eighth partial manual effect. The compiler retains
+144 complete Wiki revisions and checks the strict health threshold,
+normal client interpolation and both localized tooltips. The selection
+audit accepts 17,069 of 499,178 subsets within six runes, including 1,395
+with Absolute Focus. [Rune rules](docs/runes/README.md#absolute-focus)
+
+Native regressions cover starting health, damage and healing within a
+tick, health costs, maximum-health changes, ongoing attacks, form swaps,
+and adaptive stat origins. Vladimir's prospective maximum prevents AP
+feedback from repeatedly toggling eligibility. Tests check the grant
+with Gathering Storm and Kai’Sa's item-only evolution budget. Exact live
+feedback and event order still need measurement. [Mechanics audit](docs/runes/MECHANICS_GAPS.md#absolute-focus-health-threshold-and-timing)
+
+## Transcendence (21 November 2026)
+
+Rune 8210 is the twenty-ninth partial manual effect. The offline source
+bundle contains 146 complete Wiki revisions. The compiler checks both
+haste milestones and the 20% current basic cooldown rule. The selection
+audit accepts 18,464 of 621,616 subsets within six runes, including 1,395
+with Transcendence. [Rune rules](docs/runes/README.md#transcendence)
+
+Native tests cover global and specialized haste, the remaining-tick
+cut, shared aliases across forms, Udyr’s R, Master Yi’s Highlander
+ordering, owned summon kills and protected resurrection. Finite static
+basic timers qualify for the direct cut in the model. The live scope
+of recharge and held clocks remains open. [Mechanics audit](docs/runes/MECHANICS_GAPS.md#transcendence-timer-scope-and-kill-credit)
+
+## Manaflow Band (22 November 2026)
+
+Rune 8226 is the thirtieth partial manual effect. The compiler retains
+148 complete Wiki revisions and checks the mana grant, cap, stack
+cooldown and recovery against the client. The selection audit accepts
+21,061 of 768,212 subsets within six runes, including 2,597 with Manaflow
+Band. [Rune rules](docs/runes/README.md#manaflow-band)
+
+Native tests cover distinct starting histories, the current-mana
+floor, stack and pulse timings, Ryze's maximum-mana conversion,
+protective effects, spell and pet provenance, accepted debuffs and
+independent world branches. The normal duel reports the Axiom Arcanist
+replacement for manaless champions. The exact live expenditure and
+additional debuff tags remain open. [Mechanics audit](docs/runes/MECHANICS_GAPS.md#manaflow-band-mana-and-debuff-timing)
+
+## Axiom Arcanist (22 November 2026)
+
+The thirty-first partial manual rune effect applies 12% to eligible
+ultimate output and 8% to area damage. It uses a 7% remaining-time
+refund on native champion kills. The compiler verifies 151 complete
+Wiki revisions and cross-checks the patch client. The selection audit
+accepts 23,658 of 942,649 sets of up to six runes, including 2,597 sets
+with Axiom Arcanist. [Rune rules](docs/runes/README.md#axiom-arcanist)
+
+Native tests cover mixed damage classifications, pet contact, damage
+forecasts, ordinary self-heals, Maximum Dosage, Twitch's piercing bolts,
+and Karma's delayed rupture. The manual duel resolves Manaflow Band's
+substitution for manaless champions. The standard matrices use a shared
+engine input that requires a genuine refresh for this change.
+[Mechanics audit](docs/runes/MECHANICS_GAPS.md#axiom-arcanist-ultimate-output-and-timers)
+
 ## Summoner spells (23 November 2026)
 
 The nine spells Summoner's Rift offers come from Data Dragon 16.21.1's classic
@@ -4183,6 +4305,43 @@ Still left out:
   edge-to-edge spells". The simulator keeps every champion's radius fixed, read in some 450 places, so
   kits' own size changes (Cho'Gath's Feast, Nasus's Fury of the Sands and others) are left out as well,
   apart from the attack range some of them grant explicitly.
+## Celerity (27 November 2026)
+
+The rune compiler checks 153 complete revisions and confirms the
+client's 7% effectiveness and 1% additive movement bonus. The manual
+selection audit checks 1,149,017 subsets up to six runes and accepts
+26,255, including 2,597 with Celerity. Native cases cover the strict
+5% threshold, signed flat changes, form switches, slow and cap order
+and Cassiopeia's movement conversion.
+[Rules](docs/runes/README.md#celerity) · [Timing evidence](docs/runes/MECHANICS_GAPS.md#celerity-movement-pools)
+
+## Hail of Blades (27 November 2026)
+
+The manual duel model uses native attack declarations, cancellations
+and releases. The extra true damage is a separate proc on contact.
+The source rules verify 90% melee and 60% ranged attack speed, three
+initial attacks, two possible extensions, a three-second refresh
+window and a ten-second cooldown after the effect ends. The pinned
+damage curve continues to `376 / 17` at this simulator's level 20.
+Each attack's damage also includes 12% bonus AD and 10% AP at release.
+
+The tagged Garen reset grants a fourth attack in an ordinary duel.
+Jhin retains fixed firing speed and preserves pre-rune AD for his
+first projectile. The remaining kit-specific gaps are listed with
+the modeled timing policies.
+[Rules and example](docs/runes/README.md#hail-of-blades) · [Mechanics audit](docs/runes/MECHANICS_GAPS.md#hail-of-blades-windup-and-reset-eligibility)
+
+## Nimbus Cloak (27 November 2026)
+
+The compiler verifies 155 complete Wiki revisions and confirms the
+three client movement rates, two cooldown cutoffs and the two-second
+duration. The selection audit checks 1,391,842 subsets through six
+runes and accepts 29,453, including 3,198 with Nimbus Cloak. Explicit
+spell-only duels accept Nimbus Cloak and Celerity. Four champion
+substitutions resolve to Nimbus Cloak. Native ghosted walking passes
+champion bodies and respects terrain. This shared movement change
+requires a fresh default matrix calculation.
+[Rules](docs/runes/README.md#nimbus-cloak)
 
 ### Movement, slows and cleanse in the build search's estimate: measured, left out (27 November 2026)
 

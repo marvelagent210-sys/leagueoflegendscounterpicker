@@ -43,14 +43,14 @@ import {
   startCast,
 } from "./actions";
 import { type Behavior, type Command, defaultBehavior, disciplined, perceive, traitsOf } from "./behavior";
-import { applyEffect, contactGap, dealDamage, directionTo, edgeDistance, endForcedMovement, heal, hookContext, log, notifyActualMovement, observeHealthShields } from "./combat";
+import { cancelBasicAttackWindup, applyEffect, contactGap, dealDamage, directionTo, edgeDistance, endForcedMovement, heal, hookContext, log, notifyActualMovement, observeHealthShields, updateHostileControl, withCrowdControlContact } from "./combat";
 import { canMove, ccTypes, derive, hasState } from "./derived";
 import { abilityOf } from "./forms";
 import { withCastInstance } from "./castInstance";
 import { advancePets, expirePetHealth, petEffects } from "./pets";
 import { advanceLifecycles } from "./lifecycle";
 import { aroundFactor, expireTerrain, terrainLimit } from "./terrain";
-import type { FighterSpec } from "./spec";
+import type { FighterSpec, KitHooks } from "./spec";
 import { DEFAULT_SETTINGS, type Action, type LogEntry, type Mode, type Scheduled, type Side, type SimSettings, type Unit, type World, cloneWorld, newUnit, other } from "./state";
 
 export interface FightSetup {
@@ -125,10 +125,20 @@ export function createWorld(setup: FightSetup): World {
   for (const unit of units) {
     for (const effect of unit.spec.start ?? []) applyEffect(world, unit, unit, effect, { scale: 1 });
   }
-  for (const unit of units) unit.spec.hooks?.onStart?.(hookContext(world, unit));
+  for (const unit of units) {
+    const hooks = unit.spec.hooks;
+    if (!hooks?.onStart) continue;
+    const context: Parameters<NonNullable<KitHooks["onStart"]>>[0] = hookContext(world, unit);
+    context.startingHealthShare = setup.hp?.[unit.side] ?? 1;
+    hooks.onStart(context);
+  }
   units.forEach((unit, i) => {
     const directCaps = unit.statuses.filter(status => status.kind === "state" && status.key === "maximumHealthGainCap");
     unit.hp = Math.min(derive(unit).maxHp * (setup.hp?.[i] ?? 1), ...directCaps.map(status => status.value));
+    if (unit.absoluteFocus?.startingEligible !== undefined) {
+      const { healthThreshold, bonusAd, ap } = unit.absoluteFocus;
+      unit.absoluteFocus = Object.freeze({ healthThreshold, bonusAd, ap });
+    }
     // Innate mana conversion establishes the full pool once, after setup. Later
     // changes affect the cap without refunding mana spent during the fight.
     if (unit.spec.resourceType === "Mana" && unit.spec.statConversions?.apToManaPercent !== undefined
@@ -165,7 +175,9 @@ function landScheduled(world: World, owner: Unit, entry: Scheduled): void {
   const target = world.units[entry.target];
   if (!target.alive) return;
   const ability = abilityOf(owner, entry.ability);
-  for (const effect of entry.effects) applyEffect(world, owner, target, effect, { scale: entry.scale, ...(ability ? { ability } : {}) });
+  withCrowdControlContact(world, target, () => {
+    for (const effect of entry.effects) applyEffect(world, owner, target, effect, { scale: entry.scale, ...(ability ? { ability } : {}) });
+  });
 }
 
 /** Kit hooks, damage over time and regeneration. */
@@ -181,6 +193,7 @@ function upkeep(world: World, unit: Unit): void {
       ...(dot.originX !== undefined ? { originX: dot.originX } : {}),
       ...(dot.unamplified ? { unamplified: true } : {}),
       ...(dot.observedDamageKind !== undefined ? { observedDamageKind: dot.observedDamageKind } : {}),
+      ...(dot.abilitySlot !== undefined ? { abilitySlot: dot.abilitySlot } : {}),
       ...(dot.abilityKey !== undefined ? { abilityKey: dot.abilityKey } : {}) };
     if (dot.castInstance === undefined) dealDamage(world, source, unit, dot.perHit, dot.damageType, context);
     else withCastInstance(world, source, dot.castInstance, () => dealDamage(world, source, unit, dot.perHit, dot.damageType, context));
@@ -198,6 +211,7 @@ function expire(world: World, unit: Unit, keepFinalDot = false): void {
     // Losing bonus maximum health doesn't take current health with it, but caps it.
     unit.hp = Math.min(unit.hp, derive(unit).maxHp);
   }
+  if (keepFinalDot && unit.spec.hooks?.onHostileControlUpdated) updateHostileControl(world, unit);
   if (unit.forced && unit.forced.endTick <= world.tick) endForcedMovement(world, unit);
   expireChains(world, unit);
   releaseCooldowns(world, unit);
@@ -281,7 +295,7 @@ function execute(world: World, unit: Unit, command: Command): { acted: boolean; 
       }
       if (command.direction !== 0 && unit.action?.kind === "windup" && !unit.action.uncancellable) {
         // Walking off cancels the windup and resets the attack timer.
-        unit.action = undefined;
+        cancelBasicAttackWindup(world, unit, unit.action);
         unit.attackReadyTick = world.tick;
       }
       unit.move = command.direction;
@@ -407,10 +421,9 @@ function walk(world: World, unit: Unit): void {
     unit.moved = 0;
     return;
   }
-  // Champions collide: moving toward the enemy stops where their pathing radii touch.
-  const postDeathGhosted = unit.deathDefied?.allowMovement && hasState(unit, "ghosted");
-  const flyingGhosted = !unit.forced && hasState(unit, "terrainIgnore") && hasState(unit, "ghosted");
-  if (dx * toward > 0 && !unit.forced?.ignoreUnitCollision && !postDeathGhosted && !flyingGhosted) dx = toward * Math.min(Math.abs(dx), Math.max(0, contactGap(unit, enemy)));
+  // Ghosting removes walking collision with units while terrain and forced-movement rules still apply.
+  const ignoresBody = (!unit.forced || unit.deathDefied?.allowMovement) && hasState(unit, "ghosted");
+  if (dx * toward > 0 && !unit.forced?.ignoreUnitCollision && !ignoresBody) dx = toward * Math.min(Math.abs(dx), Math.max(0, contactGap(unit, enemy)));
   // Terrain stops knock backs, and walking into walls; walking around a round obstacle is slower along the line.
   const walking = !unit.forced;
   const limited = terrainLimit(world, unit, dx, walking);
@@ -500,6 +513,7 @@ export function step(world: World, behaviors: [Behavior, Behavior]): PendingSpli
   for (const side of sides) cancelOutOfRange(world, world.units[side]);
   for (const unit of world.units) {
     if (unit.spec.hooks?.onHealthShieldChanged) observeHealthShields(world, unit);
+    if (unit.spec.hooks?.onHostileControlUpdated) updateHostileControl(world, unit);
   }
   checkEnd(world);
   if (!world.result) world.tick += 1;

@@ -14,13 +14,21 @@ const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 const fixture = () => ({ catalog: structuredClone(originalCatalog), bundle: structuredClone(originalBundle), game: originalGame });
 type Fixture = ReturnType<typeof fixture>;
 const build = ({ catalog, bundle, game } = fixture()) => buildCombatRuneRules(catalog, bundle, game);
-const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8105, 8106, 8126, 8139, 8214, 8229, 8230, 8232, 8237, 8299, 8304, 8316, 8345, 8347, 8351, 8369, 8401, 8410, 8437, 8439, 8444, 8451, 8463, 8473, 8992, 9101, 9103, 9104, 9105, 9111];
+const selected = [8005, 8008, 8009, 8010, 8014, 8017, 8021, 8105, 8106, 8112, 8126, 8128, 8139, 8143, 8210, 8214, 8224, 8226, 8229, 8230, 8232, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8304, 8316, 8345, 8347, 8351, 8369, 8401, 8410, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 8992, 9101, 9103, 9104, 9105, 9111, 9923];
 const overgrowthPath = "Perks/Styles/Resolve/Overgrowth";
 const aftershockPath = "Perks/Styles/Resolve/Aftershock";
 const fontPath = "Perks/Styles/Resolve/FontOfLife";
 const tastePath = "Perks/Styles/Domination/TasteOfBlood";
 const scorchPath = "Perks/Styles/Sorcery/Scorch";
 const cheapShotPath = "Perks/Styles/Domination/CheapShot";
+const revitalizePath = "Perks/Styles/Resolve/Revitalize";
+const unflinchingPath = "Perks/Styles/Resolve/Unflinching";
+const conditioningPath = "Perks/Styles/Resolve/Conditioning";
+const stormPath = "Perks/Styles/Sorcery/GatheringStorm";
+const focusPath = "Perks/Styles/Sorcery/AbsoluteFocus";
+const transcendencePath = "Perks/Styles/Sorcery/Transcendence";
+const axiomPath = "Perks/Styles/Sorcery/NullifyingOrb";
+const manaflowPath = "Perks/Styles/Sorcery/ManaflowBand";
 const shieldBashPath = "Perks/Styles/Resolve/ShieldBash";
 const bonePath = "Perks/Styles/Resolve/BonePlating";
 const graspPath = "Perks/Styles/Resolve/GraspOfTheUndying";
@@ -65,7 +73,11 @@ interface GamePerk {
   mScript: { mSpellScriptName?: string; mSpellScriptData: {
     mEffectAmount: Record<string, number>;
     __type?: string;
-    mCalculations?: { HealAmount: HealCalculation; RegenAmount?: LevelTableCalculation };
+    mCalculations?: {
+      HealAmount: HealCalculation;
+      RegenAmount?: LevelTableCalculation;
+      AdaptiveForceCalc?: { mFormulaParts: { __type: string; mStartValue: number; mEndValue: number }[] };
+    };
     mEffectAmountGameMode?: Record<string, { __type: string; mEffectAmountPerMode: Record<string, number> }>;
   } };
 }
@@ -90,6 +102,284 @@ function editGame(input: Fixture, change: (game: Game) => void): void {
   change(game);
   input.game = JSON.stringify(game);
 }
+
+describe("Dark Harvest source rules", () => {
+  it("cross-checks the health threshold, damage, cooldown and Soul rules", () => {
+    expect(build().darkHarvest).toEqual({ threshold: 0.5, baseDamage: 30, soulDamage: 11, bonusAd: 0.1, ap: 0.05,
+      soulDelay: 1.75, cooldown: 35, reset: 1, minimum: 2 });
+  });
+});
+
+describe("Sudden Impact source rules", () => {
+  it("binds the ready window, cooldown and level-20 damage", () => {
+    expect(build().suddenImpact).toEqual({ modelLevel: 20, window: 4, cooldown: 10, damage: 1480 / 17 });
+  });
+
+  it.each(["ArmedDuration", "Cooldown", "MaxDamageTooltip"])("rejects changed %s", field => {
+    const input = fixture();
+    editGame(input, game => { game["Perks/Styles/Domination/SuddenImpact"]!.mScript.mSpellScriptData.mEffectAmount[field]! += 0.01; });
+    expect(() => build(input)).toThrow(new RegExp(`Sudden Impact Wiki/game ${field} disagree`));
+  });
+});
+
+describe("Electrocute source rules", () => {
+  it("binds the cast grouping window and level-20 formula", () => {
+    expect(build().electrocute).toEqual({ modelLevel: 20, stacks: 3, window: 3, delay: 0.25,
+      cooldown: 20, baseDamage: 260, bonusAd: 0.1, ap: 0.05 });
+  });
+
+  it.each(["WindowDuration", "CooldownMin", "BonusADRatio", "DamageMax"])("rejects a changed %s", field => {
+    const input = fixture();
+    editGame(input, game => { game["Perks/Styles/Domination/Electrocute"]!.mScript.mSpellScriptData.mEffectAmount[field]! += 0.01; });
+    expect(() => build(input)).toThrow(new RegExp(`Electrocute Wiki/game ${field} disagree`));
+  });
+});
+
+describe("Hail of Blades source rules", () => {
+  it("binds the attack windows, form rates and level-20 damage curve", () => {
+    expect(build().hailOfBlades).toEqual({ duration: 3, cooldown: 10, attacks: 3, maxResets: 2,
+      melee: 0.9, ranged: 0.6, cap: 90, baseDamage: 376 / 17, bonusAd: 0.12, ap: 0.1 });
+  });
+
+  it.each(["ASBoostRanged", "MaxBonusHits", "BonusDamageMax", "APRatio"])("rejects a changed client %s", field => {
+    const input = fixture();
+    editGame(input, game => { game["Perks/Styles/Domination/HailOfBlades"]!.mScript.mSpellScriptData.mEffectAmount[field]! += 0.01; });
+    expect(() => build(input)).toThrow(new RegExp(`Hail of Blades Wiki/game ${field} disagree`));
+  });
+});
+
+describe("Nimbus Cloak source rules", () => {
+  it("binds the three brackets and duration to the normal-mode client", () => {
+    expect(build().nimbusCloak).toEqual({ duration: 2, lowBoost: 0.15, mediumBoost: 0.35, highBoost: 0.45,
+      lowMaximum: 100, mediumMaximum: 250 });
+  });
+
+  it("rejects a changed manual cooldown cutoff", () => {
+    const input = fixture();
+    editGame(input, game => { game["Perks/Styles/Sorcery/NimbusCloak"]!.mScript.mSpellScriptData.mEffectAmount["{b0d06764}"] = 249; });
+    expect(() => build(input)).toThrow(/Nimbus Cloak Wiki.game/);
+  });
+});
+
+describe("Celerity source rules", () => {
+  it("binds the signed bonus model to the client rates and reviewed threshold", () => {
+    expect(build().celerity).toEqual({ effectiveness: 0.07, additiveBonus: 0.01, additiveThreshold: 0.05 });
+  });
+
+  it.each(["PercentHasteMod", "PercentMS"])("rejects a changed client %s", field => {
+    const input = fixture();
+    editGame(input, game => { game["Perks/Styles/Sorcery/Celerity"]!.mScript.mSpellScriptData.mEffectAmount[field]! += 0.01; });
+    expect(() => build(input)).toThrow(/Celerity Wiki\/game/);
+  });
+});
+
+describe("Axiom Arcanist source rules", () => {
+  it("binds each output rate, special self-heal treatment, and the remaining-time refund", () => {
+    const rules = build();
+    expect(rules.axiomArcanist).toEqual({ amplification: 0.12, areaDamageAmplification: 0.08, remainingCooldownRatio: 0.07 });
+    expect(rules.evidence).toEqual(expect.arrayContaining([
+      expect.objectContaining({ title: "Axiom Arcanist", text: expect.stringContaining("self-healing") }),
+      expect.objectContaining({ title: "Axiom Arcanist", text: expect.stringContaining("recasts or charges") }),
+      expect.objectContaining({ title: "Axiom Arcanist", text: expect.stringContaining("Nimbus Cloak") }),
+      expect.objectContaining({ title: "Area of effect", text: expect.stringContaining("single unit") }),
+    ]));
+  });
+
+  it.each(["DamageAmp", "AOEAmp", "UltimateRefundBase"])("rejects a changed normal-mode %s", field => {
+    const input = fixture();
+    editGame(input, records => { records[axiomPath]!.mScript.mSpellScriptData.mEffectAmount[field]! += 0.1; });
+    expect(() => build(input)).toThrow(new RegExp(`Axiom Arcanist Wiki/game ${field} disagree`));
+  });
+
+  it.each(["longDescription", "clientDescription"] as const)("checks the %s area damage rate", field => {
+    const input = fixture();
+    const rune = input.catalog.runes.find(row => row.id === 8224)!;
+    rune[field] = rune[field].replace("a 8% increase", "a 9% increase");
+    expect(() => build(input)).toThrow(/Axiom Arcanist localized values disagree/);
+  });
+});
+
+describe("Manaflow Band source rules", () => {
+  it("binds the gain, recovery, and current-mana edge case", () => {
+    const rules = build();
+    expect(rules.manaflowBand).toEqual({ manaPerStack: 25, maxMana: 250, cooldown: 15, restoreRatio: 0.01, restoreInterval: 5 });
+    expect(rules.evidence).toEqual(expect.arrayContaining([
+      expect.objectContaining({ title: "Manaflow Band", text: expect.stringContaining("floor of the stat is 0") }),
+      expect.objectContaining({ title: "Manaflow Band", text: expect.stringContaining("mana expenditure") }),
+      expect.objectContaining({ title: "Manaflow Band", text: expect.stringContaining("Axiom Arcanist") }),
+    ]));
+  });
+
+  it.each(["ManaIncrease", "MaxManaIncrease", "Cooldown", "PercentManaRestore", "PercentManaRestoreCooldown"])(
+    "rejects a changed normal-mode %s",
+    field => {
+      const input = fixture();
+      editGame(input, records => { records[manaflowPath]!.mScript.mSpellScriptData.mEffectAmount[field]! += 0.1; });
+      expect(() => build(input)).toThrow(new RegExp(`Manaflow Band Wiki/game ${field} disagree`));
+    },
+  );
+
+  it.each(["longDescription", "clientDescription"] as const)("checks the %s recovery schedule", field => {
+    const input = fixture();
+    const rune = input.catalog.runes.find(row => row.id === 8226)!;
+    rune[field] = rune[field].replace("every 5 seconds", "every 6 seconds");
+    expect(() => build(input)).toThrow(/Manaflow Band localized values disagree/);
+  });
+});
+
+describe("Transcendence source rules", () => {
+  it("uses both global haste awards and the current basic cooldown reduction", () => {
+    const rules = build();
+    expect(rules.transcendence).toEqual({ modelLevel: 20, abilityHaste: 10, remainingCooldownRatio: 0.2 });
+    expect(rules.evidence).toEqual(expect.arrayContaining([
+      expect.objectContaining({ title: "Transcendence", text: expect.stringContaining("remaining cooldown of your basic abilities by 20%") }),
+      expect.objectContaining({ title: "Cooldown", text: expect.stringContaining("usually affected by ability haste") }),
+      expect.objectContaining({ title: "Takedown", text: expect.stringContaining("either a [[kill]] or an [[assist]]") }),
+    ]));
+  });
+
+  it.each(["LevelToTurnOn", "LevelToTurnOn2", "LevelToTurnOn3", "HasteBonus1", "HasteBonus2", "KillCooldownRefund"])(
+    "rejects a changed normal-mode %s",
+    field => {
+      const input = fixture();
+      editGame(input, records => { records[transcendencePath]!.mScript.mSpellScriptData.mEffectAmount[field]! += 0.1; });
+      expect(() => build(input)).toThrow(new RegExp(`Transcendence Wiki/game ${field} disagree`));
+    },
+  );
+
+  it.each(["longDescription", "clientDescription"] as const)("checks the full %s bonus schedule", field => {
+    const input = fixture();
+    const transcendence = input.catalog.runes.find(rune => rune.id === 8210)!;
+    transcendence[field] = transcendence[field].replace("basic abilities by 20%", "basic abilities by 25%");
+    expect(() => build(input)).toThrow(/Transcendence localized level bonuses disagree/);
+  });
+
+  it("requires the reviewed current cooldown wording", () => {
+    const input = fixture();
+    editWiki(input, "Template:Rune data Transcendence", text => text.replace("'''current''' cooldowns", "'''total''' cooldowns"));
+    expect(() => build(input)).toThrow(/Transcendence level bonuses reviewed formula changed/);
+  });
+});
+
+describe("Absolute Focus source rules", () => {
+  it("uses the strict source threshold and the explicit extended level-20 formula", () => {
+    const rules = build();
+    expect(rules.absoluteFocus).toMatchObject({ modelLevel: 20, healthThreshold: 0.7, adRatio: 0.6, apRatio: 1 });
+    expect(rules.absoluteFocus.adaptiveForce).toBeCloseTo(564 / 17, 12);
+    expect(rules.evidence).toEqual(expect.arrayContaining([
+      expect.objectContaining({ title: "Absolute Focus", text: expect.stringContaining("attack animation") }),
+    ]));
+  });
+
+  it.each(["HealthPercent", "MinAdaptive", "MaxAdaptive"])("rejects a changed raw %s", field => {
+    const input = fixture();
+    editGame(input, records => { records[focusPath]!.mScript.mSpellScriptData.mEffectAmount[field]! += 0.1; });
+    expect(() => build(input)).toThrow(new RegExp(`Absolute Focus Wiki/game ${field} disagree`));
+  });
+
+  it("requires the reviewed client interpolation", () => {
+    const input = fixture();
+    editGame(input, records => {
+      records[focusPath]!.mScript.mSpellScriptData.mCalculations!.AdaptiveForceCalc!.mFormulaParts[0]!.mEndValue = 33;
+    });
+    expect(() => build(input)).toThrow(/Absolute Focus client level interpolation changed/);
+  });
+
+  it.each(["longDescription", "clientDescription"] as const)("checks the retained %s display endpoints", field => {
+    const input = fixture();
+    const focus = input.catalog.runes.find(rune => rune.id === 8233)!;
+    focus[field] = focus[field].replace("18 Attack Damage or 30 Ability Power", "20 Attack Damage or 33 Ability Power");
+    expect(() => build(input)).toThrow(/Absolute Focus localized endpoints disagree/);
+  });
+});
+
+describe("Gathering Storm source rules", () => {
+  it("uses the complete formula and records the contradictory late table entries", () => {
+    const rules = build();
+    expect(rules.gatheringStorm).toEqual({ intervalSeconds: 600, forceCoefficient: 4, adRatio: 0.6, apRatio: 1 });
+    expect(rules.evidence).toEqual(expect.arrayContaining([
+      expect.objectContaining({ title: "Gathering Storm", text: expect.stringContaining("360*0.6") }),
+      expect.objectContaining({ title: "Gathering Storm", text: expect.stringContaining("440*0.6") }),
+      expect.objectContaining({ title: "Adaptive force", text: expect.stringContaining("adaptive type''' of the champion") }),
+    ]));
+  });
+
+  it("requires both source formulas to express the same adaptive force curve", () => {
+    const input = fixture();
+    editDescription(input, "Gathering Storm", "formula=2.4", "formula=3");
+    expect(() => build(input)).toThrow(/Gathering Storm needs a consistent interval and adaptive scaling/);
+  });
+
+  it.each(["UpdateAfterMinutes", "AdaptiveAP", "AdaptiveAD"])("requires the reviewed raw %s", field => {
+    const input = fixture();
+    editGame(input, records => { records[stormPath]!.mScript.mSpellScriptData.mEffectAmount[field]! += 1; });
+    expect(() => build(input)).toThrow(new RegExp(`Gathering Storm Wiki/game ${field} disagree`));
+  });
+
+  it.each(["longDescription", "clientDescription"] as const)("requires the complete rounded progression in %s", field => {
+    const input = fixture();
+    const storm = input.catalog.runes.find(rune => rune.id === 8236)!;
+    storm[field] = storm[field].replace("168 AP or 101 AD", "168 AP or 126 AD");
+    expect(() => build(input)).toThrow(/Gathering Storm localized progression disagrees/);
+  });
+});
+
+describe("Conditioning source rules", () => {
+  it("uses the normal-mode unlock and separately defined resistance amounts", () => {
+    expect(build().conditioning).toEqual({ armor: 8, magicResistance: 8, totalRatio: 0.03, unlockSeconds: 720 });
+  });
+
+  it.each(["ArmorBase", "MRBase", "ExtraResist", "MinutesRequired"])("rejects a changed client %s", field => {
+    const input = fixture();
+    editGame(input, records => { records[conditioningPath]!.mScript.mSpellScriptData.mEffectAmount[field]! += 0.1; });
+    expect(() => build(input)).toThrow(new RegExp(`Conditioning Wiki/game ${field} disagree`));
+  });
+
+  it("retains the conflicting stacking evidence for shielded Malphite", () => {
+    const evidence = build().evidence;
+    expect(evidence).toEqual(expect.arrayContaining([
+      expect.objectContaining({ title: "Armor", text: expect.stringContaining("2.3484") }),
+      expect.objectContaining({ title: "Template:Data Malphite/Thunderclap", text: expect.stringContaining("this last one may be outdated") }),
+      expect.objectContaining({ title: "Recursion", text: expect.stringContaining("Thunderclap|Malphite") }),
+    ]));
+  });
+});
+
+describe("Unflinching source rules", () => {
+  it("binds its constant bonus resistances and two-second linger", () => {
+    expect(build().unflinching).toEqual({ armor: 10, magicResistance: 10, linger: 2 });
+  });
+
+  it.each(["ResistMin", "ResistMax", "Duration"])("rejects a changed client %s", field => {
+    const input = fixture();
+    editGame(input, records => { records[unflinchingPath]!.mScript.mSpellScriptData.mEffectAmount[field]! += 0.1; });
+    expect(() => build(input)).toThrow(new RegExp(`Unflinching Wiki/game ${field} disagree`));
+  });
+
+  it("requires the simultaneous-damage ordering evidence", () => {
+    const input = fixture();
+    editWiki(input, "Unflinching", text => text.replace("will activate after taking the damage", "will activate before taking the damage"));
+    expect(() => build(input)).toThrow(/Unflinching reviewed rule changed/);
+  });
+});
+
+describe("Revitalize source rules", () => {
+  it("binds the heal and shield power and the strict low-health bonus", () => {
+    expect(build().revitalize).toEqual({ healShieldPower: 0.05, healthThreshold: 0.4, lowHealthIncrease: 0.1 });
+  });
+
+  it.each(["HealShieldPower", "HealthCutOff", "ExtraAmp"])("rejects a changed client %s", field => {
+    const input = fixture();
+    editGame(input, records => { records[revitalizePath]!.mScript.mSpellScriptData.mEffectAmount[field]! += 0.1; });
+    expect(() => build(input)).toThrow(new RegExp(`Revitalize Wiki/game ${field} disagree`));
+  });
+
+  it("independently checks the incoming amount and cutoff", () => {
+    const input = fixture();
+    editWiki(input, "Template:Rune data Revitalize", text => text.replace("10% while '''you'''", "9% while '''you'''"));
+    expect(() => build(input)).toThrow(/Revitalize incoming and outgoing amounts differ/);
+  });
+});
 
 describe("Cheap Shot source rules", () => {
   it("binds the level-20 true damage and four-second cooldown", () => {
@@ -553,10 +843,10 @@ describe("reviewed combat rune numeric rules", () => {
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.BonusPercentDamage).not.toBe(0.08);
     expect(game[gamePaths[1]]!.mScript.mSpellScriptData.mEffectAmount.EnemyHealthPercentageThreshold).not.toBe(0.6);
     expect(originalCatalog.runes.filter((rune) => selected.includes(rune.id)).map((rune) => rune.combatStatus))
-      .toEqual(Array(37).fill("manual-effects"));
+      .toEqual(Array(51).fill("manual-effects"));
   });
 
-  it("binds all 158 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
+  it("binds all 193 complete Wiki revisions, full client bytes, and evidence excerpts", () => {
     expect(originalBundle.pages.map((page) => [page.title, page.revid])).toEqual([
       ["Absorb Life", 3980915],
       ["Champion ability", 4086204],
@@ -686,12 +976,41 @@ describe("reviewed combat rune numeric rules", () => {
       ["Template:Data Bel'Veth/Royal Maelstrom", 4046605],
       ["Template:Rune data Cheap Shot", 3992989],
       ["Cheap Shot", 4023785],
-      ["Template:Rune data Jack of All Trades", 4046578],
-      ["Template:Rune data Magical Footwear", 3825896],
-      ["Template:Rune data Relentless Hunter", 3825911],
-      ["Relentless Hunter", 3980913],
-      ["Magical Footwear", 3986720],
-      ["Jack of All Trades", 4047523],
+      ["Template:Rune data Revitalize", 3825912],
+      ["Revitalize", 3997189],
+      ["Template:Data Rakan/Fey Feathers", 4016025],
+      ["Template:Data Tahm Kench/Thick Skin", 4021898],
+      ["Template:Rune data Unflinching", 3958701],
+      ["Unflinching", 4053306],
+      ["Template:Rune data Conditioning", 3825864],
+      ["Conditioning", 3980942],
+      ["Recursion", 4060420],
+      ["Template:Data Poppy/Steadfast Presence", 4051176],
+      ["Template:Data Malphite/Thunderclap", 4091409],
+      ["Template:Data Rammus/Defensive Ball Curl", 4088354],
+      ["Template:Rune data Gathering Storm", 4011483],
+      ["Gathering Storm", 3980933],
+      ["Template:Rune data Absolute Focus", 3986945],
+      ["Absolute Focus", 3813854],
+      ["Template:Rune data Transcendence", 3825921],
+      ["Transcendence", 3813921],
+      ["Template:Rune data Manaflow Band", 4058510],
+      ["Manaflow Band", 4058511],
+      ["Template:Rune data Axiom Arcanist", 3948848],
+      ["Axiom Arcanist", 4050881],
+      ["Area of effect", 4056271],
+      ["Template:Rune data Celerity", 3825860],
+      ["Celerity", 4047756],
+      ["Template:Rune data Nimbus Cloak", 4023241],
+      ["Nimbus Cloak", 4023242],
+      ["Template:Rune data Hail of Blades", 4060661],
+      ["Hail of Blades", 4088333],
+      ["Template:Rune data Electrocute", 4060699],
+      ["Electrocute", 4015230],
+      ["Template:Rune data Sudden Impact", 3825916],
+      ["Sudden Impact", 4091670],
+      ["Template:Rune data Dark Harvest", 4046509],
+      ["Dark Harvest", 4015232],
       ["Template:Rune data Ultimate Hunter", 3825925],
       ["Ultimate Hunter", 4000983],
       ["Template:Rune data Summon Aery", 4062237],
@@ -716,7 +1035,35 @@ describe("reviewed combat rune numeric rules", () => {
       ["Deathfire Touch", 4064330],
       ["Total Biscuit of Everlasting Will", 3971313],
       ["Guardian", 4022966],
+      ["Template:Rune data Jack of All Trades", 4046578],
+      ["Template:Rune data Magical Footwear", 3825896],
+      ["Template:Rune data Relentless Hunter", 3825911],
+      ["Relentless Hunter", 3980913],
+      ["Magical Footwear", 3986720],
+      ["Jack of All Trades", 4047523],
     ]);
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 155))))
+      .toBe("e8ddb0f38259c95af56089835108b9748fe7a3bc3f2036bf65cb362f6054d2a8");
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 153))))
+      .toBe("ecb1ac4b218ca19da80d9f9f5bf476d7d730cf78f641bf02dc8bbab0f4ea368e");
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 151))))
+      .toBe("5c0654b4000001d26f42ea0bc375f28a7e54324296b2fb40a53e604d42f8551b");
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 148))))
+      .toBe("011eed41eccfbe6b38a1c5474fd2fcbb472ae874ebbf16fad30c834ba9f43bd3");
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 146))))
+      .toBe("eead74a8fd781daafae4f1074f06afa47ed20aad54a45be6db85d2a67d6d128f");
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 144))))
+      .toBe("e67be5598f7e182f11874199388db9703d75f0640c85c8fd1d814b6f8b8e0672");
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 142))))
+      .toBe("a200e6653fb45d65ff9f7b613266477324be402ed56d78a387258a95e96651d2");
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 140))))
+      .toBe("4c66b5ff234990444e78b1d27012e18b51db5fa572ce070f428ebdbb50db1812");
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 134))))
+      .toBe("bec9de39a9491aa70e28de3ceff96f2a4ad323c5d5e6b3f8edbf9def0c0f3802");
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 132))))
+      .toBe("c32f50d645541926a6002ce9c857c85ba20a39b452d3f39dea363ba886a1a705");
+    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 128))))
+      .toBe("89d69fceaf5472491fc93ae855aafde31a001bfda04bc70b15cfde9301257cdd");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 126))))
       .toBe("37a99b59a7ac2be1f2193ddbfe97a61db10c521e3d35b3f0929ee00198aa025e");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 42))))
@@ -745,17 +1092,13 @@ describe("reviewed combat rune numeric rules", () => {
       .toBe("afe95d44eaf5772c153a3178a2d0f5e892f03682bdcd35932e090c64675ff9a2");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 122))))
       .toBe("afb0e71133960857e7600c8ecb4a11053aae234aeed74b05a1f83919330b25fa");
-    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 128))))
-      .toBe("89d69fceaf5472491fc93ae855aafde31a001bfda04bc70b15cfde9301257cdd");
-    expect(sha(JSON.stringify(originalBundle.pages.slice(0, 134))))
-      .toBe("2e5eab4c15b00940b1846dc83aec3fd6f8e29c2151b866d4e048e0cb97de9a0b");
     for (const page of originalBundle.pages) expect(sha(page.content)).toBe(page.sha256);
     expect(originalGame.length).toBeGreaterThan(2_000_000);
     expect(Object.keys(JSON.parse(originalGame) as object)).toHaveLength(335);
     expect(originalBundle.gameData).toEqual({ url: COMBAT_RUNE_GAME_URL, sha256: sha(originalGame) });
     expect(sha(originalGame)).toBe("f0212502bb1180c0920a1be7074af8de2e6d4cefe3fc51f2a0ca9e08116a2c9f");
     const evidence = build().evidence;
-    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(158);
+    expect(new Set(evidence.map((entry) => entry.title)).size).toBe(193);
     for (const excerpt of evidence) {
       const source = originalBundle.pages.find((page) => page.title === excerpt.title)!;
       expect(excerpt.revid).toBe(source.revid);
@@ -896,11 +1239,11 @@ describe("exact source identity and completeness", () => {
 
   it("rejects missing, duplicate, extra, unknown, empty and wrongly hashed sources", () => {
     const missing = fixture(); missing.bundle.pages.pop();
-    expect(() => build(missing)).toThrow(/all 158 complete/);
+    expect(() => build(missing)).toThrow(/all 193 complete/);
     const duplicate = fixture(); duplicate.bundle.pages[1] = structuredClone(duplicate.bundle.pages[0]!);
     expect(() => build(duplicate)).toThrow(/duplicate Wiki source/);
     const extra = fixture(); extra.bundle.pages.push(structuredClone(extra.bundle.pages[0]!));
-    expect(() => build(extra)).toThrow(/all 158 complete/);
+    expect(() => build(extra)).toThrow(/all 193 complete/);
     const unknown = fixture(); unknown.bundle.pages[0]!.title = "Unreviewed rule";
     expect(() => build(unknown)).toThrow(/unexpected Wiki source title/);
     const empty = fixture(); editWiki(empty, "Damage", () => "");
@@ -935,9 +1278,10 @@ describe("exact source identity and completeness", () => {
     expect(() => build(wiki)).toThrow(/Damage modifier full reviewed revision changed/);
     const game = fixture();
     const retained = new Set([...gamePaths, ...fleetClientPaths, tempoPath, ...tempoBolts, conquerorPath,
-      triumphMissilePath, presenceMissilePath, graspPath, graspHealMissile, bonePath, shieldBashPath, overgrowthPath, aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath,
+      triumphMissilePath, presenceMissilePath, graspPath, graspHealMissile, bonePath, shieldBashPath, overgrowthPath,
+      aftershockPath, fontPath, tastePath, scorchPath, cheapShotPath, revitalizePath, unflinchingPath, conditioningPath, stormPath, focusPath, transcendencePath, manaflowPath, axiomPath, "Perks/Styles/Sorcery/Celerity", "Perks/Styles/Sorcery/NimbusCloak", "Perks/Styles/Domination/HailOfBlades", "Perks/Styles/Domination/Electrocute", "Perks/Styles/Domination/SuddenImpact", "Perks/Styles/Domination/DarkHarvest",
       "Perks/Styles/Domination/UltimateHunter", "Perks/Styles/Sorcery/SummonAery", "Perks/Styles/Sorcery/ArcaneComet", "Perks/Styles/Sorcery/PhaseRush", "Perks/Styles/Sorcery/Waterwalking", "Perks/Styles/Inspiration/BiscuitDelivery", "Perks/Styles/Inspiration/CosmicInsight", "Perks/Styles/Inspiration/GlacialAugment", "Perks/Styles/Inspiration/FirstStrike", "Perks/Styles/Inspiration/ApproachVelocity", "Perks/Styles/Sorcery/DeathfireTouch",
-      "Perks/Styles/Domination/UltimateHunter", "Perks/Styles/Sorcery/SummonAery", "Perks/Styles/Sorcery/ArcaneComet", "Perks/Styles/Sorcery/PhaseRush", "Perks/Styles/Sorcery/Waterwalking", "Perks/Styles/Inspiration/BiscuitDelivery", "Perks/Styles/Inspiration/CosmicInsight", "Perks/Styles/Inspiration/GlacialAugment", "Perks/Styles/Inspiration/FirstStrike", "Perks/Styles/Inspiration/ApproachVelocity", "Perks/Styles/Sorcery/DeathfireTouch"]);
+      "Perks/Styles/Domination/RelentlessHunter", "Perks/Styles/Inspiration/MagicalFootwear", "Perks/Styles/Inspiration/JackOfAllTrades"]);
     editGame(game, (records) => {
       for (const key of Object.keys(records)) if (!retained.has(key)) delete records[key];
     });

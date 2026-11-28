@@ -5,6 +5,12 @@ export interface HeldItem {
   stats: Readonly<Record<string, number>>;
 }
 
+export interface ManaflowHistory {
+  stacks: number;
+  /** Seconds until a stack is ready or, at full stacks, until the next recovery pulse. */
+  timerSeconds: number;
+}
+
 /** Each fighter supplies the starting history required by their selected runes. */
 export interface RuneEquipOptions {
   /** The items the fighter holds (after Tear transformations); required by Jack of All Trades and Magical Footwear, [] without items. */
@@ -20,18 +26,21 @@ export interface RuneEquipOptions {
   energizedCharges?: number;
   /** Qualifying deaths already absorbed by Overgrowth before the duel. */
   overgrowthDeaths?: number;
-  /** Elapsed match time at duel start for scheduled Biscuit Delivery. */
+  /** Elapsed match time at duel start for Gathering Storm and Conditioning. */
   matchSeconds?: number;
+  manaflowHistory?: ManaflowHistory;
+  /** Dark Harvest Souls already collected before the duel. */
+  darkHarvestSouls?: number;
   biscuits?: { used: number; consumeAt: readonly number[] };
   ultimateHunter?: { bounties: number; opponentClaimed: boolean };
   /** River coordinates on the duel's simulation line. Omitted means dry terrain. */
   waterwalkingRiver?: "all" | readonly [number, number];
 }
 
-export const MATCH_CLOCK_RUNES = "Biscuit Delivery (8345)";
+export const MATCH_CLOCK_RUNES = "Gathering Storm (8236), Conditioning (8429) or Biscuit Delivery (8345)";
 
 export function usesMatchClock(selection: readonly number[] | undefined): boolean {
-  return selection?.some(id => id === 8345) ?? false;
+  return selection?.some(id => id === 8236 || id === 8429 || id === 8345) ?? false;
 }
 
 export function checkedMatchSeconds(value: unknown): number {

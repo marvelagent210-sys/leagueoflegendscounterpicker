@@ -15,6 +15,19 @@ import { checkedFontOfLifeRules } from "./fontOfLife";
 import { checkedTasteOfBloodRules } from "./tasteOfBlood";
 import { checkedScorchRules } from "./scorch";
 import { checkedCheapShotRules } from "./cheapShot";
+import { checkedRevitalizeRules } from "./revitalize";
+import { checkedUnflinchingRules } from "./unflinching";
+import { checkedConditioningRules } from "./conditioning";
+import { checkedGatheringStormRules } from "./gatheringStorm";
+import { checkedAbsoluteFocusRules } from "./absoluteFocus";
+import { checkedTranscendenceRules } from "./transcendence";
+import { checkedManaflowHistory, checkedManaflowRules } from "./manaflowBand";
+import { checkedNimbusRules } from "./nimbusCloak";
+import { checkedHailOfBladesRules } from "./hailOfBlades";
+import { checkedElectrocuteRules } from "./electrocute";
+import { checkedDarkHarvestRules, checkedDarkHarvestSouls } from "./darkHarvest";
+import { checkedSuddenImpactRules } from "./suddenImpact";
+import { checkedAxiomRules } from "./axiomArcanist";
 import { buildRuneEffect } from "./effectRuntime";
 import { checkedFleetFootworkRules, checkedEnergizedCharges } from "./fleetFootwork";
 import { checkedPressTheAttackRules } from "./pressTheAttack";
@@ -43,6 +56,7 @@ export interface EquippedRuneEffects {
 
 const EQUIPPED = Symbol("combat-rune-equipment");
 const OPPOSITION = Symbol("combat-rune-opposition");
+const AXIOM_SUBSTITUTIONS = new Set(["Elise", "Jayce", "Nidalee", "Zoe"]);
 type RuneSpec = FighterSpec & { [EQUIPPED]?: true; [OPPOSITION]?: true };
 
 const positiveId = (value: unknown): value is number =>
@@ -142,6 +156,24 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
   const tasteOfBlood = checkedTasteOfBloodRules(value.tasteOfBlood);
   const scorch = checkedScorchRules(value.scorch);
   const cheapShot = checkedCheapShotRules(value.cheapShot);
+  const revitalize = checkedRevitalizeRules(value.revitalize);
+  const unflinching = checkedUnflinchingRules(value.unflinching);
+  const conditioning = checkedConditioningRules(value.conditioning);
+  const gatheringStorm = checkedGatheringStormRules(value.gatheringStorm);
+  const absoluteFocus = checkedAbsoluteFocusRules(value.absoluteFocus);
+  const transcendence = checkedTranscendenceRules(value.transcendence);
+  const manaflowBand = checkedManaflowRules(value.manaflowBand);
+  const axiomArcanist = checkedAxiomRules(value.axiomArcanist);
+  const nimbusCloak = checkedNimbusRules(value.nimbusCloak);
+  const hailOfBlades = checkedHailOfBladesRules(value.hailOfBlades);
+  const electrocute = checkedElectrocuteRules(value.electrocute);
+  const darkHarvest = checkedDarkHarvestRules(value.darkHarvest);
+  const suddenImpact = checkedSuddenImpactRules(value.suddenImpact);
+  const celerity = value.celerity;
+  if (!record(celerity) || ![celerity.effectiveness, celerity.additiveBonus, celerity.additiveThreshold]
+    .every(ratio => typeof ratio === "number" && Number.isFinite(ratio) && ratio > 0 && ratio < 1)) {
+    throw new Error("Celerity requires reviewed movement-speed ratios");
+  }
   const fleetFootwork = checkedFleetFootworkRules(value.fleetFootwork);
   const pressTheAttack = checkedPressTheAttackRules(value.pressTheAttack);
   const jackOfAllTrades = checkedJackRules(value.jackOfAllTrades);
@@ -212,13 +244,13 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
     coupDeGrace: { ...value.coupDeGrace }, cutDown: { ...value.cutDown },
     lastStand: { ...value.lastStand }, secondWind: { ...value.secondWind },
     absorbLife: { ...value.absorbLife },
-    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot,
-    jackOfAllTrades, magicalFootwear, relentlessHunter,
+    pressTheAttack, fleetFootwork, lethalTempo, conqueror, grasp, bonePlating, shieldBash, overgrowth, aftershock, fontOfLife, tasteOfBlood, scorch, cheapShot, revitalize, unflinching, conditioning, gatheringStorm, absoluteFocus, transcendence, manaflowBand, axiomArcanist, celerity: { ...celerity }, nimbusCloak, hailOfBlades, electrocute, suddenImpact, darkHarvest,
     presenceOfMind: { ...value.presenceOfMind },
     triumph: { ...value.triumph },
     legendAlacrity: { ...value.legendAlacrity },
     legendHaste: { ...value.legendHaste },
     legendBloodline: { ...value.legendBloodline },
+    jackOfAllTrades, magicalFootwear, relentlessHunter,
     ...(value.groupOne ? { groupOne: value.groupOne } : {}),
     evidence: value.evidence.map((entry) => ({ ...entry })),
   };
@@ -226,7 +258,7 @@ function checkedRules(catalog: RuneCatalog, value: CombatRuneRules): CombatRuneR
 
 function checkedOptions(selection: readonly number[], value: RuneEquipOptions | undefined): RuneEquipOptions {
   if (value === undefined) value = {};
-  const known = ["legendPoints", "energizedCharges", "overgrowthDeaths", "heldItems", "adaptiveType", "reviewedAdaptiveBuild", "bountyHunterStacks", "matchSeconds", "ultimateHunter", "waterwalkingRiver", "biscuits"];
+  const known = ["legendPoints", "energizedCharges", "overgrowthDeaths", "heldItems", "adaptiveType", "reviewedAdaptiveBuild", "bountyHunterStacks", "manaflowHistory", "darkHarvestSouls", "matchSeconds", "ultimateHunter", "waterwalkingRiver", "biscuits"];
   if (!record(value) || Object.keys(value).some(key => !known.includes(key))) {
     throw new Error(`Invalid combat-rune options: expected ${known.join(", ")}`);
   }
@@ -256,6 +288,16 @@ function checkedOptions(selection: readonly number[], value: RuneEquipOptions | 
     result.matchSeconds = checkedMatchSeconds(value.matchSeconds);
   } else if (value.matchSeconds !== undefined) {
     throw new Error(`matchSeconds requires selecting ${MATCH_CLOCK_RUNES} on the same fighter`);
+  }
+  if (selection.includes(8226)) {
+    result.manaflowHistory = checkedManaflowHistory(value.manaflowHistory);
+  } else if (value.manaflowHistory !== undefined) {
+    throw new Error("manaflowHistory requires selecting Manaflow Band (8226) on the same fighter");
+  }
+  if (selection.includes(8128)) {
+    result.darkHarvestSouls = checkedDarkHarvestSouls(value.darkHarvestSouls);
+  } else if (value.darkHarvestSouls !== undefined) {
+    throw new Error("darkHarvestSouls requires selecting Dark Harvest (8128) on the same fighter");
   }
   if (selection.includes(8345)) {
     const history = value.biscuits;
@@ -331,11 +373,18 @@ export function equipRuneEffects(
   sourceOptions?: RuneEquipOptions,
 ): EquippedRuneEffects {
   const requested = validateCombatRuneSelection(catalog, value);
-  const champion = spec.id.toLowerCase();
-  const glacialSubstitution = requested.includes(8351) && champion === "yorick";
-  const selection = (glacialSubstitution ? requested.map(id => id === 8351 ? 8369 : id) : requested).sort((a, b) => a - b);
-  if (selection.includes(8106) && (champion === "belveth" || champion === "samira")) {
+  const substitute = requested.includes(8226) && spec.resourceType !== "Mana";
+  const afterManaflow = substitute ? requested.map(id => id === 8226 ? 8224 : id) : requested;
+  const nimbus = afterManaflow.includes(8224) && AXIOM_SUBSTITUTIONS.has(spec.championId ?? spec.id);
+  const champion = spec.championId ?? spec.id;
+  const glacialSubstitution = requested.includes(8351) && (champion === "Yorick" || champion === "yorick");
+  const substituted = nimbus ? afterManaflow.map(id => id === 8224 ? 8275 : id) : afterManaflow;
+  const selection = (glacialSubstitution ? substituted.map(id => id === 8351 ? 8369 : id) : substituted).sort((a, b) => a - b);
+  if (selection.includes(8106) && (champion === "Belveth" || champion === "Samira" || spec.id === "belveth" || spec.id === "samira")) {
     throw new Error("Ultimate Hunter's replacement rune for " + spec.name + " has no manual-duel implementation");
+  }
+  if (substitute && sourceOptions?.manaflowHistory !== undefined) {
+    throw new Error(`Manaflow Band is replaced by Axiom Arcanist for ${spec.name}. Omit the Manaflow starting history for this fighter.`);
   }
   const options = checkedOptions(selection, sourceOptions);
   if (selection.length === 0) return { spec, selection, enemyHooks: [], evidence: [], assumptions: [] };
@@ -347,7 +396,11 @@ export function equipRuneEffects(
     "Rune benefits are equipped only on the actual champion body. Owned pets can trigger their owner's effects. Health-threshold amplifiers and Second Wind do not apply to pet or clone recipients.",
     "The plain-stat allocation remains its no-rune reference; actual fights and variant comparisons include the selected effects. Rune-aware allocation and build search remain unfinished.",
   ]);
+  if (substitute) assumptions.add(`${spec.name} substitutes Axiom Arcanist for Manaflow Band.`);
   if (glacialSubstitution) assumptions.add("Yorick uses First Strike in place of Glacial Augment.");
+  if (nimbus) assumptions.add(`${spec.name} substitutes Nimbus Cloak for Axiom Arcanist.`);
+  // The compiled form graph starts with the champion's primary stat line.
+  const baseMoveSpeed = Object.values(spec.forms ?? {})[0]?.base.moveSpeed ?? spec.base.moveSpeed;
   const equipped = mapCurrentForms(spec, (form): RuneSpec => {
     const definitions = selection.map((id) => buildRuneEffect(id, form, rules, options));
     for (const definition of definitions) for (const assumption of definition.assumptions) assumptions.add(assumption);
@@ -360,12 +413,16 @@ export function equipRuneEffects(
     const ownHooks = definitions.flatMap((definition) => definition.hooks ? [definition.hooks] : []);
     const beforeStart = definitions.flatMap((definition) => definition.beforeStart ? [{ onStart: definition.beforeStart }] : []);
     const hooks = composeHooks(form.hooks, ownHooks, beforeStart, false);
+    const outputModifier = ownHooks.find(entry => entry.abilityEffectMultiplier)?.abilityEffectMultiplier;
+    if (hooks && outputModifier) hooks.abilityEffectMultiplier = outputModifier;
     const observeDamageHealth = definitions.some(definition => definition.observeDamageHealth);
     const observeDamageControl = definitions.some(definition => definition.observeDamageControl);
+    const celerity = definitions.find(definition => definition.celerity)?.celerity;
     return {
       ...form, [EQUIPPED]: true,
       ...(runeAbilities.length ? { abilities: [...form.abilities, ...runeAbilities] } : {}), ...(hooks ? { hooks } : {}), ...(observeDamageControl ? { observeDamageControl: true } : {}),
       ...(observeDamageHealth ? { observeDamageHealth: true } : {}),
+      ...(celerity ? { statConversions: { ...form.statConversions, celerity: Object.freeze({ ...celerity, baseMoveSpeed }) } } : {}),
     };
   });
   return {

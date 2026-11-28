@@ -2,7 +2,7 @@
 import type { KitModule } from "../../engine/kits/compile";
 import { canCast, EPSILON } from "../../engine/sim/actions";
 import { defaultBehavior, type Behavior } from "../../engine/sim/behavior";
-import { abilityHit, abilityHitPet, canTarget, consumeSpellShield, directionTo, heal, inStasis, isUntargetable } from "../../engine/sim/combat";
+import { abilityHit, abilityHitPet, addCrowdControlStatus, canTarget, consumeSpellShield, directionTo, heal, inStasis, isUntargetable } from "../../engine/sim/combat";
 import { derive, evaluate, hasState } from "../../engine/sim/derived";
 import { petFormulaTarget } from "../../engine/sim/petTarget";
 import type { AbilitySpec, HookContext } from "../../engine/sim/spec";
@@ -107,7 +107,7 @@ const nocturne: KitModule = {
       onCast(ctx) {
         if (ctx.ability.key === "R") {
           if (hasState(ctx.enemy, "spellShield")) consumeSpellShield(ctx.world, ctx.self, ctx.enemy, ctx.ability);
-          else if (!hasState(ctx.enemy, "ccImmune") && !hasState(ctx.enemy, "parry")) ctx.enemy.statuses.push({ kind: "cc", key: "nearsight", source: ctx.self.side, ability: "R", startTick: ctx.tick, endTick: ctx.tick + ticks(rTime), value: rSight, persistThroughDeath: true });
+          else if (!hasState(ctx.enemy, "ccImmune") && !hasState(ctx.enemy, "parry")) addCrowdControlStatus(ctx.world, ctx.self, ctx.enemy, { kind: "cc", key: "nearsight", source: ctx.self.side, ability: "R", startTick: ctx.tick, endTick: ctx.tick + ticks(rTime), value: rSight, persistThroughDeath: true });
         }
         if (ctx.ability.key === "R2") { ctx.memory[FLIGHT] = true; ctx.memory["nocturne:shieldRefresh"] = ctx.tick; const shield = ctx.self.statuses.find((s) => s.key === "spellShield" && s.ability === "W" && s.source === ctx.self.side); if (shield) ctx.memory["nocturne:shieldAtLaunch"] = shield.startTick; else delete ctx.memory["nocturne:shieldAtLaunch"]; }
       },

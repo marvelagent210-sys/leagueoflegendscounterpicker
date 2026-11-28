@@ -2,7 +2,7 @@
 
 The source catalog and page validator describe the current rune system. Explicit
 manual-duel options and browser plain-stat duels apply all seven stat shards.
-Manual plain-stat duels also support thirty-seven partial combat effects, including
+Manual plain-stat duels also support fifty-one partial combat effects, including
 Relentless Hunter, Jack of All Trades, Magical Footwear, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Overgrowth, Shield Bash, Bone Plating, Grasp of the Undying and all four Precision keystones.
 The Grasp refresh recalculated all 14,878 pairings per default matrix and
 reproduced both previous results. [Grasp refresh audit](../../ACCURACY.md#grasp-of-the-undying-19-november-2026)
@@ -122,7 +122,7 @@ npm run duel -- Kled Braum --dataset 16.21 --gold 0 --combat-runes 8437,8473 --e
 npm run duel -- Camille Malphite --dataset 16.21 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
 ```
 
-Each combat-rune flag takes comma-separated rune IDs for that side. These thirty-seven effects are
+Each combat-rune flag takes comma-separated rune IDs for that side. These fifty-one effects are
 supported as partial manual selections:
 
 | Rune | ID | Implemented rule |
@@ -135,13 +135,27 @@ supported as partial manual selections:
 | Cut Down | 8017 | 8% increased damage to the enemy champion while its health is strictly above 60%. |
 | Cheap Shot | 8126 | Qualifying damage against an impaired champion deals a separate `835/17` true damage at level 20. It has a four-second cooldown and observes control timing and cast identity. |
 | Taste of Blood | 8139 | Positive champion damage heals the injured owner for `728/17` plus 10% of bonus AD and 5% of AP at level 20. It has a 20-second cooldown. |
+| Transcendence | 8210 | Grants 10 global ability haste at level 20. A credited hostile champion-body kill cuts remaining eligible basic ability cooldowns by 20%. |
+| Axiom Arcanist | 8224 | Qualifying ultimate output gains 12%, with 8% for area damage. A credited champion kill cuts 7% of each eligible running ultimate cooldown or recharge. |
+| Manaflow Band | 8226 | Eligible spell, pet and debuff events award 25 maximum mana per stack on a 15-second cooldown, to 250. At ten stacks it restores 1% of missing mana every five seconds. |
+| Dark Harvest | 8128 | Qualifying damage below half health triggers adaptive damage. Declare prior Souls for scaling. New Souls arrive after 1.75 seconds, and a credited champion takedown shortens a running cooldown. |
+| Sudden Impact | 8143 | A qualifying dash, blink or stealth exit readies a separate true-damage proc. |
+| Electrocute | 8112 | Three distinct casts, attacks or qualifying debuffs in three seconds trigger a separate adaptive lightning proc. |
+| Hail of Blades | 9923 | Accelerates ordinary champion attacks and grants a separate true-damage proc. Reviewed spell tags can grant extra attacks. |
+| Nimbus Cloak | 8275 | Casting a supported summoner spell grants ghosting and 15%, 35% or 45% movement speed that decays over two seconds. |
+| Celerity | 8234 | Adds 1% movement speed and applies 7% effectiveness to the reviewed movement bonus pools before slows and caps. |
+| Absolute Focus | 8233 | Grants `564/17` adaptive force at level 20 while current health is strictly above 70%. The health check follows native damage, healing and health costs. |
+| Gathering Storm | 8236 | The shared declared match clock awards increasing adaptive force every ten minutes. The total is `4 × n × (n + 1)` for `n` completed intervals. |
 | Scorch | 8237 | Qualifying ability damage starts a ten-second cooldown and schedules one magic burn of `720/17` at level 20 one second later. Azir's soldier attack and Bel'Veth's Royal Maelstrom scale the burn. |
+| Unflinching | 8242 | Accepted hostile champion control grants 10 bonus armor and 10 bonus magic resistance after the triggering contact. The grant lingers for two seconds after the last eligible impairment ends. |
 | Last Stand | 8299 | Increased damage to the enemy champion while the owner is strictly below 60% health: rises linearly from the 5% lower endpoint toward 11% as health falls to 30%, then stays at 11%. Exactly 60% health receives no increase. |
 | Shield Bash | 8401 | A qualifying champion on-hit deals `560/17` adaptive damage at level 20 plus 2.5% of bonus health and 15% of the strongest eligible shield's peak. Each shield remains eligible for two seconds after it ends. |
+| Conditioning | 8429 | At 720 seconds of declared match time, grants 8 bonus armor and 8 bonus magic resistance, then increases total resistances by 3%. |
 | Grasp of the Undying | 8437 | Damage starts a four-stack timer. A qualified champion on-hit consumes the primed charge for magic damage, a delayed heal and permanent bonus health. Ranged applications use 40% effectiveness. |
 | Aftershock | 8439 | A qualifying champion immobilization grants 45 plus 75% of each bonus resistance for 2.5 seconds, with independent caps. A 350-unit magic shockwave follows. The cooldown is 20 seconds. |
 | Second Wind | 8444 | Positive hostile champion or owned-pet damage to the champion body's health enables ten seconds of bonus regeneration. The model regenerates 0.2% of current missing health at each half-second pulse. |
 | Overgrowth | 8451 | Each complete set of eight declared qualifying deaths gives 3 bonus health. At 120, both base and bonus health increase by 3.5%. Each side declares its own starting count. |
+| Revitalize | 8453 | Grants 5% heal and shield power. A recipient strictly below 40% maximum health qualifies for the conditional increase on eligible heals and shields. Life steal uses only the conditional increase. |
 | Font of Life | 8463 | A qualifying champion slow or immobilization heals the owner for `930/17` at level 20, multiplied by 0.7 in ranged form. Activation starts a 20-second cooldown even at full health. |
 | Bone Plating | 8473 | An opposing champion's first health-damaging packet arms three plates for 1.5 seconds. One later packet per cast can spend a plate for up to `1080/17` reduction at level 20. |
 | Absorb Life | 9101 | Heals 27 health at level 20 for each actual hostile combat kill credited to the champion by the engine, subject to standard healing modifiers and caps. |
@@ -161,8 +175,9 @@ Precision's first lesser row, so select at most one of `8009`, `9111` and `9101`
 Choose at most one keystone per fighter. Press the Attack, Lethal Tempo,
 Fleet Footwork and Conqueror can accompany one first-row choice, one Legend
 and one of the three damage runes. Shield Bash and Font of Life share
-Resolve's first lesser row. Either choice can accompany Second Wind or Bone Plating.
-Overgrowth occupies the final Resolve row. Select up to two Resolve lesser
+Resolve's first lesser row. Either choice can accompany one of Conditioning,
+Second Wind or Bone Plating in Resolve's second lesser row.
+Overgrowth, Revitalize and Unflinching share the final Resolve row. Pick at most one. Select up to two Resolve lesser
 rows with a Precision keystone. All three lesser rows fit a primary Resolve
 page. Grasp and Aftershock each require Resolve primary and can accompany up to two Precision
 lesser runes from different rows. Only the explicitly named effects
@@ -188,11 +203,31 @@ plain-stat allocation remains its no-rune reference; it does not optimize
 purchases for the selected effects. These explicit selections are not applied to precomputed
 rankings and do not add combat-rune controls to the browser.
 
-The offline compiler checks **158 complete Wiki revisions** in
+The offline compiler checks **193 complete Wiki revisions** in
 `data/16.21/rune-combat-sources.json` and the complete versioned CommunityDragon
 `perks.cdtb.bin.json`, retained as `data/16.21/rune-game-perks.json`. It checks
-full-content hashes, exact revisions and excerpts, binds the thirty-seven templates to
+full-content hashes, exact revisions and excerpts, binds the fifty-one templates to
 the catalog, and cross-checks numeric rules against frozen normal-mode fields.
+Nimbus Cloak checks all three rates and cooldown cutoffs. Hail of Blades checks its timing, attack limits, speed split and true damage curve.
+Celerity adds its article and template and cross-checks the client rates.
+Axiom Arcanist adds its article, template and the area-effect definition.
+The compiler checks its two output rates, cooldown refund and both client descriptions.
+Manaflow Band adds its article and template. The compiler checks each
+mana grant, both timers, the cap and both localized descriptions.
+Transcendence adds its article and template. The compiler checks six
+normal-mode fields and both localized bonus schedules.
+Absolute Focus adds its article and template. The compiler checks the strict
+threshold, level curve, localized endpoints and client interpolation.
+Gathering Storm adds its article and template. The compiler checks the award
+interval, the adaptive conversion, and the complete progression in both
+retained client tooltips through 60 minutes.
+Conditioning adds its article, template, the Recursion article and three
+champion ability revisions. The compiler checks the two flat values, unlock
+time and multiplier against the client and retains both stacking examples.
+Unflinching adds its article and template. The compiler checks both resistance
+endpoints, the linger and the source's simultaneous-damage rule.
+Revitalize adds its article and template plus the Fey Feathers and Thick Skin
+revisions. The compiler checks heal and shield power, the cutoff and the low-health amount.
 Cheap Shot adds its complete article and template and checks three named
 client fields and the level interpolation.
 Scorch adds its article and template, the ability-damage definition and the
@@ -263,7 +298,7 @@ Compatibility limits remain explicit:
 
 Full pages, the remaining keystones and historical-state effects, champion-specific
 substitutions, item compatibility, separate amplifier packets and automatic rune
-selection require further implementation and validation. These thirty-seven catalog entries are
+selection require further implementation and validation. These fifty-one catalog entries are
 marked `manual-effects`; that status identifies this limited manual interface,
 not complete rune-page fidelity.
 
@@ -297,6 +332,266 @@ or a shared interval such as `-100,300` in simulation coordinates.
 Omitting the river setting represents dry terrain.
 
 [Remaining mechanics](MECHANICS_GAPS.md#group-1-duel-coverage)
+
+### Dark Harvest
+
+Select `8128` and declare `--dark-harvest-souls <n>` for that fighter,
+or `--enemy-dark-harvest-souls <n>` for the opponent. Pass `0` for an
+empty starting history. A qualified hit on the opposing champion
+below half maximum health deals 30 adaptive damage plus 11 per
+previously collected Soul, 10% bonus AD and 5% AP. A Soul arrives after
+1.75 seconds. The base cooldown is 35 seconds, and a credited champion
+takedown reduces the remaining wait to at most one second.
+
+```bash
+npm run duel -- Teemo Sion --dataset 16.21 --gold 0 --combat-runes 8128 --dark-harvest-souls 5 --log brawl
+```
+
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=4046509) · [Mechanics audit](MECHANICS_GAPS.md#dark-harvest-health-sampling-and-soul-credit)
+
+### Sudden Impact
+
+Select `8143` in a manual plain-stat duel. An eligible dash, blink or
+exit from invisibility or camouflage readies the rune for four
+seconds. An accepted damage instance against the opposing champion
+consumes it, including accepted zero-damage instances. The simulator
+continues the client curve to `1480 / 17` raw true damage at level 20.
+The ten-second cooldown starts at consumption or ready expiry.
+
+```bash
+npm run duel -- Talon Garen --dataset 16.21 --gold 0 --combat-runes 8143 --log brawl
+```
+
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=3825916) · [Mechanics audit](MECHANICS_GAPS.md#sudden-impact-movement-and-stealth-eligibility)
+
+### Electrocute
+
+Select `8112` in a manual plain-stat duel. The first qualifying cast
+opens a three-second window. A third distinct cast triggers lightning
+after a quarter second, rounded to eight simulator ticks. A native
+cast's initial hit, control and later damage-over-time pulses share one
+stack. Ambessa's ultimate can supply one stack from suppression and
+one from delayed damage.
+
+The level-20 proc uses 260 base damage, 10% bonus AD and 5% AP. Compare
+the AD and AP contributions for the damage type, with ties dealing
+magic damage. The 20-second cooldown starts on the third stack.
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=4060699) · [Mechanics audit](MECHANICS_GAPS.md#electrocute-cast-identity-and-lightning)
+
+```bash
+npm run duel -- Lux Garen --dataset 16.21 --gold 0 --combat-runes 8112 --log brawl
+```
+
+### Hail of Blades
+
+Select `9923` in a manual plain-stat duel. The first champion attack
+starts the window with 90% melee or 60% ranged bonus attack speed.
+Three ordinary attacks are empowered, with three seconds between
+launches. A reviewed reset cast can add an attack up to twice per
+window. The ten-second cooldown begins when the window ends.
+At level 20, each accepted hit adds a separate `376 / 17` true damage
+packet plus 12% bonus AD and 10% AP.
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=4060661) · [Mechanics audit](MECHANICS_GAPS.md#hail-of-blades-windup-and-reset-eligibility)
+
+```bash
+npm run duel -- Garen Darius --dataset 16.21 --gold 0 --combat-runes 9923 --log brawl
+```
+
+### Nimbus Cloak
+
+Select `8275` with an explicit supported summoner spell. For effective
+cooldowns up to 100 seconds, up to 250 seconds, and above 250 seconds,
+the initial movement bonuses are 15%, 35% and 45%. They decay over
+two seconds and ghosting lets the fighter walk past the opposing body
+during the grant. Celerity can accompany Nimbus Cloak in this duel mode.
+Zoe's collected Flash also triggers the low rate.
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=4023241) · [Mechanics audit](MECHANICS_GAPS.md#nimbus-cloak-activation-and-decay)
+
+```bash
+npm run duel -- Garen Darius --dataset 16.21 --spells Ghost,Ignite --combat-runes 8275,8234 --log brawl
+```
+
+### Celerity
+
+Select `8234` in a manual plain-stat duel. The rune adds 1% movement
+speed. It scales signed flat bonuses and form speed changes. Its
+additive amplification starts when other additive bonuses exceed 5%.
+The multiplicative grant uses the sum of the other multipliers. The
+simulator applies these amounts before slows and soft caps.
+[Template](https://wiki.leagueoflegends.com/en-us/?oldid=3825860) · [Timing and interactions](MECHANICS_GAPS.md#celerity-movement-pools)
+
+```bash
+npm run duel -- Urgot Garen --dataset 16.21 --gold 0 --combat-runes 8234 --enemy-combat-runes 8234 --log brawl
+```
+
+### Axiom Arcanist
+
+Select `8224` in a manual plain-stat duel. Source-classified ultimate damage
+gains 12% against a single target or 8% if the packet is an area effect.
+Shields, healing delivered to an ally and Dr. Mundo's Maximum Dosage
+regeneration gain 12%. Credited champion kills cut 7% of a running
+ultimate cooldown or recharge, rounded to the nearest simulation tick.
+[Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3948848) · [Mechanics audit](MECHANICS_GAPS.md#axiom-arcanist-ultimate-output-and-timers)
+
+Manaless champions selecting Manaflow Band get Axiom Arcanist automatically.
+Elise, Jayce, Nidalee and Zoe automatically substitute Nimbus Cloak. [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4050881)
+
+```bash
+npm run duel -- Garen Lux --dataset 16.21 --gold 0 --combat-runes 8226 --enemy-combat-runes 8224 --log brawl
+```
+
+### Manaflow Band
+
+Select `8226` in a manual plain-stat duel for a champion with mana.
+Supply `--manaflow-history stacks,seconds` for your side and
+`--enemy-manaflow-history stacks,seconds` for the opponent. At zero through
+nine stacks, the second number is the time until a stack can qualify,
+from 0 to 15 seconds. At ten stacks it is the time until the next recovery
+pulse, from 0 to 5 seconds. A starting recovery timer of zero gives its
+first pulse on the opening tick. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=4058510)
+
+Accepted non-innate spell damage, owned combat-pet damage, immobilization,
+positive slows, native damaging DoTs and applied resistance shred can
+earn 25 maximum mana. The in-fight grant preserves pools at 25 mana or
+higher and can bring a smaller pool up to 25. The tenth stack schedules
+recovery five seconds later. Each pulse restores 1% of current missing
+mana. Manaless champions substitute Axiom Arcanist and omit the Manaflow
+starting history. [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4058511) · [Mechanics audit](MECHANICS_GAPS.md#manaflow-band-mana-and-debuff-timing)
+
+```bash
+npm run duel -- Ryze Darius --dataset 16.21 --gold 0 --combat-runes 8226 --enemy-combat-runes 8226 --manaflow-history 9,0 --enemy-manaflow-history 10,1 --log brawl
+```
+
+### Transcendence
+
+Select `8210` in a manual plain-stat duel. Level 20 includes the two
+level-based grants for 10 global ability haste. A credited opposing
+champion-body kill cuts each eligible, running basic ability cooldown
+by 20% of its remaining duration. The model follows the initiating
+ability through aliases and form changes, including Udyr’s basic R.
+The refund uses the native timer and rounds the reduction to the nearest
+tick. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3825921) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3813921)
+
+The direct cut can apply to a finite static basic timer. Ordinary ability
+haste follows each ability's existing eligibility. Separate charge recovery,
+held cooldowns and unnamed kit clocks are outside the direct cut. The
+duel implements real kill credit, including owned combat summons. Team
+assists and exact live timer behavior still need verification. [Cooldown rules](https://wiki.leagueoflegends.com/en-us/?oldid=4050188) · [Mechanics audit](MECHANICS_GAPS.md#transcendence-timer-scope-and-kill-credit)
+
+```bash
+npm run duel -- MasterYi Darius --dataset 16.21 --gold 0 --combat-runes 8210 --enemy-combat-runes 8210 --log brawl
+```
+
+### Absolute Focus
+
+Select `8233` in a manual plain-stat duel. Above 70% health, the level-20
+grant is `1692/85` bonus AD or `564/17` AP. Eligible purchases determine the
+type, with the champion's adaptive preference on ties. The health check
+uses the declared starting share during setup. During combat it uses
+current health and responds to damage, healing, health costs and maximum
+health changes within the same tick. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3986945) · [Adaptive force](https://wiki.leagueoflegends.com/en-us/?oldid=4063874)
+
+Vladimir's AP increases his maximum health through Crimson Pact. The
+threshold uses his maximum health with the prospective grant so a new
+award cannot immediately invalidate itself. The AP conversion supplies
+zero healing. Live threshold feedback and the precise server sampling
+of ongoing attacks and spells still need measurement. [Crimson Pact](https://wiki.leagueoflegends.com/en-us/?oldid=4073468) · [Mechanics audit](MECHANICS_GAPS.md#absolute-focus-health-threshold-and-timing)
+
+```bash
+npm run duel -- Darius Vladimir --dataset 16.21 --gold 0 --combat-runes 8233 --enemy-combat-runes 8233 --log brawl
+```
+
+### Gathering Storm
+
+Select `8236` in a manual plain-stat duel and provide the starting match
+time with `--match-seconds`. Both fighters share this clock with
+Conditioning. At ten, twenty and thirty minutes, the earned total is 8,
+24 and 48 AP or 4.8, 14.4 and 28.8 bonus AD. For `n` completed ten-minute
+intervals, the total is `4 × n × (n + 1)` adaptive force at 1 AP or
+0.6 AD per point. The initial grant applies before champion setup. Subsequent
+awards update it before combat on the first eligible native tick. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=4011483) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3980933)
+
+Purchases determine the adaptive stat at an award or form change. Equal
+qualifying purchases use the current champion adaptive type. The comparison
+excludes stat shards and champion passives. Gathering Storm and Scorch share
+the last Sorcery row. Live conversion timing and conflicting source values
+are recorded in the mechanics audit. [Adaptive force](https://wiki.leagueoflegends.com/en-us/?oldid=4063874) · [Mechanics audit](MECHANICS_GAPS.md#gathering-storm-adaptive-eligibility-and-timing)
+
+```bash
+npm run duel -- Darius Vladimir --dataset 16.21 --gold 0 --combat-runes 8236 --enemy-combat-runes 8236 --match-seconds 599.5 --log brawl
+```
+
+### Conditioning
+
+Select `8429` in a manual plain-stat duel and declare the elapsed match time
+with `--match-seconds`. The flag supplies one match clock for both sides. At
+720 seconds, Conditioning grants 8 flat bonus armor and 8 flat bonus magic
+resistance and increases total resistances by 3%. A duel starting at or after
+720 seconds begins with the benefit. A duel that crosses 720 seconds activates
+it before the first combat event on the eligible tick. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3825864) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3980942)
+
+For mitigation and bonus-only penetration, the model keeps the multiplier's
+base-origin share in the non-bonus portion. It applies a separate total
+multiplier over ordinary bonus resistance. Poppy's health threshold and
+Malphite's Granite Shield affect the reciprocal formula at the moment the
+engine reads their stats. Rammus's active resistance bonuses use ordinary
+multiplicative stacking. Ornn's Living Forge multiplies the rune's flat
+bonus. Published sources differ on the passive recursion and the exact
+classification of the base-origin share still needs live verification.
+[Recursion](https://wiki.leagueoflegends.com/en-us/?oldid=4060420) · [Armor worked example](https://wiki.leagueoflegends.com/en-us/?oldid=4073057) · [Mechanics audit](MECHANICS_GAPS.md#conditioning-classification-timing-and-recursion)
+
+```bash
+npm run duel -- Poppy Malphite --dataset 16.21 --gold 0 --combat-runes 8429 --enemy-combat-runes 8429 --match-seconds 719.5 --log brawl
+```
+
+### Unflinching
+
+Select `8242` to grant 10 bonus armor and 10 bonus magic resistance during
+eligible hostile champion control and for two seconds after its actual end.
+The grant starts after damage associated with the same native contact. A
+separate contact later in the same simulation tick can use the new resistance.
+An existing grant continues to protect against later triggering hits, and
+overlapping control shares a single window. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3958701) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4053306)
+
+The model follows actual status expiry, tenacity, cleanse, sleep wake-up and
+other observed early releases. Kinematics and channel disruption leave the
+window alone. Native combat summons can use champion owner credit. Nocturne's
+Paranoia and Zyra's composite Vine Lasher slow participate through their
+actual kit-owned states. The flat bonuses enter the usual bonus-resistance
+and penetration rules. [Paranoia](https://wiki.leagueoflegends.com/en-us/?oldid=4064858) · [Vine Lasher](https://wiki.leagueoflegends.com/en-us/?oldid=4002566) · [Open mechanics questions](MECHANICS_GAPS.md#unflinching-damage-and-crowd-control-phases)
+
+```bash
+npm run duel -- Pantheon Renekton --dataset 16.21 --gold 0 --combat-runes 8242 --enemy-combat-runes 8242 --log brawl
+```
+
+### Revitalize
+
+Select `8453` to apply 5% heal and shield power to the owner's eligible self and
+outgoing effects. The simulator tests the recipient's current health immediately
+before each grant against strictly less than 40% of their derived maximum. Below
+that boundary, a single rune gives `1.155×` ordinary healing, `1.16025×` shielding
+and `1.10×` life steal or vamp. The shield factor includes documented recursion.
+At or above the boundary, the factors are `1.05×`, `1.05×` and `1.00×`.
+[Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3825912) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3997189) · [Healing modifiers](https://wiki.leagueoflegends.com/en-us/?oldid=4021803)
+
+For distinct sources and recipients, an equipped source can increase an eligible
+grant and an equipped low-health recipient can add a separate `1.10×` factor.
+Kindred's Lamb's Respite uses this rule for both champions. Native health caps and
+Grievous Wounds still govern delivered healing. Regeneration and direct bonus health
+awards keep their original amounts. K'Sante's All Out and Lee Sin's Iron Will use
+the vamp rule. Typed shields preserve their mitigation rules.
+Shield Bash reads the actual adjusted shield peak. Rakan's Fey Feathers keeps its
+original cap during both restoration and fresh grants. [Lamb's Respite](https://wiki.leagueoflegends.com/en-us/?oldid=4024177) · [Fey Feathers](https://wiki.leagueoflegends.com/en-us/?oldid=4016025) · [Thick Skin](https://wiki.leagueoflegends.com/en-us/?oldid=4021898)
+
+The manual model retains each continuing Hwei shield's initial factor and samples
+the owner's health for each new Kled increment. Pre-entry shields use the native
+setup order and sample health before the scenario's starting health is applied.
+See the mechanics audit for remaining shield growth, overflow, ally and item cases.
+[Open mechanics questions](MECHANICS_GAPS.md#revitalize)
+
+```bash
+npm run duel -- Vladimir Malphite --dataset 16.21 --gold 0 --combat-runes 8453,8463 --enemy-combat-runes 8453,8401 --log brawl
+```
 
 ### Cheap Shot
 
@@ -1272,8 +1567,7 @@ as supported. Rune-specific category eligibility still needs direct evidence or
 controlled measurement.
 
 The [mechanics gap audit](MECHANICS_GAPS.md) records remaining packet-order,
-resistance-classification, crowd-control-phase and stat-origin work. In
-particular, Conditioning and Unflinching remain unimplemented. The three
+resistance-classification, crowd-control-phase and stat-origin work. The three
 Legends' supported point-state and kill progression, and Bloodline's direct-health
 proof limits, are described above; they do not resolve every progression category
 or attack-speed source.

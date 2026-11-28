@@ -20,7 +20,7 @@ export interface AdaptiveItemEligibility {
 }
 
 const REVIEWED_CATALOG = "021c200cf17d167fa842bea9efc818dd476965aa803a4044e832ba3f7bac8d86";
-const REVIEWED_IMPLEMENTATION = "22cfb9b572a7a831690991bab78405aeec4cd8f105b0a8709b485e6769e95eb5";
+const REVIEWED_IMPLEMENTATION = "5b21b0492e767933f18e332e37725b22b67847809f038c804f306ffd19908f49";
 const UNSUPPORTED: Readonly<Record<string, string>> = {
   "Rabadon's Deathcap": "Magical Opus needs source-qualified AP amplification, including otherwise excluded passive AP and excluding adaptive force itself",
   "Overlord's Bloodmail": "Tyranny and Retribution need dynamic eligible AD and adaptive-type reevaluation",

@@ -21,12 +21,16 @@ export interface Status {
   /** Cast identity of an accepted CC when the caster observes its damage control. */
   controlCastInstance?: number;
   controlFromBasic?: true;
+  /** Accepted control from the enemy champion or an owned combat summon. */
+  hostileChampionControl?: true;
   /** Strength: slow fraction, stat amount, minimum health, shield amount, ... */
   value: number;
   charges?: number;
   shieldType?: ShieldType;
   /** Stable across copied worlds, assigned only for an observed health shield. */
   shieldInstance?: number;
+  /** Applied scale of this shield grant, used when the original layer grows. */
+  shieldMultiplier?: number;
   priority?: boolean;
   /** One incoming packet's HP damage that precedes a newly triggered shield. */
   firstDamageBypass?: number;
@@ -34,7 +38,7 @@ export interface Status {
   blackShield?: boolean;
   /** `label`: what its ticks are logged as (the ability's name). */
   dot?: { damageType: DamageType; perHit: number; intervalTicks: number; nextTick: number; label?: string; originX?: number;
-    castInstance?: number; observedDamageKind?: ObservedDamageKind; abilityKey?: string; unamplified?: boolean };
+    castInstance?: number; observedDamageKind?: ObservedDamageKind; abilityKey?: string; abilitySlot?: AbilitySpec["slot"]; unamplified?: boolean };
   empower?: { attacks: number; onHit: Effect[]; bonusRange: number; uncancellable: boolean; hitsUntargetable?: boolean; spellShield?: boolean; spellShieldOnHit?: boolean; attackOnHitReplacement?: Effect[]; onHitApplications?: number; breakShields?: boolean; split?: AttackSplit; windup?: number };
   /** What a triggered state does (antiDash), and the ability it comes from. */
   effects?: Effect[];
@@ -79,6 +83,8 @@ export interface AttackHitOptions {
   missileSpeed?: number;
   /** Identifies this launched attack independently of mutable kit memory. */
   attackTag?: string;
+  /** Separate contact damage carried by a declared basic attack through projectile travel. */
+  procOnHit?: Effect[];
   /** False for a source-qualified secondary basic that cannot apply Press the Attack. */
   pressTheAttack?: boolean;
   /** Gain Energized on accepted contact (true), or exclude this packet from consumption (false). */
@@ -190,6 +196,12 @@ export interface Unit {
   hp: number;
   /** Persistent multiplier for both base and bonus health, installed on the real body. */
   healthMultiplier?: number;
+  /** Flat resistance supplied by the active hostile-control window. */
+  controlResistance?: Readonly<{ armor: number; mr: number }>;
+  /** Permanent resistance modifiers once Conditioning unlocks on this body. */
+  conditioning?: Readonly<{ armor: number; mr: number; totalRatio: number }>;
+  /** Potential Absolute Focus grant. Starting eligibility applies only while sizing the initial pool. */
+  absoluteFocus?: Readonly<{ healthThreshold: number; bonusAd: number; ap: number; startingEligible?: boolean }>;
   resource: number;
   statuses: Status[];
   /** Immutable last observations. A world branch replaces the list when its shields change. */
