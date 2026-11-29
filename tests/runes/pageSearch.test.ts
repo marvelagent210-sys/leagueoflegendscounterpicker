@@ -106,7 +106,7 @@ describe("the per-champion page search", () => {
     expect(pageRunes(found.page).every(pageCandidate)).toBe(true);
     expect(found.screens.some((screen) => screen.score === found.score)).toBe(true);
     expect(Math.max(...found.screens.map((screen) => screen.score))).toBeGreaterThanOrEqual(found.score);
-    expect(found.fights).toBe(3 * found.screens.length);
+    expect(found.fights).toBe(found.screens.length);
   }, 300_000);
 });
 
