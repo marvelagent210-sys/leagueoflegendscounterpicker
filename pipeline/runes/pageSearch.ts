@@ -205,7 +205,7 @@ export interface PageSearchOptions {
  * an unreviewed build) are skipped.
  */
 export function searchPage(sample: ReadonlyArray<[PageFighter, PageFighter]>, catalogs: PageCatalogs, options: PageSearchOptions = {}): SearchedPage {
-  const keep = options.keepKeystones ?? 3;
+  const keep = options.keepKeystones ?? 2;
   const started = performance.now();
   const layout = layoutOf(catalogs.runes);
   const screens: PageScreen[] = [];

@@ -1674,7 +1674,7 @@ precomputed results; `npm run duel -- <you> <enemy> --page [--enemy-page]` plays
   Guardian has neither; Jack of All Trades and Magical Footwear read the build being searched, so
   they are left out. A page with a purchased-stat adaptive rune or the adaptive shard needs every
   sampled build to pass the adaptive review.
-- **Greedy search**: every keystone with its path's first runes; then the best three keystones'
+- **Greedy search**: every keystone with its path's first runes; then the best two keystones'
   rows one by one, the secondary path (each with its first pair), that path's pairs, and the
   shards slot by slot. About 140 pages and 5,000 screen fights a champion.
 - **Screens**: every scenario the rankings play, one branch each, weighted as the rankings
