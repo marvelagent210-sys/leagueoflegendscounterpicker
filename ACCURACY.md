@@ -4343,6 +4343,24 @@ champion bodies and respects terrain. This shared movement change
 requires a fresh default matrix calculation.
 [Rules](docs/runes/README.md#nimbus-cloak)
 
+## Stored rune pages, one per champion (29 November 2026)
+
+`npm run build:pages` chose a page for all 173 champions (about 140 pages
+and 5,000 screen fights each, against 12 fixed opponents with the build
+matrix's items and spells, under the declared mid-to-late game state). The
+keystones: Lethal Tempo 52, Conqueror 35, Press the Attack 31, Fleet
+Footwork 13, Stormraider's Surge 13, Grasp of the Undying 11, and 18 others.
+Three limits show in them. The all-in screens favour sustained attacking, so
+some mages and tanks take attack keystones (Ahri Fleet Footwork, Malphite
+Lethal Tempo). Absorb Life sits on 118 pages: in a duel a kill ends the
+fight, so it, Triumph and Presence of Mind tie, and the first listed stands.
+For the same reason 24 pages hold a rune with no duel effect. Twelve
+champions first had no page at all, because a sampled build with
+Rabadon's Deathcap or Overlord's Bloodmail failed every start holding the
+adaptive shard; their starts now hold another shard. The pages are not yet
+in the precomputed results.
+[Stored pages](docs/runes/README.md#stored-rune-pages)
+
 ## Combat runes with items, summoner spells and the build search (28 November 2026)
 
 Manual duels now accept combat runes with fixed builds, summoner spells and

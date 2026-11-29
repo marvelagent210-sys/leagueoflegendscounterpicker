@@ -8,7 +8,7 @@ import { loadRuneCatalog } from "../../pipeline/runes/catalog";
 import { loadCombatRuneRules } from "../../pipeline/runes/effects";
 import { reviewAdaptiveItemBuild } from "../../pipeline/runes/itemEligibility";
 import {
-  type PageCatalogs, type PageFighter, SAMPLE_SIZE, equipPage, pageCandidate, pageNeedsReview, pageRunes, pageSample, pagedFighters, searchPage,
+  loadStoredPages, type PageCatalogs, type PageFighter, SAMPLE_SIZE, equipPage, pageCandidate, pageNeedsReview, pageRunes, pageSample, pagedFighters, searchPage,
 } from "../../pipeline/runes/pageSearch";
 import { loadShardRules } from "../../pipeline/runes/shardRules";
 import { findChampion, loadSimData } from "../../pipeline/simData";
@@ -108,4 +108,13 @@ describe("the per-champion page search", () => {
     expect(Math.max(...found.screens.map((screen) => screen.score))).toBeGreaterThanOrEqual(found.score);
     expect(found.fights).toBe(3 * found.screens.length);
   }, 300_000);
+});
+
+describe("the stored pages", () => {
+  it("hold one legal page per champion, of implemented or no-effect runes", async () => {
+    const file = await loadStoredPages("16.21", catalogs.runes);
+    expect(Object.keys(file.pages).sort()).toEqual(Object.keys(KITS).sort());
+    expect(file.method.sampleSize).toBe(SAMPLE_SIZE);
+    for (const entry of Object.values(file.pages)) expect(pageRunes(entry.page).every(pageCandidate)).toBe(true);
+  });
 });
