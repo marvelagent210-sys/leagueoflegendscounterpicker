@@ -1659,6 +1659,35 @@ with items and spells for melee (Darius against Garen), mage (Ahri against Annie
   build being searched (the five purchased-stat adaptive runes and Magical Footwear) are rejected
   with `--search`; use fixed builds for them.
 
+## Stored rune pages
+
+`data/16.21/rune-pages.json` holds one rune page per champion, chosen by `npm run build:pages`
+(`pipeline/runes/pageSearch.ts`, `pipeline/cli/runePages.ts`). The pages are not yet in the
+precomputed results; `npm run duel -- <you> <enemy> --page [--enemy-page]` plays them by hand.
+
+- **One page per champion**, screened against the same 12 opponents spread across the champion
+  list (the champion itself replaced by the next). In each pairing both sides hold the items and
+  summoner spells of the committed five-items-and-boots build matrix; the opponents fight without
+  runes.
+- **Candidates**: pages legal by the source layout, holding runes with a duel implementation or
+  none (a rune with no duel effect stands in its row when nothing there screened strictly better).
+  Guardian has neither; Jack of All Trades and Magical Footwear read the build being searched, so
+  they are left out. A page with a purchased-stat adaptive rune or the adaptive shard needs every
+  sampled build to pass the adaptive review.
+- **Greedy search**: every keystone with its path's first runes; then the best three keystones'
+  rows one by one, the secondary path (each with its first pair), that path's pairs, and the
+  shards slot by slot. About 140 pages and 5,000 screen fights a champion.
+- **Screens**: the loadout search's (the all-in scenarios with one branch each, health margins),
+  averaged over the sample.
+- **Game state** (`runes/pageState.ts`), for runes that need history: 25 minutes in; Legend runes
+  at full stacks; Fleet Footwork fully Energized; Overgrowth past its 120 deaths; Manaflow Band at
+  full stacks; Dark Harvest with 10 Souls; Biscuit Delivery's biscuits eaten; Ultimate Hunter with
+  every bounty, this opponent's claimed; Relentless Hunter at 5 stacks; no river. `--page` uses the
+  same state, so the history flags don't go with it.
+
+The pages are the best the greedy search found within the model, against one fixed sample, not
+proven optima; a page chosen against the whole field is not tuned to each opponent.
+
 ## Runes without effects in a duel
 
 Nine runes act only on things a one-against-one duel doesn't have. Each is reviewed in

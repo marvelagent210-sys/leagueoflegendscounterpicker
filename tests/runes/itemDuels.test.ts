@@ -60,4 +60,17 @@ describe("combat runes with item builds, summoner spells and the build search", 
       expect(rejected.stderr).toMatch(/--search doesn't support .* yet: they read the build being searched/);
     }
   });
+
+  it("plays each side's stored page with the stored game state", () => {
+    const result = duel(["Darius", "Garen"], "--page", "--enemy-page", "--items", "Black Cleaver, Sterak's Gage, Plated Steelcaps", "--enemy-items", "Trinity Force, Plated Steelcaps");
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toMatch(/Darius combat runes \(partial selection\): .*Hail of Blades \(9923\)/);
+    expect(result.stdout).toMatch(/Garen combat runes \(partial selection\): /);
+    expect(result.stdout).toMatch(/Darius stat shards: /);
+    const mixed = duel(["Darius", "Garen"], "--page", "--combat-runes", "8010");
+    expect(mixed.status).toBe(1);
+    expect(mixed.stderr).toMatch(/--page plays the stored page/);
+    const history = duel(["Darius", "Garen"], "--page", "--legend-points", "0");
+    expect(history.status).toBe(1);
+  });
 });
