@@ -279,10 +279,11 @@ Effects marked by a mark or a role are completed by the kit's hooks (see the kit
 - Thick Skin stores 47% of the health Tahm Kench loses (a duel has one enemy champion), up to his missing health; he turns it into a shield once it reaches 15% of his maximum health, or at any amount below 35% health.
 - Devour holds the enemy the full 3 s (its suppression starts with the 0.25 s cast); the wiki gives no distance for Regurgitate's spit, so the enemy lands where it was and takes the damage then.
 
-### Source values read (53)
+### Source values read (54)
 
 | Ability | Value | Source version |
 |---|---|---|
+| Thick Skin | Thick Skin shield value and grey health percentage heal are both boosted by effects that increase heal and shield power | [4021898](https://wiki.leagueoflegends.com/en-us/Template:Data_Tahm_Kench/Thick_Skin?oldid=4021898) |
 | An Acquired Taste | Innate: Tahm Kench's basic attacks on-hit and Tongue Lash are empowered to deal 5 – 60 (based on level) (+ 1.25% AP per 100 bonus health) (+ 4% of his bonus health) bonus magic damage and apply a stack of An Acquired Taste against enemy champions for 5 seconds, refreshing on subsequent hits and stacking up to 3 times. | [4008458](https://wiki.leagueoflegends.com/en-us/Template:Data_Tahm_Kench/An_Acquired_Taste?oldid=4008458) |
 | An Acquired Taste | (+ 1.25% AP per 100 bonus health) (+ 4% of his bonus health) | [4008458](https://wiki.leagueoflegends.com/en-us/Template:Data_Tahm_Kench/An_Acquired_Taste?oldid=4008458) |
 | An Acquired Taste | (+ 1.25% AP per 100 bonus health) | [4008458](https://wiki.leagueoflegends.com/en-us/Template:Data_Tahm_Kench/An_Acquired_Taste?oldid=4008458) |

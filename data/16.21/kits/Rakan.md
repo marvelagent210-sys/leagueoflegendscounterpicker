@@ -381,7 +381,7 @@ Effects marked by a mark or a role are completed by the kit's hooks (see the kit
 - The Quickness activates a four-second ghosted 75% MS sprint and retains the source's 0.5-second selective opening window: W is locked while movement, Q/E and a previously declared basic remain available. Its nominal castTime is retained for audit and an immediate runtime activation plus independent W deadline represents that selective cast table. Swept 150-radius collisions affect each actual enemy once, including ordinary pets, for 300 + 50% AP with guarded 1.5-second charm/75% slow. Every actual champion collision extends 0.25 seconds, even when its packet is guarded; the first grants an additional 75% MS decaying to 55/35/15/0% at 0.5/1/1.5/2 seconds. Untouched enemy champions cannot receive new basics; ordinary nonchampion pets remain attackable and old attacks continue. Per-recipient cast memory is cloned with the world, and death/resurrection clears active sprint/heal/dash memory.
 - Fight uses Q/W, the real R sprint and ordinary basics; hold/trade reserve R, and completed trades retreat first. Flee can use an actual farther allied E anchor, backward W or R speed. No allied champion, Xayah, epic monster, minion wave, recall, item effect or prefight buff is fabricated. Reference damage prices ordinary Q/W/R once per cadence; healing values Q and the naturally cycling passive with contact-limited refunds. Allied E shielding contributes nothing to an ordinary duel's budget.
 
-### Source values read (72)
+### Source values read (73)
 
 | Ability | Value | Source version |
 |---|---|---|
@@ -393,6 +393,7 @@ Effects marked by a mark or a role are completed by the kit's hooks (see the kit
 | Fey Feathers | lasts until broken | [4016025](https://wiki.leagueoflegends.com/en-us/Template:Data_Rakan/Fey_Feathers?oldid=4016025) |
 | Fey Feathers | even if the ability is blocked by a spell shield or Riposte | [4016025](https://wiki.leagueoflegends.com/en-us/Template:Data_Rakan/Fey_Feathers?oldid=4016025) |
 | Fey Feathers | even if the attack is blocked, dodged, or misses due to blind | [4016025](https://wiki.leagueoflegends.com/en-us/Template:Data_Rakan/Fey_Feathers?oldid=4016025) |
+| Fey Feathers | In either case, there is no bonus shielding received | [4016025](https://wiki.leagueoflegends.com/en-us/Template:Data_Rakan/Fey_Feathers?oldid=4016025) |
 | Fey Feathers | "name":"HitCooldown","values":[1.0,1.0,1.0,1.0,1.0,1.0,1.0] | [16.21.8342754+branch.releases-16-21.content.release](https://raw.communitydragon.org/16.21/game/data/characters/rakan/rakan.bin.json) |
 | Fey Feathers | "mLevel1Value":40.0,"mInitialBonusPerLevel":-1.5,"mBreakpoints":[{"mLevel":19,"mBonusPerLevelAtAndAfter":-0.875,"__type":"Breakpoint"}] | [16.21.8342754+branch.releases-16-21.content.release](https://raw.communitydragon.org/16.21/game/data/characters/rakan/rakan.bin.json) |
 | Gleaming Quill | Magic Damage: 70 / 115 / 160 / 205 / 250 (+ 70% AP) | [3996425](https://wiki.leagueoflegends.com/en-us/Template:Data_Rakan/Gleaming_Quill?oldid=3996425) |

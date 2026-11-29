@@ -113,7 +113,7 @@ A simulator kit is implemented coverage, not a certification of every mechanic. 
 | Pyke | Pyke | 46 | 3 |
 | Qiyana | Qiyana | 52 | 2 |
 | Quinn | Quinn | 39 | 4 |
-| Rakan | Rakan | 74 | 6 |
+| Rakan | Rakan | 75 | 6 |
 | Rammus | Rammus | 57 | 7 |
 | Rek'Sai | RekSai | 55 | 1 |
 | Rell | Rell | 85 | 7 |
@@ -141,7 +141,7 @@ A simulator kit is implemented coverage, not a certification of every mechanic. 
 | Swain | Swain | 89 | 9 |
 | Sylas | Sylas | 54 | 5 |
 | Syndra | Syndra | 90 | 9 |
-| Tahm Kench | TahmKench | 61 | 4 |
+| Tahm Kench | TahmKench | 62 | 4 |
 | Taliyah | Taliyah | 106 | 5 |
 | Talon | Talon | 89 | 6 |
 | Taric | Taric | 62 | 6 |
