@@ -20,7 +20,10 @@
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { SCENARIO_WEIGHTS, engageRange, fightScore } from "../../engine/sim/scenarios";
+import { fight } from "../../engine/sim/simulate";
 import type { FighterSpec } from "../../engine/sim/spec";
+import { matchupSpecs } from "../../items/equip";
 import type { RuneCatalog } from "../../runes/catalog";
 import { NO_DUEL_EFFECT_RUNE_IDS, MANUAL_COMBAT_RUNE_IDS } from "../../runes/effectIds";
 import type { CombatRuneRules } from "../../runes/effectRules";
@@ -33,7 +36,6 @@ import { equipShards, type ShardSelection } from "../../runes/shards";
 import { datasetDir } from "../config";
 import { type LoadoutFighter, equipBuild } from "../itemData";
 import type { ItemCatalog } from "../items/records";
-import { screen } from "../loadouts/search";
 import type { SpellCatalog } from "../summoners/records";
 import type { AdaptiveItemEligibility } from "./itemEligibility";
 
@@ -129,6 +131,22 @@ export function pagedFighters(you: PageFighter, yourPage: RunePage | undefined, 
   return [hold(a, you), hold(b, enemy)];
 }
 
+/**
+ * The loadout search's screen (pipeline/loadouts/search.ts, single-fight form), kept here so that
+ * the build matrix's fingerprinted sources stay as they are: the all-in scenarios, one branch and
+ * one fight each, the chooser moving first, each fight with its health margin.
+ */
+export function screen(mine: LoadoutFighter, theirs: LoadoutFighter): number {
+  const fighters = matchupSpecs(mine, theirs);
+  const settings = { maxBranches: 1 };
+  const play = (distance: number) => fight({ fighters, distance, modes: ["fight", "fight"], settings: { ...settings, firstMover: 0 } });
+  const value = (outcome: ReturnType<typeof play>) => fightScore(outcome) + outcome.hp[0] - outcome.hp[1];
+  const w = SCENARIO_WEIGHTS;
+  const engage = value(play(engageRange(fighters[0], fighters[1], settings)));
+  const engaged = value(play(engageRange(fighters[1], fighters[0], settings)));
+  return (w.youEngage * engage + w.enemyEngages * engaged + w.brawl * value(play(0))) / (w.youEngage + w.enemyEngages + w.brawl);
+}
+
 /** The pages the greedy search starts from, one per keystone: each row's first candidate. */
 interface Layout {
   paths: Map<number, number[][]>;
@@ -193,7 +211,7 @@ export function searchPage(sample: ReadonlyArray<[PageFighter, PageFighter]>, ca
       try {
         let total = 0;
         for (const [mine, theirs] of sample) {
-          total += screen(...pagedFighters(mine, page, theirs, undefined, catalogs), true);
+          total += screen(...pagedFighters(mine, page, theirs, undefined, catalogs));
           fights += 3;
         }
         score = total / sample.length;

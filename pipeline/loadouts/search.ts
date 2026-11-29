@@ -93,7 +93,7 @@ function best(candidates: readonly LoadoutScreen[]): LoadoutScreen {
  * mostly a win or a loss, and many candidates tie. One fight each, the chooser moving first on
  * the opening tick, or a fair pair (fairFight).
  */
-export function screen(mine: LoadoutFighter, theirs: LoadoutFighter, single: boolean): number {
+function screen(mine: LoadoutFighter, theirs: LoadoutFighter, single: boolean): number {
   const fighters = matchupSpecs(mine, theirs);
   const settings = { maxBranches: 1 };
   const play = (distance: number) => (single ? fight({ fighters, distance, modes: ["fight", "fight"], settings: { ...settings, firstMover: 0 } }) : fairFight({ fighters, distance, modes: ["fight", "fight"], settings }));
