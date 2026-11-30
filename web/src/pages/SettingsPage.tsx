@@ -2,6 +2,7 @@
 import { SCENARIO_LABELS, SCENARIOS } from "../../../engine/sim/scenarios";
 import { ResultsToggle } from "../components/ResultsToggle";
 import { RunePageControls } from "../components/RunePageControls";
+import { StageControls } from "../components/StageControls";
 import { StatShardControls } from "../components/StatShardControls";
 import type { AppData } from "../data";
 import { useSettings } from "../hooks";
@@ -53,6 +54,8 @@ export function SettingsPage({ data }: { data: AppData }) {
           </p>
         </section>
       ) : null}
+
+      <StageControls settings={settings} onChange={(next) => update(next)} />
 
       <RunePageControls available={data.runePages === true} settings={settings} onChange={(runePages) => update({ runePages })} />
 

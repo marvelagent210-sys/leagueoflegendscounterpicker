@@ -19,6 +19,7 @@ import { type RunePageData, equipPlainPage, pageRuneIds, pagedVariants } from ".
 import type { StatShardData } from "../../../runes/shardData";
 import { equipShards } from "../../../runes/shards";
 import { type AppSettings, kitOptionsFor, scenarioOptions } from "../settings";
+import { STAGES } from "../stages";
 import type { MatchupVariant } from "./protocol";
 
 /** A champion's combat numbers at one explicitly identified point in initialization. */
@@ -203,12 +204,14 @@ export async function runMatchup(source: SimSource, you: string, enemy: string, 
     const notes: [Set<string>, Set<string>] = [new Set(), new Set()];
     const [a, b] = pagedVariants(mineKits.map((k) => k.variant), theirKits.map((k) => k.variant), (spec, side) => {
       const champion = source.champion(ids[side]);
-      const equipped = equipPlainPage(spec, { id: champion.id, adaptiveType: champion.adaptiveType }, data, shardData!, selections[side] ?? undefined);
+      const stage = STAGES[settings.stage ?? "late"];
+      const equipped = equipPlainPage(spec, { id: champion.id, adaptiveType: champion.adaptiveType }, data, shardData!, selections[side] ?? undefined, stage.runes);
       const page = data.pages[champion.id];
       if (page) {
         const name = (id: number) => data.catalog.runes.find((rune) => rune.id === id)?.name ?? String(id);
         notes[side].add(`Rune page: ${pageRuneIds(page).map(name).join(", ")}; stat shards ${shardNames(selections[side] ?? page.shards)}.`);
-        for (const note of data.state) notes[side].add(note);
+        if (stage.id === "late") for (const note of data.state) notes[side].add(note);
+        else notes[side].add(`Rune history of the ${stage.label.toLowerCase()} preset: ${stage.runes.matchSeconds / 60} minutes in, stacking runes at ${Math.round(stage.runes.legendShare * 100)}% of their full stacks, ${stage.runes.darkHarvestSouls} Dark Harvest Souls.`);
       }
       for (const assumption of equipped.assumptions) notes[side].add(assumption);
       return equipped;

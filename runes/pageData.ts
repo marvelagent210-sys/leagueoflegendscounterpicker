@@ -10,7 +10,7 @@ import type { RuneCatalog } from "./catalog";
 import type { CombatRuneRules } from "./effectRules";
 import { type EquippedRuneEffects, equipRuneEffects, runeMatchupSpecs } from "./effects";
 import { validateRunePage, type RunePage } from "./pages";
-import { storedRuneState } from "./pageState";
+import { LATE_GAME, type RuneGameState, runeState } from "./pageState";
 import type { StatShardData } from "./shardData";
 import { type ShardSelection, equipShards } from "./shards";
 
@@ -62,6 +62,8 @@ export function equipPlainPage(
   data: RunePageData,
   shardData: Pick<StatShardData, "catalog" | "rules">,
   shards?: ShardSelection,
+  /** The game stage's rune history; the stored results' (late game) by default. */
+  state: RuneGameState = LATE_GAME,
 ): EquippedRuneEffects {
   const page = data.pages[champion.id];
   if (!page) {
@@ -70,7 +72,7 @@ export function equipPlainPage(
   }
   const withShards = equipShards(spec, shards ?? (page.shards as ShardSelection), shardData.catalog, shardData.rules, { adaptiveType: champion.adaptiveType }).spec;
   const runes = pageRuneIds(page);
-  return equipRuneEffects(withShards, runes, data.catalog, data.combat, storedRuneState(data.combat, runes, spec.resourceType));
+  return equipRuneEffects(withShards, runes, data.catalog, data.combat, runeState(data.combat, runes, spec.resourceType, state));
 }
 
 /**
