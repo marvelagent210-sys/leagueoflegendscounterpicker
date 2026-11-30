@@ -7,6 +7,7 @@ import { ResultsContext, SettingsContext, useAsync, useHashRoute, useResults, us
 import { KitPage } from "./pages/KitPage";
 import { MatchupPage } from "./pages/MatchupPage";
 import { PickerPage } from "./pages/PickerPage";
+import { SavedPage } from "./pages/SavedPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { type Route, routeHash } from "./routes";
 import { savedCopy, useOnline } from "./offline";
@@ -35,6 +36,8 @@ export function App() {
                 <KitPage key={route.champion} data={data.value} championId={route.champion} />
               ) : route.page === "settings" ? (
                 <SettingsPage data={data.value} />
+              ) : route.page === "saved" ? (
+                <SavedPage data={data.value} />
               ) : (
                 <PickerPage data={data.value} {...(route.enemy ? { enemyId: route.enemy } : {})} />
               )
@@ -87,6 +90,9 @@ function Masthead({ route, patch }: { route: Route; patch: string | undefined })
       <nav className="nav" aria-label="Pages">
         <a href={routeHash({ page: "picker" })} aria-current={current("picker")}>
           Picker
+        </a>
+        <a href={routeHash({ page: "saved" })} aria-current={current("saved")}>
+          Saved
         </a>
         <a href={routeHash({ page: "settings" })} aria-current={current("settings")}>
           Settings

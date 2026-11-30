@@ -11,9 +11,11 @@ import { ResultsToggle } from "../components/ResultsToggle";
 import { Confidence, ErrorBox, Loading, Score, ScoreBar, percent, signed } from "../components/common";
 import { type AppData, findChampion } from "../data";
 import { useMatchupRun, useResults, useSettings, useSettingsBatch } from "../hooks";
+import { useSaved } from "../saved";
+import { currentScore } from "./SavedPage";
 import { assumptionCases, caseSettings } from "../sensitivity";
 import { routeHash } from "../routes";
-import { type AppSettings, DEFAULT_APP_SETTINGS, fightsChanged, swapShardSides, weightsChanged } from "../settings";
+import { type AppSettings, DEFAULT_APP_SETTINGS, fightKey, fightsChanged, swapShardSides, weightsChanged } from "../settings";
 import type { MatchupRun, OutcomeSummary, StatLine } from "../sim/run";
 
 export function MatchupPage({ data, youId, enemyId }: { data: AppData; youId: string; enemyId: string }) {
@@ -41,6 +43,7 @@ export function MatchupPage({ data, youId, enemyId }: { data: AppData; youId: st
           }}>Swap sides</button>
           <a href={routeHash({ page: "kit", champion: you.id })}>{you.name}'s kit</a>
           <a href={routeHash({ page: "kit", champion: enemy.id })}>{enemy.name}'s kit</a>
+          {simulated ? <SaveButton data={data} you={you.id} enemy={enemy.id} /> : null}
         </div>
         {simulated && availableModes(data).length > 1 ? <ResultsToggle matrices={data} /> : null}
       </div>
@@ -61,6 +64,27 @@ export function MatchupPage({ data, youId, enemyId }: { data: AppData; youId: st
       )}
       <Interactions data={data} you={you} enemy={enemy} />
     </>
+  );
+}
+
+/** Saves the matchup with the score shown now and the model it comes from (saved.ts). */
+function SaveButton({ data, you, enemy }: { data: AppData; you: string; enemy: string }) {
+  const { settings } = useSettings();
+  const { wanted } = useResults();
+  const { find, save, remove } = useSaved();
+  // The page's own plain-stats run (cached, not run twice), for a score the stored results don't give.
+  const run = useMatchupRun(data, you, enemy, settings, true);
+  const kept = find(you, enemy);
+  const toggle = () => {
+    if (kept) return remove(you, enemy);
+    const stored = currentScore(data, you, enemy, settings, wanted);
+    const now = stored.score === undefined && stored.results === "plain" && run.value ? { ...stored, score: run.value.score } : stored;
+    save({ you, enemy, savedAt: new Date().toISOString(), patch: data.patch, dataset: data.dataset, fingerprint: now.fingerprint, results: now.results, settingsKey: fightKey(settings), ...(now.score !== undefined ? { score: now.score } : {}) });
+  };
+  return (
+    <button type="button" className="button" aria-pressed={kept !== undefined} onClick={toggle}>
+      {kept ? "Saved: remove" : "Save comparison"}
+    </button>
   );
 }
 
@@ -110,7 +134,7 @@ function BuildsResult({ data, you, enemy }: { data: AppData; you: Champion; enem
       </div>
       <VariantNotes names={[you.name, enemy.name]} ids={[you.id, enemy.id]} variants={variants} />
       <p className="note">
-        Level 20, {BUILD_TEXT[shown]} each, with Flash and a second summoner spell, and no rune page. Each build is the one the build search found to do best against the
+        Level 20, {BUILD_TEXT[shown]} each, with Flash and a second summoner spell, and each champion's stored rune page. Each build is the one the build search found to do best against the
         other's, settled by fights between each side's best routes; then each side's second summoner spell was fought for against the other's. The searches are too slow for the browser, so these results were computed in advance at the
         default fight settings
         {weightsChanged(settings) ? ", and the scenarios are reweighed by your weights (the builds were searched with the default ones)" : ""}. The fights below, which you
