@@ -1,9 +1,12 @@
 {
-  "note": "Refresh 16.21's build matrices with each champion's stored rune page (step 6b). The plain-stats matrix's pairings are unchanged; only its provenance moves.",
+  "note": "Refresh 16.21's build matrices after the build search's second choice of routes with the summoner spells. More shards than by default: the slowest shard of the last refresh took 5.0 hours, and the second choice adds about an eighth.",
   "dataset": "16.21",
   "matrices": [
-    "sim",
     "builds",
     "boots"
-  ]
+  ],
+  "shards": {
+    "builds": 14,
+    "boots": 14
+  }
 }
