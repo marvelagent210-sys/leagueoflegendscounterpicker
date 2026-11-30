@@ -4343,6 +4343,41 @@ champion bodies and respects terrain. This shared movement change
 requires a fresh default matrix calculation.
 [Rules](docs/runes/README.md#nimbus-cloak)
 
+## The build search's second choice (30 November 2026)
+
+The rune-page refresh showed that the build search often took a build that
+another of its own routes beat. Rerunning the search on 24 sampled pairings
+(48 sides) and fighting each side's routes against the other side's final
+build and spells, every scenario played: a route beat the chosen build by
+more than 0.05 for 13 sides, by 0.116 on average over all 48. The choice was
+the problem, not the routes: the previous matrix's build beat every route
+for only 2 of 46 sides. Three things made the choice miss:
+
+- The route screen plays only the all-in scenarios, with one branch each.
+  One branch counts an uncertain decisive skillshot by its expected value
+  instead of playing both outcomes; for Poppy's previous build against
+  Volibear it turned three won all-ins into three lost ones. On 60 final
+  pairings the one-branch all-ins were 0.056 from the full ones on average.
+- The routes were chosen before the summoner spells, which then change the
+  fights (Cleanse, Exhaust, Barrier).
+- Every step gives the enemy side the last answer, so the side choosing
+  first (the champion earlier in the alphabet) took most of the misses.
+
+Tried on the same pairings: playing every scenario in the route fights
+(0.100, at almost twice the time); choosing again with the spells, every
+scenario played (0.074); taking best answers in turn until they settle
+(0.065, but 7 of 7 misses on the first side, as the enemy moved last in
+cycles); and repeating the spells and the second choice until both hold
+(0.077, slower). Kept: after the spells, the routes fight again with them,
+every scenario played; each side in turn takes its best answer while that
+settles, and when the answers go round a cycle both sides take their best
+worst cases instead, so neither has the last word; builds that change take
+their spells again (`settleRoutes`, pipeline/items/search.ts). A route beats
+the choice by more than 0.05 for 8 of 48 sides (0.074 on average), the
+previous matrix's build for 5 of 46 (9 before), for 31.0 seconds a pairing
+instead of 27.5. Most of the misses left are cycles, where any one pair of
+builds leaves one side an answer.
+
 ## Rune pages in the build matrices (30 November 2026)
 
 Both build matrices now play each champion's stored page: the build search
