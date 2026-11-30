@@ -89,6 +89,8 @@ export interface SearchOptions {
   loadouts?: { spells: SpellCatalog; options?: LoadoutOptions };
   /** How the sides take their routes from the route fights: each its best worst case (Udyr's rule, the default), or a pair of best answers to each other when there is one. */
   choose?: "worstCase" | "equilibrium";
+  /** With loadouts: after the spells are chosen, the routes fight again with them, every scenario played, and the sides choose again. */
+  reconsider?: boolean;
   /** Items each side's builds leave out, by name (a rune page's adaptive review: pipeline/runes/matrixPages.ts). */
   excluded?: [readonly string[], readonly string[]];
 }
@@ -101,7 +103,7 @@ export interface SearchOptions {
  */
 export const FIGHT_CHECKED: readonly string[] = ["Mercurial Scimitar"];
 
-const DEFAULTS: Required<Omit<SearchOptions, "loadouts" | "excluded">> = { choose: "worstCase", format: "sixItems", width: 8, perProfile: 1, rounds: 4, routes: 3, stacked: true, calibrate: true, screen: true, fightChecked: FIGHT_CHECKED };
+const DEFAULTS: Required<Omit<SearchOptions, "loadouts" | "excluded">> = { choose: "worstCase", reconsider: false, format: "sixItems", width: 8, perProfile: 1, rounds: 4, routes: 3, stacked: true, calibrate: true, screen: true, fightChecked: FIGHT_CHECKED };
 
 /**
  * The build with `item` in place of the item whose loss the estimate (`value`) feels least, when
@@ -335,6 +337,20 @@ export function searchMatchup(you: FighterSpec, enemy: FighterSpec, catalog: Ite
     const sides = [{ spec: you, build: names(builds[0]) }, { spec: enemy, build: names(builds[1]) }] as const;
     loadouts = searchLoadouts([sides[0], sides[1]], catalogs, settings);
     taken = [equipLoadout(sides[0], loadouts.loadouts[0], catalogs), equipLoadout(sides[1], loadouts.loadouts[1], catalogs)];
+    if (o.reconsider) {
+      // The routes again, every scenario played, each side holding the spells it chose.
+      const options = builds.map((b, s) => [b, ...routes[s as 0 | 1]].filter((x, i, all) => all.findIndex((y) => keyOf(y.items) === keyOf(x.items)) === i));
+      const held = options.map((list, s) => list.map((b) => equipLoadout({ spec: champions[s as 0 | 1], build: names(b) }, loadouts!.loadouts[s as 0 | 1], catalogs)));
+      const again = held[0]!.map((a) => held[1]!.map((b) => runScenarios(...matchupSpecs(a, b)).score));
+      const [r, c] = (o.choose === "equilibrium" ? equilibriumRoutes(again) : undefined) ?? chooseRoutes(again);
+      if (r !== 0 || c !== 0) {
+        builds[0] = options[0]![r]!;
+        builds[1] = options[1]![c]!;
+        const next = [{ spec: you, build: names(builds[0]) }, { spec: enemy, build: names(builds[1]) }] as const;
+        loadouts = searchLoadouts([next[0], next[1]], catalogs, settings);
+        taken = [equipLoadout(next[0], loadouts.loadouts[0], catalogs), equipLoadout(next[1], loadouts.loadouts[1], catalogs)];
+      }
+    }
   }
   const result = runScenarios(...matchupSpecs(...taken));
   const fought = performance.now();
