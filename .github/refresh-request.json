@@ -1,5 +1,5 @@
 {
-  "note": "Resume run 77 (the build matrices after the build search's second choice), whose last shards ran out of time: every shard starts from its checkpoints and computes only what's left.",
+  "note": "Resume run 78, whose last six shards stopped at their time budget: 585 six-item and 544 boots pairings are left, the rest is checkpointed.",
   "dataset": "16.21",
   "matrices": [
     "builds",
@@ -9,5 +9,5 @@
     "builds": 10,
     "boots": 10
   },
-  "resume": "46397371956"
+  "resume": "46458834525"
 }
