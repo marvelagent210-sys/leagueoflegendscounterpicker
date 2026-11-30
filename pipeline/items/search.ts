@@ -87,6 +87,8 @@ export interface SearchOptions {
   fightChecked?: readonly string[];
   /** The sides' summoner spells chosen too, for the builds taken, from this catalog; none by default. */
   loadouts?: { spells: SpellCatalog; options?: LoadoutOptions };
+  /** How the sides take their routes from the route fights: each its best worst case (Udyr's rule, the default), or a pair of best answers to each other when there is one. */
+  choose?: "worstCase" | "equilibrium";
   /** Items each side's builds leave out, by name (a rune page's adaptive review: pipeline/runes/matrixPages.ts). */
   excluded?: [readonly string[], readonly string[]];
 }
@@ -99,7 +101,7 @@ export interface SearchOptions {
  */
 export const FIGHT_CHECKED: readonly string[] = ["Mercurial Scimitar"];
 
-const DEFAULTS: Required<Omit<SearchOptions, "loadouts" | "excluded">> = { format: "sixItems", width: 8, perProfile: 1, rounds: 4, routes: 3, stacked: true, calibrate: true, screen: true, fightChecked: FIGHT_CHECKED };
+const DEFAULTS: Required<Omit<SearchOptions, "loadouts" | "excluded">> = { choose: "worstCase", format: "sixItems", width: 8, perProfile: 1, rounds: 4, routes: 3, stacked: true, calibrate: true, screen: true, fightChecked: FIGHT_CHECKED };
 
 /**
  * The build with `item` in place of the item whose loss the estimate (`value`) feels least, when
@@ -298,7 +300,7 @@ export function searchMatchup(you: FighterSpec, enemy: FighterSpec, catalog: Ite
   const equippedMine = routes[0].map((b) => equipBuild(you, names(b), catalog, build));
   const equippedTheirs = routes[1].map((b) => equipBuild(enemy, names(b), catalog, build));
   const scores = equippedMine.map((a) => equippedTheirs.map((b) => (o.screen ? screenScore(...matchupSpecs(a, b)) : runScenarios(...matchupSpecs(a, b)).score)));
-  const [row, column] = chooseRoutes(scores);
+  const [row, column] = (o.choose === "equilibrium" ? equilibriumRoutes(scores) : undefined) ?? chooseRoutes(scores);
   let taken: [EquippedFighter, EquippedFighter] = [equippedMine[row]!, equippedTheirs[column]!];
   const builds: [Build, Build] = [routes[0][row]!, routes[1][column]!];
   const swapped: [string | undefined, string | undefined] = [undefined, undefined];
@@ -401,4 +403,20 @@ export function chooseRoutes(scores: readonly (readonly number[])[]): [number, n
     }
   });
   return [row, column];
+}
+
+/**
+ * A pair of routes that are each the best answer to the other (a pure equilibrium of the route
+ * fights, `scores` yours): your row is your best against their column, and their column the
+ * enemy's best against your row. Of several, the earliest row, then column, the better by the
+ * estimate; undefined when there is none.
+ */
+export function equilibriumRoutes(scores: readonly (readonly number[])[]): [number, number] | undefined {
+  for (let i = 0; i < scores.length; i++) {
+    for (let j = 0; j < (scores[i]?.length ?? 0); j++) {
+      const value = scores[i]![j]!;
+      if (scores.every((line) => line[j]! <= value + 1e-12) && scores[i]!.every((other) => other >= value - 1e-12)) return [i, j];
+    }
+  }
+  return undefined;
 }
