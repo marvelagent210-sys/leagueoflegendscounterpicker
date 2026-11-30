@@ -16,6 +16,7 @@
     "build:runes": "tsx pipeline/runes/build.ts",
     "build:pages": "tsx pipeline/cli/runePages.ts",
     "watch:sources": "tsx pipeline/cli/watchSources.ts",
+    "diff:datasets": "tsx pipeline/cli/datasetDiff.ts",
     "runes:page": "tsx pipeline/runes/page.ts",
     "build:sim": "tsx pipeline/sim/refresh.ts",
     "build:builds": "tsx pipeline/sim/builds.ts",
