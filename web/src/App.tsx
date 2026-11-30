@@ -2,13 +2,14 @@
 import { wikiUrl } from "../../engine/abilityText";
 import { type BuildMatrices, type ResultsMode, buildsApply, matrixOf, shownResults } from "./builds";
 import { ErrorBox, Loading } from "./components/common";
-import { loadAppData } from "./data";
+import { type AppData, loadAppData } from "./data";
 import { ResultsContext, SettingsContext, useAsync, useHashRoute, useResults, useSettings, useStoredResults, useStoredSettings } from "./hooks";
 import { KitPage } from "./pages/KitPage";
 import { MatchupPage } from "./pages/MatchupPage";
 import { PickerPage } from "./pages/PickerPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { type Route, routeHash } from "./routes";
+import { savedCopy, useOnline } from "./offline";
 import { type AppSettings, DEFAULT_APP_SETTINGS, fightsChanged, shardsSelected, weightsChanged } from "./settings";
 
 export function App() {
@@ -22,6 +23,7 @@ export function App() {
       <ResultsContext.Provider value={results}>
         <div className="page">
           <Masthead route={route} patch={data.value?.patch} />
+          <OfflineBanner data={data.value} />
           <CustomBanner route={route} matrices={data.value} />
           <main className="section">
             {data.error ? <ErrorBox error={data.error} /> : null}
@@ -105,6 +107,22 @@ function customText(settings: AppSettings, matrices: BuildMatrices | undefined, 
   }
   if (fightsChanged(settings)) return matrixOf(matrices, wanted) && !buildsApply(settings) ? "Duels run in your browser with your settings, on plain stats: the item builds hold for the default fight settings." : "Duels run in your browser with your settings.";
   return weightsChanged(settings) ? "Scores use your scenario weights." : undefined;
+}
+
+/** Offline, which copy the app is reading: the one kept on this device, and its model. */
+function OfflineBanner({ data }: { data: AppData | undefined }) {
+  const online = useOnline();
+  if (online) return null;
+  const copy = savedCopy();
+  return (
+    <div className="custom-banner" role="status">
+      <span className="tag custom">Offline</span>
+      <span>
+        Results come from the copy kept on this device{data ? `: patch ${data.patch}, model ${data.simulationFingerprint.slice(0, 7)}` : ""}.
+        {copy ? ` Saved for offline use ${new Date(copy.savedAt).toLocaleDateString()}.` : " Only pages opened before are kept: save the app for offline use in the settings when you're back online."}
+      </span>
+    </div>
+  );
 }
 
 function CustomBanner({ route, matrices }: { route: Route; matrices: BuildMatrices | undefined }) {

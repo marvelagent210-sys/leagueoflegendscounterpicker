@@ -1,6 +1,7 @@
 /** The settings a visitor can change; the precomputed results use the defaults. */
 import { SCENARIO_LABELS, SCENARIOS } from "../../../engine/sim/scenarios";
 import { ResultsToggle } from "../components/ResultsToggle";
+import { OfflineControls } from "../components/OfflineControls";
 import { RunePageControls } from "../components/RunePageControls";
 import { StageControls } from "../components/StageControls";
 import { StatShardControls } from "../components/StatShardControls";
@@ -175,6 +176,8 @@ export function SettingsPage({ data }: { data: AppData }) {
           Udyr's ranks: leave all four at 0 to play the best split in each matchup (the precomputed one), or set all four to pin one. Triple Tonic's Elixir of Skill gives him 21 skill points; without it he has 20.
         </p>
       </section>
+
+      <OfflineControls data={data} />
     </>
   );
 }
