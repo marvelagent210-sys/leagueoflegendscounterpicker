@@ -4345,19 +4345,25 @@ requires a fresh default matrix calculation.
 
 ## Stored rune pages, one per champion (29 November 2026)
 
-`npm run build:pages` chose a page for all 173 champions (about 140 pages
-and 5,000 screen fights each, against 12 fixed opponents with the build
-matrix's items and spells, under the declared mid-to-late game state). The
-keystones: Lethal Tempo 52, Conqueror 35, Press the Attack 31, Fleet
-Footwork 13, Stormraider's Surge 13, Grasp of the Undying 11, and 18 others.
-Three limits show in them. The all-in screens favour sustained attacking, so
-some mages and tanks take attack keystones (Ahri Fleet Footwork, Malphite
-Lethal Tempo). Absorb Life sits on 118 pages: in a duel a kill ends the
-fight, so it, Triumph and Presence of Mind tie, and the first listed stands.
-For the same reason 24 pages hold a rune with no duel effect. Twelve
-champions first had no page at all, because a sampled build with
-Rabadon's Deathcap or Overlord's Bloodmail failed every start holding the
-adaptive shard; their starts now hold another shard. The pages are not yet
+`npm run build:pages` chose a page for all 173 champions (about 95 pages
+each, screened in all six ranking scenarios against 12 fixed opponents with
+the build matrix's items and spells, under the declared mid-to-late game
+state). The keystones: Lethal Tempo 56, Conqueror 37, Press the Attack 30,
+Stormraider's Surge 15, Fleet Footwork 10, Grasp of the Undying 9, Hail of
+Blades 7, Aftershock 5, Arcane Comet 2, Deathfire Touch 2. A first run
+screened only the all-in scenarios; scoring all six kept 104 of its
+keystones and changed 149 pages. Its runes without a duel effect stand
+only where nothing in the row screens strictly better, and on a tie the
+page with fewer of them wins, which halved such pages from 24 to 12 (Darius
+keeps Sixth Sense: nothing else in that row acts in a duel). Limits remain.
+The screens still favour sustained attacking, so some mages and tanks take
+attack keystones (Ahri Fleet Footwork, Malphite and Leona Lethal Tempo).
+Absorb Life sits on 111 pages: in a duel a kill ends the fight, so it,
+Triumph and Presence of Mind often tie. Champions whose sampled builds hold
+Rabadon's Deathcap or Overlord's Bloodmail start without the adaptive shard,
+which those builds' adaptive review rejects. The search read the build
+matrix as it stood before the refresh of the same day, which changed the
+build or spells of 6% of pairings (1,745 of 29,756). The pages are not yet
 in the precomputed results.
 [Stored pages](docs/runes/README.md#stored-rune-pages)
 

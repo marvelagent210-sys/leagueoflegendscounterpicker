@@ -1674,11 +1674,13 @@ precomputed results; `npm run duel -- <you> <enemy> --page [--enemy-page]` plays
   Guardian has neither; Jack of All Trades and Magical Footwear read the build being searched, so
   they are left out. A page with a purchased-stat adaptive rune or the adaptive shard needs every
   sampled build to pass the adaptive review.
-- **Greedy search**: every keystone with its path's first runes; then the best three keystones'
+- **Greedy search**: every keystone with its path's first runes; then the best two keystones'
   rows one by one, the secondary path (each with its first pair), that path's pairs, and the
-  shards slot by slot. About 140 pages and 5,000 screen fights a champion.
-- **Screens**: the loadout search's (the all-in scenarios with one branch each, health margins),
-  averaged over the sample.
+  shards slot by slot. About 95 pages a champion, each screened against all 12 opponents
+  (about 1,100 pairings, six scenarios each).
+- **Screens**: every scenario the rankings play, one branch each, weighted as the rankings
+  weigh them; the all-ins add each fight's health margin. Averaged over the sample. On an exact
+  tie, the page with fewer runes without a duel effect wins.
 - **Game state** (`runes/pageState.ts`), for runes that need history: 25 minutes in; Legend runes
   at full stacks; Fleet Footwork fully Energized; Overgrowth past its 120 deaths; Manaflow Band at
   full stacks; Dark Harvest with 10 Souls; Biscuit Delivery's biscuits eaten; Ultimate Hunter with

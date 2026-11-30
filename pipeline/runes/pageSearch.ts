@@ -20,8 +20,7 @@
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { SCENARIO_WEIGHTS, engageRange, fightScore } from "../../engine/sim/scenarios";
-import { fight } from "../../engine/sim/simulate";
+import { SCENARIO_WEIGHTS, runScenarios } from "../../engine/sim/scenarios";
 import type { FighterSpec } from "../../engine/sim/spec";
 import { matchupSpecs } from "../../items/equip";
 import type { RuneCatalog } from "../../runes/catalog";
@@ -132,19 +131,29 @@ export function pagedFighters(you: PageFighter, yourPage: RunePage | undefined, 
 }
 
 /**
- * The loadout search's screen (pipeline/loadouts/search.ts, single-fight form), kept here so that
- * the build matrix's fingerprinted sources stay as they are: the all-in scenarios, one branch and
- * one fight each, the chooser moving first, each fight with its health margin.
+ * A page's screen in one pairing: every scenario the rankings play (runScenarios), one branch
+ * each, weighted as the rankings weigh them, so the trades, spacing and escapes count as well as
+ * the all-ins. The all-ins add each fight's health margin (the chooser's expected health left,
+ * less the enemy's), as the loadout search's screen does: many pages win them outright, and the
+ * margin tells those apart. A scenario that doesn't apply leaves the weighting.
  */
 export function screen(mine: LoadoutFighter, theirs: LoadoutFighter): number {
-  const fighters = matchupSpecs(mine, theirs);
-  const settings = { maxBranches: 1 };
-  const play = (distance: number) => fight({ fighters, distance, modes: ["fight", "fight"], settings: { ...settings, firstMover: 0 } });
-  const value = (outcome: ReturnType<typeof play>) => fightScore(outcome) + outcome.hp[0] - outcome.hp[1];
-  const w = SCENARIO_WEIGHTS;
-  const engage = value(play(engageRange(fighters[0], fighters[1], settings)));
-  const engaged = value(play(engageRange(fighters[1], fighters[0], settings)));
-  return (w.youEngage * engage + w.enemyEngages * engaged + w.brawl * value(play(0))) / (w.youEngage + w.enemyEngages + w.brawl);
+  const result = runScenarios(...matchupSpecs(mine, theirs), { settings: { maxBranches: 1 } });
+  let total = 0, weights = 0;
+  for (const scenario of result.scenarios) {
+    if (scenario.score === undefined) continue;
+    const allIn = scenario.id === "youEngage" || scenario.id === "enemyEngages" || scenario.id === "brawl";
+    const margin = allIn && scenario.outcomes.length > 0
+      ? scenario.outcomes.reduce((sum, outcome) => sum + outcome.hp[0] - outcome.hp[1], 0) / scenario.outcomes.length : 0;
+    total += SCENARIO_WEIGHTS[scenario.id] * (scenario.score + margin);
+    weights += SCENARIO_WEIGHTS[scenario.id];
+  }
+  return weights > 0 ? total / weights : 0;
+}
+
+/** Runes on a page without a duel effect: on an exact tie, the page with fewer of them wins. */
+function idle(page: RunePage): number {
+  return pageRunes(page).filter((id) => NO_DUEL_EFFECT_RUNE_IDS.includes(id)).length;
 }
 
 /** The pages the greedy search starts from, one per keystone: each row's first candidate. */
@@ -196,7 +205,7 @@ export interface PageSearchOptions {
  * an unreviewed build) are skipped.
  */
 export function searchPage(sample: ReadonlyArray<[PageFighter, PageFighter]>, catalogs: PageCatalogs, options: PageSearchOptions = {}): SearchedPage {
-  const keep = options.keepKeystones ?? 3;
+  const keep = options.keepKeystones ?? 2;
   const started = performance.now();
   const layout = layoutOf(catalogs.runes);
   const screens: PageScreen[] = [];
@@ -212,7 +221,7 @@ export function searchPage(sample: ReadonlyArray<[PageFighter, PageFighter]>, ca
         let total = 0;
         for (const [mine, theirs] of sample) {
           total += screen(...pagedFighters(mine, page, theirs, undefined, catalogs));
-          fights += 3;
+          fights++;
         }
         score = total / sample.length;
       } catch {
@@ -227,7 +236,9 @@ export function searchPage(sample: ReadonlyArray<[PageFighter, PageFighter]>, ca
     let found: { page: RunePage; score: number } | undefined;
     for (const page of pages) {
       const score = value(page);
-      if (Number.isFinite(score) && (!found || score > found.score + 1e-12)) found = { page, score };
+      if (!Number.isFinite(score)) continue;
+      const tied = found !== undefined && Math.abs(score - found.score) <= 1e-12;
+      if (!found || score > found.score + 1e-12 || (tied && idle(page) < idle(found.page))) found = { page, score };
     }
     return found;
   };
