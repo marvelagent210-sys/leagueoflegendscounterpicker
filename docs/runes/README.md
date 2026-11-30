@@ -1676,7 +1676,8 @@ precomputed results; `npm run duel -- <you> <enemy> --page [--enemy-page]` plays
   sampled build to pass the adaptive review.
 - **Greedy search**: every keystone with its path's first runes; then the best two keystones'
   rows one by one, the secondary path (each with its first pair), that path's pairs, and the
-  shards slot by slot. About 140 pages and 5,000 screen fights a champion.
+  shards slot by slot. About 95 pages a champion, each screened against all 12 opponents
+  (about 1,100 pairings, six scenarios each).
 - **Screens**: every scenario the rankings play, one branch each, weighted as the rankings
   weigh them; the all-ins add each fight's health margin. Averaged over the sample. On an exact
   tie, the page with fewer runes without a duel effect wins.

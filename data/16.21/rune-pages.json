@@ -22,7 +22,7 @@
   "Aatrox": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8100,
     "primary": [
      8010,
      9101,
@@ -30,8 +30,8 @@
      8299
     ],
     "secondary": [
-     8275,
-     8236
+     8139,
+     8105
     ],
     "shards": [
      5008,
@@ -39,8 +39,8 @@
      5013
     ]
    },
-   "score": 0.8591,
-   "screened": 131
+   "score": 0.6727,
+   "screened": 91
   },
   "Ahri": {
    "page": {
@@ -62,8 +62,8 @@
      5011
     ]
    },
-   "score": 0.2719,
-   "screened": 139
+   "score": 0.2143,
+   "screened": 98
   },
   "Akali": {
    "page": {
@@ -85,41 +85,41 @@
      5011
     ]
    },
-   "score": 0.3934,
-   "screened": 124
+   "score": 0.2946,
+   "screened": 98
   },
   "Akshan": {
-   "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8400,
-    "primary": [
-     8010,
-     9101,
-     9103,
-     8299
-    ],
-    "secondary": [
-     8473,
-     8242
-    ],
-    "shards": [
-     5008,
-     5008,
-     5011
-    ]
-   },
-   "score": 0.5202,
-   "screened": 124
-  },
-  "Alistar": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8200,
     "primary": [
      8005,
      9101,
-     9104,
-     8017
+     9103,
+     8299
+    ],
+    "secondary": [
+     8234,
+     8236
+    ],
+    "shards": [
+     5008,
+     5008,
+     5013
+    ]
+   },
+   "score": 0.372,
+   "screened": 98
+  },
+  "Alistar": {
+   "page": {
+    "primaryPathId": 8100,
+    "secondaryPathId": 8200,
+    "primary": [
+     9923,
+     8126,
+     8137,
+     8106
     ],
     "secondary": [
      8210,
@@ -127,12 +127,12 @@
     ],
     "shards": [
      5008,
-     5008,
-     5011
+     5010,
+     5013
     ]
    },
-   "score": 0.6942,
-   "screened": 139
+   "score": 0.5419,
+   "screened": 98
   },
   "Ambessa": {
    "page": {
@@ -145,8 +145,8 @@
      8014
     ],
     "secondary": [
-     8210,
-     8237
+     8224,
+     8210
     ],
     "shards": [
      5008,
@@ -154,18 +154,18 @@
      5011
     ]
    },
-   "score": 0.3408,
-   "screened": 124
+   "score": 0.2561,
+   "screened": 98
   },
   "Amumu": {
    "page": {
-    "primaryPathId": 8000,
+    "primaryPathId": 8400,
     "secondaryPathId": 8200,
     "primary": [
-     8010,
-     9101,
-     9105,
-     8299
+     8439,
+     8463,
+     8429,
+     8451
     ],
     "secondary": [
      8210,
@@ -177,22 +177,22 @@
      5001
     ]
    },
-   "score": -0.3442,
-   "screened": 139
+   "score": -0.3371,
+   "screened": 98
   },
   "Anivia": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8200,
     "primary": [
-     8005,
+     8010,
      8009,
      9104,
-     8299
+     8017
     ],
     "secondary": [
-     8210,
-     8236
+     8226,
+     8210
     ],
     "shards": [
      5008,
@@ -200,8 +200,8 @@
      5011
     ]
    },
-   "score": 0.6513,
-   "screened": 139
+   "score": 0.3618,
+   "screened": 98
   },
   "Annie": {
    "page": {
@@ -214,17 +214,17 @@
      8232
     ],
     "secondary": [
-     9101,
-     9104
+     9105,
+     8017
     ],
     "shards": [
-     5008,
-     5008,
+     5007,
+     5010,
      5011
     ]
    },
-   "score": 0.8227,
-   "screened": 121
+   "score": 0.7328,
+   "screened": 95
   },
   "Aphelios": {
    "page": {
@@ -232,7 +232,7 @@
     "secondaryPathId": 8000,
     "primary": [
      8437,
-     8446,
+     8463,
      8429,
      8242
     ],
@@ -242,35 +242,35 @@
     ],
     "shards": [
      5008,
-     5008,
+     5001,
      5013
     ]
    },
-   "score": 1.0069,
-   "screened": 139
+   "score": 0.7915,
+   "screened": 98
   },
   "Ashe": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8400,
+    "secondaryPathId": 8100,
     "primary": [
-     8021,
+     8008,
      9101,
      9103,
-     8017
+     8014
     ],
     "secondary": [
-     8429,
-     8242
+     8126,
+     8106
     ],
     "shards": [
      5008,
      5008,
-     5001
+     5013
     ]
    },
-   "score": 1.2957,
-   "screened": 139
+   "score": 1.0118,
+   "screened": 98
   },
   "AurelionSol": {
    "page": {
@@ -289,11 +289,11 @@
     "shards": [
      5007,
      5010,
-     5013
+     5011
     ]
    },
-   "score": -1.2302,
-   "screened": 129
+   "score": -0.9097,
+   "screened": 90
   },
   "Aurora": {
    "page": {
@@ -315,8 +315,8 @@
      5001
     ]
    },
-   "score": 0.8432,
-   "screened": 97
+   "score": 0.6008,
+   "screened": 74
   },
   "Azir": {
    "page": {
@@ -326,7 +326,7 @@
      8005,
      9101,
      9104,
-     8017
+     8299
     ],
     "secondary": [
      8224,
@@ -338,8 +338,8 @@
      5001
     ]
    },
-   "score": 0.0131,
-   "screened": 100
+   "score": -0.0006,
+   "screened": 61
   },
   "Bard": {
    "page": {
@@ -358,11 +358,11 @@
     "shards": [
      5005,
      5001,
-     5011
+     5013
     ]
    },
-   "score": 1.0069,
-   "screened": 139
+   "score": 0.7688,
+   "screened": 98
   },
   "Belveth": {
    "page": {
@@ -375,17 +375,17 @@
      8017
     ],
     "secondary": [
-     8210,
-     8236
+     8275,
+     8210
     ],
     "shards": [
-     5005,
      5008,
+     5001,
      5011
     ]
    },
-   "score": 1.3368,
-   "screened": 116
+   "score": 1.0021,
+   "screened": 96
   },
   "Blitzcrank": {
    "page": {
@@ -407,31 +407,31 @@
      5013
     ]
    },
-   "score": 0.0917,
-   "screened": 139
+   "score": 0.0452,
+   "screened": 98
   },
   "Brand": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8200,
     "primary": [
-     8021,
+     8008,
      8009,
      9104,
-     8014
+     8299
     ],
     "secondary": [
-     8226,
-     8210
+     8210,
+     8236
     ],
     "shards": [
-     5007,
-     5010,
+     5005,
+     5008,
      5001
     ]
    },
-   "score": 0.4229,
-   "screened": 139
+   "score": 0.3435,
+   "screened": 98
   },
   "Braum": {
    "page": {
@@ -440,44 +440,44 @@
     "primary": [
      8008,
      9101,
-     9103,
+     9104,
      8014
     ],
     "secondary": [
      8429,
-     8242
+     8453
     ],
     "shards": [
-     5007,
-     5001,
-     5001
+     5008,
+     5008,
+     5013
     ]
    },
-   "score": 0.717,
-   "screened": 139
+   "score": 0.3592,
+   "screened": 98
   },
   "Briar": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8100,
     "primary": [
-     8021,
+     8008,
      9101,
      9103,
      8299
     ],
     "secondary": [
-     8210,
-     8236
+     8126,
+     8106
     ],
     "shards": [
      5007,
-     5001,
-     5001
+     5010,
+     5013
     ]
    },
-   "score": 0.6655,
-   "screened": 136
+   "score": 0.41,
+   "screened": 96
   },
   "Caitlyn": {
    "page": {
@@ -499,8 +499,8 @@
      5013
     ]
    },
-   "score": 0.7006,
-   "screened": 124
+   "score": 0.5505,
+   "screened": 98
   },
   "Camille": {
    "page": {
@@ -517,59 +517,59 @@
      8242
     ],
     "shards": [
+     5007,
      5008,
-     5008,
-     5013
+     5011
     ]
    },
-   "score": 0.8056,
-   "screened": 139
+   "score": 0.595,
+   "screened": 98
   },
   "Cassiopeia": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8200,
     "primary": [
-     8021,
+     8005,
      8009,
      9105,
-     8299
+     8017
     ],
     "secondary": [
-     8226,
-     8210
+     8210,
+     8237
     ],
     "shards": [
      5007,
      5001,
-     5013
+     5001
     ]
    },
-   "score": 0.4901,
-   "screened": 100
+   "score": 0.3708,
+   "screened": 77
   },
   "Chogath": {
    "page": {
-    "primaryPathId": 8200,
+    "primaryPathId": 8400,
     "secondaryPathId": 8000,
     "primary": [
-     8230,
-     8224,
-     8234,
-     8237
+     8437,
+     8401,
+     8429,
+     8451
     ],
     "secondary": [
-     9103,
+     9105,
      8299
     ],
     "shards": [
      5008,
-     5010,
-     5013
+     5008,
+     5011
     ]
    },
-   "score": 0.7727,
-   "screened": 139
+   "score": 0.393,
+   "screened": 98
   },
   "Corki": {
    "page": {
@@ -577,8 +577,8 @@
     "secondaryPathId": 8000,
     "primary": [
      8230,
-     8224,
-     8234,
+     8226,
+     8233,
      8236
     ],
     "secondary": [
@@ -586,119 +586,165 @@
      8299
     ],
     "shards": [
-     5008,
+     5005,
      5008,
      5011
     ]
    },
-   "score": 1.418,
-   "screened": 139
+   "score": 1.1218,
+   "screened": 98
   },
   "Darius": {
    "page": {
     "primaryPathId": 8100,
-    "secondaryPathId": 8000,
+    "secondaryPathId": 8200,
     "primary": [
      9923,
-     8139,
+     8126,
      8137,
-     8135
+     8106
     ],
     "secondary": [
-     9103,
-     8017
+     8233,
+     8236
     ],
     "shards": [
      5008,
      5008,
-     5011
+     5001
     ]
    },
-   "score": 1.5734,
-   "screened": 136
+   "score": 1.2228,
+   "screened": 98
   },
   "Diana": {
    "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "primaryPathId": 8200,
+    "secondaryPathId": 8000,
     "primary": [
-     8008,
-     9101,
-     9104,
-     8299
+     8230,
+     8224,
+     8233,
+     8237
     ],
     "secondary": [
-     8275,
-     8233
+     9101,
+     9104
     ],
     "shards": [
      5008,
-     5008,
+     5010,
      5011
     ]
    },
-   "score": 0.4416,
-   "screened": 139
+   "score": 0.338,
+   "screened": 98
   },
   "DrMundo": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8200,
     "primary": [
-     8008,
+     8005,
      9101,
-     9103,
-     8014
+     9104,
+     8299
     ],
     "secondary": [
      8224,
-     8237
+     8210
     ],
     "shards": [
-     5007,
+     5005,
      5008,
      5011
     ]
    },
-   "score": 0.7704,
-   "screened": 122
+   "score": 0.5423,
+   "screened": 96
   },
   "Draven": {
    "page": {
-    "primaryPathId": 8200,
-    "secondaryPathId": 8000,
+    "primaryPathId": 8000,
+    "secondaryPathId": 8200,
     "primary": [
-     8230,
-     8275,
-     8210,
-     8237
+     8008,
+     9101,
+     9104,
+     8014
     ],
     "secondary": [
+     8275,
+     8210
+    ],
+    "shards": [
+     5005,
+     5010,
+     5011
+    ]
+   },
+   "score": 0.5103,
+   "screened": 61
+  },
+  "Ekko": {
+   "page": {
+    "primaryPathId": 8000,
+    "secondaryPathId": 8200,
+    "primary": [
+     8005,
+     9101,
      9104,
      8299
     ],
+    "secondary": [
+     8224,
+     8210
+    ],
     "shards": [
-     5007,
+     5005,
+     5010,
+     5011
+    ]
+   },
+   "score": 0.0576,
+   "screened": 61
+  },
+  "Elise": {
+   "page": {
+    "primaryPathId": 8000,
+    "secondaryPathId": 8200,
+    "primary": [
+     8008,
+     9101,
+     9103,
+     8299
+    ],
+    "secondary": [
+     8210,
+     8237
+    ],
+    "shards": [
+     5008,
      5001,
      5011
     ]
    },
-   "score": 0.6609,
-   "screened": 97
+   "score": 0.6284,
+   "screened": 98
   },
-  "Ekko": {
+  "Evelynn": {
    "page": {
-    "primaryPathId": 8100,
-    "secondaryPathId": 8000,
+    "primaryPathId": 8000,
+    "secondaryPathId": 8200,
     "primary": [
-     9923,
-     8126,
-     8137,
-     8135
+     8021,
+     9101,
+     9103,
+     8017
     ],
     "secondary": [
-     9105,
-     8017
+     8224,
+     8210
     ],
     "shards": [
      5005,
@@ -706,54 +752,8 @@
      5013
     ]
    },
-   "score": 0.2818,
-   "screened": 100
-  },
-  "Elise": {
-   "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8400,
-    "primary": [
-     8010,
-     9101,
-     9103,
-     8014
-    ],
-    "secondary": [
-     8429,
-     8451
-    ],
-    "shards": [
-     5008,
-     5008,
-     5011
-    ]
-   },
-   "score": 0.7163,
-   "screened": 139
-  },
-  "Evelynn": {
-   "page": {
-    "primaryPathId": 8200,
-    "secondaryPathId": 8400,
-    "primary": [
-     8992,
-     8224,
-     8210,
-     8237
-    ],
-    "secondary": [
-     8444,
-     8242
-    ],
-    "shards": [
-     5005,
-     5001,
-     5001
-    ]
-   },
-   "score": -0.9789,
-   "screened": 97
+   "score": -0.7464,
+   "screened": 61
   },
   "Ezreal": {
    "page": {
@@ -766,27 +766,27 @@
      8299
     ],
     "secondary": [
-     8226,
-     8210
+     8210,
+     8236
     ],
     "shards": [
      5008,
-     5008,
+     5001,
      5013
     ]
    },
-   "score": 0.7563,
-   "screened": 124
+   "score": 0.6157,
+   "screened": 98
   },
   "Fiddlesticks": {
    "page": {
-    "primaryPathId": 8100,
+    "primaryPathId": 8200,
     "secondaryPathId": 8400,
     "primary": [
-     9923,
-     8126,
-     8137,
-     8105
+     8229,
+     8224,
+     8210,
+     8237
     ],
     "secondary": [
      8429,
@@ -794,83 +794,14 @@
     ],
     "shards": [
      5007,
-     5010,
+     5001,
      5001
     ]
    },
-   "score": -0.87,
-   "screened": 113
+   "score": -0.6679,
+   "screened": 74
   },
   "Fiora": {
-   "page": {
-    "primaryPathId": 8300,
-    "secondaryPathId": 8000,
-    "primary": [
-     8369,
-     8306,
-     8345,
-     8347
-    ],
-    "secondary": [
-     9104,
-     8017
-    ],
-    "shards": [
-     5008,
-     5008,
-     5001
-    ]
-   },
-   "score": 1.5608,
-   "screened": 136
-  },
-  "Fizz": {
-   "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8200,
-    "primary": [
-     8008,
-     9111,
-     9105,
-     8014
-    ],
-    "secondary": [
-     8275,
-     8210
-    ],
-    "shards": [
-     5008,
-     5008,
-     5011
-    ]
-   },
-   "score": 0.577,
-   "screened": 139
-  },
-  "Galio": {
-   "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8200,
-    "primary": [
-     8008,
-     9101,
-     9103,
-     8017
-    ],
-    "secondary": [
-     8210,
-     8237
-    ],
-    "shards": [
-     5007,
-     5008,
-     5001
-    ]
-   },
-   "score": -0.2764,
-   "screened": 139
-  },
-  "Gangplank": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8200,
@@ -878,20 +809,89 @@
      8010,
      9101,
      9104,
+     8014
+    ],
+    "secondary": [
+     8210,
+     8236
+    ],
+    "shards": [
+     5008,
+     5008,
+     5001
+    ]
+   },
+   "score": 1.2429,
+   "screened": 98
+  },
+  "Fizz": {
+   "page": {
+    "primaryPathId": 8000,
+    "secondaryPathId": 8200,
+    "primary": [
+     8005,
+     9101,
+     9105,
      8299
     ],
     "secondary": [
-     8275,
-     8232
+     8210,
+     8236
     ],
     "shards": [
-     5007,
-     5008,
-     5013
+     5005,
+     5010,
+     5011
     ]
    },
-   "score": 1.3761,
-   "screened": 139
+   "score": 0.489,
+   "screened": 98
+  },
+  "Galio": {
+   "page": {
+    "primaryPathId": 8200,
+    "secondaryPathId": 8000,
+    "primary": [
+     8230,
+     8224,
+     8210,
+     8237
+    ],
+    "secondary": [
+     9104,
+     8014
+    ],
+    "shards": [
+     5008,
+     5001,
+     5001
+    ]
+   },
+   "score": -0.4235,
+   "screened": 98
+  },
+  "Gangplank": {
+   "page": {
+    "primaryPathId": 8200,
+    "secondaryPathId": 8000,
+    "primary": [
+     8230,
+     8275,
+     8210,
+     8237
+    ],
+    "secondary": [
+     9104,
+     8299
+    ],
+    "shards": [
+     5008,
+     5008,
+     5011
+    ]
+   },
+   "score": 0.9836,
+   "screened": 98
   },
   "Garen": {
    "page": {
@@ -900,58 +900,58 @@
     "primary": [
      8010,
      9101,
-     9103,
+     9105,
      8014
     ],
     "secondary": [
      8210,
-     8237
+     8236
     ],
     "shards": [
      5008,
-     5008,
-     5011
+     5001,
+     5001
     ]
    },
-   "score": 0.667,
-   "screened": 136
+   "score": 0.5854,
+   "screened": 96
   },
   "Gnar": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8100,
+    "secondaryPathId": 8200,
     "primary": [
-     8008,
-     9101,
-     9105,
+     8005,
+     9111,
+     9104,
      8299
     ],
     "secondary": [
-     8126,
-     8137
+     8275,
+     8210
     ],
     "shards": [
-     5008,
-     5008,
+     5007,
+     5010,
      5011
     ]
    },
-   "score": 0.9404,
-   "screened": 136
+   "score": 0.7019,
+   "screened": 96
   },
   "Gragas": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8100,
+    "secondaryPathId": 8200,
     "primary": [
-     8005,
+     8008,
      9101,
      9105,
-     8299
+     8017
     ],
     "secondary": [
-     8126,
-     8105
+     8275,
+     8210
     ],
     "shards": [
      5008,
@@ -959,8 +959,8 @@
      5011
     ]
    },
-   "score": 0.2464,
-   "screened": 124
+   "score": 0.0385,
+   "screened": 98
   },
   "Graves": {
    "page": {
@@ -982,22 +982,22 @@
      5011
     ]
    },
-   "score": 1.3064,
-   "screened": 139
+   "score": 1.0273,
+   "screened": 98
   },
   "Gwen": {
    "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8400,
+    "primaryPathId": 8100,
+    "secondaryPathId": 8200,
     "primary": [
-     8005,
-     9101,
-     9104,
-     8299
+     9923,
+     8139,
+     8137,
+     8105
     ],
     "secondary": [
-     8429,
-     8242
+     8224,
+     8210
     ],
     "shards": [
      5005,
@@ -1005,44 +1005,44 @@
      5013
     ]
    },
-   "score": 0.7391,
-   "screened": 116
+   "score": 0.5732,
+   "screened": 77
   },
   "Hecarim": {
    "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8300,
+    "primaryPathId": 8200,
+    "secondaryPathId": 8000,
     "primary": [
-     8010,
-     9101,
-     9104,
-     8299
+     8230,
+     8275,
+     8210,
+     8237
     ],
     "secondary": [
-     8306,
-     8352
+     9104,
+     8014
     ],
     "shards": [
+     5005,
      5008,
-     5008,
-     5011
+     5013
     ]
    },
-   "score": 0.4942,
-   "screened": 124
+   "score": 0.3731,
+   "screened": 83
   },
   "Heimerdinger": {
    "page": {
-    "primaryPathId": 8100,
+    "primaryPathId": 8000,
     "secondaryPathId": 8400,
     "primary": [
-     8112,
-     8139,
-     8137,
-     8135
+     8005,
+     9101,
+     9103,
+     8017
     ],
     "secondary": [
-     8473,
+     8429,
      8451
     ],
     "shards": [
@@ -1051,31 +1051,31 @@
      5001
     ]
    },
-   "score": 1.0225,
-   "screened": 113
+   "score": 0.8767,
+   "screened": 77
   },
   "Hwei": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8400,
     "primary": [
      8005,
      9101,
      9103,
-     8014
+     8299
     ],
     "secondary": [
-     8224,
-     8210
+     8473,
+     8451
     ],
     "shards": [
      5008,
      5001,
-     5001
+     5013
     ]
    },
-   "score": 0.3875,
-   "screened": 139
+   "score": 0.2703,
+   "screened": 98
   },
   "Illaoi": {
    "page": {
@@ -1097,8 +1097,8 @@
      5011
     ]
    },
-   "score": 0.6443,
-   "screened": 124
+   "score": 0.4708,
+   "screened": 98
   },
   "Irelia": {
    "page": {
@@ -1111,30 +1111,30 @@
      8299
     ],
     "secondary": [
-     8224,
+     8275,
      8210
     ],
     "shards": [
+     5005,
      5008,
-     5008,
-     5013
+     5001
     ]
    },
-   "score": 0.5882,
-   "screened": 124
+   "score": 0.3666,
+   "screened": 98
   },
   "Ivern": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8400,
     "primary": [
-     8005,
-     9111,
+     8021,
+     9101,
      9103,
-     8017
+     8014
     ],
     "secondary": [
-     8473,
+     8429,
      8242
     ],
     "shards": [
@@ -1143,13 +1143,13 @@
      5011
     ]
    },
-   "score": 1.5646,
-   "screened": 139
+   "score": 1.1684,
+   "screened": 98
   },
   "Janna": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8300,
     "primary": [
      8008,
      9101,
@@ -1157,17 +1157,17 @@
      8299
     ],
     "secondary": [
-     8224,
-     8210
+     8306,
+     8347
     ],
     "shards": [
      5008,
-     5001,
+     5008,
      5011
     ]
    },
-   "score": -0.0463,
-   "screened": 124
+   "score": -0.0652,
+   "screened": 83
   },
   "JarvanIV": {
    "page": {
@@ -1185,12 +1185,12 @@
     ],
     "shards": [
      5008,
-     5001,
-     5001
+     5008,
+     5011
     ]
    },
-   "score": 0.365,
-   "screened": 139
+   "score": 0.2802,
+   "screened": 98
   },
   "Jax": {
    "page": {
@@ -1212,31 +1212,31 @@
      5001
     ]
    },
-   "score": 1.5278,
-   "screened": 139
+   "score": 1.209,
+   "screened": 98
   },
   "Jayce": {
    "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "primaryPathId": 8200,
+    "secondaryPathId": 8000,
     "primary": [
-     8008,
-     9101,
+     8230,
+     8224,
+     8210,
+     8237
+    ],
+    "secondary": [
      9105,
      8299
     ],
-    "secondary": [
-     8210,
-     8236
-    ],
     "shards": [
-     5005,
      5008,
-     5011
+     5010,
+     5013
     ]
    },
-   "score": 0.9137,
-   "screened": 139
+   "score": 0.7883,
+   "screened": 98
   },
   "Jhin": {
    "page": {
@@ -1254,35 +1254,35 @@
     ],
     "shards": [
      5007,
-     5010,
+     5001,
      5011
     ]
    },
-   "score": 0.7656,
-   "screened": 116
+   "score": 0.5822,
+   "screened": 93
   },
   "Jinx": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8400,
     "primary": [
      8008,
      9101,
-     9104,
+     9103,
      8299
     ],
     "secondary": [
-     8210,
-     8236
+     8473,
+     8451
     ],
     "shards": [
      5005,
-     5008,
-     5013
+     5010,
+     5001
     ]
    },
-   "score": 0.5443,
-   "screened": 139
+   "score": 0.5522,
+   "screened": 98
   },
   "KSante": {
    "page": {
@@ -1304,54 +1304,54 @@
      5011
     ]
    },
-   "score": 1.1396,
-   "screened": 139
+   "score": 0.8577,
+   "screened": 98
   },
   "Kaisa": {
    "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "primaryPathId": 8200,
+    "secondaryPathId": 8000,
     "primary": [
-     8010,
-     9101,
+     8230,
+     8224,
+     8210,
+     8236
+    ],
+    "secondary": [
      9105,
      8299
     ],
-    "secondary": [
-     8210,
-     8237
-    ],
     "shards": [
-     5005,
-     5010,
+     5008,
+     5008,
      5011
     ]
    },
-   "score": 1.1588,
-   "screened": 139
+   "score": 0.7644,
+   "screened": 98
   },
   "Kalista": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8400,
     "primary": [
-     8005,
+     8010,
      9101,
-     9103,
+     9104,
      8299
     ],
     "secondary": [
-     8275,
-     8234
+     8429,
+     8451
     ],
     "shards": [
-     5008,
+     5005,
      5008,
      5011
     ]
    },
-   "score": 1.133,
-   "screened": 139
+   "score": 0.8432,
+   "screened": 98
   },
   "Karma": {
    "page": {
@@ -1369,12 +1369,12 @@
     ],
     "shards": [
      5007,
-     5001,
-     5001
+     5008,
+     5011
     ]
    },
-   "score": 0.6777,
-   "screened": 139
+   "score": 0.4608,
+   "screened": 98
   },
   "Karthus": {
    "page": {
@@ -1383,35 +1383,35 @@
     "primary": [
      8992,
      8275,
-     8234,
+     8233,
      8236
     ],
     "secondary": [
      8429,
-     8451
+     8242
     ],
     "shards": [
-     5007,
      5008,
-     5001
+     5008,
+     5013
     ]
    },
-   "score": -1.1214,
-   "screened": 139
+   "score": -0.885,
+   "screened": 98
   },
   "Kassadin": {
    "page": {
-    "primaryPathId": 8000,
+    "primaryPathId": 8200,
     "secondaryPathId": 8100,
     "primary": [
-     8010,
-     9101,
-     9105,
-     8299
+     8229,
+     8226,
+     8210,
+     8236
     ],
     "secondary": [
      8139,
-     8106
+     8105
     ],
     "shards": [
      5008,
@@ -1419,8 +1419,8 @@
      5011
     ]
    },
-   "score": 0.9264,
-   "screened": 139
+   "score": 0.6064,
+   "screened": 98
   },
   "Katarina": {
    "page": {
@@ -1433,17 +1433,17 @@
      8299
     ],
     "secondary": [
-     8463,
-     8444
+     8473,
+     8451
     ],
     "shards": [
-     5005,
      5008,
-     5013
+     5008,
+     5011
     ]
    },
-   "score": 0.2064,
-   "screened": 131
+   "score": 0.013,
+   "screened": 96
   },
   "Kayle": {
    "page": {
@@ -1457,39 +1457,39 @@
     ],
     "secondary": [
      8429,
-     8451
+     8242
     ],
     "shards": [
      5008,
      5010,
-     5013
+     5001
     ]
    },
-   "score": 1.4528,
-   "screened": 139
+   "score": 1.183,
+   "screened": 98
   },
   "Kayn": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8200,
     "primary": [
-     8010,
+     8005,
      9101,
-     9104,
-     8014
+     9103,
+     8299
     ],
     "secondary": [
-     8210,
-     8236
+     8224,
+     8210
     ],
     "shards": [
      5008,
      5008,
-     5011
+     5001
     ]
    },
-   "score": 0.8562,
-   "screened": 139
+   "score": 0.6171,
+   "screened": 98
   },
   "Kennen": {
    "page": {
@@ -1506,18 +1506,18 @@
      9103
     ],
     "shards": [
+     5005,
      5008,
-     5010,
-     5011
+     5013
     ]
    },
-   "score": 1.3703,
-   "screened": 139
+   "score": 1.0407,
+   "screened": 98
   },
   "Khazix": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8100,
+    "secondaryPathId": 8400,
     "primary": [
      8010,
      9101,
@@ -1525,63 +1525,63 @@
      8299
     ],
     "secondary": [
-     8126,
-     8137
+     8401,
+     8429
     ],
     "shards": [
      5005,
-     5001,
-     5013
-    ]
-   },
-   "score": -0.2081,
-   "screened": 139
-  },
-  "Kindred": {
-   "page": {
-    "primaryPathId": 8400,
-    "secondaryPathId": 8000,
-    "primary": [
-     8437,
-     8463,
-     8444,
-     8451
-    ],
-    "secondary": [
-     9111,
-     8299
-    ],
-    "shards": [
-     5008,
-     5008,
+     5010,
      5011
     ]
    },
-   "score": 0.0951,
-   "screened": 139
+   "score": -0.2286,
+   "screened": 98
   },
-  "Kled": {
+  "Kindred": {
    "page": {
-    "primaryPathId": 8400,
-    "secondaryPathId": 8000,
+    "primaryPathId": 8000,
+    "secondaryPathId": 8400,
     "primary": [
-     8439,
-     8446,
-     8429,
-     8242
+     8010,
+     9111,
+     9103,
+     8299
     ],
     "secondary": [
-     9101,
-     8299
+     8429,
+     8453
     ],
     "shards": [
      5008,
-     5010,
+     5008,
      5013
     ]
    },
-   "score": 1.0117,
-   "screened": 129
+   "score": 0.1395,
+   "screened": 98
+  },
+  "Kled": {
+   "page": {
+    "primaryPathId": 8000,
+    "secondaryPathId": 8400,
+    "primary": [
+     8010,
+     9111,
+     9104,
+     8014
+    ],
+    "secondary": [
+     8444,
+     8453
+    ],
+    "shards": [
+     5005,
+     5010,
+     5011
+    ]
+   },
+   "score": 0.8725,
+   "screened": 91
   },
   "KogMaw": {
    "page": {
@@ -1603,18 +1603,41 @@
      5011
     ]
    },
-   "score": 1.3472,
-   "screened": 139
+   "score": 1.0344,
+   "screened": 98
   },
   "Leblanc": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8400,
+    "secondaryPathId": 8300,
     "primary": [
      8008,
      9101,
      9103,
      8299
+    ],
+    "secondary": [
+     8306,
+     8347
+    ],
+    "shards": [
+     5008,
+     5001,
+     5011
+    ]
+   },
+   "score": -0.2373,
+   "screened": 83
+  },
+  "LeeSin": {
+   "page": {
+    "primaryPathId": 8000,
+    "secondaryPathId": 8400,
+    "primary": [
+     8008,
+     8009,
+     9104,
+     8014
     ],
     "secondary": [
      8429,
@@ -1623,34 +1646,11 @@
     "shards": [
      5008,
      5008,
-     5013
+     5011
     ]
    },
-   "score": -0.2276,
-   "screened": 139
-  },
-  "LeeSin": {
-   "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8400,
-    "primary": [
-     8010,
-     8009,
-     9103,
-     8299
-    ],
-    "secondary": [
-     8429,
-     8453
-    ],
-    "shards": [
-     5008,
-     5008,
-     5013
-    ]
-   },
-   "score": 0.5414,
-   "screened": 139
+   "score": 0.3759,
+   "screened": 98
   },
   "Leona": {
    "page": {
@@ -1672,8 +1672,8 @@
      5013
     ]
    },
-   "score": 0.6663,
-   "screened": 139
+   "score": 0.5,
+   "screened": 98
   },
   "Lillia": {
    "page": {
@@ -1687,7 +1687,7 @@
     ],
     "secondary": [
      8126,
-     8105
+     8106
     ],
     "shards": [
      5005,
@@ -1695,36 +1695,36 @@
      5013
     ]
    },
-   "score": -0.1049,
-   "screened": 114
+   "score": -0.0722,
+   "screened": 78
   },
   "Lissandra": {
    "page": {
-    "primaryPathId": 8400,
-    "secondaryPathId": 8000,
+    "primaryPathId": 8000,
+    "secondaryPathId": 8200,
     "primary": [
-     8437,
-     8463,
-     8429,
-     8451
+     8010,
+     8009,
+     9104,
+     8299
     ],
     "secondary": [
-     9105,
-     8299
+     8234,
+     8236
     ],
     "shards": [
      5005,
-     5010,
-     5001
+     5008,
+     5013
     ]
    },
-   "score": 0.4423,
-   "screened": 139
+   "score": 0.3298,
+   "screened": 98
   },
   "Locke": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8400,
     "primary": [
      8010,
      9111,
@@ -1732,63 +1732,63 @@
      8299
     ],
     "secondary": [
-     8224,
-     8210
+     8429,
+     8451
     ],
     "shards": [
-     5005,
+     5008,
+     5008,
+     5011
+    ]
+   },
+   "score": 0.0138,
+   "screened": 98
+  },
+  "Lucian": {
+   "page": {
+    "primaryPathId": 8000,
+    "secondaryPathId": 8200,
+    "primary": [
+     8005,
+     9101,
+     9105,
+     8014
+    ],
+    "secondary": [
+     8210,
+     8236
+    ],
+    "shards": [
+     5008,
      5001,
      5001
     ]
    },
-   "score": -0.0786,
-   "screened": 139
-  },
-  "Lucian": {
-   "page": {
-    "primaryPathId": 8200,
-    "secondaryPathId": 8000,
-    "primary": [
-     8229,
-     8224,
-     8210,
-     8237
-    ],
-    "secondary": [
-     9105,
-     8299
-    ],
-    "shards": [
-     5008,
-     5008,
-     5001
-    ]
-   },
-   "score": 0.438,
-   "screened": 124
+   "score": 0.365,
+   "screened": 98
   },
   "Lulu": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8200,
     "primary": [
-     8008,
+     8010,
      9101,
      9105,
      8014
     ],
     "secondary": [
-     8234,
+     8210,
      8236
     ],
     "shards": [
-     5007,
-     5001,
-     5013
+     5005,
+     5008,
+     5011
     ]
    },
-   "score": 1.3832,
-   "screened": 139
+   "score": 1.0076,
+   "screened": 98
   },
   "Lux": {
    "page": {
@@ -1810,8 +1810,8 @@
      5001
     ]
    },
-   "score": 0.2649,
-   "screened": 139
+   "score": 0.0813,
+   "screened": 98
   },
   "Malphite": {
    "page": {
@@ -1820,21 +1820,21 @@
     "primary": [
      8008,
      9101,
-     9104,
-     8017
+     9105,
+     8299
     ],
     "secondary": [
      8210,
      8236
     ],
     "shards": [
-     5008,
-     5008,
+     5005,
+     5010,
      5013
     ]
    },
-   "score": 0.7617,
-   "screened": 139
+   "score": 0.57,
+   "screened": 98
   },
   "Malzahar": {
    "page": {
@@ -1856,31 +1856,31 @@
      5011
     ]
    },
-   "score": 0.3724,
-   "screened": 139
+   "score": 0.2822,
+   "screened": 98
   },
   "Maokai": {
    "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8400,
+    "primaryPathId": 8400,
+    "secondaryPathId": 8000,
     "primary": [
-     8008,
-     9101,
-     9105,
-     8299
-    ],
-    "secondary": [
-     8444,
+     8437,
+     8463,
+     8429,
      8451
     ],
+    "secondary": [
+     9104,
+     8299
+    ],
     "shards": [
-     5005,
      5008,
-     5013
+     5008,
+     5011
     ]
    },
-   "score": 0.8991,
-   "screened": 139
+   "score": 0.6032,
+   "screened": 98
   },
   "MasterYi": {
    "page": {
@@ -1897,27 +1897,27 @@
      8236
     ],
     "shards": [
-     5008,
+     5005,
      5008,
      5011
     ]
    },
-   "score": 0.8948,
-   "screened": 139
+   "score": 0.7598,
+   "screened": 98
   },
   "Mel": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8200,
     "primary": [
-     8005,
-     9101,
+     8008,
+     9111,
      9105,
-     8299
+     8014
     ],
     "secondary": [
-     8210,
-     8236
+     8226,
+     8210
     ],
     "shards": [
      5008,
@@ -1925,8 +1925,8 @@
      5011
     ]
    },
-   "score": 0.3714,
-   "screened": 139
+   "score": 0.23,
+   "screened": 98
   },
   "Milio": {
    "page": {
@@ -1948,8 +1948,8 @@
      5011
     ]
    },
-   "score": 0.8054,
-   "screened": 139
+   "score": 0.5819,
+   "screened": 98
   },
   "MissFortune": {
    "page": {
@@ -1971,8 +1971,8 @@
      5011
     ]
    },
-   "score": 1.0019,
-   "screened": 139
+   "score": 0.8002,
+   "screened": 98
   },
   "MonkeyKing": {
    "page": {
@@ -1986,16 +1986,16 @@
     ],
     "secondary": [
      8401,
-     8429
+     8444
     ],
     "shards": [
      5008,
-     5008,
+     5010,
      5013
     ]
    },
-   "score": 1.1965,
-   "screened": 139
+   "score": 0.9194,
+   "screened": 98
   },
   "Mordekaiser": {
    "page": {
@@ -2008,31 +2008,31 @@
      8014
     ],
     "secondary": [
-     8224,
+     8275,
      8210
     ],
     "shards": [
      5005,
      5001,
-     5011
+     5013
     ]
    },
-   "score": 0.4424,
-   "screened": 89
+   "score": 0.4898,
+   "screened": 59
   },
   "Morgana": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8400,
+    "secondaryPathId": 8100,
     "primary": [
-     8005,
+     8008,
      9111,
      9103,
-     8299
+     8014
     ],
     "secondary": [
-     8429,
-     8453
+     8126,
+     8106
     ],
     "shards": [
      5008,
@@ -2040,31 +2040,31 @@
      5011
     ]
    },
-   "score": 1.0168,
-   "screened": 139
+   "score": 0.7588,
+   "screened": 98
   },
   "Naafiri": {
    "page": {
-    "primaryPathId": 8400,
-    "secondaryPathId": 8000,
+    "primaryPathId": 8000,
+    "secondaryPathId": 8400,
     "primary": [
-     8437,
-     8463,
-     8429,
-     8451
+     8008,
+     9101,
+     9104,
+     8299
     ],
     "secondary": [
-     9103,
-     8299
+     8444,
+     8242
     ],
     "shards": [
      5005,
-     5001,
-     5011
+     5008,
+     5013
     ]
    },
-   "score": 0.0529,
-   "screened": 124
+   "score": 0.0162,
+   "screened": 83
   },
   "Nami": {
    "page": {
@@ -2078,85 +2078,85 @@
     ],
     "secondary": [
      8126,
-     8137
+     8106
     ],
     "shards": [
      5007,
-     5001,
-     5013
+     5008,
+     5001
     ]
    },
-   "score": 0.2836,
-   "screened": 139
+   "score": 0.0206,
+   "screened": 98
   },
   "Nasus": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8400,
     "primary": [
-     8008,
+     8010,
      9101,
      9103,
      8014
     ],
     "secondary": [
-     8429,
-     8242
+     8401,
+     8429
     ],
     "shards": [
-     5005,
-     5001,
-     5013
+     5008,
+     5008,
+     5011
     ]
    },
-   "score": 1.6837,
-   "screened": 139
+   "score": 1.2782,
+   "screened": 98
   },
   "Nautilus": {
    "page": {
-    "primaryPathId": 8100,
-    "secondaryPathId": 8000,
+    "primaryPathId": 8000,
+    "secondaryPathId": 8400,
     "primary": [
-     9923,
-     8126,
-     8137,
-     8105
+     8008,
+     9101,
+     9104,
+     8017
     ],
     "secondary": [
-     9104,
-     8014
+     8401,
+     8429
     ],
     "shards": [
-     5007,
-     5008,
+     5005,
+     5010,
      5013
     ]
    },
-   "score": 0.2054,
-   "screened": 139
+   "score": 0.2204,
+   "screened": 98
   },
   "Neeko": {
    "page": {
-    "primaryPathId": 8200,
-    "secondaryPathId": 8400,
+    "primaryPathId": 8000,
+    "secondaryPathId": 8200,
     "primary": [
-     8230,
-     8275,
-     8210,
-     8236
+     8008,
+     9101,
+     9104,
+     8014
     ],
     "secondary": [
-     8473,
-     8451
+     8275,
+     8210
     ],
     "shards": [
-     5008,
+     5007,
      5010,
-     5001
+     5013
     ]
    },
-   "score": 1.2066,
-   "screened": 139
+   "score": 0.8449,
+   "screened": 98
   },
   "Nidalee": {
    "page": {
@@ -2169,17 +2169,17 @@
      8299
     ],
     "secondary": [
-     8224,
-     8210
+     8210,
+     8237
     ],
     "shards": [
      5008,
-     5008,
-     5001
+     5001,
+     5011
     ]
    },
-   "score": 0.2145,
-   "screened": 139
+   "score": 0.1539,
+   "screened": 98
   },
   "Nilah": {
    "page": {
@@ -2188,7 +2188,30 @@
     "primary": [
      8008,
      9101,
-     9103,
+     9104,
+     8299
+    ],
+    "secondary": [
+     8275,
+     8210
+    ],
+    "shards": [
+     5008,
+     5008,
+     5011
+    ]
+   },
+   "score": 0.8912,
+   "screened": 98
+  },
+  "Nocturne": {
+   "page": {
+    "primaryPathId": 8000,
+    "secondaryPathId": 8200,
+    "primary": [
+     8008,
+     9101,
+     9105,
      8014
     ],
     "secondary": [
@@ -2197,58 +2220,35 @@
     ],
     "shards": [
      5005,
-     5010,
-     5011
-    ]
-   },
-   "score": 1.0191,
-   "screened": 139
-  },
-  "Nocturne": {
-   "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8400,
-    "primary": [
-     8008,
-     9101,
-     9103,
-     8014
-    ],
-    "secondary": [
-     8473,
-     8451
-    ],
-    "shards": [
-     5005,
-     5010,
+     5008,
      5001
     ]
    },
-   "score": 0.8564,
-   "screened": 139
+   "score": 0.5374,
+   "screened": 98
   },
   "Nunu": {
    "page": {
     "primaryPathId": 8400,
-    "secondaryPathId": 8000,
+    "secondaryPathId": 8100,
     "primary": [
-     8439,
+     8437,
      8463,
      8429,
      8451
     ],
     "secondary": [
-     9105,
-     8299
+     8126,
+     8105
     ],
     "shards": [
      5005,
      5001,
-     5013
+     5001
     ]
    },
-   "score": -1.2658,
-   "screened": 139
+   "score": -1.0398,
+   "screened": 98
   },
   "Olaf": {
    "page": {
@@ -2262,21 +2262,21 @@
     ],
     "secondary": [
      8401,
-     8429
+     8473
     ],
     "shards": [
      5008,
      5008,
-     5011
+     5001
     ]
    },
-   "score": 1.0914,
-   "screened": 139
+   "score": 0.8522,
+   "screened": 98
   },
   "Orianna": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8100,
     "primary": [
      8008,
      9101,
@@ -2284,17 +2284,17 @@
      8299
     ],
     "secondary": [
-     8210,
-     8237
+     8126,
+     8105
     ],
     "shards": [
-     5008,
-     5008,
-     5011
+     5007,
+     5001,
+     5013
     ]
    },
-   "score": 0.6298,
-   "screened": 139
+   "score": 0.491,
+   "screened": 98
   },
   "Ornn": {
    "page": {
@@ -2312,12 +2312,12 @@
     ],
     "shards": [
      5005,
-     5010,
-     5011
+     5001,
+     5013
     ]
    },
-   "score": 0.0518,
-   "screened": 139
+   "score": 0.0961,
+   "screened": 98
   },
   "Pantheon": {
    "page": {
@@ -2339,8 +2339,8 @@
      5011
     ]
    },
-   "score": 0.7817,
-   "screened": 139
+   "score": 0.6047,
+   "screened": 98
   },
   "Poppy": {
    "page": {
@@ -2359,11 +2359,11 @@
     "shards": [
      5008,
      5001,
-     5011
+     5013
     ]
    },
-   "score": 1.4137,
-   "screened": 139
+   "score": 1.0889,
+   "screened": 98
   },
   "Pyke": {
    "page": {
@@ -2385,17 +2385,17 @@
      5011
     ]
    },
-   "score": -0.7591,
-   "screened": 124
+   "score": -0.6071,
+   "screened": 83
   },
   "Qiyana": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8400,
     "primary": [
-     8008,
-     9111,
-     9105,
+     8010,
+     9101,
+     9104,
      8299
     ],
     "secondary": [
@@ -2403,13 +2403,13 @@
      8451
     ],
     "shards": [
-     5008,
+     5005,
      5001,
-     5001
+     5013
     ]
    },
-   "score": -0.4598,
-   "screened": 139
+   "score": -0.3982,
+   "screened": 98
   },
   "Quinn": {
    "page": {
@@ -2422,17 +2422,17 @@
      8017
     ],
     "secondary": [
-     8224,
-     8210
+     8210,
+     8237
     ],
     "shards": [
      5005,
-     5008,
+     5001,
      5013
     ]
    },
-   "score": 1.0764,
-   "screened": 139
+   "score": 0.7954,
+   "screened": 98
   },
   "Rakan": {
    "page": {
@@ -2441,21 +2441,21 @@
     "primary": [
      8008,
      9101,
-     9104,
+     9103,
      8299
     ],
     "secondary": [
-     8429,
-     8453
+     8444,
+     8242
     ],
     "shards": [
+     5005,
      5008,
-     5010,
-     5001
+     5011
     ]
    },
-   "score": 0.722,
-   "screened": 139
+   "score": 0.6395,
+   "screened": 98
   },
   "Rammus": {
    "page": {
@@ -2468,17 +2468,17 @@
      8299
     ],
     "secondary": [
-     8463,
-     8429
+     8429,
+     8453
     ],
     "shards": [
-     5007,
-     5010,
+     5008,
+     5008,
      5011
     ]
    },
-   "score": 0.4006,
-   "screened": 139
+   "score": 0.2386,
+   "screened": 98
   },
   "RekSai": {
    "page": {
@@ -2496,12 +2496,12 @@
     ],
     "shards": [
      5008,
-     5008,
+     5001,
      5011
     ]
    },
-   "score": 0.0119,
-   "screened": 127
+   "score": -0.0087,
+   "screened": 92
   },
   "Rell": {
    "page": {
@@ -2511,25 +2511,25 @@
      8008,
      9101,
      9104,
-     8017
+     8299
     ],
     "secondary": [
      8306,
      8410
     ],
     "shards": [
-     5005,
+     5008,
      5008,
      5013
     ]
    },
-   "score": 0.1535,
-   "screened": 109
+   "score": 0.1784,
+   "screened": 83
   },
   "Renata": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8400,
     "primary": [
      8008,
      9101,
@@ -2537,8 +2537,8 @@
      8299
     ],
     "secondary": [
-     8224,
-     8237
+     8444,
+     8453
     ],
     "shards": [
      5008,
@@ -2546,8 +2546,8 @@
      5011
     ]
    },
-   "score": -0.0624,
-   "screened": 139
+   "score": -0.0835,
+   "screened": 98
   },
   "Renekton": {
    "page": {
@@ -2555,22 +2555,22 @@
     "secondaryPathId": 8400,
     "primary": [
      8010,
-     9101,
+     9111,
      9103,
      8014
     ],
     "secondary": [
-     8401,
-     8429
+     8444,
+     8242
     ],
     "shards": [
-     5005,
      5008,
-     5011
+     5001,
+     5013
     ]
    },
-   "score": 1.1467,
-   "screened": 131
+   "score": 0.9141,
+   "screened": 96
   },
   "Rengar": {
    "page": {
@@ -2584,7 +2584,7 @@
     ],
     "secondary": [
      8210,
-     8237
+     8236
     ],
     "shards": [
      5007,
@@ -2592,8 +2592,8 @@
      5011
     ]
    },
-   "score": 0.4114,
-   "screened": 136
+   "score": 0.452,
+   "screened": 96
   },
   "Riven": {
    "page": {
@@ -2611,12 +2611,12 @@
     ],
     "shards": [
      5007,
-     5001,
+     5008,
      5001
     ]
    },
-   "score": 1.2279,
-   "screened": 136
+   "score": 0.8685,
+   "screened": 96
   },
   "Rumble": {
    "page": {
@@ -2630,62 +2630,62 @@
     ],
     "secondary": [
      8126,
-     8137
+     8105
     ],
     "shards": [
      5008,
      5001,
-     5001
+     5011
     ]
    },
-   "score": 0.2856,
-   "screened": 139
+   "score": 0.1833,
+   "screened": 92
   },
   "Ryze": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8400,
     "primary": [
-     8008,
+     8005,
      9101,
-     9104,
+     9103,
      8299
     ],
     "secondary": [
-     8226,
-     8210
+     8401,
+     8429
     ],
     "shards": [
      5005,
      5010,
-     5013
+     5011
     ]
    },
-   "score": -0.0548,
-   "screened": 101
+   "score": 0.0306,
+   "screened": 77
   },
   "Samira": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8200,
     "primary": [
-     8005,
-     9101,
+     8010,
+     9111,
      9104,
-     8017
+     8299
     ],
     "secondary": [
      8224,
-     8233
+     8210
     ],
     "shards": [
      5008,
-     5008,
+     5010,
      5011
     ]
    },
-   "score": 0.8902,
-   "screened": 139
+   "score": 0.7035,
+   "screened": 98
   },
   "Sejuani": {
    "page": {
@@ -2698,40 +2698,40 @@
      8299
     ],
     "secondary": [
-     8210,
-     8236
+     8224,
+     8210
     ],
     "shards": [
-     5005,
-     5001,
-     5011
+     5008,
+     5008,
+     5013
     ]
    },
-   "score": 0.3126,
-   "screened": 139
+   "score": 0.1396,
+   "screened": 98
   },
   "Senna": {
    "page": {
-    "primaryPathId": 8200,
-    "secondaryPathId": 8000,
+    "primaryPathId": 8000,
+    "secondaryPathId": 8200,
     "primary": [
-     8230,
-     8224,
-     8210,
-     8232
-    ],
-    "secondary": [
+     8010,
+     9101,
      9105,
      8299
     ],
+    "secondary": [
+     8226,
+     8234
+    ],
     "shards": [
-     5007,
-     5010,
-     5001
+     5005,
+     5008,
+     5011
     ]
    },
-   "score": 0.1105,
-   "screened": 139
+   "score": -0.0393,
+   "screened": 98
   },
   "Seraphine": {
    "page": {
@@ -2744,17 +2744,17 @@
      8299
     ],
     "secondary": [
-     8429,
-     8451
+     8401,
+     8429
     ],
     "shards": [
      5008,
      5008,
-     5013
+     5011
     ]
    },
-   "score": 0.2467,
-   "screened": 139
+   "score": 0.1307,
+   "screened": 98
   },
   "Sett": {
    "page": {
@@ -2776,8 +2776,8 @@
      5013
     ]
    },
-   "score": 0.8328,
-   "screened": 95
+   "score": 0.6367,
+   "screened": 59
   },
   "Shaco": {
    "page": {
@@ -2799,8 +2799,8 @@
      5011
     ]
    },
-   "score": 1.0042,
-   "screened": 139
+   "score": 0.7393,
+   "screened": 98
   },
   "Shen": {
    "page": {
@@ -2808,22 +2808,22 @@
     "secondaryPathId": 8400,
     "primary": [
      8008,
-     9101,
+     8009,
      9103,
      8299
     ],
     "secondary": [
-     8446,
-     8429
+     8429,
+     8451
     ],
     "shards": [
-     5008,
-     5008,
-     5011
+     5005,
+     5010,
+     5001
     ]
    },
-   "score": 0.8089,
-   "screened": 139
+   "score": 0.5894,
+   "screened": 98
   },
   "Shyvana": {
    "page": {
@@ -2836,40 +2836,40 @@
      8014
     ],
     "secondary": [
-     8275,
-     8210
+     8234,
+     8236
     ],
     "shards": [
-     5007,
+     5008,
      5001,
      5001
     ]
    },
-   "score": 1.5941,
-   "screened": 131
+   "score": 1.2478,
+   "screened": 91
   },
   "Singed": {
    "page": {
     "primaryPathId": 8400,
-    "secondaryPathId": 8100,
+    "secondaryPathId": 8000,
     "primary": [
      8437,
      8463,
-     8473,
+     8429,
      8451
     ],
     "secondary": [
-     8126,
-     8137
+     9103,
+     8017
     ],
     "shards": [
      5008,
-     5008,
+     5010,
      5013
     ]
    },
-   "score": -0.1072,
-   "screened": 139
+   "score": -0.1212,
+   "screened": 98
   },
   "Sion": {
    "page": {
@@ -2887,12 +2887,12 @@
     ],
     "shards": [
      5005,
-     5001,
-     5001
+     5008,
+     5013
     ]
    },
-   "score": 0.0807,
-   "screened": 139
+   "score": -0.0413,
+   "screened": 98
   },
   "Sivir": {
    "page": {
@@ -2914,59 +2914,59 @@
      5011
     ]
    },
-   "score": 1.2068,
-   "screened": 139
+   "score": 0.923,
+   "screened": 98
   },
   "Skarner": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8400,
+    "secondaryPathId": 8100,
     "primary": [
      8008,
-     9111,
-     9104,
+     9101,
+     9105,
      8299
     ],
     "secondary": [
-     8401,
-     8429
+     8126,
+     8105
     ],
     "shards": [
      5008,
-     5010,
-     5001
+     5008,
+     5013
     ]
    },
-   "score": 0.0796,
-   "screened": 139
+   "score": 0.0245,
+   "screened": 98
   },
   "Smolder": {
    "page": {
-    "primaryPathId": 8400,
-    "secondaryPathId": 8000,
+    "primaryPathId": 8000,
+    "secondaryPathId": 8200,
     "primary": [
-     8437,
-     8401,
-     8429,
-     8242
+     8008,
+     9101,
+     9105,
+     8014
     ],
     "secondary": [
-     9104,
-     8299
+     8275,
+     8234
     ],
     "shards": [
      5008,
      5008,
-     5011
+     5013
     ]
    },
-   "score": 0.9592,
-   "screened": 139
+   "score": 0.8709,
+   "screened": 98
   },
   "Sona": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8100,
+    "secondaryPathId": 8400,
     "primary": [
      8008,
      9101,
@@ -2974,17 +2974,17 @@
      8299
     ],
     "secondary": [
-     8139,
-     8137
+     8429,
+     8451
     ],
     "shards": [
-     5008,
-     5010,
-     5011
+     5005,
+     5001,
+     5013
     ]
    },
-   "score": 0.1466,
-   "screened": 139
+   "score": 0.1997,
+   "screened": 98
   },
   "Soraka": {
    "page": {
@@ -2997,8 +2997,8 @@
      8299
     ],
     "secondary": [
-     8463,
-     8429
+     8429,
+     8451
     ],
     "shards": [
      5007,
@@ -3006,8 +3006,8 @@
      5011
     ]
    },
-   "score": 0.1789,
-   "screened": 139
+   "score": 0.0274,
+   "screened": 98
   },
   "Swain": {
    "page": {
@@ -3020,8 +3020,8 @@
      8299
     ],
     "secondary": [
-     8444,
-     8451
+     8429,
+     8453
     ],
     "shards": [
      5005,
@@ -3029,8 +3029,8 @@
      5011
     ]
    },
-   "score": 0.054,
-   "screened": 139
+   "score": 0.0419,
+   "screened": 98
   },
   "Sylas": {
    "page": {
@@ -3040,20 +3040,20 @@
      8010,
      9101,
      9103,
-     8299
+     8017
     ],
     "secondary": [
-     8210,
-     8236
+     8224,
+     8210
     ],
     "shards": [
      5008,
      5008,
-     5013
+     5011
     ]
    },
-   "score": 1.0511,
-   "screened": 139
+   "score": 0.6678,
+   "screened": 98
   },
   "Syndra": {
    "page": {
@@ -3066,17 +3066,17 @@
      8299
     ],
     "secondary": [
-     8210,
+     8234,
      8236
     ],
     "shards": [
      5008,
-     5008,
-     5001
+     5010,
+     5011
     ]
    },
-   "score": 0.3867,
-   "screened": 139
+   "score": 0.4155,
+   "screened": 98
   },
   "TahmKench": {
    "page": {
@@ -3098,8 +3098,8 @@
      5011
     ]
    },
-   "score": 0.5438,
-   "screened": 124
+   "score": 0.3914,
+   "screened": 98
   },
   "Taliyah": {
    "page": {
@@ -3109,7 +3109,7 @@
      9923,
      8126,
      8137,
-     8135
+     8106
     ],
     "secondary": [
      9104,
@@ -3121,100 +3121,100 @@
      5001
     ]
    },
-   "score": -0.9746,
-   "screened": 139
+   "score": -0.7667,
+   "screened": 98
   },
   "Talon": {
    "page": {
-    "primaryPathId": 8400,
-    "secondaryPathId": 8000,
+    "primaryPathId": 8000,
+    "secondaryPathId": 8200,
     "primary": [
-     8437,
-     8463,
-     8429,
-     8451
-    ],
-    "secondary": [
-     9103,
-     8299
-    ],
-    "shards": [
-     5008,
-     5008,
-     5001
-    ]
-   },
-   "score": -0.2167,
-   "screened": 139
-  },
-  "Taric": {
-   "page": {
-    "primaryPathId": 8400,
-    "secondaryPathId": 8000,
-    "primary": [
-     8437,
-     8463,
-     8429,
-     8242
-    ],
-    "secondary": [
-     9103,
-     8014
-    ],
-    "shards": [
-     5007,
-     5010,
-     5011
-    ]
-   },
-   "score": 0.6307,
-   "screened": 139
-  },
-  "Teemo": {
-   "page": {
-    "primaryPathId": 8200,
-    "secondaryPathId": 8100,
-    "primary": [
-     8230,
-     8224,
-     8233,
-     8237
-    ],
-    "secondary": [
-     8126,
-     8137
-    ],
-    "shards": [
-     5005,
-     5008,
-     5001
-    ]
-   },
-   "score": 1.0982,
-   "screened": 139
-  },
-  "Thresh": {
-   "page": {
-    "primaryPathId": 8400,
-    "secondaryPathId": 8000,
-    "primary": [
-     8439,
-     8463,
-     8429,
-     8451
-    ],
-    "secondary": [
+     8010,
+     9101,
      9104,
      8299
     ],
+    "secondary": [
+     8210,
+     8236
+    ],
     "shards": [
-     5008,
+     5007,
      5008,
      5013
     ]
    },
-   "score": -0.8611,
-   "screened": 139
+   "score": -0.1353,
+   "screened": 98
+  },
+  "Taric": {
+   "page": {
+    "primaryPathId": 8000,
+    "secondaryPathId": 8200,
+    "primary": [
+     8010,
+     9111,
+     9105,
+     8014
+    ],
+    "secondary": [
+     8226,
+     8210
+    ],
+    "shards": [
+     5007,
+     5010,
+     5013
+    ]
+   },
+   "score": 0.4371,
+   "screened": 98
+  },
+  "Teemo": {
+   "page": {
+    "primaryPathId": 8100,
+    "secondaryPathId": 8200,
+    "primary": [
+     9923,
+     8126,
+     8137,
+     8105
+    ],
+    "secondary": [
+     8210,
+     8237
+    ],
+    "shards": [
+     5005,
+     5008,
+     5011
+    ]
+   },
+   "score": 0.8955,
+   "screened": 98
+  },
+  "Thresh": {
+   "page": {
+    "primaryPathId": 8000,
+    "secondaryPathId": 8100,
+    "primary": [
+     8005,
+     9101,
+     9104,
+     8299
+    ],
+    "secondary": [
+     8126,
+     8105
+    ],
+    "shards": [
+     5008,
+     5008,
+     5001
+    ]
+   },
+   "score": -0.6878,
+   "screened": 98
   },
   "Tristana": {
    "page": {
@@ -3227,22 +3227,22 @@
      8236
     ],
     "secondary": [
-     9101,
-     9104
+     9104,
+     8014
     ],
     "shards": [
      5008,
-     5008,
+     5010,
      5011
     ]
    },
-   "score": 1.1673,
-   "screened": 139
+   "score": 0.9306,
+   "screened": 98
   },
   "Trundle": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8400,
+    "secondaryPathId": 8100,
     "primary": [
      8005,
      9101,
@@ -3250,17 +3250,17 @@
      8014
     ],
     "secondary": [
-     8473,
-     8242
+     8126,
+     8105
     ],
     "shards": [
      5005,
-     5008,
-     5001
+     5001,
+     5013
     ]
    },
-   "score": 1.2936,
-   "screened": 124
+   "score": 1.0186,
+   "screened": 98
   },
   "Tryndamere": {
    "page": {
@@ -3282,22 +3282,22 @@
      5013
     ]
    },
-   "score": 1.0226,
-   "screened": 116
+   "score": 0.767,
+   "screened": 91
   },
   "TwistedFate": {
    "page": {
-    "primaryPathId": 8200,
-    "secondaryPathId": 8000,
+    "primaryPathId": 8000,
+    "secondaryPathId": 8400,
     "primary": [
-     8230,
-     8224,
-     8210,
-     8237
+     8021,
+     9101,
+     9105,
+     8014
     ],
     "secondary": [
-     9101,
-     9103
+     8429,
+     8242
     ],
     "shards": [
      5008,
@@ -3305,31 +3305,31 @@
      5013
     ]
    },
-   "score": 0.7823,
-   "screened": 139
+   "score": 0.4825,
+   "screened": 98
   },
   "Twitch": {
    "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8400,
+    "primaryPathId": 8200,
+    "secondaryPathId": 8000,
     "primary": [
-     8010,
-     9101,
-     9104,
-     8014
+     8230,
+     8224,
+     8210,
+     8236
     ],
     "secondary": [
-     8444,
-     8453
+     9101,
+     9103
     ],
     "shards": [
      5005,
-     5010,
+     5008,
      5011
     ]
    },
-   "score": 1.2305,
-   "screened": 139
+   "score": 0.9509,
+   "screened": 83
   },
   "Udyr": {
    "page": {
@@ -3342,17 +3342,17 @@
      8017
     ],
     "secondary": [
-     8226,
-     8210
+     8210,
+     8236
     ],
     "shards": [
      5008,
-     5008,
-     5013
+     5001,
+     5001
     ]
    },
-   "score": 1.1164,
-   "screened": 139
+   "score": 0.8762,
+   "screened": 98
   },
   "Urgot": {
    "page": {
@@ -3365,8 +3365,8 @@
      8299
     ],
     "secondary": [
-     8224,
-     8210
+     8210,
+     8236
     ],
     "shards": [
      5008,
@@ -3374,31 +3374,31 @@
      5011
     ]
    },
-   "score": 1.2295,
-   "screened": 124
+   "score": 0.8641,
+   "screened": 98
   },
   "Varus": {
    "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8400,
+    "primaryPathId": 8400,
+    "secondaryPathId": 8000,
     "primary": [
-     8010,
-     9101,
-     9105,
-     8299
+     8439,
+     8463,
+     8429,
+     8451
     ],
     "secondary": [
-     8429,
-     8242
+     9104,
+     8299
     ],
     "shards": [
      5005,
-     5008,
-     5011
+     5001,
+     5013
     ]
    },
-   "score": 0.6423,
-   "screened": 136
+   "score": 0.5206,
+   "screened": 98
   },
   "Vayne": {
    "page": {
@@ -3411,17 +3411,17 @@
      8299
     ],
     "secondary": [
-     8429,
-     8451
+     8401,
+     8473
     ],
     "shards": [
      5008,
      5008,
-     5001
+     5011
     ]
    },
-   "score": 1.2893,
-   "screened": 124
+   "score": 1.0017,
+   "screened": 98
   },
   "Veigar": {
    "page": {
@@ -3430,35 +3430,81 @@
     "primary": [
      8008,
      9101,
-     9103,
+     9104,
      8299
     ],
     "secondary": [
-     8233,
+     8275,
      8236
     ],
     "shards": [
-     5005,
-     5010,
+     5007,
+     5008,
      5001
     ]
    },
-   "score": 0.5326,
-   "screened": 139
+   "score": 0.3839,
+   "screened": 98
   },
   "Velkoz": {
+   "page": {
+    "primaryPathId": 8100,
+    "secondaryPathId": 8300,
+    "primary": [
+     9923,
+     8126,
+     8137,
+     8106
+    ],
+    "secondary": [
+     8306,
+     8410
+    ],
+    "shards": [
+     5008,
+     5010,
+     5013
+    ]
+   },
+   "score": 0.6282,
+   "screened": 83
+  },
+  "Vex": {
+   "page": {
+    "primaryPathId": 8400,
+    "secondaryPathId": 8000,
+    "primary": [
+     8437,
+     8401,
+     8429,
+     8451
+    ],
+    "secondary": [
+     9103,
+     8299
+    ],
+    "shards": [
+     5008,
+     5010,
+     5011
+    ]
+   },
+   "score": 0.6577,
+   "screened": 98
+  },
+  "Vi": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8400,
     "primary": [
-     8005,
+     8010,
      9101,
-     9103,
+     9104,
      8299
     ],
     "secondary": [
-     8473,
-     8451
+     8429,
+     8242
     ],
     "shards": [
      5008,
@@ -3466,13 +3512,36 @@
      5011
     ]
    },
-   "score": 0.7879,
-   "screened": 124
+   "score": 0.2586,
+   "screened": 98
   },
-  "Vex": {
+  "Viego": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8100,
+    "primary": [
+     8008,
+     9101,
+     9104,
+     8014
+    ],
+    "secondary": [
+     8139,
+     8105
+    ],
+    "shards": [
+     5008,
+     5008,
+     5011
+    ]
+   },
+   "score": 0.4651,
+   "screened": 96
+  },
+  "Viktor": {
+   "page": {
+    "primaryPathId": 8000,
+    "secondaryPathId": 8200,
     "primary": [
      8010,
      9111,
@@ -3480,31 +3549,8 @@
      8014
     ],
     "secondary": [
-     8126,
-     8137
-    ],
-    "shards": [
-     5008,
-     5008,
-     5013
-    ]
-   },
-   "score": 0.8346,
-   "screened": 139
-  },
-  "Vi": {
-   "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8400,
-    "primary": [
-     8005,
-     9101,
-     9103,
-     8299
-    ],
-    "secondary": [
-     8473,
-     8451
+     8275,
+     8210
     ],
     "shards": [
      5008,
@@ -3512,68 +3558,22 @@
      5011
     ]
    },
-   "score": 0.3611,
-   "screened": 139
-  },
-  "Viego": {
-   "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8200,
-    "primary": [
-     8005,
-     9101,
-     9103,
-     8017
-    ],
-    "secondary": [
-     8210,
-     8237
-    ],
-    "shards": [
-     5008,
-     5008,
-     5011
-    ]
-   },
-   "score": 0.7483,
-   "screened": 136
-  },
-  "Viktor": {
-   "page": {
-    "primaryPathId": 8200,
-    "secondaryPathId": 8000,
-    "primary": [
-     8230,
-     8224,
-     8210,
-     8236
-    ],
-    "secondary": [
-     9105,
-     8299
-    ],
-    "shards": [
-     5008,
-     5008,
-     5013
-    ]
-   },
-   "score": 0.7375,
-   "screened": 139
+   "score": 0.522,
+   "screened": 98
   },
   "Vladimir": {
    "page": {
     "primaryPathId": 8000,
     "secondaryPathId": 8400,
     "primary": [
-     8005,
+     8008,
      9101,
      9104,
      8299
     ],
     "secondary": [
-     8473,
-     8453
+     8429,
+     8242
     ],
     "shards": [
      5005,
@@ -3581,8 +3581,8 @@
      5011
     ]
    },
-   "score": -0.544,
-   "screened": 122
+   "score": -0.4054,
+   "screened": 83
   },
   "Volibear": {
    "page": {
@@ -3604,31 +3604,31 @@
      5001
     ]
    },
-   "score": 1.2832,
-   "screened": 84
+   "score": 0.9925,
+   "screened": 61
   },
   "Warwick": {
    "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "primaryPathId": 8200,
+    "secondaryPathId": 8000,
     "primary": [
-     8010,
-     9101,
-     9103,
-     8299
+     8230,
+     8224,
+     8233,
+     8237
     ],
     "secondary": [
-     8210,
-     8236
+     9103,
+     8014
     ],
     "shards": [
-     5007,
+     5008,
      5001,
-     5001
+     5013
     ]
    },
-   "score": 1.0735,
-   "screened": 139
+   "score": 0.8037,
+   "screened": 98
   },
   "Xayah": {
    "page": {
@@ -3636,9 +3636,9 @@
     "secondaryPathId": 8000,
     "primary": [
      8437,
-     8401,
-     8429,
-     8242
+     8463,
+     8444,
+     8451
     ],
     "secondary": [
      9101,
@@ -3647,34 +3647,34 @@
     "shards": [
      5008,
      5008,
-     5001
+     5011
     ]
    },
-   "score": 0.9414,
-   "screened": 139
+   "score": 0.6937,
+   "screened": 98
   },
   "Xerath": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8400,
+    "secondaryPathId": 8300,
     "primary": [
-     8021,
-     9101,
+     8008,
+     9111,
      9103,
-     8299
+     8017
     ],
     "secondary": [
-     8429,
-     8453
+     8306,
+     8347
     ],
     "shards": [
      5008,
      5008,
-     5001
+     5011
     ]
    },
-   "score": -0.6421,
-   "screened": 109
+   "score": -0.6033,
+   "screened": 83
   },
   "XinZhao": {
    "page": {
@@ -3687,7 +3687,7 @@
      8299
     ],
     "secondary": [
-     8224,
+     8226,
      8210
     ],
     "shards": [
@@ -3696,36 +3696,36 @@
      5001
     ]
    },
-   "score": 1.4281,
-   "screened": 84
+   "score": 1.0673,
+   "screened": 61
   },
   "Yasuo": {
    "page": {
     "primaryPathId": 8400,
     "secondaryPathId": 8000,
     "primary": [
-     8437,
+     8439,
      8463,
      8473,
      8451
     ],
     "secondary": [
      9104,
-     8017
+     8299
     ],
     "shards": [
-     5005,
      5008,
-     5001
+     5001,
+     5013
     ]
    },
-   "score": 0.5296,
-   "screened": 126
+   "score": 0.4841,
+   "screened": 86
   },
   "Yone": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8100,
     "primary": [
      8008,
      9101,
@@ -3733,17 +3733,17 @@
      8014
     ],
     "secondary": [
-     8275,
-     8237
+     8139,
+     8105
     ],
     "shards": [
      5005,
-     5001,
+     5010,
      5011
     ]
    },
-   "score": 0.8531,
-   "screened": 113
+   "score": 0.5904,
+   "screened": 91
   },
   "Yorick": {
    "page": {
@@ -3761,35 +3761,35 @@
     ],
     "shards": [
      5008,
-     5008,
-     5001
+     5010,
+     5011
     ]
    },
-   "score": 1.627,
-   "screened": 138
+   "score": 1.2781,
+   "screened": 97
   },
   "Yunara": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8400,
     "primary": [
-     8021,
+     8005,
      9101,
      9104,
-     8299
+     8017
     ],
     "secondary": [
-     8234,
-     8236
+     8473,
+     8451
     ],
     "shards": [
      5008,
      5008,
-     5001
+     5011
     ]
    },
-   "score": 1.2366,
-   "screened": 139
+   "score": 0.8769,
+   "screened": 98
   },
   "Yuumi": {
    "page": {
@@ -3799,34 +3799,34 @@
      8021,
      9101,
      9103,
-     8017
+     8299
     ],
     "secondary": [
      8126,
-     8137
+     8106
     ],
     "shards": [
-     5005,
+     5008,
      5010,
      5013
     ]
    },
-   "score": -0.4222,
-   "screened": 124
+   "score": -0.2471,
+   "screened": 98
   },
   "Zaahen": {
    "page": {
     "primaryPathId": 8200,
     "secondaryPathId": 8000,
     "primary": [
-     8214,
+     8230,
      8275,
-     8210,
+     8233,
      8237
     ],
     "secondary": [
      9101,
-     8014
+     9104
     ],
     "shards": [
      5008,
@@ -3834,8 +3834,8 @@
      5011
     ]
    },
-   "score": 1.463,
-   "screened": 139
+   "score": 1.1481,
+   "screened": 98
   },
   "Zac": {
    "page": {
@@ -3857,31 +3857,31 @@
      5011
     ]
    },
-   "score": 0.2625,
-   "screened": 136
+   "score": 0.1345,
+   "screened": 96
   },
   "Zed": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8400,
+    "secondaryPathId": 8200,
     "primary": [
      8008,
      9101,
      9104,
-     8299
+     8014
     ],
     "secondary": [
-     8444,
-     8242
+     8233,
+     8237
     ],
     "shards": [
-     5008,
+     5007,
      5008,
      5001
     ]
    },
-   "score": 0.593,
-   "screened": 139
+   "score": 0.4611,
+   "screened": 98
   },
   "Zeri": {
    "page": {
@@ -3890,49 +3890,49 @@
     "primary": [
      8230,
      8224,
-     8210,
-     8236
+     8233,
+     8232
     ],
     "secondary": [
-     9101,
-     9104
+     9104,
+     8299
     ],
     "shards": [
      5008,
-     5001,
+     5010,
      5013
     ]
    },
-   "score": 0.9968,
-   "screened": 139
+   "score": 0.7865,
+   "screened": 98
   },
   "Ziggs": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8400,
+    "secondaryPathId": 8200,
     "primary": [
      8005,
      9101,
-     9104,
+     9103,
      8299
     ],
     "secondary": [
-     8463,
-     8429
+     8275,
+     8236
     ],
     "shards": [
-     5008,
-     5008,
-     5013
+     5005,
+     5010,
+     5011
     ]
    },
-   "score": 0.7607,
-   "screened": 139
+   "score": 0.6884,
+   "screened": 98
   },
   "Zilean": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8100,
+    "secondaryPathId": 8200,
     "primary": [
      8005,
      9101,
@@ -3940,8 +3940,8 @@
      8299
     ],
     "secondary": [
-     8126,
-     8105
+     8234,
+     8236
     ],
     "shards": [
      5007,
@@ -3949,8 +3949,8 @@
      5011
     ]
    },
-   "score": 0.6254,
-   "screened": 139
+   "score": 0.5249,
+   "screened": 98
   },
   "Zoe": {
    "page": {
@@ -3960,43 +3960,43 @@
      8005,
      9101,
      9103,
-     8014
-    ],
-    "secondary": [
-     8429,
-     8242
-    ],
-    "shards": [
-     5008,
-     5001,
-     5013
-    ]
-   },
-   "score": 0.686,
-   "screened": 139
-  },
-  "Zyra": {
-   "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8300,
-    "primary": [
-     8008,
-     9101,
-     9103,
      8299
     ],
     "secondary": [
-     8306,
-     8410
+     8429,
+     8451
     ],
     "shards": [
-     5005,
+     5007,
+     5008,
+     5013
+    ]
+   },
+   "score": 0.5352,
+   "screened": 98
+  },
+  "Zyra": {
+   "page": {
+    "primaryPathId": 8400,
+    "secondaryPathId": 8000,
+    "primary": [
+     8437,
+     8463,
+     8429,
+     8451
+    ],
+    "secondary": [
+     9103,
+     8014
+    ],
+    "shards": [
+     5008,
      5008,
      5011
     ]
    },
-   "score": 0.4116,
-   "screened": 124
+   "score": 0.2212,
+   "screened": 98
   }
  }
 }
