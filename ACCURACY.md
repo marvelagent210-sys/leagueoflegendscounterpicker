@@ -4343,6 +4343,22 @@ champion bodies and respects terrain. This shared movement change
 requires a fresh default matrix calculation.
 [Rules](docs/runes/README.md#nimbus-cloak)
 
+## Ranking stability under scenario weights (30 November 2026)
+
+The six scenario weights are a reading of what matters in a lane, not a
+measurement, so the picker now shows how far each ranking depends on them.
+Every pick's scenario scores are reweighed under 400 seeded weightings, each
+weight between half and double the one set, and the pick's rank range (the
+middle 90%) is shown under its name, with how often it stays ahead of the
+pick below. On the five-items-and-boots matrix, before the plain-stats pages
+and the build search's second choice, only 5% of the top-ten picks across all
+173 enemies keep their exact place over that range, and a top-ten pick's
+range spans 7 ranks on average: against Darius, Kayle stays first, while
+Corki ranks anywhere from 4th to 7th. Small score differences between
+neighbours are mostly a matter of weighting. The reweighing keeps each kit
+variant the weights set chose (Udyr's rank split may pick another under
+others).
+
 ## The build search's second choice (30 November 2026)
 
 The rune-page refresh showed that the build search often took a build that

@@ -13,6 +13,7 @@ import { type AppData, findChampion } from "../data";
 import { lastEnemy, rememberEnemy, useMatchupBatch, useResults, useSettings } from "../hooks";
 import { routeHash } from "../routes";
 import { needsSimulation } from "../sim/cache";
+import { type RankStability, SAMPLES, SPREAD, rankStability, settledTop } from "../stability";
 
 const DEFAULT_ENEMY = "Darius";
 
@@ -86,6 +87,9 @@ function SimulatedSection({ data, enemy, hasKit }: { data: AppData; enemy: Champ
       .filter((row): row is SimulatedRowData => row !== undefined)
       .sort((a, b) => b.score - a.score || compareChampionIds(a.id, b.id));
   }, [hasKit, others, builds, custom, batch.runs, data, enemy.id, settings]);
+  // How firmly the ranking holds when the scenario weights move (stability.ts).
+  const stability = useMemo(() => rankStability(rows, settings.weights), [rows, settings.weights]);
+  const settled = settledTop(rows, stability, Math.min(10, rows.length));
 
   return (
     <section className="section" aria-labelledby="simulated-head">
@@ -122,10 +126,16 @@ function SimulatedSection({ data, enemy, hasKit }: { data: AppData; enemy: Champ
             </div>
           ) : (
             <>
+              {rows.length > 1 ? (
+                <p className="note">
+                  {settled} of the first {Math.min(10, rows.length)} keep their place when each scenario weight moves between half and {SPREAD === 2 ? "double" : `${SPREAD} times`} the one set; a range under a name gives the
+                  ranks it takes then (the middle 90% of {SAMPLES} such weightings). A pick whose range overlaps its neighbours' is ahead of them only under some readings of what matters in the lane.
+                </p>
+              ) : null}
               <ScaleHead left={`${enemy.name} wins`} right="Pick wins" />
               <ol className="rows">
                 {rows.map((row, i) => (
-                  <SimulatedRow key={row.id} data={data} enemy={enemy} rank={i + 1} row={row} />
+                  <SimulatedRow key={row.id} data={data} enemy={enemy} rank={i + 1} row={row} stability={stability.get(row.id)} next={rows[i + 1] ? data.byId.get(rows[i + 1]!.id)?.name ?? rows[i + 1]!.id : undefined} />
                 ))}
               </ol>
             </>
@@ -136,7 +146,7 @@ function SimulatedSection({ data, enemy, hasKit }: { data: AppData; enemy: Champ
   );
 }
 
-function SimulatedRow({ data, enemy, rank, row }: { data: AppData; enemy: Champion; rank: number; row: SimulatedRowData }) {
+function SimulatedRow({ data, enemy, rank, row, stability, next }: { data: AppData; enemy: Champion; rank: number; row: SimulatedRowData; stability?: RankStability; next?: string }) {
   const [open, setOpen] = useState(false);
   const { settings } = useSettings();
   const name = data.byId.get(row.id)?.name ?? row.id;
@@ -145,7 +155,10 @@ function SimulatedRow({ data, enemy, rank, row }: { data: AppData; enemy: Champi
     <li className="row" data-open={open}>
       <button type="button" className="row-main cols" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span className="rank">{rank}</span>
-        <span className="name">{name}</span>
+        <span className="name">
+          {name}
+          {stability && stability.best !== stability.worst ? <span className="range" title="Ranks this pick takes when the scenario weights move">ranks {stability.best}–{stability.worst}</span> : null}
+        </span>
         <ScoreBar value={row.score} />
         <Score value={row.score} />
         <span className="chev" aria-hidden="true">
@@ -163,6 +176,12 @@ function SimulatedRow({ data, enemy, rank, row }: { data: AppData; enemy: Champi
               <span className="val">{row.scenarios[i] === null ? "n/a" : <Score value={row.scenarios[i]} />}</span>
             </div>
           ))}
+          {stability ? (
+            <p className="note">
+              With each scenario weight between half and double the one set, {name} ranks {stability.best === stability.worst ? `${stability.best} every time` : `between ${stability.best} and ${stability.worst}`}
+              {next ? ` and stays ahead of ${next} in ${Math.round(stability.aheadOfNext * 100)}% of the weightings` : ""}.
+            </p>
+          ) : null}
           {row.builds ? <BuildLists names={[name, enemy.name]} builds={row.builds.builds} loadouts={row.builds.loadouts} /> : null}
           <VariantNotes names={[name, enemy.name]} ids={[row.id, enemy.id]} variants={variants} />
           <div className="row-links">

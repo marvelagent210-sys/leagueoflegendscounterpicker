@@ -42,7 +42,7 @@ describe("the stored rune pages in plain-stat duels", () => {
 
   it("pair both sides' kit variants, each holding the other side's effects", async () => {
     const a = await fighter("Udyr"), b = await fighter("Garen");
-    const variants = [{ spec: a.spec, options: { x: 1 } }, { spec: a.spec, options: { x: 2 } }];
+    const variants: Array<{ spec: typeof a.spec; options?: Record<string, number> }> = [{ spec: a.spec, options: { x: 1 } }, { spec: a.spec, options: { x: 2 } }];
     const calls: number[] = [];
     const [mine, theirs] = pagedVariants(variants, [{ spec: b.spec }], (spec, side) => {
       calls.push(side);
