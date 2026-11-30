@@ -4343,6 +4343,41 @@ champion bodies and respects terrain. This shared movement change
 requires a fresh default matrix calculation.
 [Rules](docs/runes/README.md#nimbus-cloak)
 
+## Rune pages in the build matrices (30 November 2026)
+
+Both build matrices now play each champion's stored page: the build search
+finds each side's items and summoner spells around it, and each side's page
+acts on the other. A side whose page compares purchased AD with AP (137 of
+173 pages) searches without the five items the adaptive review rejects
+(Rabadon's Deathcap, Overlord's Bloodmail, Blackfire Torch, Mejai's
+Soulstealer, Hubris), and without Sterak's Gage when its forms differ in
+base AD. Refresh run 75 computed all 14,878 pairings of each matrix again.
+
+| | six items | five items and boots |
+|---|---|---|
+| Mean score change | 0.280 | 0.263 |
+| Median score change | 0.074 | 0.066 |
+| Pairings that changed winner | 2,574 (17%) | 2,435 (16%) |
+
+Most of the change is the build search, not the pages. On 79 sampled
+pairings with the previous builds and spells held fixed, the pages alone
+moved scores by 0.137 on average (median 0.020) and changed the winner of 6.
+The rest comes from the search settling on other builds. That search is not
+exact: against the other side's final build, a side's previous build did
+better by more than 0.05 for 20 of 77 sampled sides (by 0.59 on average).
+The reverse check, without pages, with the previous matrix as the choice and
+the new builds as the alternatives, found the same for 19 of 80 sides (by
+0.51), so the pages didn't make the search worse; two runs of a search this
+inexact can settle far apart. Poppy against Volibear went from +0.89 to
+-0.79 this way: Poppy's previous build still scores +0.53 against Volibear's
+new one. The pairings whose previous build held one of the five excluded
+items moved about as much as the rest (0.30 against 0.28 on average). Twitch
+against Urgot went from -0.79 to +0.92 when Twitch's page took Rabadon's
+Deathcap out of reach and the search found an attack-damage build instead.
+A search that can't settle on a build within a few hundredths of the best
+answer is the next limit on the build matrices' accuracy.
+[Stored pages](docs/runes/README.md#stored-rune-pages)
+
 ## Stored rune pages, one per champion (29 November 2026)
 
 `npm run build:pages` chose a page for all 173 champions (about 95 pages
