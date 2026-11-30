@@ -14,8 +14,10 @@ afterEach(() => vi.mocked(readFile).mockImplementation(actual.readFile));
 
 describe("browser shard provenance and default pairing reuse", () => {
   it.each([
-    ["runes/shards.ts", false],
-    ["pipeline/runes/shardRules.ts", false],
+    // The build matrices play the stored rune pages, so the shards reach their worker too.
+    ["runes/shards.ts", true],
+    ["pipeline/runes/shardRules.ts", true],
+    // Pair keys read a data file's content, which a trailing newline doesn't change.
     ["data/16.21/rune-shard-sources.json", false],
     ["items/equip.ts", true],
   ] as const)("changing %s invalidates browser results without hiding default-worker dependencies", async (file, changesBuildWorker) => {

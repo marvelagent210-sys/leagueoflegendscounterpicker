@@ -1,5 +1,5 @@
 {
-  "note": "Refresh 16.21 after integrating the remaining fourteen manual-duel rune effects. Guardian remains outside the 1v1 model.",
+  "note": "Refresh 16.21's build matrices with each champion's stored rune page (step 6b). The plain-stats matrix's pairings are unchanged; only its provenance moves.",
   "dataset": "16.21",
   "matrices": [
     "sim",
