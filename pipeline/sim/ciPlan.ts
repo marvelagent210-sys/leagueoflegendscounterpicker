@@ -47,6 +47,8 @@ export interface RefreshRequest {
   matrices: Matrix[];
   recompute: string[];
   shards: Partial<Record<Matrix, number>>;
+  /** An earlier run (its id) whose shards' checkpoints this one starts from. */
+  resume?: string;
 }
 
 function list(value: unknown, what: string): string[] {
@@ -60,7 +62,7 @@ function list(value: unknown, what: string): string[] {
 export function parseRequest(file: unknown, env: Readonly<Record<string, string | undefined>>, kits: readonly string[]): RefreshRequest {
   if (file === null || typeof file !== "object" || Array.isArray(file)) throw new Error("The refresh request must be a JSON object");
   const record = file as Record<string, unknown>;
-  const known = new Set(["dataset", "matrices", "recompute", "shards", "note"]);
+  const known = new Set(["dataset", "matrices", "recompute", "shards", "note", "resume"]);
   const extra = Object.keys(record).filter((key) => !known.has(key));
   if (extra.length > 0) throw new Error(`Unknown refresh request field ${extra.join(", ")}`);
   const given = (name: string) => (env[name]?.trim() ? env[name]!.trim() : undefined);
@@ -85,7 +87,9 @@ export function parseRequest(file: unknown, env: Readonly<Record<string, string 
       shards[matrix as Matrix] = count;
     }
   }
-  return { ...(dataset ? { dataset } : {}), matrices: matrices.length > 0 ? [...new Set(matrices as Matrix[])] : [...MATRICES], recompute: [...new Set(recompute)], shards };
+  const resume = record.resume === undefined ? undefined : String(record.resume);
+  if (resume !== undefined && !/^\d+$/.test(resume)) throw new Error(`resume takes a workflow run id, not "${resume}"`);
+  return { ...(dataset ? { dataset } : {}), ...(resume ? { resume } : {}), matrices: matrices.length > 0 ? [...new Set(matrices as Matrix[])] : [...MATRICES], recompute: [...new Set(recompute)], shards };
 }
 
 /** How many shards `pending` pairings split into: as requested, or one per TARGET_SECONDS of computing, never more than there are pairings. */
@@ -173,7 +177,7 @@ async function main(): Promise<void> {
   const counts = planShards(work, request.shards);
   for (const matrix of request.matrices) plans[matrix]!.shards = counts[matrix];
 
-  const outputs: Record<string, string> = { dataset, matrices: request.matrices.join(","), recompute: request.recompute.join(",") };
+  const outputs: Record<string, string> = { dataset, matrices: request.matrices.join(","), recompute: request.recompute.join(","), resume: request.resume ?? "" };
   for (const matrix of MATRICES) {
     const plan = plans[matrix];
     outputs[`${matrix}_count`] = String(plan?.shards ?? 0);

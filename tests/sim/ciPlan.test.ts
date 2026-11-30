@@ -30,6 +30,13 @@ describe("a refresh request", () => {
     expect(parseRequest(file, { REFRESH_DATASET: "", REFRESH_MATRICES: " ", REFRESH_RECOMPUTE: "" }, kits).dataset).toBe("16.20");
   });
 
+  it("resumes an earlier run's checkpoints, named by its run id", () => {
+    expect(parseRequest({ resume: 46397371956 }, {}, kits).resume).toBe("46397371956");
+    expect(parseRequest({ resume: "46397371956" }, {}, kits).resume).toBe("46397371956");
+    expect(parseRequest({}, {}, kits).resume).toBeUndefined();
+    expect(() => parseRequest({ resume: "last" }, {}, kits)).toThrow(/run id/);
+  });
+
   it("refuses what it can't run", () => {
     expect(() => parseRequest([], {}, kits)).toThrow(/object/);
     expect(() => parseRequest({ datset: "16.20" }, {}, kits)).toThrow(/datset/);

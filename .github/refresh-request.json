@@ -1,12 +1,13 @@
 {
-  "note": "Refresh 16.21's build matrices after the build search's second choice of routes with the summoner spells. More shards than by default: the slowest shard of the last refresh took 5.0 hours, and the second choice adds about an eighth.",
+  "note": "Resume run 77 (the build matrices after the build search's second choice), whose last shards ran out of time: every shard starts from its checkpoints and computes only what's left.",
   "dataset": "16.21",
   "matrices": [
     "builds",
     "boots"
   ],
   "shards": {
-    "builds": 14,
-    "boots": 14
-  }
+    "builds": 10,
+    "boots": 10
+  },
+  "resume": "46397371956"
 }
