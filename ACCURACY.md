@@ -4361,8 +4361,10 @@ attack keystones (Ahri Fleet Footwork, Malphite and Leona Lethal Tempo).
 Absorb Life sits on 111 pages: in a duel a kill ends the fight, so it,
 Triumph and Presence of Mind often tie. Champions whose sampled builds hold
 Rabadon's Deathcap or Overlord's Bloodmail start without the adaptive shard,
-which those builds' adaptive review rejects. The pages are not yet in the
-precomputed results.
+which those builds' adaptive review rejects. The search read the build
+matrix as it stood before the refresh of the same day, which changed the
+build or spells of 6% of pairings (1,745 of 29,756). The pages are not yet
+in the precomputed results.
 [Stored pages](docs/runes/README.md#stored-rune-pages)
 
 ## Combat runes with items, summoner spells and the build search (28 November 2026)
