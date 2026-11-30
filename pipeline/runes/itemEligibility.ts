@@ -29,6 +29,9 @@ const UNSUPPORTED: Readonly<Record<string, string>> = {
   "Hubris": "Eminence's pre-fight AD buff is not represented by the current item module",
 };
 
+/** The items the review rejects, for searches that must leave them out. */
+export const ADAPTIVE_UNSUPPORTED_ITEMS: readonly string[] = Object.keys(UNSUPPORTED);
+
 const sha256 = (value: string | Uint8Array) => createHash("sha256").update(value).digest("hex");
 
 /** Include every catalog field: a changed or future item needs another explicit review. */

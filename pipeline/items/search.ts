@@ -87,6 +87,8 @@ export interface SearchOptions {
   fightChecked?: readonly string[];
   /** The sides' summoner spells chosen too, for the builds taken, from this catalog; none by default. */
   loadouts?: { spells: SpellCatalog; options?: LoadoutOptions };
+  /** Items each side's builds leave out, by name (a rune page's adaptive review: pipeline/runes/matrixPages.ts). */
+  excluded?: [readonly string[], readonly string[]];
 }
 
 /**
@@ -97,7 +99,7 @@ export interface SearchOptions {
  */
 export const FIGHT_CHECKED: readonly string[] = ["Mercurial Scimitar"];
 
-const DEFAULTS: Required<Omit<SearchOptions, "loadouts">> = { format: "sixItems", width: 8, perProfile: 1, rounds: 4, routes: 3, stacked: true, calibrate: true, screen: true, fightChecked: FIGHT_CHECKED };
+const DEFAULTS: Required<Omit<SearchOptions, "loadouts" | "excluded">> = { format: "sixItems", width: 8, perProfile: 1, rounds: 4, routes: 3, stacked: true, calibrate: true, screen: true, fightChecked: FIGHT_CHECKED };
 
 /**
  * The build with `item` in place of the item whose loss the estimate (`value`) feels least, when
@@ -265,8 +267,9 @@ export function searchMatchup(you: FighterSpec, enemy: FighterSpec, catalog: Ite
   const calibrations: [CalibrationFight, CalibrationFight] | undefined = o.calibrate ? [calibrate(you, enemy, prices), calibrate(enemy, you, prices)] : undefined;
   const [mySpec, theirSpec] = calibrations ? [calibrated(you, calibrations[0]), calibrated(enemy, calibrations[1])] : [you, enemy];
   const ready = performance.now();
-  const mineCandidates = candidatesFor(you, catalog, equip, prices, o.format, o.stacked);
-  const theirCandidates = candidatesFor(enemy, catalog, equip, prices, o.format, o.stacked);
+  const allowed = (side: 0 | 1) => (candidate: Candidate) => !options.excluded?.[side].includes(candidate.record.name);
+  const mineCandidates = candidatesFor(you, catalog, equip, prices, o.format, o.stacked).filter(allowed(0));
+  const theirCandidates = candidatesFor(enemy, catalog, equip, prices, o.format, o.stacked).filter(allowed(1));
   const partsOf = (build: Build | undefined) => build?.items.map((item) => item.parts) ?? [];
   let mine: Build[] = [];
   let theirs: Build[] = [];

@@ -1,7 +1,8 @@
 /**
  * A worker thread of the build matrix (builds.ts): its share of the pairings, each with the
  * build search (pipeline/items/search.ts) for both sides' default kits, and the loadout search
- * (pipeline/loadouts/search.ts) for their summoner spells and rune pages. A side with kit
+ * (pipeline/loadouts/search.ts) for their summoner spells, each side holding its champion's
+ * stored rune page (pipeline/runes/matrixPages.ts). A side with kit
  * variants (Udyr's rank splits) then plays each of them with the builds and loadouts found,
  * and the sides choose by Udyr's rule, as the duel command does. A pairing that fails is
  * reported and the rest go on, so that a long run keeps what it can.
@@ -16,6 +17,7 @@ import type { BuildFormat } from "../items/rules";
 import { equipOptions, loadItemCatalog, loadSpellCatalog } from "../itemData";
 import { equipLoadout } from "../loadouts/search";
 import { loadFighter, loadVariants } from "../kitData";
+import { type MatrixPages, loadMatrixPages, pagedPairing } from "../runes/matrixPages";
 import { findChampion, loadSimData } from "../simData";
 import { type BuildsCheckpointContext, type BuildsPairResult, writeBuildsCheckpoint } from "./buildsCheckpoint";
 
@@ -35,6 +37,7 @@ const data = await loadSimData(task.dataset);
 const [catalog, spells] = await Promise.all([loadItemCatalog(data.dataset), loadSpellCatalog(data.dataset)]);
 const catalogs = { items: catalog, spells };
 const equip = equipOptions(catalog);
+const pages: MatrixPages | undefined = await loadMatrixPages(data.dataset, catalog);
 const defaults = new Map<string, FighterSpec>();
 const variants = new Map<string, KitVariant[]>();
 
@@ -54,7 +57,13 @@ for (const [index, you, enemy] of task.pairs) {
   try {
     const mine = await fighter(you);
     const theirs = await fighter(enemy);
-    const found = searchMatchup(mine.spec, theirs.spec, catalog, equip, data.prices, { format: task.format, loadouts: { spells } });
+    const adaptive = (id: string) => findChampion(data.champions, id).adaptiveType;
+    // Both sides with their pages (none on a dataset without stored pages), each holding the other's effects on it.
+    const paged = (a: FighterSpec, b: FighterSpec) => pages
+      ? pagedPairing({ id: you, spec: a, adaptiveType: adaptive(you) }, { id: enemy, spec: b, adaptiveType: adaptive(enemy) }, pages)
+      : { specs: [a, b] as [FighterSpec, FighterSpec], excluded: [[], []] as [string[], string[]] };
+    const pairing = paged(mine.spec, theirs.spec);
+    const found = searchMatchup(...pairing.specs, catalog, equip, data.prices, { format: task.format, loadouts: { spells }, excluded: pairing.excluded });
     const builds: [string[], string[]] = [names(found.builds[0]), names(found.builds[1])];
     const loadouts = found.loadouts!.loadouts;
     let result: MatchupResult = found.result;
@@ -62,7 +71,10 @@ for (const [index, you, enemy] of task.pairs) {
     if (mine.variants.length > 1 || theirs.variants.length > 1) {
       // The builds and spells found, on each variant: your best worst case, and the enemy's.
       const holding = (spec: FighterSpec, side: 0 | 1) => equipLoadout({ spec, build: builds[side] }, loadouts[side], catalogs);
-      const fights = mine.variants.map((a) => theirs.variants.map((b) => runScenarios(...matchupSpecs(holding(a.spec, 0), holding(b.spec, 1)))));
+      const fights = mine.variants.map((a) => theirs.variants.map((b) => {
+        const [x, y] = paged(a.spec, b.spec).specs;
+        return runScenarios(...matchupSpecs(holding(x, 0), holding(y, 1)));
+      }));
       const [row, column] = chooseRoutes(fights.map((line) => line.map((fight) => fight.score)));
       result = fights[row]![column]!;
       const yours = mine.variants[row]!.options;

@@ -1662,8 +1662,9 @@ with items and spells for melee (Darius against Garen), mage (Ahri against Annie
 ## Stored rune pages
 
 `data/16.21/rune-pages.json` holds one rune page per champion, chosen by `npm run build:pages`
-(`pipeline/runes/pageSearch.ts`, `pipeline/cli/runePages.ts`). The pages are not yet in the
-precomputed results; `npm run duel -- <you> <enemy> --page [--enemy-page]` plays them by hand.
+(`pipeline/runes/pageSearch.ts`, `pipeline/cli/runePages.ts`). Both build matrices play them
+(`pipeline/runes/matrixPages.ts`); the plain-stats matrix and the browser don't yet.
+`npm run duel -- <you> <enemy> --page [--enemy-page]` plays them by hand.
 
 - **One page per champion**, screened against the same 12 opponents spread across the champion
   list (the champion itself replaced by the next). In each pairing both sides hold the items and
@@ -1689,6 +1690,15 @@ precomputed results; `npm run duel -- <you> <enemy> --page [--enemy-page]` plays
 
 The pages are the best the greedy search found within the model, against one fixed sample, not
 proven optima; a page chosen against the whole field is not tuned to each opponent.
+
+In the build matrices each side holds its champion's page, with the same game state, and the
+build search finds its items and summoner spells around it; each side's page acts on the other.
+A page with a purchased-stat adaptive rune or the adaptive shard compares purchased AD with AP,
+which the adaptive review allows only without Rabadon's Deathcap, Overlord's Bloodmail, Blackfire
+Torch, Mejai's Soulstealer and Hubris: such a side's search leaves those five out (and Sterak's
+Gage too, for a kit whose forms differ in base AD). Before the pages, 95 of the 23,564 pairings of
+such champions took one of them. A champion's page is part of its key for reusing stored
+results, so a changed page recomputes only that champion's pairings.
 
 ## Runes without effects in a duel
 

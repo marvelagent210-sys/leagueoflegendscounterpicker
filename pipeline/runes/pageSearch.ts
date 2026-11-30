@@ -18,8 +18,6 @@
  *
  * The result is the best page the greedy search found within the model, not a proven optimum.
  */
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { SCENARIO_WEIGHTS, runScenarios } from "../../engine/sim/scenarios";
 import type { FighterSpec } from "../../engine/sim/spec";
 import { matchupSpecs } from "../../items/equip";
@@ -27,39 +25,18 @@ import type { RuneCatalog } from "../../runes/catalog";
 import { NO_DUEL_EFFECT_RUNE_IDS, MANUAL_COMBAT_RUNE_IDS } from "../../runes/effectIds";
 import type { CombatRuneRules } from "../../runes/effectRules";
 import { equipRuneEffects, runeMatchupSpecs, type EquippedRuneEffects } from "../../runes/effects";
-import { HELD_ITEM_RUNE_IDS, PURCHASED_ADAPTIVE_RUNE_IDS } from "../../runes/buildReading";
+import { HELD_ITEM_RUNE_IDS } from "../../runes/buildReading";
 import { validateRunePage, type RunePage } from "../../runes/pages";
 import { storedRuneState } from "../../runes/pageState";
 import type { ShardRules } from "../../runes/shardRules";
 import { equipShards, type ShardSelection } from "../../runes/shards";
-import { datasetDir } from "../config";
+import { type PagesFile, loadStoredPages, pageNeedsReview, pageRunes } from "./storedPages";
 import { type LoadoutFighter, equipBuild } from "../itemData";
 import type { ItemCatalog } from "../items/records";
 import type { SpellCatalog } from "../summoners/records";
 import type { AdaptiveItemEligibility } from "./itemEligibility";
 
-/** data/<dataset>/rune-pages.json: each champion's page, as pipeline/cli/runePages.ts found it. */
-export interface PagesFile {
-  schema: 1;
-  dataset: string;
-  patch: string;
-  /** How the pages were chosen. */
-  method: { sampleSize: number; buildMatrix: string; state: readonly string[] };
-  pages: Record<string, { page: RunePage; score: number; screened: number }>;
-}
-
-/** The dataset's stored pages, each checked against the source layout. */
-export async function loadStoredPages(dataset: string, catalog?: RuneCatalog): Promise<PagesFile> {
-  const file = JSON.parse(await readFile(path.join(datasetDir(dataset), "rune-pages.json"), "utf8")) as PagesFile;
-  if (file.schema !== 1 || file.dataset !== dataset) throw new Error(`rune-pages.json is not for dataset ${dataset}`);
-  if (catalog) {
-    for (const [id, entry] of Object.entries(file.pages)) {
-      const checked = validateRunePage(catalog, entry.page);
-      if (!checked.valid) throw new Error(`${id}'s stored rune page is not legal: ${checked.issues.join("; ")}`);
-    }
-  }
-  return file;
-}
+export { type PagesFile, loadStoredPages, pageNeedsReview, pageRunes };
 
 /** The opponents every champion's page is screened against: spread across the champion list. */
 export const SAMPLE_SIZE = 12;
@@ -94,19 +71,9 @@ export interface PageFighter {
   eligibility: AdaptiveItemEligibility | undefined;
 }
 
-/** The runes of a page, keystone first, and its shards. */
-export function pageRunes(page: RunePage): number[] {
-  return [...page.primary, ...page.secondary];
-}
-
 /** Runes a page may hold: implemented in duels or without a duel effect, and not reading the build. */
 export function pageCandidate(id: number): boolean {
   return ((MANUAL_COMBAT_RUNE_IDS as readonly number[]).includes(id) || NO_DUEL_EFFECT_RUNE_IDS.includes(id)) && !HELD_ITEM_RUNE_IDS.includes(id);
-}
-
-/** Whether a page compares purchased AD with AP, and so needs a reviewed build with items. */
-export function pageNeedsReview(page: RunePage): boolean {
-  return pageRunes(page).some((id) => PURCHASED_ADAPTIVE_RUNE_IDS.includes(id)) || page.shards.includes(5008);
 }
 
 /** A side with its page (none: no runes or shards) equipped, before items. */
