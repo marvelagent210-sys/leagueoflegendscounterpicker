@@ -18,7 +18,7 @@
  */
 import { appendFile, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { DATA_DIR, WIKI_BASE, datasetDir } from "../config";
+import { DATA_DIR, REPO_ROOT, WIKI_BASE, datasetDir } from "../config";
 import { latestDataset } from "../datasets";
 import type { Manifest } from "../manifest";
 import * as cdragon from "../sources/cdragon";
@@ -50,6 +50,15 @@ export interface ChangedPage extends Pin {
   diff: string;
 }
 
+/** A revision pinned in the code: curated text that quotes a page as it was, to review when the page changes. */
+export interface CodePin {
+  title: string;
+  revid: number;
+  /** Repository-relative file and 1-based line of the revision. */
+  file: string;
+  line: number;
+}
+
 export interface WatchReport {
   dataset: string;
   patch: string;
@@ -59,6 +68,8 @@ export interface WatchReport {
   missing: string[];
   ddragon: { pinned: string; latest: string };
   cdragon: { pinned: string; latest: string };
+  /** Curated code whose quoted page has changed: a refetch's build stops on these until reviewed. */
+  codePins?: Array<CodePin & { latest: number; diff: string }>;
 }
 
 function option(args: string[], flag: string): string | undefined {
@@ -122,6 +133,46 @@ export function areasOf(pin: Pin, champions: ReadonlyMap<string, string>): { are
   return { areas: AREAS.filter((area) => areas.has(area)), ...(champion ? { champion } : {}) };
 }
 
+/** The code the build and the kits quote pages in. */
+export const CODE_ROOTS = ["kits", "items", "runes", "summoners", "engine", "pipeline"];
+
+/**
+ * Every revision pinned in source code: `revid: N` (or `"revid": N`) with the title of the
+ * same object (`title: "..."` before it) or the map key it sits under (`"Title": { revid: N`).
+ */
+export function codePinsIn(file: string, source: string): CodePin[] {
+  const found: CodePin[] = [];
+  for (const match of source.matchAll(/"?revid"?\s*:\s*(\d{6,8})/g)) {
+    const before = source.slice(Math.max(0, match.index - 400), match.index);
+    const key = /"([^"\n]+)":\s*\{\s*$/.exec(before);
+    const titled = [...before.matchAll(/"?title"?\s*:\s*"([^"\n]+)"/g)].at(-1);
+    // A title belongs to this object only if no other object closed between them.
+    const title = key?.[1] ?? (titled && !before.slice(titled.index).includes("}") ? titled[1] : undefined);
+    if (!title) continue;
+    found.push({ title, revid: Number(match[1]), file, line: source.slice(0, match.index).split("\n").length });
+  }
+  return found;
+}
+
+async function sourceFiles(dir: string): Promise<string[]> {
+  const entries = await readdir(dir, { withFileTypes: true });
+  return (await Promise.all(entries.map((entry) => {
+    const location = path.join(dir, entry.name);
+    return entry.isDirectory() ? sourceFiles(location) : entry.name.endsWith(".ts") ? [location] : [];
+  }))).flat();
+}
+
+export async function codePins(root: string): Promise<CodePin[]> {
+  const files = (await Promise.all(CODE_ROOTS.map((dir) => sourceFiles(path.join(root, dir))))).flat().sort();
+  const pins: CodePin[] = [];
+  for (const file of files) {
+    const relative = path.relative(root, file).replaceAll(path.sep, "/");
+    if (relative === "pipeline/cli/watchSources.ts") continue;
+    pins.push(...codePinsIn(relative, await readFile(file, "utf8")));
+  }
+  return pins;
+}
+
 export const diffUrl = (title: string, from: number, to: number) => `${WIKI_BASE}index.php?${new URLSearchParams({ title, diff: String(to), oldid: String(from) })}`;
 
 export function reportMarkdown(report: WatchReport): string {
@@ -158,6 +209,11 @@ export function reportMarkdown(report: WatchReport): string {
     }
     lines.push("");
   }
+  if (report.codePins?.length) {
+    lines.push(`## Curated text in the code to review (${report.codePins.length})`, "", "These quote a page at a revision that has changed since; a refetch's build stops on the ones it checks until they're reviewed.", "");
+    for (const pin of report.codePins) lines.push(`- \`${pin.file}:${pin.line}\`: [${pin.title}](${pin.diff}) ${pin.revid} → ${pin.latest}`);
+    lines.push("");
+  }
   if (report.missing.length) lines.push("## Pages the wiki no longer has", "", ...report.missing.map((title) => `- ${title}`), "");
   return `${lines.join("\n")}\n`;
 }
@@ -170,7 +226,8 @@ async function main(): Promise<void> {
   const championRecords = (JSON.parse(await readFile(path.join(dir, "champions.json"), "utf8")) as { champions: Array<{ id: string; name: string }> }).champions;
   const champions = new Map(championRecords.flatMap((champion) => [[champion.name, champion.id], [champion.id, champion.id]] as Array<[string, string]>));
   const pins = await datasetPins(dir);
-  const titles = [...new Set(pins.map((pin) => pin.title))];
+  const inCode = await codePins(REPO_ROOT);
+  const titles = [...new Set([...pins.map((pin) => pin.title), ...inCode.map((pin) => pin.title)])];
   console.error(`[watch] ${titles.length} pinned wiki pages in ${dataset}`);
   const [{ revisions, missing }, latestDDragon, latestCDragon] = await Promise.all([wiki.latestRevisions(titles), ddragon.latestVersion(), cdragon.contentVersion()]);
   const changed: ChangedPage[] = [];
@@ -179,10 +236,15 @@ async function main(): Promise<void> {
     if (!latest || latest.revid === pin.revid) continue;
     changed.push({ ...pin, latest: latest.revid, timestamp: latest.timestamp, ...areasOf(pin, champions), diff: diffUrl(pin.title, pin.revid, latest.revid) });
   }
+  const staleCode = inCode.flatMap((pin) => {
+    const latest = revisions.get(pin.title);
+    return latest && latest.revid !== pin.revid ? [{ ...pin, latest: latest.revid, diff: diffUrl(pin.title, pin.revid, latest.revid) }] : [];
+  });
   const report: WatchReport = {
     dataset, patch: manifest.patch, checkedAt: new Date().toISOString(), pages: titles.length, changed, missing: missing.sort(),
     ddragon: { pinned: manifest.ddragon.version, latest: latestDDragon },
     cdragon: { pinned: manifest.cdragon.version, latest: latestCDragon },
+    codePins: staleCode,
   };
   const markdown = reportMarkdown(report);
   const out = option(args, "--out");
