@@ -13,6 +13,8 @@
  *   data/<dataset>/pets.json         every champion's pets (turrets, Mist Walkers, ...), by champion
  *   data/<dataset>/runes.json        the runes the simulator models (Triple Tonic)
  *   data/<dataset>/stat-shards.json  reviewed stat-shard choices and combat rules, when available
+ *   data/<dataset>/rune-pages.json   each champion's stored rune page, the rune catalog and the
+ *                                    compiled combat rules the plain-stat duels play them with, when stored
  *
  * Usage: npm run web:data [-- --dataset 16.20]
  */
@@ -28,6 +30,8 @@ import type { Manifest } from "./manifest";
 import { buildsProvenance, simulationProvenance } from "./sim/fingerprint";
 import { loadRuneCatalog, RUNE_SOURCE_FILES } from "./runes/catalog";
 import { loadShardRules } from "./runes/shardRules";
+import { loadPlainPages } from "./runes/pageBundle";
+import { type RunePageData, validateRunePageData } from "../runes/pageData";
 import { type StatShardData, validateStatShardData } from "../runes/shardData";
 import { BUILDS_FILES } from "../engine/sim/buildFiles";
 
@@ -86,6 +90,9 @@ async function exportSnapshot(dataset: string, source: string, output: string): 
   const formats = builds ? (await Promise.all(Object.entries(BUILDS_FILES).map(async ([format, files]) => ((await exists(path.join(source, files.matrix))) ? format : undefined)))).filter((format): format is string => format !== undefined) : [];
   const manifest = await readJson<Manifest>(path.join(source, "manifest.json"));
   const statShards = await loadStatShards(dataset, source, manifest.patch, simulation.fingerprint);
+  // Stored pages play their shards from the stat-shard bundle, so they're published only with it.
+  const plain = statShards ? await loadPlainPages(dataset) : undefined;
+  const runePages: RunePageData | undefined = plain ? validateRunePageData({ ...plain.data, simulationFingerprint: simulation.fingerprint }, dataset, manifest.patch, simulation.fingerprint) : undefined;
   const operation = `${process.pid}-${randomUUID()}`;
   const staging = path.join(path.dirname(output), `.data-staging-${operation}`);
   const backup = path.join(path.dirname(output), `.data-backup-${operation}`);
@@ -103,6 +110,7 @@ async function exportSnapshot(dataset: string, source: string, output: string): 
     const profiles = await Promise.all(profileFiles.map(async (file) => JSON.parse(await readFile(path.join(source, "profiles", file), "utf8")) as unknown));
     await writeText(path.join(out, "profiles.json"), JSON.stringify(profiles));
     if (statShards) await writeJson(path.join(out, "stat-shards.json"), statShards);
+    if (runePages) await writeText(path.join(out, "rune-pages.json"), JSON.stringify(runePages));
     if ((await simulationProvenance(dataset)).fingerprint !== simulation.fingerprint) return false;
     // The builds name items and summoner spells from the catalogs: their wiki revisions and game data version, for the attribution.
     const itemSources = builds ? (await readJson<{ sources: { ddragon: string; itemData: { title: string; revid: number } } }>(path.join(source, "items.json"))).sources : undefined;
@@ -114,6 +122,7 @@ async function exportSnapshot(dataset: string, source: string, output: string): 
       patch: manifest.patch,
       simulationFingerprint: simulation.fingerprint,
       ...(statShards ? { statShards: true } : {}),
+      ...(runePages ? { runePages: true } : {}),
       ...(builds && itemSources
         ? {
             buildsFingerprint: builds.fingerprint,

@@ -34,6 +34,8 @@ export interface AppData {
   runes: RuneRecord[];
   /** Optional reviewed choices/rules for live plain-stat shard duels. */
   statShards?: StatShardData;
+  /** Whether the dataset publishes each champion's stored rune page for the plain-stat duels. */
+  runePages?: boolean;
   /** Champions with a simulator kit, by name. */
   kitIds: string[];
   /**
@@ -83,7 +85,7 @@ let app: Promise<AppData> | undefined;
 
 export function loadAppData(): Promise<AppData> {
   app ??= (async () => {
-    const index = await fetchJson<{ dataset: string; patch: string; simulationFingerprint?: string; buildsFingerprint?: string; buildFormats?: string[]; itemSources?: ItemSources; statShards?: boolean }>("data/index.json");
+    const index = await fetchJson<{ dataset: string; patch: string; simulationFingerprint?: string; buildsFingerprint?: string; buildFormats?: string[]; itemSources?: ItemSources; statShards?: boolean; runePages?: boolean }>("data/index.json");
     if (index.statShards !== undefined && typeof index.statShards !== "boolean") throw new Error("Invalid stat-shard availability in dataset index");
     const dir = `data/${index.dataset}/`;
     const [dataset, profiles, glossary, simulated, rules, pets, runes] = await Promise.all([
@@ -125,6 +127,7 @@ export function loadAppData(): Promise<AppData> {
       pets: new Map(Object.entries(pets)),
       runes,
       ...(statShards ? { statShards } : {}),
+      ...(statShards && index.runePages === true ? { runePages: true } : {}),
       kitIds,
       ...(currentBuilds ? { builds: currentBuilds } : {}),
       ...(currentBoots ? { boots: currentBoots } : {}),

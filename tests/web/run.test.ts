@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import type { AbilityRecord, PetRecord, RuneRecord } from "../../engine/abilities";
 import type { StatPrices } from "../../engine/budget";
 import type { ChampionDataset } from "../../engine/types";
+import { loadPlainPages } from "../../pipeline/runes/pageBundle";
+import { validateStatShardData } from "../../runes/shardData";
 import { DEFAULT_APP_SETTINGS } from "../../web/src/settings";
 import { type SimSource, kitFor, runMatchup } from "../../web/src/sim/run";
 
@@ -32,7 +34,16 @@ const source: SimSource = {
   prices: read<{ statPrices: StatPrices }>("rules.json").statPrices,
   pets: (id) => (existsSync(path.join(DIR, "pets", `${id}.json`)) ? read<PetRecord[]>(path.join("pets", `${id}.json`)) : []),
   runes: read<RuneRecord[]>("runes.json"),
+  // The stored rune pages and the shard rules they play their shards with, as the web export publishes them.
+  runePages: async () => (await plainPages)?.data,
+  statShards: async () => {
+    const { shards } = (await plainPages)!;
+    const { catalog } = shards;
+    return validateStatShardData({ schema: 1, dataset: catalog.dataset, patch: catalog.patch,
+      catalog: { schema: catalog.schema, dataset: catalog.dataset, patch: catalog.patch, shardSlots: catalog.shardSlots, shards: catalog.shards }, rules: shards.rules }, "16.21");
+  },
 };
+const plainPages = loadPlainPages("16.21");
 
 describe("matchups run in the browser", () => {
   // Walls (Camille, Poppy), the lane set up in advance (Teemo's trap) and kit options (Garen, Nasus).

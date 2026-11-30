@@ -97,6 +97,7 @@ function Masthead({ route, patch }: { route: Route; patch: string | undefined })
 /** What the visitor's settings change, for the results shown. */
 function customText(settings: AppSettings, matrices: BuildMatrices | undefined, wanted: ResultsMode): string | undefined {
   if (shardsSelected(settings)) return "Your stat shards apply to plain-stat duels calculated in this browser.";
+  if (settings.runePages === false) return "Rune pages are off: plain-stat duels run in your browser without runes.";
   if (shownResults(matrices, wanted, settings) !== "plain") {
     if (weightsChanged(settings)) return "Scores use your scenario weights; the builds were searched with the default ones.";
     return fightsChanged(settings) ? "Your gold is for plain stats: the item builds buy their own items." : undefined;

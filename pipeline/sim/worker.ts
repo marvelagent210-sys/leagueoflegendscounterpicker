@@ -1,13 +1,16 @@
-/** A worker thread of the simulation pool (pool.ts): runs its share of the matchups. */
+/** A worker thread of the simulation pool (pool.ts): runs its share of the matchups, each side with its champion's stored rune page (runes/pageData.ts). */
 import { parentPort, workerData } from "node:worker_threads";
 import { type KitVariant, bestMatchup } from "../../engine/sim/matchup";
+import { equipPlainPage, pagedVariants } from "../../runes/pageData";
 import { loadVariants } from "../kitData";
+import { loadPlainPages } from "../runes/pageBundle";
 import { findChampion, loadSimData } from "../simData";
 import type { PairResult, PoolTask } from "./pool";
 import { writeCheckpoint } from "./checkpoint";
 
 const task = workerData as PoolTask;
 const data = await loadSimData(task.dataset);
+const pages = await loadPlainPages(data.dataset);
 const fighters = new Map<string, KitVariant[]>();
 async function variants(id: string): Promise<KitVariant[]> {
   let found = fighters.get(id);
@@ -21,7 +24,11 @@ async function variants(id: string): Promise<KitVariant[]> {
 const results: PairResult[] = [];
 for (const [index, you, enemy] of task.pairs) {
   try {
-    const matchup = bestMatchup(await variants(you), await variants(enemy), task.gold, data.prices);
+    const sides = [findChampion(data.champions, you), findChampion(data.champions, enemy)] as const;
+    const [mine, theirs] = pages
+      ? pagedVariants(await variants(you), await variants(enemy), (spec, side) => equipPlainPage(spec, sides[side], pages.data, pages.shards))
+      : [await variants(you), await variants(enemy)];
+    const matchup = bestMatchup(mine, theirs, task.gold, data.prices);
     const result: PairResult = {
       index,
       score: matchup.score,

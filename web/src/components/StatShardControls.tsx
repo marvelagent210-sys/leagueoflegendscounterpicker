@@ -24,7 +24,7 @@ export function StatShardControls({ data, settings, onChange }: {
         <>
           <p className="note">
             Choose three shards for either side. Your choices apply to each counter candidate; the enemy choices apply to the champion you face.
-            Selected shards run fresh plain-stat duels in your browser. Full rune-page effects and item-build results are separate.
+            Selected shards run fresh plain-stat duels in your browser, in place of the stored rune pages' shards. Item-build results are separate.
           </p>
           <div className="shard-controls">
             {SIDES.map(({ key, label }) => {

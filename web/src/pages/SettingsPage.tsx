@@ -1,6 +1,7 @@
 /** The settings a visitor can change; the precomputed results use the defaults. */
 import { SCENARIO_LABELS, SCENARIOS } from "../../../engine/sim/scenarios";
 import { ResultsToggle } from "../components/ResultsToggle";
+import { RunePageControls } from "../components/RunePageControls";
 import { StatShardControls } from "../components/StatShardControls";
 import type { AppData } from "../data";
 import { useSettings } from "../hooks";
@@ -46,12 +47,14 @@ export function SettingsPage({ data }: { data: AppData }) {
           <h3 id="results-head">Duel results</h3>
           <ResultsToggle matrices={data} />
           <p className="note">
-            Item builds: each side has the six finished items, or five items and boots, that the build search found to do best against the other's, with Flash and the second summoner spell that did best. They were computed in advance at the default fight
+            Item builds: each side has the six finished items, or five items and boots, that the build search found to do best against the other's, with Flash and the second summoner spell that did best, and its champion's stored rune page. They were computed in advance at the default fight
             settings: of the settings below, only the scenario weights apply to them, and changing any other but the gold shows plain stats instead. Plain stats: each side
             spends the gold below on plain stats, and the duels run again in your browser when you change a setting.
           </p>
         </section>
       ) : null}
+
+      <RunePageControls available={data.runePages === true} settings={settings} onChange={(runePages) => update({ runePages })} />
 
       <StatShardControls data={data.statShards} settings={settings} onChange={(shards) => update({ shards })} />
 

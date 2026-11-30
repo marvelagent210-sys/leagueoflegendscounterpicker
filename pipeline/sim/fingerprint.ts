@@ -80,7 +80,7 @@ async function simulationInputs(dataset: string): Promise<Array<[string, Uint8Ar
   // Browser-only shard equipment and its transitive dependencies (including
   // mapForms) must invalidate live result caches too. This does not alter the
   // pipeline workers' independent keys for reusing unchanged default fights.
-  const browserCode = await codeClosure(["web/src/sim/worker.ts", "pipeline/runes/shardRules.ts"]);
+  const browserCode = await codeClosure(["web/src/sim/worker.ts", "pipeline/runes/shardRules.ts", "pipeline/sim/worker.ts"]);
   const code = [
     ...await sources(path.join(REPO_ROOT, "engine")),
     ...await sources(path.join(REPO_ROOT, "kits")),
@@ -99,6 +99,8 @@ async function simulationInputs(dataset: string): Promise<Array<[string, Uint8Ar
   const data = [
     ...["champions.json", "rules.json", "runes.json", "glossary.json"].map((file) => path.join(dir, file)),
     ...await shardInputs(dir),
+    // The stored rune pages both matrices and the browser play, with their combat rules.
+    ...await optionalFiles(dir, ["rune-pages.json", "rune-combat-sources.json", "rune-game-perks.json"]),
     ...ids.map((id) => path.join(dir, "abilities", `${id}.json`)),
     ...(await readdir(path.join(dir, "pets"))).filter((file) => file.endsWith(".json")).map((file) => path.join(dir, "pets", file)),
     ...(await readdir(path.join(dir, "profiles"))).filter((file) => file.endsWith(".json")).map((file) => path.join(dir, "profiles", file)),

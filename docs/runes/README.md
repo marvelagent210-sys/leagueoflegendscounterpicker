@@ -1662,9 +1662,13 @@ with items and spells for melee (Darius against Garen), mage (Ahri against Annie
 ## Stored rune pages
 
 `data/16.21/rune-pages.json` holds one rune page per champion, chosen by `npm run build:pages`
-(`pipeline/runes/pageSearch.ts`, `pipeline/cli/runePages.ts`). Both build matrices play them
-(`pipeline/runes/matrixPages.ts`); the plain-stats matrix and the browser don't yet.
-`npm run duel -- <you> <enemy> --page [--enemy-page]` plays them by hand.
+(`pipeline/runes/pageSearch.ts`, `pipeline/cli/runePages.ts`). Every precomputed result plays
+them: both build matrices (`pipeline/runes/matrixPages.ts`) and the plain-stats matrix, which
+the browser replays with the same code (`runes/pageData.ts`), so a live fight matches the stored
+one. The web export publishes the pages with the rune catalog and the compiled combat rules
+(`rune-pages.json`); the browser's settings can turn them off (the duels then run again without
+runes), and stat shards chosen there replace a page's shards. A matchup lists each side's page
+under its assumptions. `npm run duel -- <you> <enemy> --page [--enemy-page]` plays them by hand.
 
 - **One page per champion**, screened against the same 12 opponents spread across the champion
   list (the champion itself replaced by the next). In each pairing both sides hold the items and
