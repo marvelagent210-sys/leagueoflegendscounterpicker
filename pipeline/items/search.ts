@@ -338,31 +338,31 @@ export function searchMatchup(you: FighterSpec, enemy: FighterSpec, catalog: Ite
     loadouts = searchLoadouts([sides[0], sides[1]], catalogs, settings);
     taken = [equipLoadout(sides[0], loadouts.loadouts[0], catalogs), equipLoadout(sides[1], loadouts.loadouts[1], catalogs)];
     if (o.reconsider) {
-      // The routes again, every scenario played, each side holding the spells it chose: each
-      // side in turn takes its best answer to the other's build until neither changes, and the
-      // spells are chosen again for builds that changed, until the builds hold with them.
+      // The routes again, every scenario played, each side holding the spells it chose: each side
+      // in turn takes its best answer to the other's build. If that settles, the pair it settles
+      // on is taken (each the best answer to the other); if it goes round a cycle, the sides take
+      // their best worst cases (Udyr's rule), so that neither gets the last word.
       const options = builds.map((b, s) => [b, ...routes[s as 0 | 1]].filter((x, i, all) => all.findIndex((y) => keyOf(y.items) === keyOf(x.items)) === i));
+      const held = options.map((list, s) => list.map((b) => equipLoadout({ spec: champions[s as 0 | 1], build: names(b) }, loadouts!.loadouts[s as 0 | 1], catalogs)));
+      const cache = new Map<string, number>();
+      const fightOf = (i: number, j: number) => {
+        const key = `${i},${j}`;
+        if (!cache.has(key)) cache.set(key, runScenarios(...matchupSpecs(held[0]![i]!, held[1]![j]!)).score);
+        return cache.get(key)!;
+      };
       let r = 0, c = 0;
-      for (let pass = 0; pass < 3; pass++) {
-        const held = options.map((list, s) => list.map((b) => equipLoadout({ spec: champions[s as 0 | 1], build: names(b) }, loadouts!.loadouts[s as 0 | 1], catalogs)));
-        const cache = new Map<string, number>();
-        const fightOf = (i: number, j: number) => {
-          const key = `${i},${j}`;
-          if (!cache.has(key)) cache.set(key, runScenarios(...matchupSpecs(held[0]![i]!, held[1]![j]!)).score);
-          return cache.get(key)!;
-        };
-        const [r0, c0] = [r, c];
-        if (o.choose === "equilibrium") {
-          for (let step = 0; step < 6; step++) {
-            const row = held[0]!.reduce((best, _, i) => (fightOf(i, c) > fightOf(best, c) + 1e-12 ? i : best), r);
-            const column = held[1]!.reduce((best, _, j) => (fightOf(row, j) < fightOf(row, best) - 1e-12 ? j : best), c);
-            if (row === r && column === c) break;
-            [r, c] = [row, column];
-          }
-        } else {
-          [r, c] = chooseRoutes(held[0]!.map((_, i) => held[1]!.map((_, j) => fightOf(i, j))));
-        }
-        if (r === r0 && c === c0) break;
+      let settled = false;
+      const seen = new Set<string>(["0,0"]);
+      for (let step = 0; step < 8; step++) {
+        const row = held[0]!.reduce((best, _, i) => (fightOf(i, c) > fightOf(best, c) + 1e-12 ? i : best), r);
+        const column = held[1]!.reduce((best, _, j) => (fightOf(row, j) < fightOf(row, best) - 1e-12 ? j : best), c);
+        if (row === r && column === c) { settled = true; break; }
+        [r, c] = [row, column];
+        if (seen.has(`${r},${c}`)) break;
+        seen.add(`${r},${c}`);
+      }
+      if (!settled) [r, c] = chooseRoutes(held[0]!.map((_, i) => held[1]!.map((_, j) => fightOf(i, j))));
+      if (r !== 0 || c !== 0) {
         builds[0] = options[0]![r]!;
         builds[1] = options[1]![c]!;
         const next = [{ spec: you, build: names(builds[0]) }, { spec: enemy, build: names(builds[1]) }] as const;
