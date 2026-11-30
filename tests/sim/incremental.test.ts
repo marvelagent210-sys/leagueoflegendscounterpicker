@@ -51,6 +51,9 @@ describe("pair keys", () => {
     const builds = await codeClosure(["pipeline/sim/buildsWorker.ts"]);
     for (const file of ["items/equip.ts", "pipeline/items/search.ts", "pipeline/itemData.ts"]) expect(builds).toContain(file);
     expect(builds).not.toContain("pipeline/sim/builds.ts");
+    // The build matrices play the stored rune pages; the page search that chose them is not their code.
+    for (const file of ["pipeline/runes/matrixPages.ts", "runes/effects.ts", "runes/shards.ts"]) expect(builds).toContain(file);
+    expect(builds).not.toContain("pipeline/runes/pageSearch.ts");
   });
 
   it("change a kit's key with what it fights with, not with where its data came from", () => {
@@ -71,6 +74,10 @@ describe("pair keys", () => {
     changed.abilities[0]!.fields.cooldown.values = [9, 7.75, 6.5, 5.25, 4];
     expect(kitKey(changed)).not.toBe(key);
     expect(kitKey({ ...parts, module: "export default { changed: true }" })).not.toBe(key);
+    // A matrix that plays stored rune pages keys each kit by its page as well.
+    const page = { primaryPathId: 8000, secondaryPathId: 8100, primary: [8010, 9111, 9104, 8299], secondary: [8139, 8135], shards: [5008, 5008, 5011] };
+    expect(kitKey({ ...parts, page })).not.toBe(key);
+    expect(kitKey({ ...parts, page: { ...page, shards: [5005, 5008, 5011] } })).not.toBe(kitKey({ ...parts, page }));
   });
 
   it("match a stored pairing only when the shared key and both kits' keys are the same", () => {

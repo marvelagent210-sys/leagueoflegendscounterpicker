@@ -15,8 +15,8 @@
  * a brawl alone was 0.11 to 0.15 below, on small samples with a wide spread. A screen guides the
  * choice; the matchup's result then plays every scenario with the spells chosen.
  *
- * Rune pages are left to the rune work on main (runes/, docs/runes/README.md): a side fights
- * with its spells and items only.
+ * Rune pages are fixed before the search: in the build matrices each side's kit already holds
+ * its stored page (pipeline/runes/matrixPages.ts), and the spells are chosen around it.
  *
  * The result is the best loadout found within the model, not a guaranteed optimum.
  */

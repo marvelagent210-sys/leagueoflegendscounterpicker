@@ -43,6 +43,8 @@ const WORKERS: Record<MatrixKind, string[]> = {
 };
 
 const KIT_DIR = "kits/champions";
+/** The rune sources the stored pages' effects read: the catalog's, the combat rules' and the shards'. */
+const RUNE_RULE_FILES = ["rune-sources/manifest.json", "rune-sources/runesReforged.json", "rune-sources/perks.json", "rune-sources/perkstyles.json", "rune-sources/wiki-pages.json", "rune-combat-sources.json", "rune-game-perks.json", "rune-shard-sources.json"];
 const REGISTRY = `${KIT_DIR}/index.ts`;
 
 /** Keys that record where data came from, not what it says. */
@@ -176,6 +178,8 @@ export interface KitParts {
   champion: unknown;
   abilities: unknown;
   pets: unknown;
+  /** The champion's stored rune page, for the matrices that play pages (null: none stored). */
+  page?: unknown;
 }
 
 /** A kit's key: its parts, without provenance, metadata or the pets' audit pages. */
@@ -186,6 +190,7 @@ export function kitKey(parts: KitParts): string {
       champion: withoutProvenance(parts.champion, CHAMPION_METADATA),
       abilities: withoutProvenance(parts.abilities),
       pets: withoutProvenance(parts.pets, PET_AUDIT),
+      ...(parts.page !== undefined ? { page: parts.page } : {}),
     }),
   );
 }
@@ -208,11 +213,16 @@ export async function pairInputs(dataset: string, kind: MatrixKind, format?: str
     runes: withoutProvenance(await readJsonFile(path.join(dir, "runes.json"))),
     gold: kind === "sim" ? DEFAULT_BUDGET : undefined,
   };
+  const pages = kind === "builds" ? ((await readOptionalJson(path.join(dir, "rune-pages.json"))) as { pages: Record<string, { page: unknown }> } | null)?.pages : undefined;
   if (kind === "builds") {
     if (!format) throw new Error("Item builds' pair inputs need the build format");
     shared.format = format;
     shared.catalog = catalogContent((await readJsonFile(path.join(dir, "items.json"))) as Record<string, unknown>);
     shared.spells = loadoutCatalogContent((await readJsonFile(path.join(dir, "summoners.json"))) as Record<string, unknown>);
+    // The stored rune pages' rules, for datasets that have pages (pipeline/runes/matrixPages.ts).
+    if (pages) {
+      shared.runeRules = await Promise.all(RUNE_RULE_FILES.map(async (file) => withoutProvenance(await readOptionalJson(path.join(dir, file)))));
+    }
   }
   const champions = new Map(((await readJsonFile(path.join(dir, "champions.json"))) as ChampionDataset).champions.map((champion: Champion) => [champion.id, champion]));
   const keys: Record<string, string> = {};
@@ -224,6 +234,7 @@ export async function pairInputs(dataset: string, kind: MatrixKind, format?: str
       champion,
       abilities: await readJsonFile(path.join(dir, "abilities", `${id}.json`)),
       pets: await readOptionalJson(path.join(dir, "pets", `${id}.json`)),
+      ...(pages ? { page: pages[id]?.page ?? null } : {}),
     });
   }
   return { schema: 1, shared: sha256(canonicalJson(shared)), kits: keys };
