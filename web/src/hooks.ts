@@ -217,3 +217,39 @@ export function useMatchupRun(data: AppData, you: string, enemy: string, setting
   settingsRef.current = settings;
   return useAsync((signal) => (active ? cachedRun(data, you, enemy, settingsRef.current, true, signal) : Promise.reject(new Error("No simulator kit"))), [key, active]);
 }
+
+/**
+ * Plain-stat runs of one matchup under several settings (the uncertain assumptions' cases,
+ * sensitivity.ts), started when `active`: each case's run, by index, as it finishes.
+ */
+export function useSettingsBatch(data: AppData, you: string, enemy: string, cases: AppSettings[], active: boolean): Batch {
+  const [batch, setBatch] = useState<Batch & { key: string }>({ runs: new Map(), done: 0, total: 0, key: "" });
+  const key = `${data.dataUrl}|${data.simulationFingerprint}|${you}|${enemy}|${cases.map(simulationKey).join("&")}`;
+  const casesRef = useRef(cases);
+  casesRef.current = cases;
+  useEffect(() => {
+    if (!active) {
+      setBatch({ runs: new Map(), done: 0, total: 0, key });
+      return;
+    }
+    const controller = new AbortController();
+    const found = new Map<string, MatchupRun>();
+    const all = casesRef.current;
+    setBatch({ runs: new Map(found), done: 0, total: all.length, key });
+    all.forEach((settings, index) => {
+      cachedRun(data, you, enemy, settings, false, controller.signal).then(
+        (run) => {
+          if (controller.signal.aborted) return;
+          found.set(String(index), run);
+          setBatch({ runs: new Map(found), done: found.size, total: all.length, key });
+        },
+        (error: unknown) => {
+          if (controller.signal.aborted) return;
+          setBatch((b) => ({ ...b, error: error instanceof Error ? error : new Error(String(error)) }));
+        },
+      );
+    });
+    return () => controller.abort();
+  }, [key, active]);
+  return batch.key === key ? batch : { runs: new Map(), done: 0, total: active ? cases.length : 0 };
+}
