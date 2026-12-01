@@ -1,9 +1,15 @@
 {
-  "note": "Refresh 16.21 after the in-game measurements: a basic attack's on-hit effects read the target's health at contact (Blade of the Ruined King measured at 600 of a 10,000-health dummy, not 6% of what the attack left).",
+  "note": "Resume run 46614832917, whose build shards stopped at their time budget: every plain-stats pairing is checkpointed, and about 6,600 six-item and 6,300 boots pairings are left.",
   "dataset": "16.21",
   "matrices": [
     "sim",
     "builds",
     "boots"
-  ]
+  ],
+  "shards": {
+    "sim": 2,
+    "builds": 10,
+    "boots": 10
+  },
+  "resume": "46614832917"
 }
