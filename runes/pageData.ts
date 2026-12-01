@@ -10,7 +10,7 @@ import type { RuneCatalog } from "./catalog";
 import type { CombatRuneRules } from "./effectRules";
 import { type EquippedRuneEffects, equipRuneEffects, runeMatchupSpecs } from "./effects";
 import { validateRunePage, type RunePage } from "./pages";
-import { LATE_GAME, type RuneGameState, runeState } from "./pageState";
+import { LATE_GAME, type RuneGameState, runeState } from "./gameState";
 import type { StatShardData } from "./shardData";
 import { type ShardSelection, equipShards } from "./shards";
 

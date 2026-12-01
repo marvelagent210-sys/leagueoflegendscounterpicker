@@ -12,7 +12,7 @@
  * settings, which can still be changed after; the rune history follows the stage.
  */
 import { KITS } from "../../kits/champions/index";
-import { LATE_GAME, type RuneGameState } from "../../runes/pageState";
+import { LATE_GAME, type RuneGameState } from "../../runes/gameState";
 import { DEFAULT_BUDGET } from "../../engine/budget";
 import type { AppSettings } from "./settings";
 

@@ -4394,6 +4394,15 @@ previous matrix's build for 5 of 46 (9 before), for 31.0 seconds a pairing
 instead of 27.5. Most of the misses left are cycles, where any one pair of
 builds leaves one side an answer.
 
+Its refresh (runs 77 to 79, which also made refreshes resumable: shards now
+stop at a time budget and upload, and a run can start from another's
+checkpoints) moved both build matrices' scores by 0.155 on average (median
+0.024), changed the winner of 8% of pairings (1,142 with six items, 1,159
+with boots, past ±0.05 either way) and gave about 55% of the sides other
+builds. The champion earlier in the alphabet, the side that chooses first,
+still averages slightly below zero (-0.044 with six items, -0.025 with boots,
+from -0.047 and -0.029), so a small first-mover disadvantage remains.
+
 ## Rune pages in the build matrices (30 November 2026)
 
 Both build matrices now play each champion's stored page: the build search
