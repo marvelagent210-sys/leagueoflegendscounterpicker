@@ -13,6 +13,7 @@
     "build:items": "tsx pipeline/items/build.ts",
     "build:summoners": "tsx pipeline/summoners/build.ts",
     "fetch:runes": "tsx pipeline/runes/fetch.ts",
+    "fetch:rune-sources": "tsx pipeline/runes/sourceBundles.ts",
     "build:runes": "tsx pipeline/runes/build.ts",
     "build:pages": "tsx pipeline/cli/runePages.ts",
     "watch:sources": "tsx pipeline/cli/watchSources.ts",

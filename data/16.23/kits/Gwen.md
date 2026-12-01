@@ -260,7 +260,7 @@ Effects marked by a mark or a role are completed by the kit's hooks (see the kit
 - Snip Snip!'s snips all land at the end of its cast, through the enemy's center.
 - Gwen holds Snip Snip! until she has 4 Snippy stacks, unless they are about to run out or the snips would kill.
 - Every needle of a Needlework cast hits an enemy the cast hits.
-- Hallowed Mist stays where it was raised; Gwen fights inside it.
+- Hallowed Mist stays where it was raised; Gwen fights inside it. Beside its use on cooldown, she raises it against an immobilizing or heavy ability (a tenth of her health) cast from beyond its radius.
 
 ### Source values read (38)
 
@@ -284,13 +284,13 @@ Effects marked by a mark or a role are completed by the kit's hooks (see the kit
 | Needlework | with a 1-second static cooldown between casts | [4085130](https://wiki.leagueoflegends.com/en-us/Template:Data_Gwen/Needlework?oldid=4085130) |
 | Needlework | range: -100 + 1350 | [4085130](https://wiki.leagueoflegends.com/en-us/Template:Data_Gwen/Needlework?oldid=4085130) |
 | Needlework | Magic Damage per Needle: 30 / 50 / 70 (+ 10% AP) | [4085130](https://wiki.leagueoflegends.com/en-us/Template:Data_Gwen/Needlework?oldid=4085130) |
+| Hallowed Mist | effectRadius: 480 | [3973613](https://wiki.leagueoflegends.com/en-us/Template:Data_Gwen/Hallowed_Mist?oldid=3973613) |
 | Snip Snip! | cooldown: 6.5 / 5.75 / 5 / 4.25 / 3.5 | [4026398](https://wiki.leagueoflegends.com/en-us/Template:Data_Gwen/Snip_Snip!?oldid=4026398) |
 | Snip Snip! | castTime: 0.5 | [4026398](https://wiki.leagueoflegends.com/en-us/Template:Data_Gwen/Snip_Snip!?oldid=4026398) |
 | Snip Snip! | cost: 40 | [4026398](https://wiki.leagueoflegends.com/en-us/Template:Data_Gwen/Snip_Snip!?oldid=4026398) |
 | Snip Snip! | Final Snip Damage: 60 / 85 / 110 / 135 / 160 (+ 35% AP) | [4026398](https://wiki.leagueoflegends.com/en-us/Template:Data_Gwen/Snip_Snip!?oldid=4026398) |
 | Hallowed Mist | cooldown: 22 / 21 / 20 / 19 / 18 | [3973613](https://wiki.leagueoflegends.com/en-us/Template:Data_Gwen/Hallowed_Mist?oldid=3973613) |
 | Hallowed Mist | cost: 60 | [3973613](https://wiki.leagueoflegends.com/en-us/Template:Data_Gwen/Hallowed_Mist?oldid=3973613) |
-| Hallowed Mist | effectRadius: 480 | [3973613](https://wiki.leagueoflegends.com/en-us/Template:Data_Gwen/Hallowed_Mist?oldid=3973613) |
 | Hallowed Mist | Bonus Resistances: 22 / 24 / 26 / 28 / 30 (+ 7% AP) | [3973613](https://wiki.leagueoflegends.com/en-us/Template:Data_Gwen/Hallowed_Mist?oldid=3973613) |
 | Skip 'n Slash | cooldown: 13 / 12.5 / 12 / 11.5 / 11 | [4026400](https://wiki.leagueoflegends.com/en-us/Template:Data_Gwen/Skip_'n_Slash?oldid=4026400) |
 | Skip 'n Slash | cost: 35 | [4026400](https://wiki.leagueoflegends.com/en-us/Template:Data_Gwen/Skip_'n_Slash?oldid=4026400) |

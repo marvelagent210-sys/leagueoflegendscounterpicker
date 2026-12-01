@@ -278,6 +278,10 @@ Each champion's rune page takes about ten minutes to search, so a new patch's pa
 
 `buildsFrom` takes the builds and summoner spells from another dataset's build matrix (`npm run build:pages -- --builds-from 16.21`): a new patch's pages are searched before its own build matrix exists, since that matrix is computed with them. Run the refresh after the pages are committed.
 
+### Patch preparation
+
+The [patch preparation workflow](.github/workflows/patch.yml) runs every Wednesday after patch monitoring, or from the Actions tab. When Data Dragon has a newer patch than the newest dataset, it fetches the patch, builds its dataset with `npm run build:data -- --skip-duels --problems <file>` (which lists every curated passage, interaction profile and kit that no longer checks out instead of stopping at the first), builds the items, summoner spells and runes, rebuilds the rune source bundles (`npm run fetch:rune-sources -- --dataset <new> --from <previous>`), compares the parsed data with the previous patch's, and opens a pull request on a `patch-<dataset>` branch. Its description is the review list: the failing passages and kits, any failed step, the rune sources' wiki diffs, the parsed changes, and the remaining steps (rune review tables, tests, rune pages, refresh). The workflow needs permission to open pull requests (Settings → Actions → General); without it, it pushes the branch and leaves the list in its run summary. A pull request opened by the workflow doesn't start the other workflows until a commit is pushed to it.
+
 ## Data pipeline
 
 ```sh
@@ -289,6 +293,8 @@ npm run fetch -- --only items      # refetch just the item catalog's sources
 npm run fetch -- --only item-rules # refetch just the wiki rule pages item effects quote (Energized, combat status, ...)
 npm run fetch -- --only spells     # refetch just the summoner spells' sources
 npm run build:data   # rebuild data/<dataset>/ from those downloads, with the pairings whose inputs changed
+npm run build:data -- --skip-duels --problems review.md # a new patch: list every curated passage and kit that no longer checks out
+npm run fetch:rune-sources -- --dataset 16.25 --from 16.23 # a new patch's rune source bundles, with the changed pages' diffs
 npm run build:items  # rebuild the item catalog (items.json, reports/items.md, reports/item-effects.md)
 npm run build:summoners # rebuild the summoner spell catalog (summoners.json, reports/summoners.md)
 ```

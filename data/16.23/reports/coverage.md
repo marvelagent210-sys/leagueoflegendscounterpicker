@@ -50,7 +50,7 @@ A simulator kit is implemented coverage, not a certification of every mechanic. 
 | Gnar | Gnar | 70 | 7 |
 | Gragas | Gragas | 57 | 3 |
 | Graves | Graves | 90 | 7 |
-| Gwen | Gwen | 52 | 5 |
+| Gwen | Gwen | 53 | 5 |
 | Hecarim | Hecarim | 73 | 11 |
 | Heimerdinger | Heimerdinger | 79 | 9 |
 | Hwei | Hwei | 144 | 10 |
