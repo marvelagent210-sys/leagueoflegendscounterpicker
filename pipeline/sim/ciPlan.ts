@@ -9,8 +9,8 @@
  * matrices ("sim" for plain stats, "builds" for six-item builds, "boots" for five items and
  * boots; all three by default), the champions
  * whose pairings are computed again whatever is stored, and optionally each matrix's shard
- * count. The matrices without one share MAX_SHARDS shards: a shard per hour of computing on a
- * four-core runner, at most MAX_SHARDS in all, split so that every shard has about as much to
+ * count. The matrices without one share MAX_SHARDS shards: a shard per TARGET_SECONDS of computing
+ * on a four-core runner, at most MAX_SHARDS in all, split so that every shard has about as much to
  * compute (`planShards`). The plan goes to $GITHUB_OUTPUT and $GITHUB_STEP_SUMMARY when they
  * are set, and to stdout as JSON.
  */
@@ -32,13 +32,23 @@ export const MATRICES: readonly Matrix[] = ["sim", "builds", "boots"];
 export const SECONDS_PER_PAIRING: Readonly<Record<Matrix, number>> = { sim: 6.7, builds: 21.8, boots: 22.9 };
 /** Threads per shard: GitHub's standard Linux runner for a public repository has four cores. */
 export const THREADS = 4;
-/** The computing a shard gets by default, well inside a job's six-hour limit. */
-export const TARGET_SECONDS = 3600;
 /**
- * Shards by default, all matrices together: twenty jobs run at once on GitHub's free plan, and
- * more would queue (26.21's 25 shards made five wait up to 48 minutes for a runner).
+ * The computing a shard gets by default: forty minutes on four threads. Shards are kept short so
+ * that more of them than the jobs that run at once queue and are taken by whichever runner is
+ * free: runners differ in speed (26.23's five-items shards, 1,488 pairings each, took 154 to 320
+ * minutes), and long shards left the refresh waiting on its slowest runner, or stopping at the
+ * time budget for a resume.
  */
-export const MAX_SHARDS = 20;
+export const TARGET_SECONDS = 2400;
+/** Jobs GitHub's free plan runs at once; the rest of a refresh's shards queue for them. */
+export const RUNNERS = 20;
+/**
+ * Shards by default, all matrices together. More than RUNNERS: a queued shard waits only for the
+ * first of the running ones to finish, which with TARGET_SECONDS shards is minutes (26.21's 25
+ * hour-and-more shards made five wait up to 48 minutes). The bound keeps each job's few minutes
+ * of setup a small share of its computing.
+ */
+export const MAX_SHARDS = 200;
 /** GitHub runs at most 256 jobs from one matrix. */
 const MATRIX_LIMIT = 256;
 

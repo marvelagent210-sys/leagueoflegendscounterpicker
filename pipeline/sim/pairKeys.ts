@@ -251,6 +251,58 @@ export async function pairInputs(dataset: string, kind: MatrixKind, format?: str
   return { schema: 1, shared: sha256(canonicalJson(shared)), kits: keys };
 }
 
+/**
+ * What the rune page search (pipeline/cli/runePages.ts) computes every page from, under the current
+ * code and dataset: one key for what all searches share (the search's code, kit modules aside, and
+ * the rune, item, summoner spell, rule and stat files, whole), and each kit's key without its
+ * stored page. A champion's page also depends on its sampled opponents' kits and on both sides'
+ * builds and spells in those pairings: `pageKey` joins them.
+ */
+export async function pageInputs(dataset: string): Promise<{ shared: string; kits: Record<string, string> }> {
+  const dir = datasetDir(dataset);
+  const kits = await kitFiles();
+  const kitFileSet = new Set(kits.values());
+  const code = (await codeClosure(["pipeline/cli/runePages.ts"])).filter((file) => file !== REGISTRY && !kitFileSet.has(file));
+  const whole = async (file: string) => [file, await readOptionalJson(path.join(dir, file))] as const;
+  const shared = {
+    schema: 1,
+    kind: "pages",
+    code: await codeHashes(code),
+    files: await Promise.all(["rules.json", "runes.json", "items.json", "summoners.json", ...RUNE_RULE_FILES].map(whole)),
+    kits: [...kits.keys()].sort(),
+  };
+  const champions = new Map(((await readJsonFile(path.join(dir, "champions.json"))) as ChampionDataset).champions.map((champion: Champion) => [champion.id, champion]));
+  const keys: Record<string, string> = {};
+  for (const [id, file] of kits) {
+    const champion = champions.get(id);
+    if (!champion) continue;
+    keys[id] = kitKey({
+      module: runtimeCode(file, await readFile(path.join(REPO_ROOT, file), "utf8")),
+      champion,
+      abilities: await readJsonFile(path.join(dir, "abilities", `${id}.json`)),
+      pets: await readOptionalJson(path.join(dir, "pets", `${id}.json`)),
+    });
+  }
+  return { shared: sha256(canonicalJson(shared)), kits: keys };
+}
+
+/** A sampled pairing of a page search: the opponent, and the build and spells each side plays in it. */
+export interface PagePairing {
+  opponent: string;
+  mine: { build: readonly string[]; spells: readonly string[] };
+  theirs: { build: readonly string[]; spells: readonly string[] };
+}
+
+/** The key of `id`'s page: what its search read, so that an equal key finds the same page. */
+export function pageKey(inputs: { shared: string; kits: Record<string, string> }, id: string, sample: readonly PagePairing[]): string {
+  const kit = (who: string) => {
+    const key = inputs.kits[who];
+    if (!key) throw new Error(`No page key for ${who}'s kit`);
+    return key;
+  };
+  return sha256(canonicalJson({ shared: inputs.shared, kit: kit(id), sample: sample.map((pairing) => ({ ...pairing, kit: kit(pairing.opponent) })) }));
+}
+
 /** Whether a stored pairing of `you` and `enemy` was computed from the same inputs as now. */
 export function samePairInputs(stored: PairInputs | undefined, current: PairInputs, you: string, enemy: string): boolean {
   return stored !== undefined && stored.schema === current.schema && stored.shared === current.shared && stored.kits[you] !== undefined && stored.kits[you] === current.kits[you] && stored.kits[enemy] !== undefined && stored.kits[enemy] === current.kits[enemy];

@@ -1,4 +1,4 @@
-/** A worker thread of the simulation pool (pool.ts): runs its share of the matchups, each side with its champion's stored rune page (runes/pageData.ts). */
+/** A worker thread of the simulation pool (pool.ts): takes matchups from the shared queue (queue.ts) and runs them, each side with its champion's stored rune page (runes/pageData.ts). */
 import { parentPort, workerData } from "node:worker_threads";
 import { type KitVariant, bestMatchup } from "../../engine/sim/matchup";
 import { equipPlainPage, pagedVariants } from "../../runes/pageData";
@@ -7,6 +7,7 @@ import { loadPlainPages } from "../runes/pageBundle";
 import { findChampion, loadSimData } from "../simData";
 import type { PairResult, PoolTask } from "./pool";
 import { writeCheckpoint } from "./checkpoint";
+import { takeFrom } from "./queue";
 
 const task = workerData as PoolTask;
 const data = await loadSimData(task.dataset);
@@ -22,7 +23,7 @@ async function variants(id: string): Promise<KitVariant[]> {
 }
 
 const results: PairResult[] = [];
-for (const [index, you, enemy] of task.pairs) {
+for (const [index, you, enemy] of takeFrom(task.pairs, task.queue)) {
   try {
     const sides = [findChampion(data.champions, you), findChampion(data.champions, enemy)] as const;
     const [mine, theirs] = pages

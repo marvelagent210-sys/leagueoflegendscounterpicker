@@ -75,6 +75,20 @@ function sum(statuses: Status[], key: string): number {
   return total;
 }
 
+/**
+ * Every stat status's total by key, in one pass: each total adds its values in the statuses'
+ * order from zero, as `sum` does, so the totals are sum's to the last bit.
+ */
+function statTotals(statuses: Status[]): Map<string, number> {
+  const totals = new Map<string, number>();
+  for (let index = 0; index < statuses.length; index++) {
+    if (!(index in statuses)) continue;
+    const status = statuses[index]!;
+    if (status.kind === "stat") totals.set(status.key, (totals.get(status.key) ?? 0) + status.value);
+  }
+  return totals;
+}
+
 function list(statuses: Status[], kind: Status["kind"], key: string): number[] {
   const values: number[] = [];
   for (let index = 0; index < statuses.length; index++) {
@@ -314,11 +328,13 @@ function computeDerived(unit: Unit): Derived {
   const { base, bonus = {} } = unit.spec;
   const st = unit.statuses.some(status => status.requiresShield || status.whileCC)
     ? unit.statuses.filter(status => statIsActive(status, unit.statuses)) : unit.statuses;
+  const totals = statTotals(st);
+  const total = (key: string) => totals.get(key) ?? 0;
   // Both conversions read the unconverted stats; their outputs never feed one another.
-  const healthBuffs = sum(st, "health");
+  const healthBuffs = total("health");
   const externalBonusHp = (bonus.hp ?? 0) + healthBuffs;
-  let externalAP = (bonus.ap ?? 0) + sum(st, "AP");
-  let rawBonusAd = (bonus.ad ?? 0) + sum(st, "AD");
+  let externalAP = (bonus.ap ?? 0) + total("AP");
+  let rawBonusAd = (bonus.ad ?? 0) + total("AD");
   const apMultiplier = list(st, "stat", "APMultiplier").reduce((factor, bonus) => factor * (1 + bonus), 1);
   const conversion = unit.spec.statConversions;
   // Pyke converts health gains into AD before they can change either health pool.
@@ -342,24 +358,24 @@ function computeDerived(unit: Unit): Derived {
   }
   const baseHp = base.hp * healthMultiplier;
   const ap = (conversion?.healthToAP === undefined ? externalAP : externalAP + (externalBonusHp * healthMultiplier) * conversion.healthToAP) * apMultiplier;
-  const totalADReduction = Math.max(0, sum(st, "totalADReduction"));
-  const bonusAttackSpeed = base.attackSpeed.bonus + (bonus.attackSpeed ?? 0) + sum(st, "attackSpeed");
-  const critChance = Math.min(1, Math.max(0, (bonus.critChance ?? 0) + sum(st, "critChance")));
+  const totalADReduction = Math.max(0, total("totalADReduction"));
+  const bonusAttackSpeed = base.attackSpeed.bonus + (bonus.attackSpeed ?? 0) + total("attackSpeed");
+  const critChance = Math.min(1, Math.max(0, (bonus.critChance ?? 0) + total("critChance")));
   const unconvertedAD = Math.max(0, base.ad + rawBonusAd - totalADReduction);
   const adMultiplier = conversion?.attackDamageMultiplier;
   const convertedAD = adMultiplier ? unconvertedAD * (adMultiplier.base + adMultiplier.critChance * critChance + adMultiplier.bonusAttackSpeed * bonusAttackSpeed) : 0;
   const bonusAd = Math.max(0, rawBonusAd - totalADReduction) + convertedAD;
   const rawAttackSpeed = conversion?.fixedAttackSpeed
     ? base.attackSpeed.base * (1 + base.attackSpeed.bonus)
-    : (base.attackSpeed.base + base.attackSpeed.ratio * bonusAttackSpeed) * Math.max(0, 1 + sum(st, "attackSpeedMultiplier")) * attackSpeedSlowFactor(st);
+    : (base.attackSpeed.base + base.attackSpeed.ratio * bonusAttackSpeed) * Math.max(0, 1 + total("attackSpeedMultiplier")) * attackSpeedSlowFactor(st);
   const slowImmune = hasState(unit, "slowImmune");
   // "Increases total armor by 16%": a share of the total, gained as bonus armor.
-  const armorBonus = (bonus.armor ?? 0) + sum(st, "armor") + (unit.controlResistance?.armor ?? 0);
-  const mrBonus = (bonus.mr ?? 0) + sum(st, "MR") + (unit.controlResistance?.mr ?? 0);
-  const armorPercent = sum(st, "armorPercent");
-  const mrPercent = sum(st, "mrPercent");
+  const armorBonus = (bonus.armor ?? 0) + total("armor") + (unit.controlResistance?.armor ?? 0);
+  const mrBonus = (bonus.mr ?? 0) + total("MR") + (unit.controlResistance?.mr ?? 0);
+  const armorPercent = total("armorPercent");
+  const mrPercent = total("mrPercent");
   const speedEffectiveness = conversion?.moveSpeedBonusEffectiveness;
-  let flatSpeedBonus = sum(st, "moveSpeedFlat");
+  let flatSpeedBonus = total("moveSpeedFlat");
   const percentSpeedBonuses = list(st, "stat", "moveSpeedPercent");
   const totalSpeedMultipliers = list(st, "stat", "moveSpeedMultiplier");
   if (speedEffectiveness !== undefined) {
@@ -388,7 +404,7 @@ function computeDerived(unit: Unit): Derived {
   }
   const speedModifiers = {
     flat: flatSpeedBonus,
-    flatReduction: Math.max(0, sum(st, "totalMoveSpeedReduction")),
+    flatReduction: Math.max(0, total("totalMoveSpeedReduction")),
     additive: percentSpeedBonuses,
     multiplicative: totalSpeedMultipliers,
     slows: effectiveSlows(st, slowImmune),
@@ -420,12 +436,12 @@ function computeDerived(unit: Unit): Derived {
     attackSpeed: capAttackSpeed(rawAttackSpeed, Math.max(ATTACK_SPEED_CAP, ...list(st, "stat", "attackSpeedCap"))),
     critChance,
     critDamage: CRIT_DAMAGE * base.critDamageModifier,
-    abilityHaste: Math.min(500, (bonus.abilityHaste ?? 0) + sum(st, "abilityHaste")),
-    basicAbilityHaste: (bonus.basicAbilityHaste ?? 0) + sum(st, "basicAbilityHaste"),
-    ultimateAbilityHaste: (bonus.ultimateAbilityHaste ?? 0) + sum(st, "ultimateAbilityHaste"),
-    summonerSpellHaste: (bonus.summonerSpellHaste ?? 0) + sum(st, "summonerSpellHaste"),
-    itemHaste: sum(st, "itemHaste"),
-    lethality: (bonus.lethality ?? 0) + sum(st, "lethality"),
+    abilityHaste: Math.min(500, (bonus.abilityHaste ?? 0) + total("abilityHaste")),
+    basicAbilityHaste: (bonus.basicAbilityHaste ?? 0) + total("basicAbilityHaste"),
+    ultimateAbilityHaste: (bonus.ultimateAbilityHaste ?? 0) + total("ultimateAbilityHaste"),
+    summonerSpellHaste: (bonus.summonerSpellHaste ?? 0) + total("summonerSpellHaste"),
+    itemHaste: total("itemHaste"),
+    lethality: (bonus.lethality ?? 0) + total("lethality"),
     magicPen: bonus.magicPen ?? 0,
     armorPen: [...list(st, "stat", "armorPen"), ...(bonus.armorPenPoints ? [boughtPenetration(bonus.armorPenPoints)] : [])],
     magicPenPercent: [...list(st, "stat", "magicPenPercent"), ...(bonus.magicPenPoints ? [boughtPenetration(bonus.magicPenPoints)] : [])],
@@ -434,19 +450,19 @@ function computeDerived(unit: Unit): Derived {
     tenacity: combineTenacity([[...tenacitySources, ...tenacityGroups.values()]]),
     damageDealt: list(st, "stat", "damageDealt"),
     damageReduction: list(st, "state", "damageReduction"),
-    critDamageTakenReduction: Math.min(1, sum(st, "critDamageTaken")),
-    manaCostIncrease: sum(st, "manaCostIncrease"),
+    critDamageTakenReduction: Math.min(1, total("critDamageTaken")),
+    manaCostIncrease: total("manaCostIncrease"),
     physicalReduction: list(st, "state", "physicalReduction"),
     magicReduction: list(st, "state", "magicReduction"),
-    armorReduction: { flat: sum(st, "armorReduction"), percent: list(st, "stat", "armorReductionPercent") },
-    mrReduction: { flat: sum(st, "mrReduction"), percent: list(st, "stat", "mrReductionPercent") },
-    lifeSteal: sum(st, "lifeSteal"),
-    healingIncrease: sum(st, "healingIncrease"),
-    healShieldPower: sum(st, "healShieldPower"),
-    shieldsReceivedCut: Math.min(1, sum(st, "shieldsReceivedCut")),
-    maxResource: (base.resource + sum(st, "maxResource")) * (unit.spec.resourceType === "Mana" ? 1 + ap * (conversion?.apToManaPercent ?? 0) : 1),
+    armorReduction: { flat: total("armorReduction"), percent: list(st, "stat", "armorReductionPercent") },
+    mrReduction: { flat: total("mrReduction"), percent: list(st, "stat", "mrReductionPercent") },
+    lifeSteal: total("lifeSteal"),
+    healingIncrease: total("healingIncrease"),
+    healShieldPower: total("healShieldPower"),
+    shieldsReceivedCut: Math.min(1, total("shieldsReceivedCut")),
+    maxResource: (base.resource + total("maxResource")) * (unit.spec.resourceType === "Mana" ? 1 + ap * (conversion?.apToManaPercent ?? 0) : 1),
     bonusArmorPen: list(st, "stat", "bonusArmorPen"),
-    criticalBonusArmorIgnore: sum(st, "criticalBonusArmorIgnore"),
+    criticalBonusArmorIgnore: total("criticalBonusArmorIgnore"),
   };
 }
 

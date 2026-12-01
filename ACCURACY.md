@@ -4419,6 +4419,15 @@ The fight engine and the refresh got faster without changing a result. A benchma
 
 Timings on one shared machine vary by about 5%. The bundles were also checked on real work: a plain-stats shard (10 pairings), a build shard (4 pairings) and Annie's rune page search wrote the same checkpoints and page as tsx, apart from the build checkpoints' recorded seconds. Pairings are now keyed by code as it runs (compiled, without comments or types), so an edit that only touches comments or types reuses every stored pairing.
 
+Then, also without changing a result:
+
+- Threads take pairings from a shared queue instead of fixed shares; a plain-stats shard computed on four threads this way wrote the same results as on two threads before.
+- Shards are about forty minutes of computing (`TARGET_SECONDS`), more of them than the 20 jobs that run at once: the rest queue, each taken by the first free runner. The resumed 26.23 refresh's five-items shards, 1,488 pairings each, took 154 to 320 minutes on different runners; with long shards the slowest runner set the refresh's length, or stopped it at the time budget.
+- `computeDerived` totals every stat status in one pass instead of one pass per stat, adding in the same order from zero.
+- The rune page search keeps a stored page whose search inputs are unchanged (`pageKey`). Annie's page, searched and stored, was kept by the next search, entry for entry.
+
+Tried and left out: keying a kit by the record fields it reads while compiling, to skip wiki edits it ignores. Kits read the wording too, in their evidence checks, so the key kept 59 of 173 kits across 26.21 → 26.23, against 60 for the whole records.
+
 Left out, because each could change results unnoticed: a change counter in place of checking each unit's stat inputs (every in-place change to a status or stat, across the engine and the kits, would have to bump it), and reusing hook contexts or making them a class (kits spread contexts with another enemy and keep them across ticks). The shard limit stays at 20: the repository's plan runs 20 jobs at once, and the 4-core runners are already used on 4 threads.
 
 ## The adaptive shard with Rabadon's Deathcap and four other items (1 December 2026)

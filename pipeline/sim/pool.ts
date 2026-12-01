@@ -7,12 +7,14 @@ import { Worker } from "node:worker_threads";
 import type { BudgetStat } from "../../engine/budget";
 import type { MatchupVariant } from "../../engine/sim/matchup";
 import type { CheckpointContext } from "./checkpoint";
+import { sharedCounter } from "./queue";
 
 export interface PoolTask {
   dataset: string;
   gold: number;
-  /** [index, you, enemy] */
+  /** [index, you, enemy]: every pairing, taken one at a time through `queue` (queue.ts). */
   pairs: Array<[number, string, string]>;
+  queue: Int32Array;
   checkpoint?: CheckpointContext;
 }
 
@@ -33,8 +35,9 @@ export interface PoolProgress {
 
 export async function simulatePairs(dataset: string, gold: number, pairs: Array<[string, string]>, threads = availableParallelism(), onProgress?: (completed: number, total: number) => void, checkpoint?: CheckpointContext): Promise<PairResult[]> {
   const count = Math.max(1, Math.min(threads, pairs.length));
-  const shares: Array<Array<[number, string, string]>> = Array.from({ length: count }, () => []);
-  pairs.forEach(([you, enemy], index) => shares[index % count]?.push([index, you, enemy]));
+  const indexed = pairs.map(([you, enemy], index): [number, string, string] => [index, you, enemy]);
+  const queue = sharedCounter();
+  const shares = Array.from({ length: count }, () => indexed);
   const completed = shares.map(() => 0);
   const workers: Worker[] = [];
   const terminations = new Map<Worker, Promise<number>>();
@@ -52,7 +55,7 @@ export async function simulatePairs(dataset: string, gold: number, pairs: Array<
       shares.map(
         (share, shareIndex) =>
           new Promise<PairResult[]>((resolve, reject) => {
-            const worker = new Worker(new URL("./worker.mjs", import.meta.url), { workerData: { dataset, gold, pairs: share, ...(checkpoint ? { checkpoint } : {}) } satisfies PoolTask });
+            const worker = new Worker(new URL("./worker.mjs", import.meta.url), { workerData: { dataset, gold, pairs: share, queue, ...(checkpoint ? { checkpoint } : {}) } satisfies PoolTask });
             workers.push(worker);
             let done = false;
             worker.on("message", (results: PairResult[] | PoolProgress) => {

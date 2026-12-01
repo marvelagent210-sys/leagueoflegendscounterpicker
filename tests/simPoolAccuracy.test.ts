@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BUDGET_STATS, type BudgetStat } from "../engine/budget";
 import { writeCheckpoint, type CheckpointContext } from "../pipeline/sim/checkpoint";
 import { simulatePairs, type PairResult, type PoolTask } from "../pipeline/sim/pool";
+import { sharedCounter, takeFrom } from "../pipeline/sim/queue";
 
 interface ControlledWorker {
   task: PoolTask;
@@ -104,12 +105,16 @@ describe("batch simulation worker failure isolation", () => {
     expect(control.workers[0]!.terminated).toBe(true);
   });
 
-  it("keeps round-robin tasks, exact result payloads and canonical order when shares complete out of order", async () => {
+  it("gives every worker the whole list and one shared queue, and keeps exact result payloads and canonical order when workers complete out of order", async () => {
     const progress = vi.fn();
     const pending = simulatePairs("16.23", 15000, pairs, 2, progress, checkpoint);
     const [first, second] = control.workers;
-    expect(first!.task).toEqual({ dataset: "16.23", gold: 15000, pairs: [[0, ...pairs[0]!], [2, ...pairs[2]!], [4, ...pairs[4]!]], checkpoint });
-    expect(second!.task.pairs).toEqual([[1, ...pairs[1]!], [3, ...pairs[3]!], [5, ...pairs[5]!]]);
+    const all = pairs.map((pair, index) => [index, ...pair]);
+    expect(first!.task).toEqual({ dataset: "16.23", gold: 15000, pairs: all, queue: first!.task.queue, checkpoint });
+    expect(second!.task.pairs).toEqual(all);
+    // One counter, shared: each worker takes the next pairing from it (pipeline/sim/queue.ts).
+    expect(second!.task.queue).toBe(first!.task.queue);
+    expect(first!.task.queue.buffer).toBeInstanceOf(SharedArrayBuffer);
     second!.emit("message", { completed: 3 });
     second!.emit("message", [result(5), result(3), result(1)]);
     second!.emit("error", new Error("an already completed share cannot cancel another share"));
@@ -125,7 +130,7 @@ describe("batch simulation worker failure isolation", () => {
     // cross-thread Error/cause serialization without an expensive matchup search.
     const { Worker } = await vi.importActual<typeof import("node:worker_threads")>("node:worker_threads");
     const worker = new Worker(new URL("../pipeline/sim/worker.mjs", import.meta.url), {
-      workerData: { dataset: "16.23", gold: 15000, pairs: [[7, "NonexistentPoolTestChampion", "Darius"]] } satisfies PoolTask,
+      workerData: { dataset: "16.23", gold: 15000, pairs: [[7, "NonexistentPoolTestChampion", "Darius"]], queue: sharedCounter() } satisfies PoolTask,
     });
     try {
       const failure = await new Promise<Error>((resolve, reject) => {
@@ -139,5 +144,17 @@ describe("batch simulation worker failure isolation", () => {
     } finally {
       await worker.terminate();
     }
+  });
+});
+
+describe("the shared work queue", () => {
+  it("hands each item to exactly one taker, in order, until the list ends", () => {
+    const counter = sharedCounter();
+    const items = ["a", "b", "c", "d", "e"];
+    const first = takeFrom(items, counter), second = takeFrom(items, counter);
+    const taken = [first.next().value, second.next().value, second.next().value, first.next().value, first.next().value];
+    expect(taken).toEqual(items);
+    expect(first.next().done).toBe(true);
+    expect(second.next().done).toBe(true);
   });
 });

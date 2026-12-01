@@ -13,7 +13,8 @@ export interface PagesFile {
   patch: string;
   /** How the pages were chosen. */
   method: { sampleSize: number; buildMatrix: string; state: readonly string[] };
-  pages: Record<string, { page: RunePage; score: number; screened: number }>;
+  /** `inputs`: the key of what the search read (pipeline/sim/pairKeys.ts pageKey); a later search with the same key keeps the page. */
+  pages: Record<string, { page: RunePage; score: number; screened: number; inputs?: string }>;
 }
 
 /** The dataset's stored pages, each checked against the source layout. */

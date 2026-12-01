@@ -32,6 +32,7 @@ import { loadSimData } from "../simData";
 import { type BuildsCheckpointContext, type BuildsPairResult, readBuildsCheckpoint } from "./buildsCheckpoint";
 import type { BuildsMessage, BuildsTask } from "./buildsWorker";
 import { buildsProvenance } from "./fingerprint";
+import { sharedCounter } from "./queue";
 import { type PairInputs, pairInputs, pairInputsJson } from "./pairKeys";
 import { buildsStores, parseRecompute, parseShard, reusable, reuseSummary, shardOf } from "./reuse";
 
@@ -44,11 +45,12 @@ interface Failure {
   message: string;
 }
 
-/** Plays `pairs` across worker threads; each share goes to one worker, and failures don't stop the others. */
-async function playPairs(task: Omit<BuildsTask, "pairs">, pairs: Array<[string, string]>, threads: number, onProgress: (completed: number) => void): Promise<{ results: BuildsPairResult[]; failures: Failure[] }> {
+/** Plays `pairs` across worker threads, each taking the next pairing when free (queue.ts); failures don't stop the others. */
+async function playPairs(task: Omit<BuildsTask, "pairs" | "queue">, pairs: Array<[string, string]>, threads: number, onProgress: (completed: number) => void): Promise<{ results: BuildsPairResult[]; failures: Failure[] }> {
   const count = Math.max(1, Math.min(threads, pairs.length));
-  const shares: Array<Array<[number, string, string]>> = Array.from({ length: count }, () => []);
-  pairs.forEach(([you, enemy], index) => shares[index % count]!.push([index, you, enemy]));
+  const indexed = pairs.map(([you, enemy], index): [number, string, string] => [index, you, enemy]);
+  const queue = sharedCounter();
+  const shares = Array.from({ length: count }, () => indexed);
   const completed = shares.map(() => 0);
   const failures: Failure[] = [];
   const workers: Worker[] = [];
@@ -57,7 +59,7 @@ async function playPairs(task: Omit<BuildsTask, "pairs">, pairs: Array<[string, 
       shares.map(
         (share, shareIndex) =>
           new Promise<BuildsPairResult[]>((resolve, reject) => {
-            const worker = new Worker(new URL("./buildsWorker.mjs", import.meta.url), { workerData: { ...task, pairs: share } satisfies BuildsTask });
+            const worker = new Worker(new URL("./buildsWorker.mjs", import.meta.url), { workerData: { ...task, pairs: share, queue } satisfies BuildsTask });
             workers.push(worker);
             let done = false;
             worker.on("message", (message: BuildsMessage) => {
