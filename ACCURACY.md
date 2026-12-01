@@ -4393,8 +4393,13 @@ for the 16.23 catalog; neither change touches it.
 Cho'Gath's Rupture is back to a 250 radius: a wiki edit in August halved it
 to 125 as a guess, and November's revision reverted it. 16.20 and 16.21 played
 the halved radius. The golden matchup "Gwen beats Cho'Gath (clear)" was
-reviewed on 16.20 with it; with the full radius Cho'Gath wins (-0.20 for
-Gwen), so it needs a fresh review.
+reviewed on 16.20 with it; with the full radius Cho'Gath won (-0.20 for
+Gwen). The engine already kept out an ability cast from beyond Hallowed Mist,
+but Gwen raised the mist only on cooldown, after the opening Rupture. She now
+raises it against an immobilizing or heavy ability (a tenth of her health)
+cast from beyond its 480 radius, as the game lets her block Rupture: Gwen
+beats Cho'Gath by +0.41 again (confirmed by the project owner, who notes the
+mist blocks Rupture from outside).
 
 Each champion's rune page is searched again for 16.23 on GitHub's runners
 (`.github/workflows/rune-pages.yml`, 20 parts) with 16.21's build matrix,

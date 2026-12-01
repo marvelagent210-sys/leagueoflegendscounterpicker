@@ -60,12 +60,20 @@ const gwen: KitModule = {
     kit.assume("Snip Snip!'s snips all land at the end of its cast, through the enemy's center.");
     kit.assume("Gwen holds Snip Snip! until she has 4 Snippy stacks, unless they are about to run out or the snips would kill.");
     kit.assume("Every needle of a Needlework cast hits an enemy the cast hits.");
-    kit.assume("Hallowed Mist stays where it was raised; Gwen fights inside it.");
+    kit.assume("Hallowed Mist stays where it was raised; Gwen fights inside it. Beside its use on cooldown, she raises it against an immobilizing or heavy ability (a tenth of her health) cast from beyond its radius.");
 
+    const mistRadius = w.field("effectRadius");
     const behavior: Behavior = (view) => {
       const { world, self, enemy } = view;
       const inRange = inAttackRange(self, enemy);
       const busy = self.action && self.action.kind !== "windup";
+      // Hallowed Mist against an ability cast from outside it: raised where Gwen stands, it keeps
+      // out what an enemy beyond its radius casts (Cho'Gath's Rupture from range, for one).
+      const mist = self.spec.abilities.find((a) => a.key === "W");
+      if (!busy && mist && view.mode !== "idle" && Math.abs(enemy.x - self.x) > mistRadius && canCast(world, self, mist)
+        && view.threats.some((t) => t.ability !== undefined && !t.predicted && !t.attackLike && (t.immobilizes || t.damage >= 0.1 * derive(self).maxHp))) {
+        return { kind: "cast", ability: "W" };
+      }
       // Skip 'n Slash between attacks for its attack speed and range, stepping back a little.
       const slash = self.spec.abilities.find((a) => a.key === "E");
       if (!busy && slash && view.mode !== "idle" && view.mode !== "flee" && inRange && self.attackReadyTick > world.tick + 3 && canCast(world, self, slash)) {
