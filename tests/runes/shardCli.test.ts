@@ -93,13 +93,13 @@ describe("manual duels with stat shards", () => {
     expect(result.stdout).toContain("Counter score for Darius:");
   });
 
+  it.each(["Rabadon's Deathcap", "Overlord's Bloodmail", "Blackfire Torch", "Hubris", "Mejai's Soulstealer"])("plays the adaptive shard with %s, its passive counted as it stands at the fight's start", (item) => {
+    const result = duel("--items", item, "--shards", "5008,5001,5001");
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toContain("Counter score for Darius:");
+  });
+
   it.each([
-    [["--items", "Rabadon's Deathcap", "--shards", "5008,5001,5001"], /Rabadon's Deathcap.*not supported/],
-    [["--items", "Overlord's Bloodmail", "--shards", "5008,5001,5001"], /Overlord's Bloodmail.*not supported/],
-    [["--items", "Blackfire Torch", "--shards", "5008,5001,5001"], /Blackfire Torch.*not supported/],
-    [["--items", "Hubris", "--shards", "5008,5001,5001"], /Hubris.*not supported/],
-    [["--items", "Mejai's Soulstealer", "--shards", "5008,5001,5001"], /Mejai's Soulstealer.*not supported/],
-    [["--enemy-items", "Rabadon's Deathcap", "--enemy-shards", "5008,5001,5001"], /Rabadon's Deathcap.*not supported/],
     [["--search", "--shards", "5005,5001,5001"], /not supported by --search/],
     [["--shards=5005,5001,5001"], /Unknown option/],
     [["--enemy-shards"], /requires a value/],

@@ -1643,9 +1643,11 @@ with items and spells for melee (Darius against Garen), mage (Ahri against Annie
 - **Adaptive force.** Press the Attack, Dark Harvest, Lethal Tempo, Shield Bash and Summon Aery
   compare the live derived bonus AD and AP, item passives included. Conqueror, Waterwalking,
   Absolute Focus, Gathering Storm and Jack of All Trades compare the purchases (`bonus`), as the
-  adaptive shard does; with items they need its reviewed fixed build, and the duel says so for the
-  five items whose passive AD or AP the purchases miss (Rabadon's Deathcap, Overlord's Bloodmail,
-  Blackfire Torch, Mejai's Soulstealer, Hubris).
+  adaptive shard does; with items they need its reviewed fixed build. Item passives that grant AD
+  or AP during the fight count as they stand at its start (`ItemDefinition.adaptive`): Rabadon's
+  Deathcap's 30% more AP, Overlord's Bloodmail's Tyranny AD from purchased bonus health, Mejai's
+  Soulstealer's pre-fight Glory; Blackfire Torch's AP while its burn runs counts none at the start,
+  and Hubris's Eminence isn't modeled.
 - **Summoner spells and item actives.** Each rune counts the sources its pinned description
   names. Electrocute's names summoner spells and item effects; Summon Aery's page says it "is
   special cased to trigger on the application of the first tick of Ignite". Scorch and Manaflow
@@ -1698,10 +1700,10 @@ proven optima; a page chosen against the whole field is not tuned to each oppone
 In the build matrices each side holds its champion's page, with the same game state, and the
 build search finds its items and summoner spells around it; each side's page acts on the other.
 A page with a purchased-stat adaptive rune or the adaptive shard compares purchased AD with AP,
-which the adaptive review allows only without Rabadon's Deathcap, Overlord's Bloodmail, Blackfire
-Torch, Mejai's Soulstealer and Hubris: such a side's search leaves those five out (and Sterak's
-Gage too, for a kit whose forms differ in base AD). Before the pages, 95 of the 23,564 pairings of
-such champions took one of them. A champion's page is part of its key for reusing stored
+item passives counted as they stand at the fight's start: such a side's search leaves out only
+Sterak's Gage, for a kit whose forms differ in base AD. (Until 16.23 it also left out Rabadon's
+Deathcap, Overlord's Bloodmail, Blackfire Torch, Mejai's Soulstealer and Hubris; before the pages,
+95 of the 23,564 pairings of such champions took one of them.) A champion's page is part of its key for reusing stored
 results, so a changed page recomputes only that champion's pairings.
 
 ## Runes without effects in a duel

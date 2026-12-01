@@ -23,7 +23,7 @@ const side = async (name: string): Promise<MatrixSide> => {
 };
 
 describe("the stored rune pages in the build matrices", () => {
-  it("leave the adaptive review's unsupported items out of a side whose page compares purchased AD with AP", async () => {
+  it("leave the adaptive review's unsupported items (none now but Sterak's Gage on forms with different base AD) out of a side whose page compares purchased AD with AP", async () => {
     const reviewed = Object.keys(pages.pages).find((id) => pageNeedsReview(pages.pages[id]!))!;
     const plain = Object.keys(pages.pages).find((id) => !pageNeedsReview(pages.pages[id]!))!;
     const a = await side(reviewed), b = await side(plain);

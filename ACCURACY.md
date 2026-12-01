@@ -4406,6 +4406,20 @@ Each champion's rune page is searched again for 16.23 on GitHub's runners
 since 16.23's own is computed with those pages; then the three matrices are
 refreshed.
 
+## The adaptive shard with Rabadon's Deathcap and four other items (1 December 2026)
+
+The adaptive shard picks AD or AP once, at the start of a fight, by comparing purchased bonus AD
+with AP, so it rejected the five items whose passive AD or AP the purchases miss, and a page with
+it (125 of 173 stored pages) searched builds without them. Each item module can now say what its
+passive adds to that comparison at the fight's start (`ItemDefinition.adaptive`, gathered as
+`FighterSpec.adaptiveStart`): Rabadon's Deathcap's Magical Opus as 30% more AP, Overlord's
+Bloodmail's Tyranny as 2.5% of the purchased bonus health in AD (Retribution gives none at full
+health). Mejai's Soulstealer's pre-fight Glory was already a purchased-style bonus; Blackfire
+Torch's 4% more AP while its burn runs gives none at the start; Hubris's Eminence isn't modeled.
+With the comparison complete as the model plays it, the adaptive review accepts all five, and
+the build matrices' searches for those pages may take them. The choice isn't made again during
+the fight, as the game does when the two stats cross; a cross needs nearly equal AD and AP.
+
 ## First in-game measurements (1 December 2026)
 
 Six damage cases recorded in the Practice Tool (docs/MEASUREMENTS.md), at

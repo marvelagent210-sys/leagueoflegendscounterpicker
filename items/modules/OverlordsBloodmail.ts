@@ -17,6 +17,8 @@ export const OverlordsBloodmail: ItemModule = {
     item.assume(`Retribution grows evenly with missing health, to ${top * 100}% at ${Math.round(at * 100)}% missing health (the wiki shows it in 1% steps).`);
     const share = (self: Parameters<typeof bonusHealth>[0]) => top * Math.min(1, Math.max(0, 1 - self.hp / derive(self).maxHp) / at);
     return {
+      // At the fight's start: Tyranny's AD from the purchased bonus health; Retribution, at full health, gives none.
+      adaptive: (bonus) => ({ ad: tyranny * (bonus.hp ?? 0) }),
       // Retribution over a fight from full health to none.
       budget: {
         stats(self) {

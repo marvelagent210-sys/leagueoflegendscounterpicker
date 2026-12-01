@@ -80,6 +80,11 @@ export interface ItemDefinition {
   stasis?: boolean;
   /** What the item does that the simulator leaves out, each with why. */
   unmodeled?: string[];
+  /**
+   * What the item's passive adds, at the fight's start, to adaptive force's comparison of bonus
+   * AD with AP, given the holder's purchased bonus stats: stats its hooks grant during the fight.
+   */
+  adaptive?: (bonus: BonusStats) => { ad?: number; apShare?: number };
   /** What the build search's quick estimate counts of the hooks and actives, which it doesn't play. */
   budget?: ItemBudget;
 }
@@ -541,10 +546,17 @@ function equipForm(form: FighterSpec, build: ItemRecord[], context: ItemContext,
   const stasis = built.some(({ definition }) => definition.stasis);
   const others = [...actives, ...(extra?.abilities ?? [])];
   const abilities = [...form.abilities.map((ability) => withItemHaste(ability, haste.conditional)), ...others].map((ability) => (stasis ? lockedInStasis(ability) : ability));
+  let adaptiveAd = 0, adaptiveApShare = 0;
+  for (const { definition } of built) {
+    const start = definition.adaptive?.(bonus);
+    adaptiveAd += start?.ad ?? 0;
+    adaptiveApShare += start?.apShare ?? 0;
+  }
   const spec: FighterSpec = {
     ...form,
     base,
     bonus,
+    ...(adaptiveAd || adaptiveApShare ? { adaptiveStart: { ad: adaptiveAd, apShare: adaptiveApShare } } : {}),
     attack: { ...form.attack, ...(onHit.length ? { onHit: [...(form.attack.onHit ?? []), ...onHit] } : {}) },
     abilities,
   };

@@ -43,14 +43,8 @@ describe("reviewed fixed-item eligibility for adaptive shards", () => {
     expect(names).toEqual(["Archangel's Staff", "Manamune", "Winter's Approach"]);
   });
 
-  it.each([
-    ["Rabadon's Deathcap", /source-qualified AP amplification/],
-    ["Overlord's Bloodmail", /dynamic eligible AD/],
-    ["Blackfire Torch", /dynamic eligible AP/],
-    ["Hubris", /pre-fight AD buff/],
-    ["Mejai's Soulstealer", /Glory stack gains and losses/],
-  ] as const)("rejects unsupported adaptive eligibility for %s", async (name, reason) => {
-    await expect(reviewAdaptiveItemBuild(catalog, [name])).rejects.toThrow(reason);
+  it.each(["Rabadon's Deathcap", "Overlord's Bloodmail", "Blackfire Torch", "Hubris", "Mejai's Soulstealer"])("reviews %s, whose passive enters the comparison as it stands at the fight's start", async (name) => {
+    expect((await reviewAdaptiveItemBuild(catalog, [name])).items).toEqual([name]);
   });
 
   it("rejects a changed source dataset or patch", async () => {

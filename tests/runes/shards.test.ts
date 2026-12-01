@@ -138,6 +138,19 @@ describe("adaptive force uses purchased raw stat inputs", () => {
     expect(unit.spec.bonus?.ap ?? 0).toBeCloseTo(expectedAp, 10);
   });
 
+  it.each([
+    // Rabadon's Deathcap's 30% more AP turns 110 AD against 100 AP to AP (130).
+    ["Magic", { ad: 0, apShare: 0.3 }, 110, 100],
+    // Overlord's Bloodmail's Tyranny AD turns 100 AD against 110 AP to AD (124).
+    ["Physical", { ad: 24, apShare: 0 }, 100, 110],
+  ] as const)("counts item passives as they stand at the fight's start: %s with %o", (type, adaptiveStart, ad, ap) => {
+    const unit = world(equip({ ...fighter({ bonus: { ad, ap } }), adaptiveStart }, [5008, 5001, 5011], "Physical").spec).units[0];
+    expect(unit.memory["rune-shards:adaptive-type"]).toBe(type);
+    // The comparison grants nothing: the purchased bonus and the shard are all the bonus holds.
+    expect(unit.memory["rune-shards:purchased-ad"]).toBe(ad);
+    expect(unit.memory["rune-shards:purchased-ap"]).toBe(ap);
+  });
+
   it("adds two adaptive shards together after one shared choice", () => {
     const unit = world(equip(fighter({ bonus: { ad: 2, ap: 3 } }), [5008, 5008, 5011]).spec).units[0];
     expect(unit.spec.bonus).toMatchObject({ ad: 2, ap: 21 });

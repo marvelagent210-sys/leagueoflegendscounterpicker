@@ -1374,6 +1374,12 @@ export interface FighterSpec {
   };
   base: BaseStats;
   bonus?: BonusStats;
+  /**
+   * What item passives add to adaptive force's AD-or-AP comparison at the start of a fight,
+   * beside the purchased bonus (runes/shards.ts): flat AD (Overlord's Bloodmail's Tyranny) and a
+   * share of AP (Rabadon's Deathcap's Magical Opus). It grants nothing itself.
+   */
+  adaptiveStart?: { ad: number; apShare: number };
   attack: AttackSpec;
   abilities: AbilitySpec[];
   /** Reviewed source classifications keyed by spell name, shared across this kit's forms. */

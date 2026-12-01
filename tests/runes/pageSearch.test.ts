@@ -90,13 +90,14 @@ describe("the per-champion page search", () => {
     expect(b.spells?.spells.map((spell) => spell.name)).toEqual(["Flash", "Ghost"]);
   });
 
-  it("refuses a purchased-stat page on a build the adaptive review rejects", async () => {
+  it("refuses a purchased-stat page on a build without the adaptive review, and reviews Rabadon's Deathcap", async () => {
     expect(pageNeedsReview(CONQUEROR)).toBe(true);
     expect(pageNeedsReview(DOMINATION)).toBe(true);
     expect(pageNeedsReview({ ...DOMINATION, shards: [5005, 5010, 5011] })).toBe(false);
     const ahri = await fighterFor("Ahri", ["Rabadon's Deathcap"]);
-    expect(ahri.eligibility).toBeUndefined();
-    expect(() => equipPage(ahri, CONQUEROR, catalogs)).toThrow(/adaptive review/);
+    expect(ahri.eligibility?.items).toEqual(["Rabadon's Deathcap"]);
+    expect(() => equipPage(ahri, CONQUEROR, catalogs)).not.toThrow();
+    expect(() => equipPage({ ...ahri, eligibility: undefined }, CONQUEROR, catalogs)).toThrow(/adaptive review/);
   });
 
   it("returns a legal page and the screens behind it", async () => {

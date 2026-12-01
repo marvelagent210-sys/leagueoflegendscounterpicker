@@ -22,14 +22,12 @@ export interface AdaptiveItemEligibility {
 // Reviewed for 26.23: Voltaic Cyclosword's Firmament share (an on-hit, no stat) and Overlord's
 // Bloodmail (already unsupported below) are the item changes; adaptive eligibility is unchanged.
 const REVIEWED_CATALOG = "134fe0c60b52e517b3427661405a00378d9284b8d705319305ef08dc88e17818";
-const REVIEWED_IMPLEMENTATION = "8b48560a21db74144bd266d98703eefa91aa92674375db210fe6404866512e1c";
-const UNSUPPORTED: Readonly<Record<string, string>> = {
-  "Rabadon's Deathcap": "Magical Opus needs source-qualified AP amplification, including otherwise excluded passive AP and excluding adaptive force itself",
-  "Overlord's Bloodmail": "Tyranny and Retribution need dynamic eligible AD and adaptive-type reevaluation",
-  "Blackfire Torch": "Blackfire needs dynamic eligible AP and adaptive-type reevaluation",
-  "Mejai's Soulstealer": "Glory stack gains and losses need dynamic eligible AP and adaptive-type reevaluation",
-  "Hubris": "Eminence's pre-fight AD buff is not represented by the current item module",
-};
+const REVIEWED_IMPLEMENTATION = "ddd42a1254e573266a8e27f219746d55d34218ad25e87ee1482ef89d8429db4a";
+// Rabadon's Deathcap, Overlord's Bloodmail, Blackfire Torch, Hubris and Mejai's Soulstealer were
+// rejected until their passives entered the comparison at the fight's start (ItemDefinition.adaptive):
+// Magical Opus as a share of AP, Tyranny from purchased bonus health, Glory's pre-fight stacks as
+// bonus; Blackfire's burn and Retribution give none at the start, and Hubris's Eminence isn't modeled.
+const UNSUPPORTED: Readonly<Record<string, string>> = {};
 
 /** The items the review rejects, for searches that must leave them out. */
 export const ADAPTIVE_UNSUPPORTED_ITEMS: readonly string[] = Object.keys(UNSUPPORTED);
