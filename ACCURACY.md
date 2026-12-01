@@ -4355,8 +4355,12 @@ Hemorrhage, as the wiki says of the inner radius), Ezreal's Mystic Shot 294
 (293.9) and Brand's Sear 190 then 200 of Ablaze over four seconds (390.0).
 Together they check level-20 base stats and attack damage, physical and magic
 ability damage with their ratios, an ability that applies on-hit effects, and
-a percentage-of-maximum-health burn. The game version wasn't noted. The
-timings and the other five damage cases are still to record.
+a percentage-of-maximum-health burn. They were recorded on game version
+26.23, two patches past this dataset's 26.21; the parsed 26.23 data (the
+patch rehearsal of 30 November) changes none of the six measured abilities or
+base stats (Garen's Judgment and Annie's Tibbers have new text only), so the
+comparison holds. The timings and the other five damage cases are still to
+record.
 
 ## Rune pages in the plain-stats matrix and the browser (1 December 2026)
 
