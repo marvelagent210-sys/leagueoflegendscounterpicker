@@ -56,7 +56,7 @@ describe("rune page command", () => {
     const load = vi.spyOn(catalogSource, "loadRuneCatalog").mockResolvedValue({ ...catalog, dataset: "16.20" });
     try {
       await expect(main(["--dataset", "16.23", "--file", "not-read.json"]))
-        .rejects.toThrow(/source dataset 16\.20 differs from 16\.21/);
+        .rejects.toThrow(/source dataset 16\.20 differs from 16\.23/);
     } finally {
       load.mockRestore();
     }

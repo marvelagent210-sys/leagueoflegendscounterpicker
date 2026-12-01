@@ -32,7 +32,7 @@ function plant(w: World, x = 700, y = 0) { w.zones.push({ id: w.nextId++, owner:
 function release(w: World, seconds = 1.25) { cast(w, "Q"); through(w, Math.ceil(seconds * 30) - 1); cast(w, "Q2"); }
 
 describe("Varus sources, attacks and target-local Blight", () => {
- it("pins all five wiki abilities and separately attributed versioned basic speed", () => { expect(va.evidence.map((e) => e.revid)).toEqual(expect.arrayContaining([4089813,4089303,4088375,3969402,4008213])); expect(va.evidence.some((e) => e.sourceSha256 === "7d9764b96ee78d17cc302027c7f792b01cf5f612bffe62eb70afaeda458947d8")).toBe(true); });
+ it("pins all five wiki abilities and separately attributed versioned basic speed", () => { expect(va.evidence.map((e) => e.revid)).toEqual(expect.arrayContaining([4089813,4089303,4088375,3969402,4008213])); expect(va.evidence.some((e) => e.sourceSha256 === "e7bd0dafc43b3c5fdff02af979dce5e920496f5743a55d4ca03adf96a7892439")).toBe(true); });
  it("starts without an invented kill passive or Blight", () => { const w=worldFor(va.spec); expect(w.units[0].memory["varus:pUntil"]).toBeUndefined();expect(blights(w)).toBe(0); });
  it("maxrank onhit is28+20%bonusAD+30%AP and stacks cap atthree", () => { const w=worldFor(va.spec); mark(w,5);expect(blights(w)).toBe(3);expect(w.units[1].totals.damageTaken).toBeCloseTo(5*(derive(w.units[0]).ad+78)); });
  it.each(["dodgeAttacks","parry","blockAttacks"] as const)("%s denies Blight onhit and stack", (key) => { const w=worldFor(va.spec);state(w,key);mark(w,1);expect(blights(w)).toBe(0);expect(w.units[1].totals.damageTaken).toBe(0); });
@@ -74,7 +74,7 @@ describe("Varus actual ground circle", () => {
 });
 
 describe("Xayah Clean Cuts and Double Daggers", () => {
- it("pins five exact wiki revisions and separate versioned game evidence", () => { expect(xa.evidence.map((e)=>e.revid)).toEqual(expect.arrayContaining([4070748,4008615,4062257,4002073,4008617]));expect(xa.evidence.some((e)=>e.sourceSha256==="c330cc9558791d56a8fcb10ba6a6991ebba7bf3fe588934bdb1c1ecd809feeed")).toBe(true); });
+ it("pins five exact wiki revisions and separate versioned game evidence", () => { expect(xa.evidence.map((e)=>e.revid)).toEqual(expect.arrayContaining([4070748,4008615,4062257,4002073,4008617]));expect(xa.evidence.some((e)=>e.sourceSha256==="9610b225a773b4d8c0c7cdfaf32bbc79883bf5a2c621ed2d2f426d34c9dde814")).toBe(true); });
  it("Q AS cast formula is.25−.07bonusAS floored at.1seconds", () => { const w=worldFor(xa.spec);expect(ability(xa.spec,"Q").castTimeFor!(w.units[0])).toBeCloseTo(Math.max(.1,.25-.07*derive(w.units[0]).bonusAttackSpeed));const cap=worldFor(xa.spec,300,{attackSpeed:10});expect(ability(xa.spec,"Q").castTimeFor!(cap.units[0])).toBe(.1); });
  it("two Q dagger packets each deal105+50%bonusAD and plant independently", () => { const w=worldFor(xa.spec);cast(w,"Q");through(w,50);expect(w.units[1].totals.damageTaken).toBeCloseTo(310);expect(planted(w)).toHaveLength(2);expect(w.units[0].memory["xayah:cleanCuts"]).toBe(3); });
  it("Q shield blocks one dagger, not both", () => { const w=worldFor(xa.spec);state(w,"spellShield");cast(w,"Q");through(w,50);expect(w.units[1].totals.damageTaken).toBeCloseTo(155);expect(planted(w)).toHaveLength(2); });

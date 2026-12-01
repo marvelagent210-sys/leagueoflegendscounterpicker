@@ -25,7 +25,7 @@ const shield=(w:World,state:"spellShield"|"invulnerable"|"stasis"|"untargetable"
 const pet=(w:World,x=350)=>spawnPet(w,w.units[1],{kind:"target-minion",name:"Actual minion",targetClass:"minion",hp:1000,armor:0,mr:0,radius:25,moveSpeed:100,duration:30,attack:{range:1000,interval:1,windup:0,effects:[{type:"damage",damageType:"magic",amount:{base:50}}],attackLike:true}},x);
 
 describe("Syndra source, progression and actual Q spheres",()=>{
- it("derives85 automatic skill-rank Splinters without fabricating farm history",()=>{const w=arena();expect(w.units[0].memory["syndra:splinters"]).toBe(85);expect(spheres(w)).toHaveLength(0);expect(compile().evidence.some(e=>e.sourceSha256==="65399b6a86a40560ecf2c2053371acc12cdfa85f0382265c820f2da54126de65")).toBe(true);});
+ it("derives85 automatic skill-rank Splinters without fabricating farm history",()=>{const w=arena();expect(w.units[0].memory["syndra:splinters"]).toBe(85);expect(spheres(w)).toHaveLength(0);expect(compile().evidence.some(e=>e.sourceSha256==="fec1faeb63684cb86cb9467d3fecfe2728d6ad7fccf9e673bc6451bacc51f952")).toBe(true);});
  it.each([-1,.5,36,NaN,Infinity])("rejects invalid additional history%s",additionalSplinters=>expect(()=>compile({additionalSplinters})).toThrow("Syndra:"));
  it("120 stacks multiplies current total AP once without recursive growth",()=>{const w=arena(100,35);expect(derive(w.units[0]).ap).toBeCloseTo(115);through(w,10);expect(derive(w.units[0]).ap).toBeCloseTo(115);w.units[0].spec.bonus!.ap=200;expect(derive(w.units[0]).ap).toBeCloseTo(230);});
  it("does not grant the capstone at119 stacks",()=>expect(derive(arena(100,34).units[0]).ap).toBe(100));

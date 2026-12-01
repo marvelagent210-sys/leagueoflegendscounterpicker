@@ -53,7 +53,7 @@ const pulseTicks = (world: World) => ticksOf(world.log, 0, "Judgment deals ");
 describe("Garen Judgment rune attack-speed eligibility", () => {
   it("binds the item-and-growth eligibility rule to the retained Judgment revision", () => {
     expect(garen.evidence).toEqual(expect.arrayContaining([expect.objectContaining({
-      page: "Template:Data Garen/Judgment", revid: 4009435,
+      page: "Template:Data Garen/Judgment", revid: 4097376,
       text: "Judgment only scales with bonus attack speed from items and growth (per level).",
     })]));
     expect(garen.spec.base.attackSpeed.bonus).toBeCloseTo(0.7177725, 10);

@@ -65,7 +65,7 @@ describe("Kha'Zix source guards and legal evolutions", () => {
     const c = compiled();
     expect(new Set(c.evidence.filter((e) => e.revid).map((e) => e.revid))).toEqual(new Set([4082657, 4091668, 4064849, 3994647, 4006997, 3906950, 3969560, 4064850, 3971345]));
     const sources = c.evidence.filter((e) => e.url); expect(sources.length).toBeGreaterThanOrEqual(6);
-    expect(sources.every((e) => e.sourceVersion === "16.23.8418428+branch.releases-16-23.content.release" && e.sourceSha256 === "3cec77e3ceda2fb85cb66c82216f66ae68c609b435c9bfb441a1b665138f25c8")).toBe(true);
+    expect(sources.every((e) => e.sourceVersion === "16.23.8418428+branch.releases-16-23.content.release" && e.sourceSha256 === "95aec0d33e82a2ff1227c5fff1b7ae24a3028816721e2a79a439ea10d7582c39")).toBe(true);
     expect(records("Khazix").every((r) => r.sources?.some((s) => s.page.revid === r.page.revid && s.text.some((t) => t.includes("|notes"))))).toBe(true);
   });
   it("fails closed when consumed source mechanics disappear", () => {

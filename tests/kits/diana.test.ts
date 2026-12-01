@@ -40,7 +40,7 @@ describe("Diana pinned source and numeric contract", () => {
     expect(new Set(compiled.evidence.filter((row) => row.revid).map((row) => row.revid))).toEqual(new Set(records("Diana").map((row) => row.page.revid)));
     const game = compiled.evidence.filter((row) => row.url);
     expect(game.length).toBeGreaterThanOrEqual(15);
-    expect(game.every((row) => row.sourceVersion === "16.23.8418428+branch.releases-16-23.content.release" && row.sourceSha256 === "9b2d999ce53563bd2d0e10838c928ed72d062a53f310a93583692fe6617cefbe")).toBe(true);
+    expect(game.every((row) => row.sourceVersion === "16.23.8418428+branch.releases-16-23.content.release" && row.sourceSha256 === "c9111b4a26a28f08e9270cc895264e839bc6b1974c256b0617ed3ae69f214141")).toBe(true);
     expect(game.some((row) => row.text.includes('"mControlPoint2":[-1.3954554796218872,0.0,0.012537208385765553]'))).toBe(true);
     expect(compiled.assumptions.join(" ")).toContain("earliest 30 Hz arrival tick");
     expect(compiled.assumptions.join(" ")).toContain("initial phase and sphere collision radius are unpublished");

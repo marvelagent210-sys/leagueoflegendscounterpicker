@@ -177,7 +177,7 @@ describe("Fleet on native champion contacts", () => {
     step(world, [idle, idle]); cast(world, "W"); through(world, 15);
     fire(world); through(world, world.tick + 15);
     expect(contacts).toHaveLength(1);
-    expect(contacts[0]).toMatchObject({ attack: true, scale: .5 });
+    expect(contacts[0]).toMatchObject({ attack: true, scale: .67 });
     expect(charges(world)).toBe(100);
     world.pets = [];
     through(world, world.units[0].attackReadyTick);

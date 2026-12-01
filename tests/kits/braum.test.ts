@@ -48,7 +48,7 @@ describe("Braum unfiltered full-budget production",()=>{
 describe("Braum source contract",()=>{
  it("retains all five exact pins and complete attributed binary arrays",()=>{
   const rows=records("Braum");expect(rows.map(r=>r.page.revid).sort()).toEqual([4012056,4038222,4007579,4007580,3906582].sort());
-  for(const row of rows){expect(row.sources?.some(s=>s.page.revid===row.page.revid&&s.text.some(t=>t.includes("|champion     = Braum")&&t.includes("|notes")))).toBe(true);for(const source of row.gameSources!){expect(source.url).toBe("https://raw.communitydragon.org/16.23/game/data/characters/braum/braum.bin.json");expect(source.version).toBe("16.23.8418428+branch.releases-16-23.content.release");expect(source.sha256).toBe("021c833daa1083bad73c9be385ccbb98c8c89498a15d8a6fc7511ff6b58bc0e6");expect(JSON.parse(source.text[0]!).objectPath).toBe(source.object);}}
+  for(const row of rows){expect(row.sources?.some(s=>s.page.revid===row.page.revid&&s.text.some(t=>t.includes("|champion     = Braum")&&t.includes("|notes")))).toBe(true);for(const source of row.gameSources!){expect(source.url).toBe("https://raw.communitydragon.org/16.23/game/data/characters/braum/braum.bin.json");expect(source.version).toBe("16.23.8418428+branch.releases-16-23.content.release");expect(source.sha256).toBe("ff1d5c7e60656ceda1ecf736599be8cc347ca7439bf335c298d77643278080a7");expect(JSON.parse(source.text[0]!).objectPath).toBe(source.object);}}
   expect(rows.flatMap(r=>r.gameSources??[])).toHaveLength(7);expect(compiled.assumptions.join(" ")).toContain("unsupported boundary");
  });
  it("fails closed if exact game evidence is missing",()=>{const rows=records("Braum");delete rows[0]!.gameSources;expect(()=>compile(rows)).toThrow("pinned game data");});

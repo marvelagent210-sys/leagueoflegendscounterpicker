@@ -28,7 +28,7 @@ function attack(w: World) {startAttack(w,w.units[0]);through(w,w.tick+30);}
 function poisonCount(w: World) {return w.units[1].statuses.find(s=>s.key==="twitch:poison")?.value??0;}
 
 describe("Sivir source and boomerang contracts",()=>{
- it("reads all five exact wiki revisions and separately attributed game SHA",()=>{expect(si.evidence.map(e=>e.revid)).toEqual(expect.arrayContaining([3985850,4068684,4062258,3788826,3936364]));expect(si.evidence.some(e=>e.sourceSha256==="e41dd51b70b5a334fe7b149ce9f9566ba620e225521e3e9b0b7ebf0597d72700")).toBe(true);});
+ it("reads all five exact wiki revisions and separately attributed game SHA",()=>{expect(si.evidence.map(e=>e.revid)).toEqual(expect.arrayContaining([3985850,4068684,4062258,3788826,3936364]));expect(si.evidence.some(e=>e.sourceSha256==="6ab4f087f332a81bbff8601971cb8b82380a248991e89223831a9f5ad3fadc74")).toBe(true);});
  it("Q uses160+70%bonusAD+60%AP per pass",()=>{const w=worldFor(si.spec);hit(w,"Q");expect(w.units[1].totals.damageTaken).toBeCloseTo(290);});
  it("Q's critical weighting is1+.4×chance×(criticalDamage−1)",()=>{const w=worldFor(si.spec,300,{ad:100,ap:100,critChance:.5});hit(w,"Q");expect(w.units[1].totals.damageTaken).toBeCloseTo(348);});
  it("Q cast reduction uses growth and bought AS, capped at.1 seconds",()=>{const w=worldFor(si.spec,300,{attackSpeed:10});expect(ability(si.spec,"Q").castTimeFor!(w.units[0])).toBeCloseTo(.1);const bare=worldFor(si.spec,300,{});expect(ability(si.spec,"Q").castTimeFor!(bare.units[0])).toBeCloseTo(.25*(1-.5*derive(bare.units[0]).bonusAttackSpeed));});
@@ -59,7 +59,7 @@ describe("Sivir defenses, Ricochet and behavior",()=>{
 });
 
 describe("Twitch target-local venom and Contaminate",()=>{
- it("retains exact five wiki revisions and independent camouflage game evidence",()=>{expect(tw.evidence.map(e=>e.revid)).toEqual(expect.arrayContaining([4062255,3982645,4012250,3907215,4063223]));expect(tw.evidence.some(e=>e.sourceSha256==="9062e3836d1c8e06a571bc0ea55480bf0324ef872ef595c2127e7b0f6789a843")).toBe(true);});
+ it("retains exact five wiki revisions and independent camouflage game evidence",()=>{expect(tw.evidence.map(e=>e.revid)).toEqual(expect.arrayContaining([4062255,3982645,4012250,3907215,4063223]));expect(tw.evidence.some(e=>e.sourceSha256==="0c03444f62ac6d2255d08e7f595c6a17cf5258033db04c5403e8ec4195e885e2")).toBe(true);});
  it("one successful attack applies one stack and ticks5+3%AP each second",()=>{const w=worldFor(tw.spec);attackHit(w,w.units[0],w.units[1],false,[]);expect(poisonCount(w)).toBe(1);const before=w.units[1].totals.damageTaken;through(w,180);expect(w.units[1].totals.damageTaken-before).toBeCloseTo(6*8);});
  it("six stacks cap and the poison clock survives a midsecond refresh",()=>{const w=worldFor(tw.spec);for(let i=0;i<8;i++)attackHit(w,w.units[0],w.units[1],false,[]);expect(poisonCount(w)).toBe(6);w.tick=15;attackHit(w,w.units[0],w.units[1],false,[]);expect(w.units[1].statuses.find(s=>s.key==="twitch:venom")?.dot?.nextTick).toBe(30);expect(w.units[1].statuses.find(s=>s.key==="twitch:poison")?.endTick).toBe(195);});
  it.each(["dodgeAttacks","parry"] as const)("%s denies venom application",key=>{const w=worldFor(tw.spec);state(w,key);attackHit(w,w.units[0],w.units[1],false,[]);expect(poisonCount(w)).toBe(0);});

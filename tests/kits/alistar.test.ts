@@ -40,7 +40,7 @@ const charge = (world: World) => { cast(world, "E"); through(world, 75); expect(
     expect(new Set(value.evidence.filter(e => e.revid).map(e => e.revid))).toEqual(new Set([4007561, 4075173, 4075174, 4075181, 4075182]));
     const game = value.evidence.filter(e => e.url);
     expect(new Set(game.map(e => e.page)).size).toBe(5);
-    expect(game.every(e => e.sourceVersion === "16.23.8418428+branch.releases-16-23.content.release" && e.sourceSha256 === "dc95c7a923147d8b3eceb0f00755ee24e085611f231a4d3222d463c30d2e1f0a" && e.url === "https://raw.communitydragon.org/16.23/game/data/characters/alistar/alistar.bin.json")).toBe(true);
+    expect(game.every(e => e.sourceVersion === "16.23.8418428+branch.releases-16-23.content.release" && e.sourceSha256 === "bdc2b76dc8a1b55fa97c5cf87b1b380bddeeb7d4af16171da71362f8147d8141" && e.url === "https://raw.communitydragon.org/16.23/game/data/characters/alistar/alistar.bin.json")).toBe(true);
     expect(value.assumptions.join(" ")).toContain("FullChargeDuration"); expect(value.variants).toEqual([]);
   });
   it.each(["I", "Q", "W", "E", "R"])("fails closed when %s loses its exact game evidence", kind => {

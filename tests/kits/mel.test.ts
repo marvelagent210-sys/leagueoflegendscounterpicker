@@ -30,12 +30,12 @@ const onTarget = (world: World, effect: Parameters<typeof applyEffect>[3]) => ap
 const stacks = (world: World) => world.units[1].statuses.find((s) => s.kind === "mark" && s.key === "mel:overwhelm")?.value ?? 0;
 
 describe("Mel reads the wiki at level 20", () => {
-  it("Radiant Volley, Rebuttal, Solar Snare and Golden Eclipse", () => {
+  it("Radiant Barrage, Rebuttal, Solar Snare and Golden Eclipse", () => {
     const spec = compiled.spec;
-    expect(spec.abilities.find((a) => a.key === "Q")).toMatchObject({ cooldown: 6, cost: 90, castTime: 0.35, delivery: { kind: "circle", range: 950, radius: 250 } });
-    expect(spec.abilities.find((a) => a.key === "W")).toMatchObject({ cooldown: 26, cost: 0, castTime: 0 });
-    expect(spec.abilities.find((a) => a.key === "E")).toMatchObject({ cooldown: 9, cost: 90, castTime: 0.25, delivery: { kind: "line", range: 1000, width: 140, speed: 1100 } });
-    expect(spec.abilities.find((a) => a.key === "R")).toMatchObject({ cooldown: 80, cost: 100, castTime: 0.75 });
+    expect(spec.abilities.find((a) => a.key === "Q")).toMatchObject({ cooldown: 6, cost: 80, castTime: 0.35, delivery: { kind: "circle", range: 950, radius: 250 } });
+    expect(spec.abilities.find((a) => a.key === "W")).toMatchObject({ cooldown: 24, cost: 0, castTime: 0 });
+    expect(spec.abilities.find((a) => a.key === "E")).toMatchObject({ cooldown: 9, cost: 80, castTime: 0.25, delivery: { kind: "line", range: 1000, width: 140, speed: 1100 } });
+    expect(spec.abilities.find((a) => a.key === "R")).toMatchObject({ cooldown: 60, cost: 100, castTime: 0.75 });
     expect(spec.abilities.find((a) => a.key === "R")?.onHit?.[0]).toMatchObject({ amount: { base: 275, ratios: { AP: 0.3 } } });
   });
 
@@ -66,7 +66,7 @@ describe("Overwhelm", () => {
 });
 
 describe("Searing Brilliance", () => {
-  it("each cast loads 3 projectiles (up to 9) onto her next attack, 32.6 (8 – 30 by level) (+ 4% AP) each", () => {
+  it("each cast loads 3 projectiles (up to 9) onto her next attack, 33.1 (4 – 30 by level) (+ 4% AP) each", () => {
     const w = worldFor(600, { ap: 100 });
     step(w, idle);
     for (const key of ["Q", "E", "W", "Q"]) {
@@ -76,52 +76,64 @@ describe("Searing Brilliance", () => {
     }
     attackHit(w, w.units[0], w.units[1], false, []);
     expect(logged(w, "Searing Brilliance (projectile) deals")).toHaveLength(9);
-    expect(amount(w, "Searing Brilliance (projectile) deals")).toBe(Math.round(32.5882 + 4));
+    expect(amount(w, "Searing Brilliance (projectile) deals")).toBe(Math.round(4 + 26 * 19 / 17 + 4));
   });
 });
 
-describe("Radiant Volley", () => {
-  it("ten bolts over 0.5 s: 160 (+ 55% AP), then 13 (+ 5% AP) each", () => {
+describe("Radiant Barrage", () => {
+  it("ten bolts over 0.5 s: 60 (+ 25% AP), then 26 (+ 9% AP) each", () => {
     const w = worldFor(600, { ap: 100 });
     step(w, idle);
     cast(w, "Q");
     settle(w);
     wait(w, 1);
-    expect(logged(w, "Radiant Volley deals")).toHaveLength(10);
-    expect(amount(w, "Radiant Volley deals")).toBe(160 + 55);
-    expect(amount(w, "Radiant Volley deals", 1)).toBe(13 + 5);
+    expect(logged(w, "Radiant Barrage deals")).toHaveLength(10);
+    expect(amount(w, "Radiant Barrage deals")).toBe(60 + 25);
+    expect(amount(w, "Radiant Barrage deals", 1)).toBe(26 + 9);
+  });
+
+  it("comes back 1.06 s sooner (0.5 – 1 by level, at 20) once its bolts have landed on a champion", () => {
+    const w = worldFor(600, { ap: 100 });
+    step(w, idle);
+    cast(w, "Q");
+    settle(w);
+    const ready = w.units[0].cooldownReady.Q!;
+    wait(w, 1);
+    expect(w.units[0].cooldownReady.Q).toBe(ready - Math.round(30 * (0.5 + 0.5 * 19 / 17)));
   });
 });
 
 describe("Rebuttal", () => {
-  it("a 200 (+ 70% AP) shield for 0.75 s and 40% movement speed decaying", () => {
+  it("a 210 (+ 50% AP) shield and 32.4% (10 – 30 by level, at 20) (+ 4% per 100 AP) movement speed, both for 2 s", () => {
     const w = worldFor(600, { ap: 100 });
     step(w, idle);
     cast(w, "W");
     step(w, idle);
     const shield = w.units[0].statuses.find((s) => s.kind === "shield")!;
-    expect(shield.value).toBeCloseTo(270);
-    expect(w.units[0].statuses.find((s) => s.memoKey === "buff:mel:rebuttal")?.value).toBeGreaterThan(0.3);
-    wait(w, 0.8);
-    expect(w.units[0].statuses.some((s) => s.memoKey === "buff:mel:rebuttal" && s.value > 0)).toBe(false);
+    expect(shield.value).toBeCloseTo(260);
+    expect((shield.endTick - shield.startTick) / 30).toBeCloseTo(2);
+    const speed = w.units[0].statuses.find((s) => s.kind === "stat" && s.key === "moveSpeedPercent")!;
+    expect(speed.value).toBeCloseTo((10 + 20 * 19 / 17 + 4) / 100);
+    expect((speed.endTick - speed.startTick) / 30).toBeCloseTo(2);
   });
 
-  it("an enemy projectile reaching the barrier is destroyed and sent back with 60% (+ 5% per 100 AP) of its damage, physical first reduced to 70%, and its effects", () => {
+  it("an enemy projectile touching the nova is destroyed, and a 75 (+ 10% AP) bolt homes back once the nova ends, without its effects", () => {
     const w = worldFor(600, { ap: 100 });
     step(w, idle);
     startCast(w, w.units[1], w.units[1].spec.abilities[0]!);
     wait(w, 0.15);
     cast(w, "W");
-    wait(w, 1);
-    expect(w.units[0].hp).toBeGreaterThan(0);
-    expect(logged(w, "Rebuttal (replica) deals")[0]?.text).toContain(`${Math.round(0.7 * 0.65 * 400)} magic`);
-    expect(w.units[1].statuses.some((s) => s.kind === "cc" && s.key === "stun")).toBe(true);
+    wait(w, 1.5);
+    expect(w.units[0].totals.damageTaken).toBe(0);
     expect(w.units[0].statuses.some((s) => s.kind === "cc" && s.key === "stun")).toBe(false);
+    expect(logged(w, "Rebuttal (bolts) deals")).toHaveLength(1);
+    expect(amount(w, "Rebuttal (bolts) deals")).toBe(75 + 10);
+    expect(w.units[1].statuses.some((s) => s.kind === "cc" && s.key === "stun")).toBe(false);
   });
 });
 
 describe("Solar Snare", () => {
-  it("240 (+ 70% AP) and a 1.5 s root", () => {
+  it("240 (+ 70% AP) and a root of 1 s, up to 2.2 s at the orb's 1000 range", () => {
     const w = worldFor(600, { ap: 100 });
     step(w, idle);
     cast(w, "E");
@@ -129,7 +141,8 @@ describe("Solar Snare", () => {
     wait(w, 0.7);
     expect(amount(w, "Solar Snare deals")).toBe(240 + 70);
     const root = w.units[1].statuses.find((s) => s.kind === "cc" && s.key === "root")!;
-    expect((root.endTick - root.startTick) / 30).toBeCloseTo(1.5);
+    // 600 units of travel: 1 + (2.2 - 1) * 0.6 seconds.
+    expect((root.endTick - root.startTick) / 30).toBeCloseTo(1.72, 1);
   });
 });
 

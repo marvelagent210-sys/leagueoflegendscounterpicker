@@ -176,12 +176,12 @@ describe("manually routed sourced champion contacts", () => {
     }
   });
 
-  it("Azir's sourced soldier exception reports one owner application at half on-hit scale", () => {
+  it("Azir's sourced soldier exception reports one owner application at the 67% on-hit scale", () => {
     const { world, events } = arena("Azir", 400);
     step(world, [idle, idle]); cast(world, "W"); through(world, 15);
     fire(world); through(world, world.tick + 15);
     expect(events).toHaveLength(1);
-    expect(events[0]).toMatchObject({ attack: true, pressTheAttackEligible: true, scale: .5, source: { kind: "champion" } });
+    expect(events[0]).toMatchObject({ attack: true, pressTheAttackEligible: true, scale: .67, source: { kind: "champion" } });
   });
 
   it.each([false, true])("Twitch R preserves the declared victim after real pet interception (pet-directed=%s)", petDirected => {

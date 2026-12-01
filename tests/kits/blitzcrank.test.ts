@@ -51,7 +51,7 @@ describe("Blitzcrank source contract", () => {
       for (const source of row.gameSources ?? []) {
         expect(source.url).toBe("https://raw.communitydragon.org/16.23/game/data/characters/blitzcrank/blitzcrank.bin.json");
         expect(source.version).toBe("16.23.8418428+branch.releases-16-23.content.release");
-        expect(source.sha256).toBe("3168cb5f3841c1b74db02b9b7752b25b86fa5210effdcaa369d830b4b2d43522");
+        expect(source.sha256).toBe("edd13b316d7a39f3b40afd0216114992c02ae6bc719324e588f428fac5d2bb85");
         expect(source.text.join(" ")).toContain(source.object);
       }
     }

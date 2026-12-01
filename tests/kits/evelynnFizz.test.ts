@@ -34,8 +34,8 @@ function wAttack(world: World, pet = false) { cast(world, "W"); const target = p
 
 describe("Evelynn exact pins and target-local contacts", () => {
   it("retains all six exact wiki revisions and independently attributed game evidence", () => {
-    expect(new Set(eve.evidence.map((e) => e.revid))).toEqual(new Set([0, 3984296, 3909221, 4038334, 4012756, 4006700, 4064061]));
-    expect(eve.evidence.some((e) => e.sourceSha256 === "92b1291291e0dd2158d3d9375aefb9a30440081bb9a72cc76d812d08c7e1a12f")).toBe(true);
+    expect(new Set(eve.evidence.map((e) => e.revid))).toEqual(new Set([0, 4093831, 4093830, 4094004, 4094060, 4093384, 4093952]));
+    expect(eve.evidence.some((e) => e.sourceSha256 === "a8f5113dda4ec02fb999f4e41df6f132070e16dd9aeb9d8b8f7a4997f33cb505")).toBe(true);
   });
   it("fails closed when an exact raw source quote is missing", () => {
     const changed = structuredClone(records("Evelynn")); changed.find((a) => a.name === "Whiplash")!.notes = [];
@@ -65,11 +65,11 @@ describe("Evelynn exact pins and target-local contacts", () => {
   it.each([[.3, 450], [.299, 1080]])("R health share %s selects exactly %s magic damage", (share, damage) => { const w = arena(eve.spec); w.units[1].hp = 50000 * share; hit(w, "R"); expect(w.units[1].totals.damageTaken).toBe(damage); });
   it("Last Caress keeps untargetability until the separate delayed backwards blink", () => { const w = arena(eve.spec); cast(w, "R"); expect(isUntargetable(w.units[0], w.units[1])).toBe(true); through(w, 25); expect(w.units[0].x).toBe(0); expect(isUntargetable(w.units[0], w.units[1])).toBe(true); through(w, 26); expect(w.units[0].x).toBe(-700); expect(isUntargetable(w.units[0], w.units[1])).toBe(false); expect(w.units[1].totals.damageTaken).toBe(450); });
   it("R's damage direction and reverse blink retain declaration aim", () => { const w = arena(eve.spec); cast(w, "R", { direction: -1, distance: 0 }); w.units[1].x = -150; through(w, 26); expect(w.units[0].x).toBe(700); expect(w.units[1].totals.damageTaken).toBe(450); });
-  it("R shortens the initial shade clock to 1.25 seconds", () => { const w = arena(eve.spec, 900); cast(w, "R"); through(w, 37); expect(w.units[0].memory.shade).toBe(false); through(w, 38); expect(w.units[0].memory.shade).toBe(true); });
+  it("R shortens the initial shade clock to 1.25 seconds after its 0.35-second cast", () => { const w = arena(eve.spec, 900); cast(w, "R"); through(w, 47); expect(w.units[0].memory.shade).toBe(false); through(w, 48); expect(w.units[0].memory.shade).toBe(true); });
 });
 
 describe("Fizz pinned damage and empowered contact clocks", () => {
-  it("retains six exact revisions and the lure radius from the versioned binary", () => { expect(new Set(fizz.evidence.map((e) => e.revid))).toEqual(new Set([0, ...records("Fizz").map((r) => r.page.revid)])); expect(fizz.evidence.some((e) => e.sourceSha256 === "d948b0cc25153e2f9e1f4edb28ec373b1ff7da0c89d584e575e2bb7d50f0de6a")).toBe(true); expect(ability(fizz.spec, "R").delivery).toMatchObject({ radius: 80, speed: 1300 }); });
+  it("retains six exact revisions and the lure radius from the versioned binary", () => { expect(new Set(fizz.evidence.map((e) => e.revid))).toEqual(new Set([0, ...records("Fizz").map((r) => r.page.revid)])); expect(fizz.evidence.some((e) => e.sourceSha256 === "3b332b1f8db400ac184e09b7b5a1b19c287813a83b71d3583235274c6e1269dd")).toBe(true); expect(ability(fizz.spec, "R").delivery).toMatchObject({ radius: 80, speed: 1300 }); });
   it.each([[100, "magic", 95], [6, "physical", 3], [100, "true", 100]] as const)("passive reduces incoming %s %s to %s before resistances", (raw, type, expected) => { const w = arena(fizz.spec); w.units[0].spec = { ...w.units[0].spec, base: { ...w.units[0].spec.base, armor: 0, mr: 0 } }; const before = w.units[0].hp; dealDamage(w, w.units[1], w.units[0], raw, type); expect(before - w.units[0].hp).toBe(expected); });
   it("passive reduction follows actual AP at damage time", () => { const w = arena(fizz.spec); w.units[0].spec = { ...w.units[0].spec, base: { ...w.units[0].spec.base, mr: 0 } }; applyEffect(w, w.units[0], w.units[0], { type: "stat", stat: "AP", amount: { base: 100 }, duration: 5 }, { scale: 1 }); const before = w.units[0].hp; dealDamage(w, w.units[1], w.units[0], 100, "magic"); expect(before - w.units[0].hp).toBe(94); });
   it("Q retains fixed 550 movement, deals physical + magic once and applies bleed", () => { const w = arena(fizz.spec, 300); cast(w, "Q"); expect(w.units[0].action?.kind).toBe("dash"); through(w, 1); expect(w.units[0].x).toBe(550); expect(w.units[1].totals.damageTaken).toBeCloseTo(derive(w.units[0]).ad + 125); expect(w.units[1].statuses.some((s) => s.kind === "dot")).toBe(true); });

@@ -39,12 +39,12 @@ describe("patch monitoring (npm run watch:sources)", () => {
 
   it("writes a report with a diff to review for each changed page", () => {
     const report: WatchReport = {
-      dataset: "16.23", patch: "26.23", checkedAt: "2026-11-30T00:00:00.000Z", pages: 3, missing: [],
-      ddragon: { pinned: "16.23.1", latest: "16.23.1" }, cdragon: { pinned: "a", latest: "a" },
+      dataset: "16.21", patch: "26.21", checkedAt: "2026-11-30T00:00:00.000Z", pages: 3, missing: [],
+      ddragon: { pinned: "16.21.1", latest: "16.23.1" }, cdragon: { pinned: "a", latest: "a" },
       changed: [{ title: "Template:Data Darius/Decimate", revid: 30, latest: 31, timestamp: "2026-11-20T00:00:00Z", files: ["abilities/Darius.json"], areas: ["champion"], champion: "Darius", diff: diffUrl("Template:Data Darius/Decimate", 30, 31) }],
     };
     const markdown = reportMarkdown(report);
-    expect(markdown).toContain("Data Dragon: **16.23.1** (the dataset has 16.23.1)");
+    expect(markdown).toContain("Data Dragon: **16.23.1** (the dataset has 16.21.1)");
     expect(markdown).toContain("Community Dragon: a, unchanged");
     expect(markdown).toContain("1 champions' kits change, so their pairings would be computed again: Darius.");
     expect(markdown).toContain("diff=31&oldid=30");

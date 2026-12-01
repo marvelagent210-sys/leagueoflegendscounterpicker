@@ -46,13 +46,13 @@ function endDash(world: World): number {
 
 describe("LeBlanc pinned source and finite spell metadata", () => {
   it("reads all primary revisions, the separately pinned pet article and attributed binary evidence", () => {
-    expect(new Set(compiled.evidence.filter((entry) => entry.revid > 0).map((entry) => entry.revid))).toEqual(new Set([3954748, 4035723, 4091667, 4057469, 4057468, 4053330]));
+    expect(new Set(compiled.evidence.filter((entry) => entry.revid > 0).map((entry) => entry.revid))).toEqual(new Set([3954748, 4035723, 4095260, 4057469, 4057468, 4053330]));
     const binary = compiled.evidence.filter((entry) => entry.url);
     expect(binary.length).toBeGreaterThan(8);
     for (const entry of binary) {
       expect(entry.url).toBe("https://raw.communitydragon.org/16.23/game/data/characters/leblanc/leblanc.bin.json");
       expect(entry.sourceVersion).toBe("16.23.8418428+branch.releases-16-23.content.release");
-      expect(entry.sourceSha256).toBe("c701b73e304bf408747f7feee6f019b1ba5817498cc9700e36791aade2fca44a");
+      expect(entry.sourceSha256).toBe("a3f96c7e6b1920eb43985c7889a2694b206b938a63e9ccebe751ea191384113a");
     }
     expect(compiled.assumptions.join(" ")).toContain("spends zero ammo");
     expect(compiled.assumptions.join(" ")).toContain("220 castRadius");
@@ -81,13 +81,13 @@ describe("LeBlanc pinned source and finite spell metadata", () => {
 describe("Contact-owned Sigil of Malice and Mimic marks", () => {
   it("Q and RQ detonate one another and leave only the new spell's independent mark", () => {
     const world = worldFor(100); hit(world, "Q");
-    expect(world.units[1].totals.damageTaken).toBe(205); expect(marks(world).map((mark) => mark.value)).toEqual([205]);
-    hit(world, "R"); expect(world.units[1].totals.damageTaken).toBe(680); expect(marks(world).map((mark) => [mark.key, mark.value])).toEqual([["leblanc-mimic-sigil", 540]]);
-    hit(world, "Q"); expect(world.units[1].totals.damageTaken).toBe(1425); expect(marks(world).map((mark) => mark.key)).toEqual(["leblanc-sigil"]);
+    expect(world.units[1].totals.damageTaken).toBe(200); expect(marks(world).map((mark) => mark.value)).toEqual([200]);
+    hit(world, "R"); expect(world.units[1].totals.damageTaken).toBe(670); expect(marks(world).map((mark) => [mark.key, mark.value])).toEqual([["leblanc-mimic-sigil", 540]]);
+    hit(world, "Q"); expect(world.units[1].totals.damageTaken).toBe(1410); expect(marks(world).map((mark) => mark.key)).toEqual(["leblanc-sigil"]);
   });
   it("snapshots mark damage, while a later ordinary spell reads current AP", () => {
     const world = worldFor(100); hit(world, "Q"); world.units[0].spec = { ...world.units[0].spec, bonus: { ap: 200 } }; hit(world, "E");
-    expect(world.units[1].totals.damageTaken).toBe(620); expect(marks(world)).toHaveLength(0);
+    expect(world.units[1].totals.damageTaken).toBe(610); expect(marks(world)).toHaveLength(0);
   });
   it.each(["spellShield", "parry", "untargetable", "stasis"] as const)("%s stops contact without consuming an existing mark or adding a new one", (guard) => {
     const world = worldFor(); hit(world, "Q"); state(world, 1, guard); hit(world, "R");
@@ -309,7 +309,7 @@ describe("Mirror Image damage trigger, real clone stats and harmless basic attac
 describe("LeBlanc production policy and budget", () => {
   it("reference damage prices marks and fracture once, and responds to AP", () => {
     const world = worldFor(100), [self, enemy] = world.units;
-    expect(self.spec.budget!.damage!(self, enemy).magic).toBeCloseTo(205 / 6 + 325 / 11 + 540 / 25);
+    expect(self.spec.budget!.damage!(self, enemy).magic).toBeCloseTo(200 / 6 + 325 / 11 + 540 / 25);
     expect(damagePerSecond({ ...compiled.spec, bonus: { ap: 100 } }, dummy()).magic).toBeGreaterThan(damagePerSecond(compiled.spec, dummy()).magic);
   });
   it.each(["hold", "trade"] as const)("%s policy reserves every offensive Mimic variant", (mode) => {

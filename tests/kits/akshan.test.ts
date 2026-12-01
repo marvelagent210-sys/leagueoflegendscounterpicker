@@ -42,7 +42,7 @@ describe("Akshan pinned sources and level-20 passive", () => {
     const kit = compiled(); expect(kit.spec.abilities).toHaveLength(13);
     const source = kit.evidence.filter((e) => e.url);
     expect(source.length).toBeGreaterThan(5);
-    expect(source.every((e) => e.sourceSha256 === "77b84cb5704216da776043377804a9990256d8eae1329d7617cebaa8735d8759" && e.sourceVersion === "16.23.8418428+branch.releases-16-23.content.release")).toBe(true);
+    expect(source.every((e) => e.sourceSha256 === "87bba48909b9f3419ddee93bb87eb0a68e67ca983e049d87f67c77e800f7b8b2" && e.sourceVersion === "16.23.8418428+branch.releases-16-23.content.release")).toBe(true);
   });
   it("fails closed when a consumed rule or pinned numeric excerpt changes", () => {
     const changed = records(); changed.find((a) => a.kind === "I")!.notes = [];

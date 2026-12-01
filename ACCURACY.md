@@ -4343,6 +4343,64 @@ champion bodies and respects terrain. This shared movement change
 requires a fresh default matrix calculation.
 [Rules](docs/runes/README.md#nimbus-cloak)
 
+## Patch 26.23 (1 December 2026)
+
+Dataset 16.23 is built from the 26.23 downloads (Data Dragon 16.23.1,
+CommunityDragon 16.23). Every curated passage pinned at a wiki revision 26.23
+changed was read again against the wiki's diff and re-pinned: 46 ability and
+rule pages, 18 of the 193 rune source pages and the game-file excerpts whose
+values moved (Galio's Shield of Durand, Naafiri's Darkin Daggers and Call of
+the Pack). The rule pages (Assist, Kill, Combat status, Damage, Mana
+regeneration and others) gained notes that no duel reads.
+
+Seventeen kits quoted changed text; ten of them changed what the duel does:
+
+- Mel's rework: Radiant Barrage's first bolt is 60 (+ 25% AP) and a hit on a
+  champion takes up to a second off its cooldown; Rebuttal is a 400-radius
+  nova that destroys enemy projectiles, shields and speeds her for 2 seconds,
+  and sends a bolt back for each projectile it caught (up to 7) once it ends,
+  rather than reflecting them; Solar Snare roots for 1 to 2.2 seconds by how
+  far the orb flew. The nova is taken at its full radius from the start (the
+  wiki gives no sizes for its expansion), and the root grows linearly with
+  the orb's travel (the wiki gives its two ends).
+- Akshan's Heroic Swing shots apply on-attack effects too, at 25%.
+- Azir's soldiers apply on-hit and on-attack effects at 67%, not 50%.
+- Annie's Tibbers hits for 30 / 50 / 70 (+ 10% AP), burns for 2.5 / 3.75 / 5
+  (+ 1% AP), and has 150% of Annie's bonus health added to his own.
+- Evelynn: a spell shield blocks Hate Spike's spikes and Last Caress but not
+  their consumption of Hate Spike's marks; an Allure mark triggered by a basic
+  attack on a shielded target is spent, its effects blocked; and Last Caress's
+  shorter Demon Shade cooldown starts once its cast time ends. The engine has
+  a new hook for the caster of a spell-shielded ability (onOwnAbilitySpellShielded).
+- Tristana's Buster Shot stuns a displacement-immune target; only the
+  knockback is stopped.
+- Vel'Koz's Life Form Disintegration Ray starts after 0.25 seconds, ticks
+  every 0.25 seconds with its first tick at once and the rest from 0.35
+  seconds, ten ticks in all, as its maximum damage (950) holds.
+- Maokai's Sapling Toss has no damage cap against non-champions.
+- Rengar's camouflage lasts all of Thrill of the Hunt (the 14-second cap was a
+  bug, fixed).
+- Locke's Soul Ignition lasts 5 seconds, not 6.
+
+The others moved numbers the kits read (Naafiri's 22% AD, Shaco's 20 – 35
+backstab, Sett's Knuckle Down, which now states the attack's own 100% AD in its
+value) or wording only (Aphelios, Aurelion Sol, Rengar's Ferocity, Seraphine,
+Yasuo's pinned revision). Items: Voltaic Cyclosword's Firmament deals 8% /
+6% of current health (was 9% / 7%), and Overlord's Bloodmail's 40 AD and 0 –
+10% Retribution come from the data. The adaptive-shard item review was renewed
+for the 16.23 catalog; neither change touches it.
+
+Cho'Gath's Rupture is back to a 250 radius: a wiki edit in August halved it
+to 125 as a guess, and November's revision reverted it. 16.20 and 16.21 played
+the halved radius. The golden matchup "Gwen beats Cho'Gath (clear)" was
+reviewed on 16.20 with it; with the full radius Cho'Gath wins (-0.20 for
+Gwen), so it needs a fresh review.
+
+Each champion's rune page is searched again for 16.23 on GitHub's runners
+(`.github/workflows/rune-pages.yml`, 20 parts) with 16.21's build matrix,
+since 16.23's own is computed with those pages; then the three matrices are
+refreshed.
+
 ## First in-game measurements (1 December 2026)
 
 Six damage cases recorded in the Practice Tool (docs/MEASUREMENTS.md), at
@@ -4358,8 +4416,9 @@ ability damage with their ratios, an ability that applies on-hit effects, and
 a percentage-of-maximum-health burn. They were recorded on game version
 26.23, two patches past this dataset's 26.21; the parsed 26.23 data (the
 patch rehearsal of 30 November) changes none of the six measured abilities or
-base stats (Garen's Judgment and Annie's Tibbers have new text only), so the
-comparison holds. The timings and five of the other damage cases are still to
+base stats (Garen's Judgment has new text only; Annie's Tibbers and Ezreal's
+Essence Flux and Trueshot Barrage change, but none of the measured abilities
+do), so the comparison holds. The timings and five of the other damage cases are still to
 record.
 
 ## Annie measurements: resistances, penetration and items (1 December 2026)

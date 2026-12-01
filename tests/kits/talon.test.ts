@@ -65,7 +65,7 @@ describe("Talon pinned evidence", () => {
     expect(new Set(compiled.evidence.filter(e => e.revid > 0).map(e => e.revid))).toEqual(new Set([3907201, 4046483, 4015970, 4008078, 4008077]));
     for (const source of compiled.evidence.filter(e => e.revid === 0)) {
       expect(source.sourceVersion).toBe("16.23.8418428+branch.releases-16-23.content.release");
-      expect(source.sourceSha256).toBe("1a2f15a6486fd0ad457d50682257342e165c77e20633f4d798bc361ce6dfac03");
+      expect(source.sourceSha256).toBe("28437ef043cf167cae127c6be1b24ff600436e5926a2dc5087b644666876f2af");
       expect(source.url).toBe("https://raw.communitydragon.org/16.23/game/data/characters/talon/talon.bin.json"); expect(source.page).toContain("Characters/Talon/Spells/");
     }
     for (const row of records("Talon")) { expect(row.sources?.[0]?.page).toEqual(row.page); expect(row.sources?.[0]?.text[0]).toContain("|champion     = Talon"); }

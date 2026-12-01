@@ -79,12 +79,12 @@ describe("Ritual Nails", () => {
     expect(castable(w, "Q2") || castable(w, "Q3")).toBe(false);
   });
 
-  it("an attack consumes the Soul Nails: 210 (+ 147% AP) for three", () => {
+  it("an attack consumes the Soul Nails: 180.6 (+ 147% AP) for three", () => {
     const w = worldFor(500, { ap: 100 });
     step(w, idle);
     for (const key of ["Q", "Q2", "Q3"]) nail(w, key);
     attackHit(w, w.units[0], w.units[1], false, []);
-    expect(amount(w, "Ritual Nails (Soul Nails) deals")).toBe(210 + 147);
+    expect(amount(w, "Ritual Nails (Soul Nails) deals")).toBe(Math.round(180.6 + 147));
     expect(nails(w)).toBe(0);
   });
 

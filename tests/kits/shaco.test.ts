@@ -32,7 +32,7 @@ const ccOn = (world: World, key: string) => world.units[1].statuses.find((s) => 
 const seconds = (status: { startTick: number; endTick: number }) => (status.endTick - status.startTick) / 30;
 /** Attacks until one lands. */
 const attackOnce = (world: World) => { for (let i = 0; i < 60 && logged(world, "attack deals").length === 0; i++) step(world, attacking); };
-const BACKSTAB = 31.1765;
+const BACKSTAB = 20 + 15 * 19 / 17;
 
 describe("Shaco reads the wiki at level 20", () => {
   it("Deceive, Jack in the Box, Two-Shiv Poison and Hallucinate", () => {
@@ -52,7 +52,7 @@ describe("Shaco reads the wiki at level 20", () => {
 });
 
 describe("Backstab", () => {
-  it("attacks on an enemy facing away deal 20 – 30 (by level, 31.2 at 20) (+ 20% bonus AD) more", () => {
+  it("attacks on an enemy facing away deal 20 – 35 (by level, 36.8 at 20) (+ 20% bonus AD) more", () => {
     const front = worldFor(150, { ad: 100 });
     attackHit(front, front.units[0], front.units[1], false, []);
     const back = worldFor(150, { ad: 100 });

@@ -268,6 +268,16 @@ The [refresh workflow](.github/workflows/refresh.yml) runs a refresh on GitHub's
 
 Every field is optional: the newest dataset, all three matrices (plain stats, six-item builds, and five items and boots), nothing forced. Without a shard count, the matrices share 20 shards, the number of jobs GitHub runs at once: a shard per hour of computing on a four-core runner, at most 20 in all, split between the matrices so that their shards end together (`pipeline/sim/ciPlan.ts`). The plan job counts the pending pairings (`--plan`); each shard computes its share (`--shard i/N`) and uploads its checkpoints; the last job reads them all back, writes the outputs, checks them (`--check`), commits them to the branch and runs the tests. Runners use the same Node.js version as local refreshes, so both give the same numbers to the last bit. On a public repository the standard runners cost nothing, and twenty of them make a full refresh of the build matrix (about 78 processor-hours) take about an hour. Its first run computed Darius's pairings again on five runners and reproduced every committed result exactly, six minutes from the push to the commit ([ACCURACY.md](ACCURACY.md)). Patch 26.21's refresh, 10,222 plain-stats pairings and the whole build matrix (98 processor-hours), took two hours from the push to the commit. The runners take 20 jobs at a time, so 5 of its 25 shards waited for one. The plan now shares the 20 between the matrices: for that refresh, 4 plain-stats and 16 build shards of about 72 minutes each.
 
+### Rune pages on GitHub's runners
+
+Each champion's rune page takes about ten minutes to search, so a new patch's pages are searched by the [rune pages workflow](.github/workflows/rune-pages.yml) in 20 parts side by side, then merged into `data/<dataset>/rune-pages.json` and committed to the branch. Push a change to [`.github/rune-pages-request.json`](.github/rune-pages-request.json), or start it from the Actions tab:
+
+```json
+{ "dataset": "16.23", "buildsFrom": "16.21" }
+```
+
+`buildsFrom` takes the builds and summoner spells from another dataset's build matrix (`npm run build:pages -- --builds-from 16.21`): a new patch's pages are searched before its own build matrix exists, since that matrix is computed with them. Run the refresh after the pages are committed.
+
 ## Data pipeline
 
 ```sh

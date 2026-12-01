@@ -154,7 +154,7 @@ describe("Scorch in native combat", () => {
     expect(burns(blocked)).toEqual([]);
   });
 
-  it("uses 50% effectiveness on Azir's native soldier attack and preserves his ordinary basic attack", () => {
+  it("uses 67% effectiveness on Azir's native soldier attack and preserves his ordinary basic attack", () => {
     const azir = kit("Azir").spec;
     const ordinary = arena(azir);
     startAttack(ordinary, ordinary.units[0]);
@@ -168,10 +168,10 @@ describe("Scorch in native combat", () => {
     startAttack(world, self);
     reach(world, 40);
     expect(ticksOf(world.log, 0, "Sand Soldiers deals ")).toHaveLength(1);
-    const due = expectBurn(world, DAMAGE * 0.5);
+    const due = expectBurn(world, DAMAGE * 0.67);
     const before = world.units[1].hp;
     reach(world, due + 1);
-    expect(world.units[1].hp).toBeCloseTo(before - DAMAGE * 0.5, 10);
+    expect(world.units[1].hp).toBeCloseTo(before - DAMAGE * 0.67, 10);
   });
 
   it.each([[1, 0.12], [0.5, 0.18]])("uses Royal Maelstrom's first slash at %s target health", (targetHealth, scale) => {

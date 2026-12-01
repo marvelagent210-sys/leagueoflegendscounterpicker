@@ -222,7 +222,7 @@ describe("the committed item catalog", async () => {
 
   it("pins its sources: Data Dragon 16.23.1, the dataset's game files, and the wiki revision recorded for the dataset", () => {
     expect(catalog.sources.ddragon).toBe("16.23.1");
-    expect(catalog.sources.cdragon).toMatch(/^16\.21\./);
+    expect(catalog.sources.cdragon).toMatch(/^16\.23\./);
     expect(revisions[catalog.sources.itemData.title]).toBe(catalog.sources.itemData.revid);
   });
 

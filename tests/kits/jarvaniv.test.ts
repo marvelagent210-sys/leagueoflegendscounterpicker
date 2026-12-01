@@ -57,7 +57,7 @@ describe("Jarvan IV exact pinned source contract", () => {
     expect(new Set(compiled.evidence.filter((row) => row.revid).map((row) => row.revid))).toEqual(new Set(records("JarvanIV").map((row) => row.page.revid)));
     for (const row of records("JarvanIV")) { expect(row.sources?.[0]?.text[0]).toContain("|notes"); expect(row.gameSources?.every((source) => source.text[0]?.startsWith("objectPath:") && source.text[1]?.startsWith("{"))).toBe(true); }
     const game = compiled.evidence.filter((row) => row.url); expect(game).toHaveLength(6);
-    expect(game.every((row) => row.sourceVersion === "16.23.8418428+branch.releases-16-23.content.release" && row.sourceSha256 === "6438414692fc4aec4a7cbc2654ee2124855ddf891e92c5312e4fd193d74f0fc1")).toBe(true);
+    expect(game.every((row) => row.sourceVersion === "16.23.8418428+branch.releases-16-23.content.release" && row.sourceSha256 === "94e52bcf41a5a119cad6271289dfe5b6bdfbe5c52785412810f6974d532510f1")).toBe(true);
   });
   it("fails closed without the pinned exact seven-value dash array", () => {
     const altered = structuredClone(records("JarvanIV")); delete altered.find((row) => row.kind === "E")!.gameSources;

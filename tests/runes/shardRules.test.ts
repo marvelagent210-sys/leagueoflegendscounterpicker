@@ -36,7 +36,7 @@ describe("pinned stat-shard numeric sources", () => {
   it("binds all exact full revisions and every evidence excerpt to its page", () => {
     expect(originalBundle.pages).toHaveLength(6);
     expect(originalBundle.pages.map((page) => [page.title, page.revid])).toEqual([
-      ["Adaptive force", 4063874], ["Rune", 4091810], ["Slow resist", 4058780],
+      ["Adaptive force", 4063874], ["Rune", 4094440], ["Slow resist", 4058780],
       ["Template:Adaptive", 4009298], ["Template:Data Garen/Courage", 4064595], ["Tenacity", 4021927],
     ]);
     for (const page of originalBundle.pages) expect(sha(page.content)).toBe(page.sha256);
@@ -115,7 +115,7 @@ describe("source identity and completeness", () => {
 
   it("rejects a source bundle relabeled by the requested directory", async () => {
     const wrong = structuredClone(originalCatalog); wrong.dataset = "16.20";
-    await expect(loadShardRules("16.23", wrong)).rejects.toThrow(/catalog dataset 16\.20 differs from 16\.21/);
+    await expect(loadShardRules("16.23", wrong)).rejects.toThrow(/catalog dataset 16\.20 differs from 16\.23/);
     await expect(loadShardRules("../16.23")).rejects.toThrow(/expected a dataset/);
   });
 

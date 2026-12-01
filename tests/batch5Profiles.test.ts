@@ -17,7 +17,7 @@ describe("reviewed batch-five fallback profiles", () => {
     expect(archived.historical).toBe(true);
     expect(archived.page).toEqual({ title: "Template:Data Corki/Special Delivery", revid: 3906612 });
     const source = archived.gameSources!.find(s => s.object === "Characters/Corki/CharacterRecords/Root")!;
-    expect(source.sha256).toBe("56465a813ed6c235dcaf0c5da89867d9448a263e1b53f599b1aee54925d89ec0");
+    expect(source.sha256).toBe("511193b1e09011032c296a0c99a02e6088fb2b534765094d5216ea07336238a7");
     const spells = JSON.parse(source.text.find(t => t.startsWith("spells: "))!.slice("spells: ".length));
     expect(spells).toEqual([
       "Characters/Corki/Spells/PhosphorusBombAbility/PhosphorusBomb",

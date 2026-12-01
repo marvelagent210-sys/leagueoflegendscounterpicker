@@ -98,13 +98,13 @@ describe("Breath of Light", () => {
 });
 
 describe("Singularity", () => {
-  it("0.5 s later, 5 s of 7.5 (+ 3% AP) every 0.25 s, executing in its center below 10.2% (5% + 2.6% per 100 Stardust)", () => {
+  it("0.5 s later, 5 s of 8.5 (+ 4% AP) every 0.25 s, executing in its center below 10.2% (5% + 2.6% per 100 Stardust)", () => {
     const w = worldFor(600, { ap: 100 });
     step(w, idle);
     onTarget(w, { type: "cc", cc: "root", duration: 10 });
     cast(w, "E");
     wait(w, 1.5);
-    expect(amount(w, "Singularity deals")).toBe(Math.round(7.5 + 3));
+    expect(amount(w, "Singularity deals")).toBe(Math.round(8.5 + 4));
     w.units[1].hp = 0.11 * HP;
     step(w, idle);
     expect(w.units[1].alive).toBe(true);

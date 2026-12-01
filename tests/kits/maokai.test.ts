@@ -68,12 +68,12 @@ describe("Maokai production", () => {
 
 describe("Maokai mechanics: pinned sources", () => {
   it("retains all five primary revisions, full raw, pet article and exact binary attribution", () => {
-    const data = records("Maokai"); expect(data.map(row => row.page.revid).sort()).toEqual([3681487, 3946300, 4038409, 4046583, 4091923]);
+    const data = records("Maokai"); expect(data.map(row => row.page.revid).sort()).toEqual([3681487, 3946300, 4038409, 4092081, 4092810]);
     expect(data.every(row => row.sources?.some(source => source.page.revid === row.page.revid && source.text.some(text => text.includes("|champion") && text.includes("|notes"))))).toBe(true);
     expect(pets("Maokai")[0]!.page.revid).toBe(4067454); expect(pets("Maokai")[0]!.text.sourceNotes).toContain("== Pets ==");
     expect(data.find(row => row.kind === "E")!.notes.join(" ")).toContain("50*2/3 to 150*2/3");
     const binary = compiled.evidence.filter(row => row.url); expect(binary.length).toBeGreaterThan(5);
-    for (const row of binary) expect(row).toMatchObject({ url: "https://raw.communitydragon.org/16.23/game/data/characters/maokai/maokai.bin.json", sourceVersion: "16.23.8418428+branch.releases-16-23.content.release", sourceSha256: "c4ccffe1b0de1c846d5eb8b66ecd00f5dd4522410adea5d39f6329a6bff58229" });
+    for (const row of binary) expect(row).toMatchObject({ url: "https://raw.communitydragon.org/16.23/game/data/characters/maokai/maokai.bin.json", sourceVersion: "16.23.8418428+branch.releases-16-23.content.release", sourceSha256: "5192da05f1d62a0921c989293656cb4b1a70fe1e6b946229ffade95285edb485" });
     expect(compiled.assumptions.join(" ")).toContain("central one of five lateral brambles"); expect(compiled.assumptions.join(" ")).toContain("550"); expect(compiled.variants).toEqual([]);
   });
   it("fails closed on missing exact binary movement or incomplete attribution", () => {
@@ -84,7 +84,7 @@ describe("Maokai mechanics: pinned sources", () => {
   });
   it("reads formulas during build without changing the parsed primary", () => {
     const data = records("Maokai"), before = structuredClone(data); compile(data); expect(data).toEqual(before);
-    const row = data.find(row => row.kind === "E")!; expect(row.parts.flatMap(part => part.leveling).find(level => level.label === "Magic Damage per Instance")!.amount.base).toMatchObject({ values: [33.3333333333333, 49.99999999999997, 66.66666666666666, 83.33333333333333, 100] });
+    const row = data.find(row => row.kind === "E")!; expect(row.parts.flatMap(part => part.leveling).find(level => level.label === "Non-Minion Magic Damage per Instance")!.amount.base).toMatchObject({ values: [33.3333333333333, 49.99999999999997, 66.66666666666666, 83.33333333333333, 100] });
   });
 });
 
@@ -123,8 +123,8 @@ describe("Maokai mechanics: Sap Magic actual basic attacks", () => {
 
 describe("Maokai mechanics: Q circle and traveling shockwave", () => {
   it("separates nearby damage/control from the projectile and never deals double damage", () => {
-    const value = world(200); cast(value, "Q"); advance(value, 9); expect(100000 - value.units[1].hp).toBe(4255); expect(value.units[1].statuses.some(status => status.key === "stun")).toBe(true);
-    advance(value, 30); expect(100000 - value.units[1].hp).toBe(4255); expect(value.units[1].x).toBeGreaterThan(200);
+    const value = world(200); cast(value, "Q"); advance(value, 9); expect(100000 - value.units[1].hp).toBe(4755); expect(value.units[1].statuses.some(status => status.key === "stun")).toBe(true);
+    advance(value, 30); expect(100000 - value.units[1].hp).toBe(4755); expect(value.units[1].x).toBeGreaterThan(200);
     expect(value.units[0].memory["maokai:lock"]).toBe(12);
   });
   it("knocks a nearby enemy behind the declared shockwave direction", () => {
@@ -139,7 +139,7 @@ describe("Maokai mechanics: Q circle and traveling shockwave", () => {
   });
   it("displacement immunity rejects nearby stun and knockback but permits damage", () => {
     const value = world(200); state(value, 1, "displacementImmune"); cast(value, "Q"); advance(value, 9);
-    expect(value.units[1].hp).toBe(95745); expect(value.units[1].forced).toBeUndefined(); expect(value.units[1].statuses.some(status => status.key === "stun")).toBe(false);
+    expect(value.units[1].hp).toBe(95245); expect(value.units[1].forced).toBeUndefined(); expect(value.units[1].statuses.some(status => status.key === "stun")).toBe(false);
   });
   it("hits actual pet health, caps its target-health term and respects monster identity", () => {
     const value = world(3000), pet = enemyPet(value, 150, { hp: 1000000, targetClass: "monster" }); cast(value, "Q"); advance(value, 9);
@@ -185,9 +185,11 @@ describe("Maokai mechanics: real sapling lifecycle and attached packets", () => 
     const value = world(500, {}, true), pet = plant(value), minion = enemyPet(value, pet.x); const before = minion.hp;
     compiled.spec.hooks!.onTick!(hookContext(value, value.units[0])); expect(before - minion.hp).toBe(150); const hp = minion.hp; advance(value, value.tick + 50); expect(minion.hp).toBe(hp); expect(value.units[1].hp).toBe(100000);
   });
-  it("caps each actual monster body before its own area resistance", () => {
+  it("no longer caps monster damage: each instance is the full packet before the body's own area resistance", () => {
+    // The 26.23 template drops the 300 / 600 caps against non-champions.
     const value = world(500, { ap: 10000 }, true), pet = plant(value), monster = enemyPet(value, pet.x, { targetClass: "monster", areaTaken: .4 }); const start = value.tick;
-    compiled.spec.hooks!.onTick!(hookContext(value, value.units[0])); expect(10000 - monster.hp).toBeCloseTo(80); advance(value, start + 45); expect(10000 - monster.hp).toBeCloseTo(240);
+    const packet = (100 + 10000 / 6) * .4;
+    compiled.spec.hooks!.onTick!(hookContext(value, value.units[0])); expect(10000 - monster.hp).toBeCloseTo(packet); advance(value, start + 45); expect(10000 - monster.hp).toBeCloseTo(3 * packet);
   });
   it("uses per-body slots, keeps owner state independent and clones every primitive clock", () => {
     const value = world(500, {}, true), pet = plant(value), monster = enemyPet(value, pet.x, { targetClass: "monster" }); value.units[1].x = pet.x; compiled.spec.hooks!.onTick!(hookContext(value, value.units[0]));
