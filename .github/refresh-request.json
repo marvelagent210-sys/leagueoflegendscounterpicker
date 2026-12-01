@@ -1,13 +1,9 @@
 {
-  "note": "Resume run 78, whose last six shards stopped at their time budget: 585 six-item and 544 boots pairings are left, the rest is checkpointed.",
+  "note": "Refresh 16.21 with the stored rune pages in the plain-stats matrix (step 6c) and the batch after it. The build matrices' pairings are unchanged, so they are reused; their provenance moves with the shared code.",
   "dataset": "16.21",
   "matrices": [
+    "sim",
     "builds",
     "boots"
-  ],
-  "shards": {
-    "builds": 10,
-    "boots": 10
-  },
-  "resume": "46458834525"
+  ]
 }
