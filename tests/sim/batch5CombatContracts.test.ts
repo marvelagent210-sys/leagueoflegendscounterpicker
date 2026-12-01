@@ -283,3 +283,16 @@ describe("hit probability and on-hit effectiveness", () => {
     expect(w.units[1].cooldownReady.E).toBe(300 - 60 * share);
   });
 });
+
+describe("a share of current health on hit", () => {
+  it("reads the target's health before the attack's own damage, as the game computes them together", () => {
+    // Blade of the Ruined King's Mist's Edge, ranged: 6% of current health. Measured in the
+    // Practice Tool (data/16.21/measurements.json, annie-basic-attack-ruined-king): 600 against a
+    // 10,000-health dummy, not 6% of what is left after the attack.
+    const mistsEdge: Effect = { type: "damage", damageType: "physical", amount: { base: 0, ratios: { targetCurrentHP: 0.06 } } };
+    const w = arena(fighter({ base: { ad: 100 }, attack: { ...RANGED, onHit: [mistsEdge] } }));
+    attackHit(w, w.units[0], w.units[1], false, [], undefined, false, { critChance: 0 });
+    expect(w.units[1].totals.damageTaken).toBeCloseTo(100 + 600, 6);
+    expect(w.units[1].hpAtContact).toBeUndefined();
+  });
+});

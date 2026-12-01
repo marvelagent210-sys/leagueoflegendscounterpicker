@@ -1671,6 +1671,9 @@ function resolveAttackHit(world: World, attacker: Unit, target: Unit, blinded: b
     beforeAttack({ ...hookContext(world, attacker, undefined, target), ...(targetPet ? { pet: targetPet } : {}), blocked, critChance, attack: options, scale });
     if (targetPet) { targetPet.memory = target.memory; targetPet.statuses = target.statuses; }
   });
+  // The attack's damage and its on-hit effects are computed together, from the health at contact.
+  const contactBefore = target.hpAtContact;
+  target.hpAtContact = target.hp;
   if (attacker.spec.attack.onHitBeforeDamage) applyOnHit(world, attacker, target, bonusOnHit, blocked, scale, parried, critChance, undefined, false, onHitShield ? undefined : options.attackOnHitReplacement, scale, options);
   if (blocked) {
     log(world, target.side, "blocks the attack's damage");
@@ -1700,6 +1703,8 @@ function resolveAttackHit(world: World, attacker: Unit, target: Unit, blinded: b
     } else dealDamage(world, attacker, target, damage, "physical", { attack: true, crit });
   }
   if (!attacker.spec.attack.onHitBeforeDamage) applyOnHit(world, attacker, target, bonusOnHit, blocked, scale, parried, critChance, undefined, false, onHitShield ? undefined : options.attackOnHitReplacement, scale, options);
+  if (contactBefore === undefined) delete target.hpAtContact;
+  else target.hpAtContact = contactBefore;
   if (parried) {
     resolved(true, false);
     return;

@@ -4359,8 +4359,43 @@ a percentage-of-maximum-health burn. They were recorded on game version
 26.23, two patches past this dataset's 26.21; the parsed 26.23 data (the
 patch rehearsal of 30 November) changes none of the six measured abilities or
 base stats (Garen's Judgment and Annie's Tibbers have new text only), so the
-comparison holds. The timings and the other five damage cases are still to
+comparison holds. The timings and five of the other damage cases are still to
 record.
+
+## Annie measurements: resistances, penetration and items (1 December 2026)
+
+Seven more Practice Tool cases on game version 26.23, each changing one thing
+from the basic ones, with Annie at level 20 against a 10,000-health dummy:
+
+| Case | Game | Model |
+|---|---|---|
+| Basic attack | 102 | 102.1 |
+| Basic attack, dummy at 100 armor | 51 | 51.1 |
+| Disintegrate, dummy at 100 magic resist | 144 | 144.4 |
+| Disintegrate with Void Staff, 100 magic resist | 227 | 227.0 |
+| Disintegrate with Liandry's Torment, burn included | 928 | 920.0 |
+| Basic attack with Blade of the Ruined King | 742 | 742.1 (was 733.6) |
+| Disintegrate, then an attack with Lich Bane | 564 | 563.7 |
+
+They check the damage formula against armor and magic resist, flat
+percentage penetration (Tibbers' 20% passive, and Void Staff's 40% on top of
+it, multiplied), an item's AP in an ability's ratio, a percentage-of-maximum-
+health burn, a percentage-of-current-health on-hit, and an empowered attack.
+
+One disagreed, and it is fixed. The model applied a basic attack's on-hit
+effects after its damage, so Blade of the Ruined King's Mist's Edge took 6% of
+the dummy's health after the attack (591.5). The game computes them together:
+the owner's reading split the 742 as 142 from the attack and 600 from the
+item, 6% of the full 10,000. A basic attack's on-hit effects now read the
+target's health at contact (`Unit.hpAtContact`). This moves every fight with
+an on-hit share of current health a little in that item's favor.
+
+Liandry's Torment agrees within tolerance (928 against 920, allowed 9.3), but
+its split does not quite: the owner read 620 from the item, the model has
+612, 600 of burn and 12 from Suffering's 2% per second in combat. The game's
+extra 8 may come from when Suffering's seconds start counting (the model
+counts whole seconds since the fight's combat began); one case isn't enough to
+change it on.
 
 ## Rune pages in the plain-stats matrix and the browser (1 December 2026)
 

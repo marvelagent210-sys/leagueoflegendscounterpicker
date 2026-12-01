@@ -488,7 +488,7 @@ function statValue(ref: StatRef, unit: Unit, d: Derived, target?: Unit, t?: Deri
     case "targetMaxHP":
       return t?.maxHp ?? 0;
     case "targetCurrentHP":
-      return target?.hp ?? 0;
+      return target?.hpAtContact ?? target?.hp ?? 0;
     case "targetMissingHP":
       return target && t ? t.maxHp - target.hp : 0;
     case "targetBonusHP":

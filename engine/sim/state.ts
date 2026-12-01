@@ -194,6 +194,12 @@ export interface Unit {
   /** Persistent absolute facing; forced movement does not normally turn it. */
   facing?: 1 | -1;
   hp: number;
+  /**
+   * The health this unit had when a basic attack landed on it, while that attack's damage and
+   * on-hit effects resolve: the game computes them together, so a share of current health
+   * (Blade of the Ruined King's Mist's Edge) reads the health before the hit.
+   */
+  hpAtContact?: number;
   /** Persistent multiplier for both base and bonus health, installed on the real body. */
   healthMultiplier?: number;
   /** Flat resistance supplied by the active hostile-control window. */
