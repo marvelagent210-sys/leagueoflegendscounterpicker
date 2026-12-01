@@ -12,14 +12,14 @@ let catalog: ItemCatalog;
 let pages: MatrixPages;
 let data: Awaited<ReturnType<typeof loadSimData>>;
 beforeAll(async () => {
-  data = await loadSimData("16.21");
-  catalog = await loadItemCatalog("16.21");
-  pages = (await loadMatrixPages("16.21", catalog))!;
+  data = await loadSimData("16.23");
+  catalog = await loadItemCatalog("16.23");
+  pages = (await loadMatrixPages("16.23", catalog))!;
 });
 
 const side = async (name: string): Promise<MatrixSide> => {
   const champion = findChampion(data.champions, name);
-  return { id: champion.id, spec: (await loadFighter("16.21", champion)).spec, adaptiveType: champion.adaptiveType };
+  return { id: champion.id, spec: (await loadFighter("16.23", champion)).spec, adaptiveType: champion.adaptiveType };
 };
 
 describe("the stored rune pages in the build matrices", () => {

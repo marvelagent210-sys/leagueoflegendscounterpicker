@@ -16,10 +16,10 @@ import { championData, kit } from "../kits/helpers";
 import { idle, ticksOf } from "../sim/helpers";
 import { fighter } from "../sim/kits";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
-const rules = await loadShardRules("16.21", catalog);
-const items = await loadItemCatalog("16.21");
-const prices = JSON.parse(readFileSync("data/16.21/rules.json", "utf8")).statPrices as StatPrices;
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
+const rules = await loadShardRules("16.23", catalog);
+const items = await loadItemCatalog("16.23");
+const prices = JSON.parse(readFileSync("data/16.23/rules.json", "utf8")).statPrices as StatPrices;
 const garen = kit("Garen");
 const champion = championData("Garen");
 const purchased = (bonus: BonusStats = {}): FighterSpec => ({ ...garen.spec, bonus: { ...bonus } });

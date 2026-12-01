@@ -18,10 +18,10 @@ import { championData, kit } from "../kits/helpers";
 import { idle, lasting, ticksOf } from "../sim/helpers";
 import { fighter } from "../sim/kits";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
-const rules = await loadCombatRuneRules("16.21", catalog);
-const shardRules = await loadShardRules("16.21", catalog);
-const prices = JSON.parse(readFileSync("data/16.21/rules.json", "utf8")).statPrices as StatPrices;
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
+const rules = await loadCombatRuneRules("16.23", catalog);
+const shardRules = await loadShardRules("16.23", catalog);
+const prices = JSON.parse(readFileSync("data/16.23/rules.json", "utf8")).statPrices as StatPrices;
 const garen = kit("Garen").spec, kaisa = kit("Kaisa").spec, jhin = kit("Jhin").spec;
 const ALC_AS = "rune-effects:attackSpeed:9104";
 

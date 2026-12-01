@@ -15,7 +15,7 @@ function run(page: unknown) {
   const file = path.join(directory, "page.json");
   writeFileSync(file, JSON.stringify(page));
   return spawnSync(process.execPath, ["--import", path.join(REPO_ROOT, "node_modules/tsx/dist/loader.mjs"),
-    path.join(REPO_ROOT, "pipeline/runes/page.ts"), "--dataset", "16.21", "--file", file],
+    path.join(REPO_ROOT, "pipeline/runes/page.ts"), "--dataset", "16.23", "--file", file],
   { cwd: REPO_ROOT, encoding: "utf8", timeout: 20_000 });
 }
 
@@ -32,7 +32,7 @@ describe("rune page command", () => {
     const result = run(valid);
     expect(result.stderr).toBe("");
     expect(result.status).toBe(0);
-    expect(JSON.parse(result.stdout)).toEqual({ dataset: "16.21", scope: "structural-only", effectsApplied: false,
+    expect(JSON.parse(result.stdout)).toEqual({ dataset: "16.23", scope: "structural-only", effectsApplied: false,
       valid: true, page: valid, issues: [] });
   });
 
@@ -52,10 +52,10 @@ describe("rune page command", () => {
   });
 
   it("rejects a valid source bundle copied under a different dataset directory", async () => {
-    const catalog = JSON.parse(readFileSync(path.join(REPO_ROOT, "data/16.21/rune-catalog.json"), "utf8")) as RuneCatalog;
+    const catalog = JSON.parse(readFileSync(path.join(REPO_ROOT, "data/16.23/rune-catalog.json"), "utf8")) as RuneCatalog;
     const load = vi.spyOn(catalogSource, "loadRuneCatalog").mockResolvedValue({ ...catalog, dataset: "16.20" });
     try {
-      await expect(main(["--dataset", "16.21", "--file", "not-read.json"]))
+      await expect(main(["--dataset", "16.23", "--file", "not-read.json"]))
         .rejects.toThrow(/source dataset 16\.20 differs from 16\.21/);
     } finally {
       load.mockRestore();

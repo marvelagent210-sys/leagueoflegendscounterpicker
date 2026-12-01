@@ -17,7 +17,7 @@ export interface ShardSourceBundle {
 /** A different revision requires an explicit source review, not an inferred rule. */
 const REVIEWED_REVISIONS: Readonly<Record<string, number>> = {
   "Adaptive force": 4063874,
-  "Rune": 4091810,
+  "Rune": 4094440,
   "Slow resist": 4058780,
   "Template:Adaptive": 4009298,
   "Template:Data Garen/Courage": 4064595,

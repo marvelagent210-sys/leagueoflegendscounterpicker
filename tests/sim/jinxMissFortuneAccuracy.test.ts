@@ -39,7 +39,7 @@ describe("Jinx pinned weapons and stack clocks", () => {
   it("retains every slot, strict wiki/game evidence, and explicit absent-world assumptions", () => {
     expect(jc.spec.abilities.map((spell) => spell.key)).toEqual(["Q", "W", "E", "R", "Econtrol", "Rblast", "Eburst"]);
     expect(new Set(jc.evidence.filter((entry) => entry.revid > 0).map((entry) => entry.ability)).size).toBe(5);
-    expect(jc.evidence.some((entry) => entry.sourceVersion?.startsWith("16.21.") && entry.sourceSha256?.length === 64)).toBe(true);
+    expect(jc.evidence.some((entry) => entry.sourceVersion?.startsWith("16.23.") && entry.sourceSha256?.length === 64)).toBe(true);
     expect(jc.assumptions.join(" ")).toContain("does not give later intervals"); expect(jc.assumptions.join(" ")).toContain("explicit linear six-second decay");
   });
   it.each<Record<string, number>>([{ weaponPolicy: -1 }, { weaponPolicy: 3 }, { revDecayInterval: 0 }, { revDecayInterval: NaN }, { revDecayInterval: Infinity }])("rejects unsupported model options %j", (options) => expect(() => compile("Jinx", options)).toThrow("Jinx:"));

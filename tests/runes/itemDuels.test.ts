@@ -7,7 +7,7 @@ import { MANUAL_COMBAT_RUNE_IDS } from "../../runes/effectIds";
 
 function duel(champions: [string, string], ...args: string[]) {
   return spawnSync(process.execPath, ["--import", path.join(REPO_ROOT, "node_modules/tsx/dist/loader.mjs"),
-    path.join(REPO_ROOT, "pipeline/cli/duel.ts"), ...champions, "--dataset", "16.21", ...args],
+    path.join(REPO_ROOT, "pipeline/cli/duel.ts"), ...champions, "--dataset", "16.23", ...args],
   { cwd: REPO_ROOT, encoding: "utf8", timeout: 120_000 });
 }
 const score = (output: string) => /Counter score for \S+: ([-+][\d.]+)/.exec(output)?.[1];

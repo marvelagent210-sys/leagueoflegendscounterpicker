@@ -17,7 +17,7 @@ interface SimulatedFile {
   variants?: Record<string, Record<string, Record<string, number>>>;
 }
 
-const DIR = path.join(import.meta.dirname, "..", "..", "data", "16.21");
+const DIR = path.join(import.meta.dirname, "..", "..", "data", "16.23");
 const read = <T>(file: string): T => JSON.parse(readFileSync(path.join(DIR, file), "utf8")) as T;
 
 const champions = new Map(read<ChampionDataset>("champions.json").champions.map((c) => [c.id, c]));
@@ -40,10 +40,10 @@ const source: SimSource = {
     const { shards } = (await plainPages)!;
     const { catalog } = shards;
     return validateStatShardData({ schema: 1, dataset: catalog.dataset, patch: catalog.patch,
-      catalog: { schema: catalog.schema, dataset: catalog.dataset, patch: catalog.patch, shardSlots: catalog.shardSlots, shards: catalog.shards }, rules: shards.rules }, "16.21");
+      catalog: { schema: catalog.schema, dataset: catalog.dataset, patch: catalog.patch, shardSlots: catalog.shardSlots, shards: catalog.shards }, rules: shards.rules }, "16.23");
   },
 };
-const plainPages = loadPlainPages("16.21");
+const plainPages = loadPlainPages("16.23");
 
 describe("matchups run in the browser", () => {
   // Walls (Camille, Poppy), the lane set up in advance (Teemo's trap) and kit options (Garen, Nasus).

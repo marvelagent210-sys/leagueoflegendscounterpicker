@@ -19,8 +19,8 @@ import { fighter } from "../sim/kits";
 let catalog: Awaited<ReturnType<typeof loadRuneCatalog>>;
 let rules: Awaited<ReturnType<typeof loadCombatRuneRules>>;
 beforeAll(async () => {
-  catalog = await loadRuneCatalog(path.join(datasetDir("16.21"), "rune-sources"));
-  rules = await loadCombatRuneRules("16.21", catalog);
+  catalog = await loadRuneCatalog(path.join(datasetDir("16.23"), "rune-sources"));
+  rules = await loadCombatRuneRules("16.23", catalog);
 });
 
 const ID = 8128;

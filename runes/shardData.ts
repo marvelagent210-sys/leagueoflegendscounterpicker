@@ -49,7 +49,7 @@ const RULES: Readonly<Omit<ShardRules, "evidence">> = {
   moveSpeed: 0.025, healthPerLevel: 10, health: 65, tenacity: 0.15, slowResist: 0.15,
 };
 const REVISIONS: Readonly<Record<string, number>> = {
-  "Adaptive force": 4063874, Rune: 4091810, "Slow resist": 4058780,
+  "Adaptive force": 4063874, Rune: 4094440, "Slow resist": 4058780,
   "Template:Adaptive": 4009298, "Template:Data Garen/Courage": 4064595, Tenacity: 4021927,
 };
 const object = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === "object" && !Array.isArray(value);

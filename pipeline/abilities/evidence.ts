@@ -204,7 +204,7 @@ export const WIKI_ADDITIONS: WikiAddition[] = [
   {
     champion: "Jhin",
     ability: "Basic Attack",
-    source: {"page":{"title":"Template:Data Jhin/Basic Attack","revid":4075435},"text":["|description2 = '''Jhin's''' {{tip|critically strike|critical strikes}} have slightly increased missile speed, but deal only{{ft|{{as|{{critical damage|{{ccd|Jhin|crit_base}}|100|mod={{ccd|Jhin|crit_mod}}}} AD}} {{as|physical damage}}.|{{fd|{{#expr:{{ccd|Jhin|crit_mod}}*100}}}}% of the {{sti|{{as|critical damage}}}} champions usually have.}}"]},
+    source: {"page":{"title":"Template:Data Jhin/Basic Attack","revid":4098036},"text":["|description2 = '''Jhin's''' {{tip|critically strike|critical strikes}} have slightly increased missile speed, but deal only{{ft|{{as|{{critical damage|{{ccd|Jhin|crit_base}}|100|mod={{ccd|Jhin|crit_mod}}}} AD}} {{as|physical damage}}.|{{fd|{{#expr:{{ccd|Jhin|crit_mod}}*100}}}}% of the {{sti|{{as|critical damage}}}} champions usually have.}}"]},
   },
   {
     champion: "Jhin",

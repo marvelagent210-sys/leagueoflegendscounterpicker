@@ -24,7 +24,7 @@ const aurelionSol: KitModule = {
     const fall = kit.ability("Falling Star");
     const skies = kit.ability("The Skies Descend");
     const stardust = Math.max(0, Math.round(options.stardust ?? 0));
-    p.quote("Aurelion Sol's damaging abilities against enemies generate him permanent stacks of Stardust, which gradually augments his abilities.");
+    p.quote("Aurelion Sol's damaging abilities against enemies generate him permanent stacks of Stardust, which gradually augments his abilities");
     kit.assume(`Aurelion Sol has gathered ${stardust} Stardust by level 20 (the Stardust setting); what a duel adds is left out.`);
 
     // Breath of Light: a beam within 940 burning the enemy every 0.125 s for 13.125 (+ 6.875% AP); each full second, a burst of 100 (+ 30% AP) (+ 3.1% of Stardust as % of maximum health). It drains its cost each second.

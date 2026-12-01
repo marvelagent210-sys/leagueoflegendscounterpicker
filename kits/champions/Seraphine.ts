@@ -33,7 +33,7 @@ const seraphine: KitModule = {
     const noteWords = "Seraphine's ability casts grant a Note to herself and nearby allied champions that lasts 6 seconds, refreshes on subsequent Notes and stacks up to 4 times on each unit.";
     const noteSeconds = p.quoted(noteWords, 0);
     const maxNotes = p.quoted(noteWords, 1);
-    const fireWords = "While any amount of Notes are active, Seraphine's next basic attack is empowered to have an uncancellable windup, gain 25 bonus attack range per Note, and fire all Notes at the target, with each one dealing 4 – 25 (based on level) (+ 4% AP) magic damage";
+    const fireWords = "While any amount of Notes are active, Seraphine's next basic attack is empowered to have an uncancellable windup, gain 25 bonus attack range per Note, and on-hit fire all Notes at the target, with each one dealing 4 – 25 (based on level) (+ 4% AP) magic damage";
     const rangePerNote = p.quoted(fireWords, 0);
     const note: Formula = { base: p.levelValue(fireWords, 0), ratios: { AP: p.quoted(fireWords, 3) / 100 } };
     kit.assume("Echoed casts land at once (their cast time is the original's) and give a Note like any cast.");

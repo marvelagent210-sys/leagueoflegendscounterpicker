@@ -12,15 +12,17 @@ declare const REVIEWED_BUILD: unique symbol;
 export interface AdaptiveItemEligibility {
   readonly [REVIEWED_BUILD]: true;
   readonly schema: 1;
-  readonly dataset: "16.21";
+  readonly dataset: "16.23";
   /** Canonical names after the same Tear transformations used by equipBuild. */
   readonly items: readonly string[];
   readonly catalogSHA256: string;
   readonly implementationSHA256: string;
 }
 
-const REVIEWED_CATALOG = "021c200cf17d167fa842bea9efc818dd476965aa803a4044e832ba3f7bac8d86";
-const REVIEWED_IMPLEMENTATION = "5b21b0492e767933f18e332e37725b22b67847809f038c804f306ffd19908f49";
+// Reviewed for 26.23: Voltaic Cyclosword's Firmament share (an on-hit, no stat) and Overlord's
+// Bloodmail (already unsupported below) are the item changes; adaptive eligibility is unchanged.
+const REVIEWED_CATALOG = "134fe0c60b52e517b3427661405a00378d9284b8d705319305ef08dc88e17818";
+const REVIEWED_IMPLEMENTATION = "8b48560a21db74144bd266d98703eefa91aa92674375db210fe6404866512e1c";
 const UNSUPPORTED: Readonly<Record<string, string>> = {
   "Rabadon's Deathcap": "Magical Opus needs source-qualified AP amplification, including otherwise excluded passive AP and excluding adaptive force itself",
   "Overlord's Bloodmail": "Tyranny and Retribution need dynamic eligible AD and adaptive-type reevaluation",
@@ -71,8 +73,8 @@ export async function reviewAdaptiveItemBuild(
   names: readonly string[],
   options: { stacked?: boolean } = {},
 ): Promise<AdaptiveItemEligibility> {
-  if (!catalog || catalog.dataset !== "16.21" || catalog.patch !== "26.21") {
-    throw new Error("Adaptive item eligibility requires the reviewed 16.21 / 26.21 catalog");
+  if (!catalog || catalog.dataset !== "16.23" || catalog.patch !== "26.23") {
+    throw new Error("Adaptive item eligibility requires the reviewed 16.23 / 26.23 catalog");
   }
   const catalogSHA256 = sha256(canonical(catalog));
   if (catalogSHA256 !== REVIEWED_CATALOG) throw new Error("Adaptive item eligibility: item catalog changed and needs review");
@@ -98,7 +100,7 @@ export async function reviewAdaptiveItemBuild(
     if (reason) throw new Error(`Adaptive shards with ${item.name} are not supported yet: ${reason}`);
   }
   return Object.freeze({
-    schema: 1, dataset: "16.21", items: Object.freeze(items.map((item) => item.name)),
+    schema: 1, dataset: "16.23", items: Object.freeze(items.map((item) => item.name)),
     catalogSHA256, implementationSHA256,
   }) as AdaptiveItemEligibility;
 }

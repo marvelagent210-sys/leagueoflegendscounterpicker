@@ -13,12 +13,12 @@ import type { RuneCatalog } from "../../runes/catalog";
 import { equipRuneEffects, runeMatchupSpecs } from "../../runes/effects";
 import { equipShards } from "../../runes/shards";
 
-const catalog = JSON.parse(readFileSync(path.join(REPO_ROOT, "data/16.21/rune-catalog.json"), "utf8")) as RuneCatalog;
+const catalog = JSON.parse(readFileSync(path.join(REPO_ROOT, "data/16.23/rune-catalog.json"), "utf8")) as RuneCatalog;
 const signed = (value: number) => `${value >= 0 ? "+" : ""}${value.toFixed(2)}`;
 
 function duel(champions: readonly [string, string], ...args: string[]) {
   return spawnSync(process.execPath, ["--import", path.join(REPO_ROOT, "node_modules/tsx/dist/loader.mjs"),
-    path.join(REPO_ROOT, "pipeline/cli/duel.ts"), ...champions, "--dataset", "16.21", ...args],
+    path.join(REPO_ROOT, "pipeline/cli/duel.ts"), ...champions, "--dataset", "16.23", ...args],
   { cwd: REPO_ROOT, encoding: "utf8", timeout: 90_000 });
 }
 
@@ -45,7 +45,7 @@ describe("manual Fleet Footwork duels", () => {
   let shards: Awaited<ReturnType<typeof loadShardRules>>;
   beforeAll(async () => {
     [data, rules, shards] = await Promise.all([
-      loadSimData("16.21"), loadCombatRuneRules("16.21", catalog), loadShardRules("16.21", catalog),
+      loadSimData("16.23"), loadCombatRuneRules("16.23", catalog), loadShardRules("16.23", catalog),
     ]);
   });
 

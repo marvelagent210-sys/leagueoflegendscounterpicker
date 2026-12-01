@@ -19,12 +19,12 @@ describe("browser shard provenance and default pairing reuse", () => {
     ["runes/shards.ts", true, true],
     ["pipeline/runes/shardRules.ts", true, true],
     // Pair keys read a data file's content, which a trailing newline doesn't change.
-    ["data/16.21/rune-shard-sources.json", false, false],
+    ["data/16.23/rune-shard-sources.json", false, false],
     ["items/equip.ts", true, true],
   ] as const)("changing %s invalidates browser results without hiding default-worker dependencies", async (file, changesBuildWorker, changesPlainWorker) => {
     const [plain, builds, plainPairs, buildPairs] = await Promise.all([
-      simulationProvenance("16.21"), buildsProvenance("16.21"),
-      pairInputs("16.21", "sim"), pairInputs("16.21", "builds", "sixItems"),
+      simulationProvenance("16.23"), buildsProvenance("16.23"),
+      pairInputs("16.23", "sim"), pairInputs("16.23", "builds", "sixItems"),
     ]);
     const target = path.join(REPO_ROOT, file);
     vi.mocked(readFile).mockImplementation(async (...args) => {
@@ -33,8 +33,8 @@ describe("browser shard provenance and default pairing reuse", () => {
       return typeof value === "string" ? `${value}\n` : Buffer.concat([value, Buffer.from("\n")]);
     });
     const [changedPlain, changedBuilds, changedPlainPairs, changedBuildPairs] = await Promise.all([
-      simulationProvenance("16.21"), buildsProvenance("16.21"),
-      pairInputs("16.21", "sim"), pairInputs("16.21", "builds", "sixItems"),
+      simulationProvenance("16.23"), buildsProvenance("16.23"),
+      pairInputs("16.23", "sim"), pairInputs("16.23", "builds", "sixItems"),
     ]);
     expect(changedPlain.fingerprint).not.toBe(plain.fingerprint);
     expect(changedBuilds.fingerprint).not.toBe(builds.fingerprint);

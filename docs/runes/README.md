@@ -26,23 +26,23 @@ reads its original `runes.json`; default matchups select none of these optional
 effects. Full rune combat is step 1 of the [ordered improvement
 roadmap](../IMPROVEMENT_ROADMAP.md) and remains in progress.
 
-For dataset 16.21 (patch 26.21), the catalog contains **62 runes in five paths**,
+For dataset 16.23 (patch 26.23), the catalog contains **62 runes in five paths**,
 **seven distinct stat shards**, and **three shard rows**. In particular, the
 current Sorcery keystones include Stormraider's Surge and Deathfire Touch.
 
 ## Reproduce and verify
 
 ```sh
-npm run fetch:runes -- --dataset 16.21  # explicit network refetch of catalog sources
-npm run build:runes -- --dataset 16.21  # deterministic offline catalog and report
-npm run build:runes -- --dataset 16.21 --check  # verify without writing
-npm run runes:page -- --dataset 16.21 --file page.json
+npm run fetch:runes -- --dataset 16.23  # explicit network refetch of catalog sources
+npm run build:runes -- --dataset 16.23  # deterministic offline catalog and report
+npm run build:runes -- --dataset 16.23 --check  # verify without writing
+npm run runes:page -- --dataset 16.23 --file page.json
 ```
 
-The committed inputs in `data/16.21/rune-sources/` include:
+The committed inputs in `data/16.23/rune-sources/` include:
 
-- Data Dragon's versioned `16.21.1` rune roster, IDs, paths and rows;
-- CommunityDragon's versioned `16.21` client perks and path layouts, including
+- Data Dragon's versioned `16.23.1` rune roster, IDs, paths and rows;
+- CommunityDragon's versioned `16.23` client perks and path layouts, including
   stat-shard IDs and row choices;
 - 62 exact wiki rune-template revisions and the full `Rune` rules article;
 - a manifest of exact source URLs and SHA-256 hashes.
@@ -117,9 +117,9 @@ npm run duel -- Darius Garen --combat-runes 9105,8299 --legend-points 1000 --ene
 npm run duel -- Darius Garen --combat-runes 9103,8299 --legend-points 1499 --enemy-combat-runes 9105 --enemy-legend-points 0
 npm run duel -- Darius Sion --gold 0 --combat-runes 9111 --log brawl
 npm run duel -- Darius Sion --gold 0 --combat-runes 9111,9103 --legend-points 1499 --log brawl
-npm run duel -- Gangplank Urgot --dataset 16.21 --gold 0 --combat-runes 8437,8444,8014 --enemy-combat-runes 8437 --log brawl
-npm run duel -- Kled Braum --dataset 16.21 --gold 0 --combat-runes 8437,8473 --enemy-combat-runes 8473 --log brawl
-npm run duel -- Camille Malphite --dataset 16.21 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
+npm run duel -- Gangplank Urgot --dataset 16.23 --gold 0 --combat-runes 8437,8444,8014 --enemy-combat-runes 8437 --log brawl
+npm run duel -- Kled Braum --dataset 16.23 --gold 0 --combat-runes 8437,8473 --enemy-combat-runes 8473 --log brawl
+npm run duel -- Camille Malphite --dataset 16.23 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
 ```
 
 Each combat-rune flag takes comma-separated rune IDs for that side. These fifty-one effects are
@@ -205,8 +205,8 @@ purchases for the selected effects. These explicit selections are not applied to
 rankings and do not add combat-rune controls to the browser.
 
 The offline compiler checks **193 complete Wiki revisions** in
-`data/16.21/rune-combat-sources.json` and the complete versioned CommunityDragon
-`perks.cdtb.bin.json`, retained as `data/16.21/rune-game-perks.json`. It checks
+`data/16.23/rune-combat-sources.json` and the complete versioned CommunityDragon
+`perks.cdtb.bin.json`, retained as `data/16.23/rune-game-perks.json`. It checks
 full-content hashes, exact revisions and excerpts, binds the fifty-one templates to
 the catalog, and cross-checks numeric rules against frozen normal-mode fields.
 Nimbus Cloak checks all three rates and cooldown cutoffs. Hail of Blades checks its timing, attack limits, speed split and true damage curve.
@@ -320,9 +320,9 @@ not complete rune-page fidelity.
 | Waterwalking | 8232 | A declared river gives adaptive force and movement speed. Force ends on exit, with speed decaying over a second. |
 
 ```bash
-npm run duel -- Lux Garen --dataset 16.21 --combat-runes 8229,8232 --river all --log brawl
-npm run duel -- Teemo Garen --dataset 16.21 --combat-runes 8106,8345 --ultimate-bounties 2,new --match-seconds 360 --biscuits 1,0,6 --log brawl
-npm run duel -- Garen Darius --dataset 16.21 --combat-runes 8347 --spells Ghost,Flash --enemy-spells Ignite,Flash
+npm run duel -- Lux Garen --dataset 16.23 --combat-runes 8229,8232 --river all --log brawl
+npm run duel -- Teemo Garen --dataset 16.23 --combat-runes 8106,8345 --ultimate-bounties 2,new --match-seconds 360 --biscuits 1,0,6 --log brawl
+npm run duel -- Garen Darius --dataset 16.23 --combat-runes 8347 --spells Ghost,Flash --enemy-spells Ignite,Flash
 ```
 
 `--ultimate-bounties` accepts `count,new` or `count,claimed`.
@@ -345,7 +345,7 @@ previously collected Soul, 10% bonus AD and 5% AP. A Soul arrives after
 takedown reduces the remaining wait to at most one second.
 
 ```bash
-npm run duel -- Teemo Sion --dataset 16.21 --gold 0 --combat-runes 8128 --dark-harvest-souls 5 --log brawl
+npm run duel -- Teemo Sion --dataset 16.23 --gold 0 --combat-runes 8128 --dark-harvest-souls 5 --log brawl
 ```
 
 [Template](https://wiki.leagueoflegends.com/en-us/?oldid=4046509) · [Mechanics audit](MECHANICS_GAPS.md#dark-harvest-health-sampling-and-soul-credit)
@@ -360,7 +360,7 @@ continues the client curve to `1480 / 17` raw true damage at level 20.
 The ten-second cooldown starts at consumption or ready expiry.
 
 ```bash
-npm run duel -- Talon Garen --dataset 16.21 --gold 0 --combat-runes 8143 --log brawl
+npm run duel -- Talon Garen --dataset 16.23 --gold 0 --combat-runes 8143 --log brawl
 ```
 
 [Template](https://wiki.leagueoflegends.com/en-us/?oldid=3825916) · [Mechanics audit](MECHANICS_GAPS.md#sudden-impact-movement-and-stealth-eligibility)
@@ -380,7 +380,7 @@ magic damage. The 20-second cooldown starts on the third stack.
 [Template](https://wiki.leagueoflegends.com/en-us/?oldid=4060699) · [Mechanics audit](MECHANICS_GAPS.md#electrocute-cast-identity-and-lightning)
 
 ```bash
-npm run duel -- Lux Garen --dataset 16.21 --gold 0 --combat-runes 8112 --log brawl
+npm run duel -- Lux Garen --dataset 16.23 --gold 0 --combat-runes 8112 --log brawl
 ```
 
 ### Hail of Blades
@@ -395,7 +395,7 @@ packet plus 12% bonus AD and 10% AP.
 [Template](https://wiki.leagueoflegends.com/en-us/?oldid=4060661) · [Mechanics audit](MECHANICS_GAPS.md#hail-of-blades-windup-and-reset-eligibility)
 
 ```bash
-npm run duel -- Garen Darius --dataset 16.21 --gold 0 --combat-runes 9923 --log brawl
+npm run duel -- Garen Darius --dataset 16.23 --gold 0 --combat-runes 9923 --log brawl
 ```
 
 ### Nimbus Cloak
@@ -409,7 +409,7 @@ Zoe's collected Flash also triggers the low rate.
 [Template](https://wiki.leagueoflegends.com/en-us/?oldid=4023241) · [Mechanics audit](MECHANICS_GAPS.md#nimbus-cloak-activation-and-decay)
 
 ```bash
-npm run duel -- Garen Darius --dataset 16.21 --spells Ghost,Ignite --combat-runes 8275,8234 --log brawl
+npm run duel -- Garen Darius --dataset 16.23 --spells Ghost,Ignite --combat-runes 8275,8234 --log brawl
 ```
 
 ### Celerity
@@ -422,7 +422,7 @@ simulator applies these amounts before slows and soft caps.
 [Template](https://wiki.leagueoflegends.com/en-us/?oldid=3825860) · [Timing and interactions](MECHANICS_GAPS.md#celerity-movement-pools)
 
 ```bash
-npm run duel -- Urgot Garen --dataset 16.21 --gold 0 --combat-runes 8234 --enemy-combat-runes 8234 --log brawl
+npm run duel -- Urgot Garen --dataset 16.23 --gold 0 --combat-runes 8234 --enemy-combat-runes 8234 --log brawl
 ```
 
 ### Axiom Arcanist
@@ -438,7 +438,7 @@ Manaless champions selecting Manaflow Band get Axiom Arcanist automatically.
 Elise, Jayce, Nidalee and Zoe automatically substitute Nimbus Cloak. [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4050881)
 
 ```bash
-npm run duel -- Garen Lux --dataset 16.21 --gold 0 --combat-runes 8226 --enemy-combat-runes 8224 --log brawl
+npm run duel -- Garen Lux --dataset 16.23 --gold 0 --combat-runes 8226 --enemy-combat-runes 8224 --log brawl
 ```
 
 ### Manaflow Band
@@ -460,7 +460,7 @@ mana. Manaless champions substitute Axiom Arcanist and omit the Manaflow
 starting history. [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4058511) · [Mechanics audit](MECHANICS_GAPS.md#manaflow-band-mana-and-debuff-timing)
 
 ```bash
-npm run duel -- Ryze Darius --dataset 16.21 --gold 0 --combat-runes 8226 --enemy-combat-runes 8226 --manaflow-history 9,0 --enemy-manaflow-history 10,1 --log brawl
+npm run duel -- Ryze Darius --dataset 16.23 --gold 0 --combat-runes 8226 --enemy-combat-runes 8226 --manaflow-history 9,0 --enemy-manaflow-history 10,1 --log brawl
 ```
 
 ### Transcendence
@@ -480,7 +480,7 @@ duel implements real kill credit, including owned combat summons. Team
 assists and exact live timer behavior still need verification. [Cooldown rules](https://wiki.leagueoflegends.com/en-us/?oldid=4050188) · [Mechanics audit](MECHANICS_GAPS.md#transcendence-timer-scope-and-kill-credit)
 
 ```bash
-npm run duel -- MasterYi Darius --dataset 16.21 --gold 0 --combat-runes 8210 --enemy-combat-runes 8210 --log brawl
+npm run duel -- MasterYi Darius --dataset 16.23 --gold 0 --combat-runes 8210 --enemy-combat-runes 8210 --log brawl
 ```
 
 ### Absolute Focus
@@ -499,7 +499,7 @@ zero healing. Live threshold feedback and the precise server sampling
 of ongoing attacks and spells still need measurement. [Crimson Pact](https://wiki.leagueoflegends.com/en-us/?oldid=4073468) · [Mechanics audit](MECHANICS_GAPS.md#absolute-focus-health-threshold-and-timing)
 
 ```bash
-npm run duel -- Darius Vladimir --dataset 16.21 --gold 0 --combat-runes 8233 --enemy-combat-runes 8233 --log brawl
+npm run duel -- Darius Vladimir --dataset 16.23 --gold 0 --combat-runes 8233 --enemy-combat-runes 8233 --log brawl
 ```
 
 ### Gathering Storm
@@ -519,7 +519,7 @@ the last Sorcery row. Live conversion timing and conflicting source values
 are recorded in the mechanics audit. [Adaptive force](https://wiki.leagueoflegends.com/en-us/?oldid=4063874) · [Mechanics audit](MECHANICS_GAPS.md#gathering-storm-adaptive-eligibility-and-timing)
 
 ```bash
-npm run duel -- Darius Vladimir --dataset 16.21 --gold 0 --combat-runes 8236 --enemy-combat-runes 8236 --match-seconds 599.5 --log brawl
+npm run duel -- Darius Vladimir --dataset 16.23 --gold 0 --combat-runes 8236 --enemy-combat-runes 8236 --match-seconds 599.5 --log brawl
 ```
 
 ### Conditioning
@@ -542,7 +542,7 @@ classification of the base-origin share still needs live verification.
 [Recursion](https://wiki.leagueoflegends.com/en-us/?oldid=4060420) · [Armor worked example](https://wiki.leagueoflegends.com/en-us/?oldid=4073057) · [Mechanics audit](MECHANICS_GAPS.md#conditioning-classification-timing-and-recursion)
 
 ```bash
-npm run duel -- Poppy Malphite --dataset 16.21 --gold 0 --combat-runes 8429 --enemy-combat-runes 8429 --match-seconds 719.5 --log brawl
+npm run duel -- Poppy Malphite --dataset 16.23 --gold 0 --combat-runes 8429 --enemy-combat-runes 8429 --match-seconds 719.5 --log brawl
 ```
 
 ### Unflinching
@@ -562,7 +562,7 @@ actual kit-owned states. The flat bonuses enter the usual bonus-resistance
 and penetration rules. [Paranoia](https://wiki.leagueoflegends.com/en-us/?oldid=4064858) · [Vine Lasher](https://wiki.leagueoflegends.com/en-us/?oldid=4002566) · [Open mechanics questions](MECHANICS_GAPS.md#unflinching-damage-and-crowd-control-phases)
 
 ```bash
-npm run duel -- Pantheon Renekton --dataset 16.21 --gold 0 --combat-runes 8242 --enemy-combat-runes 8242 --log brawl
+npm run duel -- Pantheon Renekton --dataset 16.23 --gold 0 --combat-runes 8242 --enemy-combat-runes 8242 --log brawl
 ```
 
 ### Revitalize
@@ -591,7 +591,7 @@ See the mechanics audit for remaining shield growth, overflow, ally and item cas
 [Open mechanics questions](MECHANICS_GAPS.md#revitalize)
 
 ```bash
-npm run duel -- Vladimir Malphite --dataset 16.21 --gold 0 --combat-runes 8453,8463 --enemy-combat-runes 8453,8401 --log brawl
+npm run duel -- Vladimir Malphite --dataset 16.23 --gold 0 --combat-runes 8453,8463 --enemy-combat-runes 8453,8401 --log brawl
 ```
 
 ### Cheap Shot
@@ -604,7 +604,7 @@ polymorph, silence and effective slows qualify. The cooldown starts at
 activation and lasts four seconds. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3992989) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4023785)
 
 ```bash
-npm run duel -- Ashe Nasus --dataset 16.21 --gold 0 --combat-runes 8126 --enemy-combat-runes 8126 --log brawl
+npm run duel -- Ashe Nasus --dataset 16.23 --gold 0 --combat-runes 8126 --enemy-combat-runes 8126 --log brawl
 ```
 
 The simulator captures control before native damage callbacks and applies
@@ -629,7 +629,7 @@ The proc uses current magic mitigation and ordinary periodic damage
 protections. It applies no spell effects or life steal. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3985169) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4024859)
 
 ```bash
-npm run duel -- Azir Belveth --dataset 16.21 --gold 0 --combat-runes 8237 --enemy-combat-runes 8237 --log brawl
+npm run duel -- Azir Belveth --dataset 16.23 --gold 0 --combat-runes 8237 --enemy-combat-runes 8237 --log brawl
 ```
 
 Azir's soldier attack applies 50% Scorch damage. Bel'Veth's Royal
@@ -655,7 +655,7 @@ uses native caps and Grievous Wounds. A full-health hit leaves the
 20-second cooldown available. [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3997097) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=3997098)
 
 ```bash
-npm run duel -- Darius Pantheon --dataset 16.21 --gold 0 --combat-runes 8139 --enemy-combat-runes 8139 --log brawl
+npm run duel -- Darius Pantheon --dataset 16.23 --gold 0 --combat-runes 8139 --enemy-combat-runes 8139 --log brawl
 ```
 
 The simulator checks the owner's missing health after native damage and
@@ -674,7 +674,7 @@ starts even at full health. Corki's live rune page substitutes Demolish.
 [Rune template](https://wiki.leagueoflegends.com/en-us/?oldid=3996429) · [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4015111)
 
 ```bash
-npm run duel -- Ashe Nasus --dataset 16.21 --gold 0 --combat-runes 8463 --enemy-combat-runes 8463 --log brawl
+npm run duel -- Ashe Nasus --dataset 16.23 --gold 0 --combat-runes 8463 --enemy-combat-runes 8463 --log brawl
 ```
 
 When drowsiness gradually gains strength, the heal triggers at the first
@@ -692,7 +692,7 @@ The sourced Yorick substitution requires selecting Grasp explicitly in the
 manual duel. [Rune article](https://wiki.leagueoflegends.com/en-us/?oldid=4023199) · [Immobilization rules](https://wiki.leagueoflegends.com/en-us/?oldid=4060567)
 
 ```bash
-npm run duel -- Leona Malphite --dataset 16.21 --gold 0 --combat-runes 8439,8451 --overgrowth-deaths 120 --enemy-combat-runes 8439 --log brawl
+npm run duel -- Leona Malphite --dataset 16.23 --gold 0 --combat-runes 8439,8451 --overgrowth-deaths 120 --enemy-combat-runes 8439 --log brawl
 ```
 
 Activation grants 45 plus 75% of each current bonus resistance for 2.5
@@ -716,7 +716,7 @@ explicit zero. The count represents pre-duel qualifying deaths and stays
 fixed during the simulation.
 
 ```bash
-npm run duel -- Vladimir Pyke --dataset 16.21 --gold 0 --combat-runes 8451 --overgrowth-deaths 120 --enemy-combat-runes 8451 --enemy-overgrowth-deaths 119 --log brawl
+npm run duel -- Vladimir Pyke --dataset 16.23 --gold 0 --combat-runes 8451 --overgrowth-deaths 120 --enemy-combat-runes 8451 --enemy-overgrowth-deaths 119 --log brawl
 ```
 
 Every eight qualifying deaths grant 3 flat bonus health. At 119 deaths this
@@ -835,7 +835,7 @@ Select `8010` for either side of a manual plain-stat duel. Each fighter starts
 with zero stacks. The duel log records each increase.
 
 ```sh
-npm run duel -- Garen Mordekaiser --dataset 16.21 --gold 0 --combat-runes 8010 --enemy-combat-runes 8010 --log brawl
+npm run duel -- Garen Mordekaiser --dataset 16.23 --gold 0 --combat-runes 8010 --enemy-combat-runes 8010 --log brawl
 ```
 
 - A qualified basic application normally grants two stacks in melee form or
@@ -882,7 +882,7 @@ fighter begins with zero stacks. The duel log labels delivered bolts
 “Lethal Tempo”.
 
 ```sh
-npm run duel -- Lucian Sion --dataset 16.21 --gold 0 --combat-runes 8008 --enemy-combat-runes 8008 --log brawl
+npm run duel -- Lucian Sion --dataset 16.23 --gold 0 --combat-runes 8008 --enemy-combat-runes 8008 --log brawl
 ```
 
 - Completing an eligible basic attack windup against an opposing champion or
@@ -939,7 +939,7 @@ pool as a decimal from 0 through 100, including an explicit zero. In this
 example Lucian enters the fight fully charged and Sion starts empty.
 
 ```sh
-npm run duel -- Lucian Sion --dataset 16.21 --gold 0 --combat-runes 8021 --energized-charges 100 --enemy-combat-runes 8021 --enemy-energized-charges 0 --log brawl
+npm run duel -- Lucian Sion --dataset 16.23 --gold 0 --combat-runes 8021 --energized-charges 100 --enemy-combat-runes 8021 --enemy-energized-charges 0 --log brawl
 ```
 
 The model gains one charge per 24 units of actual movement, including dashes,
@@ -1115,9 +1115,9 @@ claimed. VFX identities are not executable spell-script proof.
 Commands for the partial manual selection:
 
 ```sh
-npm run duel -- Lucian Sion --dataset 16.21 --gold 0 --combat-runes 8005 --log brawl
-npm run duel -- Sion Lucian --dataset 16.21 --gold 0 --enemy-combat-runes 8005 --log brawl
-npm run duel -- Lucian Sion --dataset 16.21 --gold 0 --combat-runes 8005,9111,9104,8014 --legend-points 0
+npm run duel -- Lucian Sion --dataset 16.23 --gold 0 --combat-runes 8005 --log brawl
+npm run duel -- Sion Lucian --dataset 16.23 --gold 0 --enemy-combat-runes 8005 --log brawl
+npm run duel -- Lucian Sion --dataset 16.23 --gold 0 --combat-runes 8005,9111,9104,8014 --legend-points 0
 ```
 
 PTA needs no history flag; a selected Legend still requires its own side's
@@ -1191,10 +1191,10 @@ The native CLI checks cover these commands, including resource-limited combat
 on either selected side and Mana/Energy bodies with explicit shards:
 
 ```sh
-npm run duel -- Cassiopeia Sion --dataset 16.21 --gold 0 --combat-runes 8009 --log brawl
-npm run duel -- Sion Cassiopeia --dataset 16.21 --gold 0 --enemy-combat-runes 8009 --log brawl
-npm run duel -- Cassiopeia Akali --dataset 16.21 --gold 0 --combat-runes 8009 --enemy-combat-runes 8009 --shards 5005,5001,5011 --enemy-shards 5008,5008,5001 --log brawl
-npm run duel -- Cassiopeia Sion --dataset 16.21 --gold 0 --sweep --combat-runes 8009,9105 --legend-points 99 --enemy-combat-runes 8009,9104 --enemy-legend-points 199
+npm run duel -- Cassiopeia Sion --dataset 16.23 --gold 0 --combat-runes 8009 --log brawl
+npm run duel -- Sion Cassiopeia --dataset 16.23 --gold 0 --enemy-combat-runes 8009 --log brawl
+npm run duel -- Cassiopeia Akali --dataset 16.23 --gold 0 --combat-runes 8009 --enemy-combat-runes 8009 --shards 5005,5001,5011 --enemy-shards 5008,5008,5001 --log brawl
+npm run duel -- Cassiopeia Sion --dataset 16.23 --gold 0 --sweep --combat-runes 8009,9105 --legend-points 99 --enemy-combat-runes 8009,9104 --enemy-legend-points 199
 ```
 
 The Cassiopeia/Sion zero-gold comparison gives 26 brawl casts with Presence
@@ -1661,7 +1661,7 @@ with items and spells for melee (Darius against Garen), mage (Ahri against Annie
 
 ## Stored rune pages
 
-`data/16.21/rune-pages.json` holds one rune page per champion, chosen by `npm run build:pages`
+`data/16.23/rune-pages.json` holds one rune page per champion, chosen by `npm run build:pages`
 (`pipeline/runes/pageSearch.ts`, `pipeline/cli/runePages.ts`). Every precomputed result plays
 them: both build matrices (`pipeline/runes/matrixPages.ts`) and the plain-stats matrix, which
 the browser replays with the same code (`runes/pageData.ts`), so a live fight matches the stored
@@ -1751,7 +1751,7 @@ the same scaling-health shard can be selected in both eligible rows.
 | Tenacity and slow resist | 5013 | 15% tenacity and 15% slow resist |
 
 Values and selection rules are compiled from six complete pinned revisions in
-`data/16.21/rune-shard-sources.json`. Their content hashes, exact rule excerpts and
+`data/16.23/rune-shard-sources.json`. Their content hashes, exact rule excerpts and
 numeric formulas are checked before a fight. Equipment preserves innate start
 effects and applies the shards before the champion's setup, so existing stat
 conversions and multipliers see them. Form changes and resurrection retain the
@@ -1761,7 +1761,7 @@ Adaptive force compares the raw purchased bonus AD with purchased AP before any
 adaptive shard is added. Champion passive AD/AP is excluded. A tie uses the
 champion's recorded adaptive type. Both adaptive shards share that one choice.
 Adaptive shards also work with reviewed fixed item builds. The complete
-16.21 item catalog and 114 item implementation files are checked against their
+16.23 item catalog and 114 item implementation files are checked against their
 reviewed hashes before equipment; changed or future inputs require another
 review. The other six shard effects retain their existing fixed-item support.
 

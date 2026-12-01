@@ -14,13 +14,13 @@ import { equipShards, validateShardSelection } from "../../runes/shards";
 import { championData, kit } from "../kits/helpers";
 import { fighter } from "../sim/kits";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
 const rules: ShardRules = {
   adaptiveForce: 9, adaptiveAdRatio: 0.6, attackSpeed: 0.1, abilityHaste: 8,
   moveSpeed: 0.025, healthPerLevel: 10, health: 65, tenacity: 0.15, slowResist: 0.15,
   evidence: [{ title: "Synthetic shard-rule fixture", revid: 1, text: "Synthetic numeric rules isolate equipment behavior." }],
 };
-const itemCatalog = await loadItemCatalog("16.21");
+const itemCatalog = await loadItemCatalog("16.23");
 const world = (spec: FighterSpec, enemy = fighter()) => createWorld({ fighters: [spec, enemy], distance: 300, modes: ["idle", "idle"] });
 const equip = (spec = fighter(), picks = [5005, 5001, 5001], adaptiveType: "Physical" | "Magic" = "Physical", withItems = false) =>
   equipShards(spec, picks, catalog, rules, { adaptiveType, withItems });
@@ -209,7 +209,7 @@ describe("tenacity, slow resistance and item composition", () => {
     const sharded = equip(fighter(), [5007, 5010, 5013], "Physical", true).spec;
     const w = world(equipBuild(sharded, ["Boots of Swiftness"], itemCatalog).spec);
     applyCC(w, w.units[1], w.units[0], "slow", 2, 0.4);
-    // The pinned 26.21 boots supply 55 flat movement speed and 25% slow resistance.
+    // The pinned 26.23 boots supply 55 flat movement speed and 25% slow resistance.
     expect(derive(w.units[0]).rawMoveSpeed).toBeCloseTo((350 + 55) * 1.025 * (1 - 0.4 * (1 - 0.3625)), 8);
   });
 
@@ -324,7 +324,7 @@ describe("kit initialization, forms and runtime isolation", () => {
   });
 
   it("keeps no-shard budget allocations unchanged, then applies shards to actual purchased stats", () => {
-    const prices = JSON.parse(readFileSync("data/16.21/rules.json", "utf8")).statPrices;
+    const prices = JSON.parse(readFileSync("data/16.23/rules.json", "utf8")).statPrices;
     const input = fighter(), foe = fighter();
     const bare = allocateBoth(input, foe, 1000, prices);
     const built = equip(input, [5008, 5001, 5011]).spec;

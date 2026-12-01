@@ -32,7 +32,7 @@ const azir: KitModule = {
     p.quote("Whenever a turret outside the enemy team's base is destroyed, a marker is placed above its ruins which can be targeted by Azir.");
     kit.assume("Shurima's Legacy needs turret ruins, which a duel has none of.");
 
-    // Arise!: a soldier within 525 for 10 s (2 charges, one per 6 s, 1.5 s apart). When Azir attacks an enemy within 375 of a soldier he commands, the soldiers within reach stab instead: 198 (88 at level 20 + 110) (+ 65% AP) magic damage, applying his on-hits at 50%; each further soldier deals 25%, without on-hits.
+    // Arise!: a soldier within 525 for 10 s (2 charges, one per 6 s, 1.5 s apart). When Azir attacks an enemy within 375 of a soldier he commands, the soldiers within reach stab instead: 198 (88 at level 20 + 110) (+ 65% AP) magic damage, applying his on-hits at 67%; each further soldier deals 25%, without on-hits.
     const soldierSeconds = w.quoted("Azir summons a Sand Soldier at the target location that is untargetable, lasts 10 seconds", 0);
     const soldierCharges = w.quoted("Azir periodically stocks a Sand Soldier, up to a maximum of 2.", 0);
     const placeRange = w.field("targetRange");
@@ -40,7 +40,7 @@ const azir: KitModule = {
     // 88 at level 20, + 110 at rank 5 (a flat term the formula reader leaves to a quote), + 65% AP.
     const stabPart = w.formulaPart("Magic Damage", ["AP"]);
     const stab: Formula = { ...stabPart, base: stabPart.base + w.quoted("(based on level) (+ 50 / 65 / 80 / 95 / 110) (+ 35 / 42.5 / 50 / 57.5 / 65% AP)", 4) };
-    const onHitShare = w.quoted("Against the primary target, the Sand Soldier's attack applies both on-hit and on-attack effects, the damage of which is reduced to 50% effectiveness.", 0) / 100;
+    const onHitShare = w.quoted("Against the primary target, the Sand Soldier's attack applies both on-hit and on-attack effects, the damage of which is reduced to 67% effectiveness.", 0) / 100;
     w.quote("Energized will stack but not be consumed");
     const laterShare = w.quoted("Subsequent Sand Soldier attacks against the same target deal 25% damage without applying on-hit and on-attack effects.", 0) / 100;
     const reachWords = "Whenever Azir declares an attack on a target within 375 units of one of his Sand Soldiers, he instead commands all Sand Soldiers in range to attack.";
@@ -255,7 +255,7 @@ const azir: KitModule = {
           const [first, ...others] = stabbing;
           if (!first) return false;
           const before = enemy.totals.damageTaken + enemy.totals.absorbed;
-          // The full stab, with his on-hits at 50%.
+          // The full stab, with his on-hits at the share Arise! quotes.
           attackHit(ctx.world, ctx.self, enemy, ctx.action.blinded, ctx.action.onHit, undefined, false, {
             energizedOnHit: false, conquerorBasicStacks: 2,
             baseDamage: { damageType: "magic", amount: scaled(stab, 1 / onHitShare), label: soldier.name, scorchScale: onHitShare },

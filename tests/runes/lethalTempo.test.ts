@@ -16,8 +16,8 @@ import { kit } from "../kits/helpers";
 import { idle, lasting } from "../sim/helpers";
 import { ability, fighter, RANGED } from "../sim/kits";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
-const rules = await loadCombatRuneRules("16.21", catalog);
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
+const rules = await loadCombatRuneRules("16.23", catalog);
 const stackKey = "rune-effects:attackSpeed:8008";
 const boltKey = "rune:lethal-tempo:bolt";
 const stacks = (world: World) => world.units[0].statuses.filter(status => status.memoKey === stackKey);

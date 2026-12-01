@@ -65,9 +65,9 @@ describe("pair keys", () => {
     };
     const key = kitKey(parts);
     const moved = structuredClone(parts);
-    moved.champion.lastChanged = "26.21";
+    moved.champion.lastChanged = "26.23";
     moved.abilities[0]!.page.revid = 2;
-    moved.abilities[0]!.gameSources[0]!.version = "16.21";
+    moved.abilities[0]!.gameSources[0]!.version = "16.23";
     moved.abilities[0]!.gameSources[0]!.url = "b";
     expect(kitKey(moved)).toBe(key);
     const changed = structuredClone(parts);
@@ -92,11 +92,11 @@ describe("pair keys", () => {
 
 describe("the committed matrices", () => {
   it("were computed from the current inputs, pairing by pairing", async () => {
-    const dir = path.join(DATA_DIR, "16.21");
+    const dir = path.join(DATA_DIR, "16.23");
     const simulated = JSON.parse(await readFile(path.join(dir, "simulated.json"), "utf8")) as { inputs: PairInputs; simulation: { fingerprint: string } };
-    expect(simulated.inputs).toEqual(await pairInputs("16.21", "sim"));
+    expect(simulated.inputs).toEqual(await pairInputs("16.23", "sim"));
     const builds = JSON.parse(await readFile(path.join(dir, "simulated-builds.json"), "utf8")) as { inputs: PairInputs };
-    expect(builds.inputs).toEqual(await pairInputs("16.21", "builds", "sixItems"));
+    expect(builds.inputs).toEqual(await pairInputs("16.23", "builds", "sixItems"));
     expect(Object.keys(simulated.inputs.kits).sort()).toEqual(Object.keys(KITS).sort());
     const spent = JSON.parse(await readFile(path.join(dir, SPENT_FILE), "utf8")) as { simulation: { fingerprint: string }; stats: string[]; spent: Record<string, Record<string, number[]>> };
     expect(spent.simulation.fingerprint).toBe(simulated.simulation.fingerprint);
@@ -108,9 +108,9 @@ describe("the committed matrices", () => {
   it("give back a reused pairing exactly as computing it again writes it, kit variants included", async () => {
     const pairs: Array<[string, string]> = [["Darius", "Garen"], ["Heimerdinger", "Jax"]];
     const ids = [...new Set(pairs.flat())];
-    const { results } = reusable(pairs, await pairInputs("16.21", "sim"), await plainStores("16.21"));
+    const { results } = reusable(pairs, await pairInputs("16.23", "sim"), await plainStores("16.23"));
     expect(results.size).toBe(pairs.length);
-    const fresh = await simulatePairs("16.21", DEFAULT_BUDGET, pairs, 2);
+    const fresh = await simulatePairs("16.23", DEFAULT_BUDGET, pairs, 2);
     const written = (matrix: SimulatedMatrix) => JSON.stringify([matrix.scores, matrix.spent, matrix.variants].map((rows) => [...rows].map(([id, row]) => [id, [...row]])));
     const reused = simulatedMatrix(ids, DEFAULT_BUDGET, pairs, pairs.map((_, index) => ({ ...results.get(index)!, index })));
     const computed = simulatedMatrix(ids, DEFAULT_BUDGET, pairs, fresh.sort((a, b) => a.index - b.index));
@@ -143,11 +143,11 @@ describe("reusing stored results", () => {
   it("take each pairing from the nearest dataset whose inputs match, and compute the rest", async () => {
     const root = await mkdtemp(path.join(tmpdir(), "reuse-"));
     directories.push(root);
-    // 16.20 computed every pairing; 16.21 has none of its own yet, and C changed in it.
+    // 16.20 computed every pairing; 16.23 has none of its own yet, and C changed in it.
     await dataset(root, "16.20", { A: "a", B: "b", C: "c-old" });
     await dataset(root, "16.19", { A: "a", B: "b", C: "c" });
-    expect(await storeDatasets("16.21", "simulated.json", root)).toEqual(["16.20"]);
-    const stores = await plainStores("16.21", root);
+    expect(await storeDatasets("16.23", "simulated.json", root)).toEqual(["16.20"]);
+    const stores = await plainStores("16.23", root);
     const pairs: Array<[string, string]> = [["A", "B"], ["A", "C"], ["B", "C"]];
     const { results, from } = reusable(pairs, inputs, stores);
     expect([...results.keys()]).toEqual([0]);
@@ -172,7 +172,7 @@ describe("reusing stored results", () => {
     const spent = JSON.parse(await readFile(spentFile, "utf8")) as { simulation: { fingerprint: string } };
     spent.simulation.fingerprint = "other";
     await writeFile(spentFile, JSON.stringify(spent));
-    expect(await plainStores("16.21", root)).toEqual([]);
+    expect(await plainStores("16.23", root)).toEqual([]);
     await dataset(root, "16.19", inputs.kits, { inputs: undefined });
     expect(await plainStores("16.20", root)).toEqual([]);
   });
@@ -185,16 +185,16 @@ describe("reusing stored results", () => {
     const loadout = [2, 0];
     const stored = { format: "sixItems", inputs, items: ["Guardian Angel", "Infinity Edge", "Thornmail"], matchups: { A: { B: [0.25, 0.25, 0.25, 0.25, 0.25, null, 0.25] }, B: { A: [-0.25, -0.25, -0.25, -0.25, -0.25, null, -0.25] } }, builds: { A: { B: [0, 1] }, B: { A: [2] } } };
     await writeFile(path.join(root, "16.20", "simulated-builds.json"), JSON.stringify({ ...stored, loadoutNames, loadouts: { A: { B: loadout }, B: { A: loadout } } }));
-    const [store] = await buildsStores("16.21", "sixItems", "simulated-builds.json", root);
+    const [store] = await buildsStores("16.23", "sixItems", "simulated-builds.json", root);
     const played = { spells: ["Flash", "Barrier"] };
     expect(store!.result("A", "B")).toEqual({ score: 0.25, scenarios: [0.25, 0.25, 0.25, 0.25, null, 0.25], builds: [["Guardian Angel", "Infinity Edge"], ["Thornmail"]], loadouts: [played, played], seconds: 0 });
-    expect(await buildsStores("16.21", "fiveItemsWithBoots", "simulated-builds.json", root)).toEqual([]);
+    expect(await buildsStores("16.23", "fiveItemsWithBoots", "simulated-builds.json", root)).toEqual([]);
     // Loadouts of another shape (spells with a rune page's eleven names) are computed again.
     await writeFile(path.join(root, "16.20", "simulated-builds.json"), JSON.stringify({ ...stored, loadoutNames, loadouts: { A: { B: [2, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1] }, B: { A: loadout } } }));
-    const [paged] = await buildsStores("16.21", "sixItems", "simulated-builds.json", root);
+    const [paged] = await buildsStores("16.23", "sixItems", "simulated-builds.json", root);
     expect(paged!.result("A", "B")).toBeUndefined();
     await writeFile(path.join(root, "16.20", "simulated-builds.json"), JSON.stringify(stored));
-    const [older] = await buildsStores("16.21", "sixItems", "simulated-builds.json", root);
+    const [older] = await buildsStores("16.23", "sixItems", "simulated-builds.json", root);
     expect(older!.result("A", "B")).toBeUndefined();
   });
 });

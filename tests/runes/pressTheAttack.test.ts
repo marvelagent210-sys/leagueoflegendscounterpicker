@@ -234,8 +234,8 @@ describe("Press the Attack activation tick and subsequent proc amplification", (
   });
 
   it("combines PTA and a compatible health rune in one additive outgoing bucket", async () => {
-    const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
-    const full = await loadCombatRuneRules("16.21", catalog);
+    const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
+    const full = await loadCombatRuneRules("16.23", catalog);
     const mine = equipRuneEffects(blank(), [8005, 8014], catalog, full);
     const theirs = equipRuneEffects(blank(), [], catalog, full);
     const world = createWorld({ fighters: runeMatchupSpecs(mine, theirs), distance: 300, modes: ["idle", "idle"], settings: { log: true } });

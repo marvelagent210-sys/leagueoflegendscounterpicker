@@ -6,7 +6,7 @@ import type { RuneCatalog } from "../../runes/catalog";
 import { DATA_DIR } from "../../pipeline/config";
 import { buildShardRules, loadShardRules, type ShardSourceBundle } from "../../pipeline/runes/shardRules";
 
-const directory = path.join(DATA_DIR, "16.21");
+const directory = path.join(DATA_DIR, "16.23");
 const originalCatalog = JSON.parse(readFileSync(path.join(directory, "rune-catalog.json"), "utf8")) as RuneCatalog;
 const originalBundle = JSON.parse(readFileSync(path.join(directory, "rune-shard-sources.json"), "utf8")) as ShardSourceBundle;
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
@@ -64,8 +64,8 @@ describe("pinned stat-shard numeric sources", () => {
 
   it("loads the real committed bundle offline without mutating it or the catalog", async () => {
     const before = JSON.stringify({ originalCatalog, originalBundle });
-    expect(await loadShardRules("16.21")).toEqual(build());
-    expect(await loadShardRules("16.21", originalCatalog)).toEqual(build());
+    expect(await loadShardRules("16.23")).toEqual(build());
+    expect(await loadShardRules("16.23", originalCatalog)).toEqual(build());
     expect(JSON.stringify({ originalCatalog, originalBundle })).toBe(before);
   });
 
@@ -107,7 +107,7 @@ describe("source identity and completeness", () => {
     expect(() => build(schema)).toThrow(/invalid source schema/);
     const dataset = fixture(); dataset.bundle.dataset = "16.20";
     expect(() => build(dataset)).toThrow(/disagree/);
-    const path = fixture(); path.bundle.dataset = "../16.21";
+    const path = fixture(); path.bundle.dataset = "../16.23";
     expect(() => build(path)).toThrow(/invalid source schema/);
     const patch = fixture(); patch.bundle.patch = "26.20";
     expect(() => build(patch)).toThrow(/disagree/);
@@ -115,8 +115,8 @@ describe("source identity and completeness", () => {
 
   it("rejects a source bundle relabeled by the requested directory", async () => {
     const wrong = structuredClone(originalCatalog); wrong.dataset = "16.20";
-    await expect(loadShardRules("16.21", wrong)).rejects.toThrow(/catalog dataset 16\.20 differs from 16\.21/);
-    await expect(loadShardRules("../16.21")).rejects.toThrow(/expected a dataset/);
+    await expect(loadShardRules("16.23", wrong)).rejects.toThrow(/catalog dataset 16\.20 differs from 16\.21/);
+    await expect(loadShardRules("../16.23")).rejects.toThrow(/expected a dataset/);
   });
 
   it("requires the catalog's exact Rune revision rather than a second independent copy", () => {

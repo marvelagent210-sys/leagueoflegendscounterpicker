@@ -143,15 +143,15 @@ npm run duel -- Darius Sion --gold 0 --combat-runes 9111 --log brawl
                                              # Triumph needs no starting-history flag; Sion's post-death combat can keep the duel active for its heal
 npm run duel -- Darius Sion --gold 0 --combat-runes 9111,9103 --legend-points 1499 --log brawl
                                              # legal Triumph plus Bloodline: declared points belong to Bloodline, and both heal terms precede its cap award
-npm run duel -- Lucian Sion --dataset 16.21 --gold 0 --combat-runes 8005 --log brawl
+npm run duel -- Lucian Sion --dataset 16.23 --gold 0 --combat-runes 8005 --log brawl
                                              # Press the Attack is an explicit partial keystone selection
-npm run duel -- Lucian Sion --dataset 16.21 --gold 0 --combat-runes 8005,9111,9104,8014 --legend-points 0
+npm run duel -- Lucian Sion --dataset 16.23 --gold 0 --combat-runes 8005,9111,9104,8014 --legend-points 0
                                              # one Precision choice per row; only the named effects are equipped
-npm run duel -- Lucian Sion --dataset 16.21 --gold 0 --combat-runes 8021 --energized-charges 100 --enemy-combat-runes 8021 --enemy-energized-charges 0 --log brawl
-npm run duel -- Lucian Sion --dataset 16.21 --gold 0 --combat-runes 8008 --enemy-combat-runes 8008 --log brawl
-npm run duel -- Garen Mordekaiser --dataset 16.21 --gold 0 --combat-runes 8010 --enemy-combat-runes 8010 --log brawl
-npm run duel -- Kled Braum --dataset 16.21 --gold 0 --combat-runes 8437,8473 --enemy-combat-runes 8473 --log brawl
-npm run duel -- Camille Malphite --dataset 16.21 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
+npm run duel -- Lucian Sion --dataset 16.23 --gold 0 --combat-runes 8021 --energized-charges 100 --enemy-combat-runes 8021 --enemy-energized-charges 0 --log brawl
+npm run duel -- Lucian Sion --dataset 16.23 --gold 0 --combat-runes 8008 --enemy-combat-runes 8008 --log brawl
+npm run duel -- Garen Mordekaiser --dataset 16.23 --gold 0 --combat-runes 8010 --enemy-combat-runes 8010 --log brawl
+npm run duel -- Kled Braum --dataset 16.23 --gold 0 --combat-runes 8437,8473 --enemy-combat-runes 8473 --log brawl
+npm run duel -- Camille Malphite --dataset 16.23 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
 npm run duel -- KogMaw Garen --items "Nashor's Tooth, Guinsoo's Rageblade, Rabadon's Deathcap, Sorcerer's Shoes, Lich Bane, Zhonya's Hourglass" --enemy-items "Stridebreaker, Black Cleaver, Plated Steelcaps, Sterak's Gage, Dead Man's Plate, Spirit Visage"
                                              # item builds instead of the stat budget
 npm run duel -- Ahri Malphite --search       # the build search picks both builds and second spells (--format fiveItemsWithBoots for boots)
@@ -180,9 +180,9 @@ A Precision keystone can accompany a compatible first-row choice, one declared L
 Verified manual examples for the retained dataset:
 
 ```sh
-npm run duel -- Cassiopeia Sion --dataset 16.21 --gold 0 --combat-runes 8009 --log brawl
-npm run duel -- Sion Cassiopeia --dataset 16.21 --gold 0 --enemy-combat-runes 8009 --log brawl
-npm run duel -- Cassiopeia Akali --dataset 16.21 --gold 0 --combat-runes 8009 --enemy-combat-runes 8009 --shards 5005,5001,5011 --enemy-shards 5008,5008,5001 --log brawl
+npm run duel -- Cassiopeia Sion --dataset 16.23 --gold 0 --combat-runes 8009 --log brawl
+npm run duel -- Sion Cassiopeia --dataset 16.23 --gold 0 --enemy-combat-runes 8009 --log brawl
+npm run duel -- Cassiopeia Akali --dataset 16.23 --gold 0 --combat-runes 8009 --enemy-combat-runes 8009 --shards 5005,5001,5011 --enemy-shards 5008,5008,5001 --log brawl
 ```
 
 With `--items` and `--enemy-items`, each side holds a build of up to six items instead of the stat budget, checked against the build rules (`pipeline/items/rules.ts`): one pair of boots, no item twice, one item of each one-per-build group. A full build is six items, or five items and boots: the two formats the build search will toggle between. Tear items are fully stacked (Manamune is Muramana) unless `--unstacked`, and `--item-option "Heartsteel.stacked=600"` changes an item's option. The output lists what each build's items leave out and assumes. Every item's effects are modeled from its wiki text, or left out with a reason ([item effects](data/16.21/reports/item-effects.md)).
@@ -263,7 +263,7 @@ npm run build:sim -- --shard 0/4  # the first of four shares of the pending pair
 The [refresh workflow](.github/workflows/refresh.yml) runs a refresh on GitHub's runners, split into shards that run side by side. Push a change to [`.github/refresh-request.json`](.github/refresh-request.json) on a branch, or start the workflow from the Actions tab:
 
 ```json
-{ "dataset": "16.21", "matrices": ["sim", "builds", "boots"], "recompute": [], "shards": { "builds": 20 } }
+{ "dataset": "16.23", "matrices": ["sim", "builds", "boots"], "recompute": [], "shards": { "builds": 20 } }
 ```
 
 Every field is optional: the newest dataset, all three matrices (plain stats, six-item builds, and five items and boots), nothing forced. Without a shard count, the matrices share 20 shards, the number of jobs GitHub runs at once: a shard per hour of computing on a four-core runner, at most 20 in all, split between the matrices so that their shards end together (`pipeline/sim/ciPlan.ts`). The plan job counts the pending pairings (`--plan`); each shard computes its share (`--shard i/N`) and uploads its checkpoints; the last job reads them all back, writes the outputs, checks them (`--check`), commits them to the branch and runs the tests. Runners use the same Node.js version as local refreshes, so both give the same numbers to the last bit. On a public repository the standard runners cost nothing, and twenty of them make a full refresh of the build matrix (about 78 processor-hours) take about an hour. Its first run computed Darius's pairings again on five runners and reproduced every committed result exactly, six minutes from the push to the commit ([ACCURACY.md](ACCURACY.md)). Patch 26.21's refresh, 10,222 plain-stats pairings and the whole build matrix (98 processor-hours), took two hours from the push to the commit. The runners take 20 jobs at a time, so 5 of its 25 shards waited for one. The plan now shares the 20 between the matrices: for that refresh, 4 plain-stats and 16 build shards of about 72 minutes each.

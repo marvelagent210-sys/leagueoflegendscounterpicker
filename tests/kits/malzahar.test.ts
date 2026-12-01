@@ -410,7 +410,7 @@ describe("Malzahar ordinary policy and stat allocation", () => {
     expect(Number.isFinite(damagePerSecond(malzahar.spec, dummy()).magic)).toBe(true);
   });
   it("reflects every full 15,000-gold Darius scenario and both allocated builds", () => {
-    const prices = (JSON.parse(readFileSync(new URL("../../data/16.21/rules.json", import.meta.url), "utf8")) as { statPrices: StatPrices }).statPrices;
+    const prices = (JSON.parse(readFileSync(new URL("../../data/16.23/rules.json", import.meta.url), "utf8")) as { statPrices: StatPrices }).statPrices;
     const darius = kit("Darius").spec, forward = simulateMatchup(malzahar.spec, darius, 15000, prices), reverse = simulateMatchup(darius, malzahar.spec, 15000, prices);
     expect(forward.builds).toEqual([reverse.builds[1], reverse.builds[0]]);
     const reflected = [1, 0, 2, 3, 4, 5];

@@ -57,8 +57,8 @@ const locke: KitModule = {
     const consume: Formula[] = [q.formula("One Stack Bonus Damage"), q.formula("Two Stacks Bonus Damage"), q.formula("Three Stacks Bonus Damage")];
     q.quote("Locke's next damaging basic attack or Ashen Pursuit against an enemy with Soul Nails stacks consumes them all to deal bonus magic damage based on the amount of stacks.");
 
-    // Soul Ignition: 6 s ghosted, 73.5% (40 – 70 by level, 73.5 at 20) attack speed and 40% (+ 2% per 100 AP) movement speed, decaying to 20% over 1 s after 1.5 s.
-    const igniteWords = "Locke ignites his soul for 6 seconds, becoming ghosted and gaining 40 – 70 (based on level)% bonus attack speed and 40% (+ 2% per 100 AP) bonus movement speed, with the latter decaying to 20% over 1 second after 1.5 seconds have elapsed.";
+    // Soul Ignition: 5 s ghosted, 73.5% (40 – 70 by level, 73.5 at 20) attack speed and 40% (+ 2% per 100 AP) movement speed, decaying to 20% over 1 s after 1.5 s.
+    const igniteWords = "Locke ignites his soul for 5 seconds, becoming ghosted and gaining 40 – 70 (based on level)% bonus attack speed and 40% (+ 2% per 100 AP) bonus movement speed, with the latter decaying to 20% over 1 second after 1.5 seconds have elapsed.";
     const igniteSeconds = w.quoted(igniteWords, 0);
     const igniteSpeed = w.levelValue(igniteWords, 0) / 100;
     const igniteMove: Formula = { base: w.quoted(igniteWords, 3) / 100, ratios: { AP: w.quoted(igniteWords, 4) / 100 / 100 } };

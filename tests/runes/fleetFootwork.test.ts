@@ -16,8 +16,8 @@ import { buildFleetFootwork } from "../../runes/fleetFootwork";
 import { idle, lasting } from "../sim/helpers";
 import { ability, fighter, RANGED } from "../sim/kits";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
-const rules = await loadCombatRuneRules("16.21", catalog);
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
+const rules = await loadCombatRuneRules("16.23", catalog);
 const BASE_HEAL = 124257 / 680;
 const chargeKey = "rune:fleet-footwork:charges";
 const charges = (world: World, side: Side = 0) => world.units[side].memory[chargeKey];

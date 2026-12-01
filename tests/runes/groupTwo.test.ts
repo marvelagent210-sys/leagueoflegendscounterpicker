@@ -18,8 +18,8 @@ import { jackStacks } from "../../runes/groupTwo";
 import { idle } from "../sim/helpers";
 import { fighter } from "../sim/kits";
 
-const catalog = await loadRuneCatalog(path.join(DATA_DIR, "16.21", "rune-sources"));
-const rules = await loadCombatRuneRules("16.21", catalog);
+const catalog = await loadRuneCatalog(path.join(DATA_DIR, "16.23", "rune-sources"));
+const rules = await loadCombatRuneRules("16.23", catalog);
 const items = await loadItemCatalog(await latestDataset(DATA_DIR, "items.json"));
 const held = (...names: string[]): HeldItem[] => names.map((name) => { const r = findItem(items, name); return { name: r.name, kind: r.kind, stats: r.stats }; });
 const statusValue = (unit: { statuses: Array<{ kind: string; key: string; memoKey?: string; value: number }> }, memo: string) =>

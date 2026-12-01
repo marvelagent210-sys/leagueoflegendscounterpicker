@@ -2,6 +2,9 @@
  * npm run build:pages -- --dataset 16.21 [--champions Darius,Garen] [--part 1/4] [--out file]
  * npm run build:pages -- --dataset 16.21 --merge part1.json,part2.json,...
  *
+ * --builds-from 16.21 takes the builds and summoner spells from another dataset's build matrix:
+ * a new patch's pages are searched before its own build matrix exists.
+ *
  * Searches each champion's rune page (pipeline/runes/pageSearch.ts) against a fixed sample of
  * opponents, with the builds and summoner spells of the committed build matrix, and writes the
  * pages; --merge joins parts into data/<dataset>/rune-pages.json.
@@ -53,8 +56,9 @@ async function main(): Promise<void> {
     runes, combat: await loadCombatRuneRules(data.dataset, runes), shards: await loadShardRules(data.dataset, runes),
     items: await loadItemCatalog(data.dataset), spells: await loadSpellCatalog(data.dataset),
   };
-  const matrixFile = "simulated-builds-boots.json";
-  const matrix = JSON.parse(await readFile(path.join(dir, matrixFile), "utf8")) as BuildMatrix;
+  const buildsFrom = option(args, "--builds-from");
+  const matrixFile = buildsFrom ? `${buildsFrom}/simulated-builds-boots.json` : "simulated-builds-boots.json";
+  const matrix = JSON.parse(await readFile(path.join(buildsFrom ? datasetDir(buildsFrom) : dir, "simulated-builds-boots.json"), "utf8")) as BuildMatrix;
   const ids = Object.keys(KITS).sort();
   const wanted = option(args, "--champions")?.split(",").map((name) => findChampion(data.champions, name).id) ?? ids;
   const part = option(args, "--part");

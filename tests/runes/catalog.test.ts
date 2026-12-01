@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { buildRuneCatalog, RUNE_SOURCE_FILES, type RuneSourceManifest, runeWikiTitle, runesReport } from "../../pipeline/runes/catalog";
 import { DATA_DIR } from "../../pipeline/config";
 
-const SOURCE_DIRECTORY = path.join(DATA_DIR, "16.21", "rune-sources");
+const SOURCE_DIRECTORY = path.join(DATA_DIR, "16.23", "rune-sources");
 const originalManifest = JSON.parse(readFileSync(path.join(SOURCE_DIRECTORY, "manifest.json"), "utf8")) as RuneSourceManifest;
 const originalFiles = Object.fromEntries(RUNE_SOURCE_FILES.map((filename) => [filename, readFileSync(path.join(SOURCE_DIRECTORY, filename), "utf8")]));
 const sha = (content: string) => createHash("sha256").update(content).digest("hex");
@@ -28,7 +28,7 @@ function edit<T>(input: Bundle, filename: string, change: (data: T) => void): vo
 
 const build = (input = fixture()) => buildRuneCatalog(input.manifest, input.files);
 
-describe("patch 26.21 rune source catalog", () => {
+describe("patch 26.23 rune source catalog", () => {
   it("contains every current path, rune and shard in both official inventories", () => {
     const catalog = build();
     expect(catalog.paths.map((entry) => entry.id)).toEqual([8000, 8100, 8200, 8300, 8400]);
@@ -140,7 +140,7 @@ describe("source provenance and version guards", () => {
 
   it.each(RUNE_SOURCE_FILES)("rejects unpinned or redirected metadata for %s", (filename) => {
     const input = fixture();
-    input.manifest.files[filename]!.url = input.manifest.files[filename]!.url.replace("16.21", "latest") + "?alternate=1";
+    input.manifest.files[filename]!.url = input.manifest.files[filename]!.url.replace("16.23", "latest") + "?alternate=1";
     expect(() => build(input)).toThrow(/exact versioned source/);
   });
 
@@ -151,7 +151,7 @@ describe("source provenance and version guards", () => {
   });
 
   it("rejects invalid datasets, invalid digests, malformed JSON and unexpected inputs", () => {
-    const badDataset = fixture(); badDataset.manifest.dataset = "../16.21";
+    const badDataset = fixture(); badDataset.manifest.dataset = "../16.23";
     expect(() => build(badDataset)).toThrow(/dataset must/);
     const badHash = fixture(); badHash.manifest.files["perks.json"]!.sha256 = "missing";
     expect(() => build(badHash)).toThrow(/source hash is invalid/);

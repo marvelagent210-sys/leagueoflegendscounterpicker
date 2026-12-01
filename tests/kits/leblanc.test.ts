@@ -50,8 +50,8 @@ describe("LeBlanc pinned source and finite spell metadata", () => {
     const binary = compiled.evidence.filter((entry) => entry.url);
     expect(binary.length).toBeGreaterThan(8);
     for (const entry of binary) {
-      expect(entry.url).toBe("https://raw.communitydragon.org/16.21/game/data/characters/leblanc/leblanc.bin.json");
-      expect(entry.sourceVersion).toBe("16.21.8342754+branch.releases-16-21.content.release");
+      expect(entry.url).toBe("https://raw.communitydragon.org/16.23/game/data/characters/leblanc/leblanc.bin.json");
+      expect(entry.sourceVersion).toBe("16.23.8418428+branch.releases-16-23.content.release");
       expect(entry.sourceSha256).toBe("c701b73e304bf408747f7feee6f019b1ba5817498cc9700e36791aade2fca44a");
     }
     expect(compiled.assumptions.join(" ")).toContain("spends zero ammo");

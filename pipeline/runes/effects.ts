@@ -17,8 +17,8 @@ export interface CombatRuneSourceBundle {
   gameData: { url: string; sha256: string };
 }
 
-export const COMBAT_RUNE_GAME_URL = "https://raw.communitydragon.org/16.21/game/perks.cdtb.bin.json";
-const GAME_SHA256 = "f0212502bb1180c0920a1be7074af8de2e6d4cefe3fc51f2a0ca9e08116a2c9f";
+export const COMBAT_RUNE_GAME_URL = "https://raw.communitydragon.org/16.23/game/perks.cdtb.bin.json";
+const GAME_SHA256 = "e8197c15f04f567e1297989de1e28c9f7a3656ae0df45646685ccf9a5be9b63d";
 const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha256: string }>> = {
   "Absorb Life": {
     "revid": 3980915,
@@ -51,9 +51,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     "sha256": "4fd3f69ad4524623dc6d35a5d87f99118000048c04546ac52d763fbf8b8c6638"
   },
   "Damage": {
-    "revid": 4084890,
-    "timestamp": "2026-10-13T21:42:38Z",
-    "sha256": "14423dac41fd45509e3c186dc6a6ea9833e78b976e01d3b2817b3d7584a87236"
+    "revid": 4093386,
+    "timestamp": "2026-11-12T10:51:21Z",
+    "sha256": "0940eca747c39e25fab147faae4c2356eab1c2840da061e681be87f808350180"
   },
   "Damage modifier": {
     "revid": 4050138,
@@ -81,9 +81,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     "sha256": "3dafb693e2297ad5f7c8f8ab4fab6eff20507f03cbc2822a99455f177b61779a"
   },
   "Kill": {
-    "revid": 4053216,
-    "timestamp": "2026-08-23T01:05:22Z",
-    "sha256": "8568c501e84f3e775932fd0282a3c7d94794f962f81792820b1803a903a984b2"
+    "revid": 4096907,
+    "timestamp": "2026-11-24T15:43:38Z",
+    "sha256": "4fe4a838a66711059c795f15306077ba9446bd637c4ecfb57fc40b8958fcf7a2"
   },
   "Last Stand": {
     "revid": 3926332,
@@ -116,9 +116,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     "sha256": "91a9df8f18aee2b6a796592d098eeff24b5e7b34773ee98bc7a10caccc83988e"
   },
   "Template:Data Udyr/Wingborne Storm": {
-    "revid": 4008208,
-    "timestamp": "2026-04-14T05:41:32Z",
-    "sha256": "f7283a8ebc94c8a1dfcba79840251ac13a314d2bfb478eb307bb1f60732d73b6"
+    "revid": 4093276,
+    "timestamp": "2026-11-09T23:23:11Z",
+    "sha256": "476983576bc944f9e51b67189f2fa77589c0563158b414792b1a22bb1a6c4eeb"
   },
   "Template:Rune data Absorb Life": {
     "revid": 3997095,
@@ -156,9 +156,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     "sha256": "b51dc3b87c2cbf6dbf23723d33d3dc05093d3ba1026d4b3d1fa0246df5215e4f"
   },
   "True damage": {
-    "revid": 4052642,
-    "timestamp": "2026-08-19T15:41:09Z",
-    "sha256": "a2beab5644f87926658a3e991ee31f647934b6a7bf372a669a00b47fdadb381f"
+    "revid": 4093645,
+    "timestamp": "2026-11-13T12:03:28Z",
+    "sha256": "ba0ffdcd13a323b7c6a764c2712200c4a8447175a545c10e480ec3f5d2d3d791"
   },
   "Udyr": {
     "revid": 3991262,
@@ -186,9 +186,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     "sha256": "af41dac470d9a2171ae000c03326fb7e5cc8a7fffe13dfabb3e45ccf95313ea9"
   },
   "Template:Data Galio/Shield of Durand": {
-    "revid": 3990299,
-    "timestamp": "2026-02-07T07:08:21Z",
-    "sha256": "de0eb4c03d6bbff6a2803dd6e4ff3bdd7ffd58fe59c45da1c3d5be4a3feac22d"
+    "revid": 4095256,
+    "timestamp": "2026-11-17T22:54:13Z",
+    "sha256": "3c23028aa1eec2f8fe94ee6fdcd939dcfbcc595217715d1b301a4b861d07afb1"
   },
   "Template:Data K'Sante/All Out": {
     "revid": 4051537,
@@ -231,9 +231,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     "sha256": "c9f5c1ca762b135a41c6be7f42555b471231b304ad7761237d89c9ad229e13c7"
   },
   "Assist": {
-    "revid": 4016680,
-    "timestamp": "2026-05-12T09:59:03Z",
-    "sha256": "f65310a33c1eb7496b86af7b46a28cd465b43fe7884d9c6745bf9b3b76494d1e"
+    "revid": 4096904,
+    "timestamp": "2026-11-24T15:40:50Z",
+    "sha256": "2ea6374350be9b327cc5189e7f9bbb6743da5e3ca6eb19dccffc27284af71b01"
   },
   "Heal and shield power": {
     "revid": 4021804,
@@ -281,9 +281,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     "sha256": "a5dd25958594c62602bbbecdce25b037b5465afdf4957d02bc0171fb5fd728c6"
   },
   "Mana regeneration": {
-    "revid": 4073055,
-    "timestamp": "2026-10-02T12:31:09Z",
-    "sha256": "4e8e750a493d910f365359d6ebcf4c2a5f0e48fa9b9ff0d77bbb270e47538425"
+    "revid": 4098272,
+    "timestamp": "2026-11-29T14:40:39Z",
+    "sha256": "0f3722c1ef7911a5b2d1edf3df748a5a6a7035205b58e8a44cf2b72a1f742e06"
   },
   "Presence of Mind": {
     "revid": 4062635,
@@ -296,8 +296,8 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     "sha256": "469d1a163786e084a9282fc857bd75192f47029f70a419363b20ee03fb153c8a"
   },
   "Rune": {
-    "revid": 4091810,
-    "timestamp": "2026-11-01T20:58:39Z",
+    "revid": 4094440,
+    "timestamp": "2026-11-16T08:26:19Z",
     "sha256": "a9b4ad8e0885e65fd73e7926eaf608c5312a4507d7f115bcd2bf0c0c222a8e31"
   },
   "Template:Data Akali/Twilight Shroud": {
@@ -341,9 +341,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     "sha256": "3db1c68a2d28fb1570203918f3f02e18724065911ba3832bcdc1abf5e053708b"
   },
   "Attack effects": {
-    "revid": 4084301,
-    "timestamp": "2026-10-13T02:56:42Z",
-    "sha256": "c789bc2c8ffae848f7b0882bb0bdc46f4e0f88c9c9cf8553e1cb9c35bdbeb2c0"
+    "revid": 4098247,
+    "timestamp": "2026-11-29T10:03:18Z",
+    "sha256": "481d1f30ac68e8c6859ad08d3d3066ea9bc9765c5fcdbed589d34ef996d5d1a3"
   },
   "Basic attack": {
     "revid": 4091314,
@@ -351,9 +351,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     "sha256": "f6a02b147181862349bcfb50c0d6a3c3ca5fd6f818b185d520273d2d66718b6e"
   },
   "Combat status": {
-    "revid": 4058480,
-    "timestamp": "2026-09-03T17:39:48Z",
-    "sha256": "90fe1f465d87fdaf961a805703cdbde6ad6cfc52158e696aca771d36316fd6dd"
+    "revid": 4097992,
+    "timestamp": "2026-11-27T23:12:30Z",
+    "sha256": "fb43d5dfe9d995730cb8c2360b97ba7b7ca38ba23d4fb46675a06c52fd62226c"
   },
   "Press the Attack": {
     "revid": 4082445,
@@ -456,9 +456,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     sha256: "e1053a6a440e6cca9e3557f0dcd1e25801e601e9c47398d6f9ccf3ae929a9497",
   },
   "Template:Data Garen/Judgment": {
-    revid: 4009435,
-    timestamp: "2026-04-17T11:45:04Z",
-    sha256: "7b959d744e3382571260f04570f76fd38a7341f8b29df7a1cf287af519f3d653",
+    revid: 4097376,
+    timestamp: "2026-11-27T01:54:42Z",
+    sha256: "ef9789a25ce11a00a7ee9cfdb5fd8b946ae44e157a1ac3689f519201c73ca215",
   },
   "Template:Data Wukong/Cyclone": {
     revid: 4021867,
@@ -481,9 +481,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     sha256: "016d11d96f6099062907667bfe767ec5c911a96695615c34fc0eff39e8d955a1",
   },
   "Template:Data Azir/Arise!": {
-    revid: 4044339,
-    timestamp: "2026-07-18T20:38:42Z",
-    sha256: "94825341999ef7f4cb7009f69535b875ac9d6bb6241e04badfdec411e6dd3e22",
+    revid: 4095252,
+    timestamp: "2026-11-17T22:53:03Z",
+    sha256: "5332eef9600f553d3bca9f2814493030c2e86a6b1b32c0f26cb2a2e630ba4c61",
   },
   "Template:Data Gangplank/Parrrley": {
     revid: 4063653,
@@ -526,9 +526,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     sha256: "e60123c2c6716a6cab2b7c18c9a8d7c209ddafc14854125025e4dd9ceeafd8ec",
   },
   "Shield": {
-    revid: 4021810,
-    timestamp: "2026-05-21T15:37:58Z",
-    sha256: "d18459fb18c073e493b78c6825b281923ddef98541361c85b11b2588b900a5d9",
+    revid: 4093144,
+    timestamp: "2026-11-08T12:08:17Z",
+    sha256: "052b3f5845ffe88295ebf19c08e8565457f795f8080e0b2dfc4ff3541514b980",
   },
   "Template:Data Hwei/Pool of Reflection": {
     revid: 3992645,
@@ -536,9 +536,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     sha256: "a817fea3d0626c3cbacb545cde65dc0fc91f3da6a5e80075e7a2685f38f367ea",
   },
   "Template:Data Kled/Chaaaaaaaarge!!!": {
-    revid: 4070347,
-    timestamp: "2026-09-29T19:28:37Z",
-    sha256: "498d9f9d182d79b52eec0121bcc0824221fd8de4f8f7cd593dd8569984abe78a",
+    revid: 4093278,
+    timestamp: "2026-11-09T23:28:02Z",
+    sha256: "f35393ac1fcf71257f5013b5a2af632763fa6f7ab4cddf3d75db9e9acb1b75cf",
   },
   "Template:Data Nunu/Absolute Zero": {
     revid: 4088349,
@@ -796,9 +796,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     sha256: "9eaf3b15f2246891146eb99bc056e2661c1e9ba62841ab48d8f6e91528b2ed6a",
   },
   "Axiom Arcanist": {
-    revid: 4050881,
-    timestamp: "2026-08-10T01:52:58Z",
-    sha256: "0f2c87e0afa1f7b8536f42e174dbdd79449c06bbf3ba772ebeb7d5072ca9b86d",
+    revid: 4098045,
+    timestamp: "2026-11-28T09:07:37Z",
+    sha256: "233b4e6abd66dfb32fb78abb5249ecf46b61c371fab08659b6b7e8857f5e1e56",
   },
   "Area of effect": {
     revid: 4056271,
@@ -831,9 +831,9 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
     sha256: "317c008f2e4555a1d360aea2558e06a5954c461f454a4daa040b0deb05e06132",
   },
   "Hail of Blades": {
-    revid: 4088333,
-    timestamp: "2026-10-20T23:25:02Z",
-    sha256: "5587a34d1d65c285e1c337c3a8f5e948494e7f6a1babf1a0514860ea0499628b",
+    revid: 4092071,
+    timestamp: "2026-11-03T21:23:06Z",
+    sha256: "e521eec1bb94616bc493ec982294b3ddc47a9e11c9e634ec70306e85ffc16b71",
   },
   "Template:Rune data Electrocute": {
     revid: 4060699,
@@ -880,14 +880,14 @@ const REVIEWED: Readonly<Record<string, { revid: number; timestamp: string; sha2
   "Template:Rune data Cosmic Insight": { revid: 3825866, timestamp: "2024-11-27T23:35:48Z", sha256: "8193e5ffd9440261f114f3cbf1afc05762e7752343aa01e540613c0ecad3e82d" },
   "Cosmic Insight": { revid: 3980959, timestamp: "2026-01-02T13:36:54Z", sha256: "ebbcd416a81892ccb0e02d5cd111053efd71d70b0162f6fc818423a17fa66909" },
   "Template:Rune data Glacial Augment": { revid: 4033154, timestamp: "2026-06-21T08:32:08Z", sha256: "b6401f747c7c223cc86586e9cc59102ff7cb46d6c974299f065bcffdd4d7f1dd" },
-  "Glacial Augment": { revid: 4015113, timestamp: "2026-05-03T02:02:56Z", sha256: "d35f76fb099f8e7a918c8eb922d427bda31603c0f2105a101b3dcac93ffb7278" },
+  "Glacial Augment": { revid: 4098548, timestamp: "2026-11-30T22:33:41Z", sha256: "5b0ee3ac6dfd9a4fc223c1935a903e9391dbea4e7763e0b538d94ae83c1456cd" },
   "Template:Rune data First Strike": { revid: 4058238, timestamp: "2026-09-02T16:10:54Z", sha256: "9e2ba52ba47551f3e7374df4706d55cdb2ee438d6a833c9654b5a4a4e4ca17c8" },
   "First Strike": { revid: 4065516, timestamp: "2026-09-23T16:58:58Z", sha256: "2ae9044477c963fee20764c828fa971604d3b01905cf8c35d9606fb6b5a02ab0" },
   "Template:Rune data Approach Velocity": { revid: 3980961, timestamp: "2026-01-02T13:38:28Z", sha256: "0e5523a0db67fd54cf2da7caa49ffbc1cad5d19022af6380b063eb4a851ce092" },
   "Approach Velocity": { revid: 3980960, timestamp: "2026-01-02T13:38:05Z", sha256: "8d0fc2bfc909fab8e813a94cef268e9c69e89d32198595c0feab87e16703e004" },
   "Template:Rune data Deathfire Touch": { revid: 4023190, timestamp: "2026-05-28T03:33:15Z", sha256: "b37a7b3724848d75f38ad19f31919f8dd2cffa27aa536d0cc410f3576e393255" },
   "Deathfire Touch": { revid: 4064330, timestamp: "2026-09-21T09:54:24Z", sha256: "386c7c1c29c5e25a31fc11358c0dec00a864a45b5852fe1542afbd8c8c08d21c" },
-  "Total Biscuit of Everlasting Will": { revid: 3971313, timestamp: "2025-12-02T21:16:35Z", sha256: "8c7cb7c3a4c3ae035d9f6f43b438d0fe967a4251c554bfe7948091c83a2f6e8d" },
+  "Total Biscuit of Everlasting Will": { revid: 4097052, timestamp: "2026-11-25T07:12:51Z", sha256: "a0a450cc5301cc10ee21c748da5d10ee71d3d14ca666aed7e179da111136446c" },
   "Guardian": { revid: 4022966, timestamp: "2026-05-27T20:56:15Z", sha256: "0ea4009c9dfd14ec8151742554afff97c1f72928b8e4dadf005aa3cdb7e41542" },
 };
 const RUNE_SOURCES = [
@@ -979,9 +979,9 @@ function record(value: unknown, name: string): Record<string, unknown> {
 /** Numeric reads and evidence only; this neither equips effects nor certifies a full page. */
 export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSourceBundle, gameText: string): CombatRuneRules {
   const input = record(bundle, "source bundle");
-  requireThat(input.schema === 1 && input.dataset === "16.21" && input.patch === "26.21", "source dataset or patch needs review");
+  requireThat(input.schema === 1 && input.dataset === "16.23" && input.patch === "26.23", "source dataset or patch needs review");
   requireThat(catalog?.schema === 1 && catalog.dataset === input.dataset && catalog.patch === input.patch
-    && catalog.ddragonVersion === "16.21.1" && catalog.communityDragonVersion === "16.21", "catalog versions differ from the reviewed inputs");
+    && catalog.ddragonVersion === "16.23.1" && catalog.communityDragonVersion === "16.23", "catalog versions differ from the reviewed inputs");
   const gameSource = record(input.gameData, "game source");
   requireThat(gameSource.url === COMBAT_RUNE_GAME_URL && gameSource.sha256 === GAME_SHA256, "game source version or hash needs review");
   requireThat(Array.isArray(input.pages) && input.pages.length === Object.keys(REVIEWED).length, `all ${Object.keys(REVIEWED).length} complete Wiki sources are required`);
@@ -1245,7 +1245,8 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     "The cooldown of ''Awakened Spirit'' however will not be refunded when he scores a takedown.",
     "Now properly refunds the cooldown of Ultimate abilities that have recasts or charges.",
     "No longer modifies the user's ultimate ability cooldown to {{fd|0.5}} seconds if triggered while the remaining cooldown was less than that.",
-    "pets]] summoned from the user's ultimate ability (except {{cai|R|Illaoi}}",
+    "pets]] summoned from the user's ultimate ability.",
+    "Effects that are ultimate-adjacent but not directly ultimate sourced, will not benefit (e.g {{cais|R|Illaoi}} {{ai|I|Illaoi}} spawns",
   ]) quote(axiomNotes, excerpt);
   quote(pages.get("Area of effect")!, "Area of effects often affect multiple units, but may also be designated for a single unit.");
 
@@ -1444,7 +1445,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
     "triggered as an {{tip|on-attack}} effect (via {{ai|Arise!|Azir}}, {{ai|Royal Maelstrom|Bel'Veth}}), the damage dealt will be affected by on-attack damage modifiers",
   ]) quote(scorchNotes, excerpt);
   quote(pages.get("Template:Tip data/Ability damage")!, "(internally, ActiveSpell) is a primary damage tag");
-  quote(pages.get("Template:Data Azir/Arise!")!, "attack applies both {{tip|on-hit}} and {{tip|on-attack}} effects, the damage of which is reduced to 50% effectiveness");
+  quote(pages.get("Template:Data Azir/Arise!")!, "attack applies both {{tip|on-hit}} and {{tip|on-attack}} effects, the damage of which is reduced to 67% effectiveness");
   const maelstrom = pages.get("Template:Data Bel'Veth/Royal Maelstrom")!;
   quote(maelstrom, "formula=0.12% per 1% of target's '''missing''' health");
   quote(maelstrom, "the on-attack modifier also incorrectly applies to various other damaging effects triggered by the same damage instance");
@@ -1715,7 +1716,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   quote(graspNotes, "The empowered attack is primed for 5 seconds, refreshing whenever you deal or receive damage.");
   quote(pages.get("Combat status")!, "* {{ri|Grasp of the Undying}}<!--damage-->");
   quote(pages.get("Template:Data Gangplank/Parrrley")!, "applies {{tip|on-hit}} effects as a {{tip|ranged}} attack");
-  quote(pages.get("Template:Data Azir/Arise!")!, "the damage of which is reduced to 50% effectiveness");
+  quote(pages.get("Template:Data Azir/Arise!")!, "the damage of which is reduced to 67% effectiveness");
   quote(pages.get("Template:Data Urgot/Purge")!, "on-hit and on-attack damage reduced to 50% effectiveness");
 
   const conqueror = description("Conqueror");
@@ -2528,7 +2529,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   quote(pages.get("Template:Data K'Sante/All Out")!, "** The '''bonus''' health is still applied to his '''current''' health.");
   quote(pages.get("Template:Data Malphite/Granite Shield")!, "|description2 = {{sbc|Innate - Granite Shield:}} '''Malphite''' grants himself a {{tip|shield}} equal to {{as|10% of his '''maximum''' health}}. The shield lasts until it is broken, and replenishes to full strength after a few seconds of not taking damage.");
   quote(pages.get("Template:Data Galio/Shield of Durand")!, "|description  = {{sbc|Passive:}} '''Galio''' gains ''Anti-Magic Bulwark'', and restores it after {{pp|12 to 8 for 3|1;6;11}} seconds without taking damage.<br/><br/>{{sbc|Anti-Magic Bulwark:}} Gain a {{tip|shield}} that absorbs {{as|magic damage}}.");
-  quote(pages.get("Template:Data Galio/Shield of Durand")!, "|leveling    = {{st|Magic Shield Strength|{{as|{{ap|7.5 to 13.5}}% of '''maximum''' health}}}}");
+  quote(pages.get("Template:Data Galio/Shield of Durand")!, "|leveling    = {{st|Magic Shield Strength|{{as|{{ap|8 to 20}}% of '''maximum''' health}}}}");
   quote(pages.get("Template:Data Galio/Shield of Durand")!, "* Since ''Anti-Magic Bulwark'' is instantly granted upon learning the ability, the {{tip|shield}} may be gained once per game while in combat.");
   // Reject edits elsewhere too: a reviewed revision is retained in full, not reduced to favorable excerpts.
   for (const page of pages.values()) requireThat(page.sha256 === REVIEWED[page.title]!.sha256, `${page.title} full reviewed revision changed`);
@@ -2605,7 +2606,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
   const relentlessHunter = { moveSpeedPerStack: hunterSpeed!, maxStacks: hunterStacks!, outOfCombatSeconds: hunterIdle! };
 
   return {
-    schema: 1, dataset: "16.21", patch: "26.21",
+    schema: 1, dataset: "16.23", patch: "26.23",
     groupOne,
     darkHarvest: { threshold: harvestThreshold! / 100, baseDamage: harvestBase!, soulDamage: harvestSoul!, bonusAd: harvestAd! / 100,
       ap: harvestAp! / 100, soulDelay: harvestDelay!, cooldown: harvestCooldown!, reset: harvestReset!, minimum: harvestMinimum! },
@@ -2710,7 +2711,7 @@ export function buildCombatRuneRules(catalog: RuneCatalog, bundle: CombatRuneSou
 
 /** Offline committed inputs only; a directory cannot relabel sources from another patch. */
 export async function loadCombatRuneRules(dataset: string, catalog?: RuneCatalog): Promise<CombatRuneRules> {
-  requireThat(dataset === "16.21", "expected the reviewed dataset 16.21");
+  requireThat(dataset === "16.23", "expected the reviewed dataset 16.23");
   const source = catalog ?? await loadRuneCatalog(path.join(datasetDir(dataset), "rune-sources"));
   const [wikiText, gameText] = await Promise.all([
     readFile(path.join(datasetDir(dataset), "rune-combat-sources.json"), "utf8"),

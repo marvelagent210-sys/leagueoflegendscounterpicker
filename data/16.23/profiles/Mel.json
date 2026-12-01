@@ -1,0 +1,227 @@
+{
+  "champion": "Mel",
+  "name": "Mel",
+  "gameplayRadius": 65,
+  "moveSpeed": 330,
+  "attacks": [
+    {
+      "form": "mel",
+      "formName": "Mel",
+      "range": 550,
+      "ranged": true,
+      "projectile": true,
+      "missileSpeed": 1600,
+      "attackSpeed": 0.962992,
+      "attackDamage": 116.895,
+      "windup": 0.161995,
+      "modifiers": [
+        "Searing Brilliance"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "champion": "Mel",
+      "kind": "E",
+      "name": "Solar Snare",
+      "page": {
+        "title": "Template:Data Mel/Solar Snare",
+        "revid": 4092608
+      },
+      "damageTypes": [
+        "magic"
+      ],
+      "delivery": {
+        "targeting": [
+          "direction"
+        ],
+        "affectsEnemies": true,
+        "projectile": "yes",
+        "spellShield": "partly"
+      },
+      "applies": [
+        {
+          "type": "slow",
+          "evidence": [
+            {
+              "page": "Types of Crowd Control/Sources",
+              "revid": 4098568,
+              "quote": "slow"
+            },
+            {
+              "page": "Template:Data Mel/Solar Snare",
+              "revid": 4092608,
+              "quote": "Enemies within the field are dealt magic damage and slowed every 0.125 seconds, lingering for 0.25 seconds after exiting."
+            }
+          ],
+          "amount": 40
+        },
+        {
+          "type": "root",
+          "evidence": [
+            {
+              "page": "Types of Crowd Control/Sources",
+              "revid": 4098568,
+              "quote": "root"
+            },
+            {
+              "page": "Template:Data Mel/Solar Snare",
+              "revid": 4092608,
+              "quote": "Enemies hit by the orb are dealt magic damage and rooted for a duration."
+            }
+          ],
+          "duration": 1
+        }
+      ],
+      "movement": [],
+      "states": [],
+      "cooldown": 9,
+      "castTime": 0.25,
+      "range": 1000,
+      "speed": 1100,
+      "notes": [
+        "Spell shield will only block the orb (root portion).\n  - Solar Snare's lollipop roots targets in its area without triggering spell shield."
+      ]
+    },
+    {
+      "champion": "Mel",
+      "kind": "I",
+      "name": "Searing Brilliance",
+      "page": {
+        "title": "Template:Data Mel/Searing Brilliance",
+        "revid": 4092963
+      },
+      "damageTypes": [
+        "magic"
+      ],
+      "delivery": {
+        "targeting": [
+          "passive"
+        ],
+        "affectsEnemies": true,
+        "projectile": "yes",
+        "spellShield": "no",
+        "attack": "attack modifier"
+      },
+      "applies": [],
+      "movement": [],
+      "states": [],
+      "notes": [
+        "Effects that inherit properties from the origin basic attack (e.g Runaan's Hurricane) will also be able to apply Overwhelm stacks.\n  - Effects that apply on-hits (e.g Guinsoo's Rageblade) will not apply stacks."
+      ]
+    },
+    {
+      "champion": "Mel",
+      "kind": "Q",
+      "name": "Radiant Barrage",
+      "page": {
+        "title": "Template:Data Mel/Radiant Barrage",
+        "revid": 4095262
+      },
+      "damageTypes": [
+        "magic"
+      ],
+      "delivery": {
+        "targeting": [
+          "location"
+        ],
+        "affectsEnemies": true,
+        "projectile": "yes",
+        "spellShield": "partly"
+      },
+      "applies": [],
+      "movement": [],
+      "states": [],
+      "cooldown": 6,
+      "castTime": 0.35,
+      "range": 950,
+      "speed": 3200,
+      "notes": [
+        "Spell shield will only block a single explosion.",
+        "For the given number of Radiant Barrage bolts, the spread will result in the same individual areas being affected over the duration invariably.\n  - Each individual missile is explicitly assigned an explosion location at a small offset from the cast location. This varies by missile, which results in their combined area of effect distributing over a total radius of [explosion radius + maximum spread] = 200 + 50 = 250 units.\n    - This means that the distribution area is not random.\n    - The order of bolts however, which will determine the order of individual areas to be affected per explosion, is random.\n      - Mel launching the missiles in the same arcing motion for every Radiant Volley cast does not correlate with which missile is being fired at the time. The height and gravity of each missile are irrelevant.\n    - Note that the combined area of effect may not always be the maximum possible (circle with radius of 250 units); this drawback diminishes with a higher number of bolts as the new missiles fill the gaps within."
+      ]
+    },
+    {
+      "champion": "Mel",
+      "kind": "R",
+      "name": "Golden Eclipse",
+      "page": {
+        "title": "Template:Data Mel/Golden Eclipse",
+        "revid": 4092609
+      },
+      "damageTypes": [
+        "magic"
+      ],
+      "delivery": {
+        "targeting": [
+          "auto"
+        ],
+        "affectsEnemies": true,
+        "spellShield": "yes"
+      },
+      "applies": [],
+      "movement": [],
+      "states": [],
+      "cooldown": 60,
+      "castTime": 0.75,
+      "notes": [
+        "Golden Eclipse can be cast even if all affected targets are untargetable.",
+        "Golden Eclipse does not deal damage against enemies that are untargetable."
+      ]
+    },
+    {
+      "champion": "Mel",
+      "kind": "W",
+      "name": "Rebuttal",
+      "page": {
+        "title": "Template:Data Mel/Rebuttal",
+        "revid": 4095263
+      },
+      "damageTypes": [
+        "magic"
+      ],
+      "delivery": {
+        "targeting": [
+          "auto"
+        ],
+        "affectsEnemies": true,
+        "projectile": "yes",
+        "spellShield": "yes"
+      },
+      "applies": [],
+      "movement": [],
+      "states": [
+        {
+          "state": "projectile block",
+          "evidence": [
+            {
+              "page": "Projectile",
+              "revid": 3999064
+            },
+            {
+              "page": "Template:Data Mel/Rebuttal",
+              "revid": 4095263,
+              "quote": "The nova destroys all hostile non-turret projectiles that collide with it."
+            }
+          ]
+        },
+        {
+          "state": "shield",
+          "evidence": [
+            {
+              "page": "Template:Data Mel/Rebuttal",
+              "revid": 4095263,
+              "quote": "Mel and allies that come into contact with it are granted a shield and 10 – 30 (based on level)% (+ 4% per 100 AP) bonus movement speed, both lasting 2 seconds."
+            }
+          ]
+        }
+      ],
+      "cooldown": 24,
+      "castTime": 0,
+      "speed": 3000,
+      "notes": [
+        "Spell shield will block all applicable bolts that hit the user from the same cast instance of Rebuttal."
+      ]
+    }
+  ]
+}

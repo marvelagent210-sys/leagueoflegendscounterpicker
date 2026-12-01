@@ -25,8 +25,8 @@ let catalog: Awaited<ReturnType<typeof loadRuneCatalog>>;
 let rules: Awaited<ReturnType<typeof loadCombatRuneRules>>;
 let shards: Awaited<ReturnType<typeof loadShardRules>>;
 beforeAll(async () => {
-  catalog = await loadRuneCatalog(path.join(datasetDir("16.21"), "rune-sources"));
-  [rules, shards] = await Promise.all([loadCombatRuneRules("16.21", catalog), loadShardRules("16.21", catalog)]);
+  catalog = await loadRuneCatalog(path.join(datasetDir("16.23"), "rune-sources"));
+  [rules, shards] = await Promise.all([loadCombatRuneRules("16.23", catalog), loadShardRules("16.23", catalog)]);
 });
 
 const dummy = (adaptiveType: "Physical" | "Magic" = "Physical", options: Parameters<typeof fighter>[0] = {}): FighterSpec => ({

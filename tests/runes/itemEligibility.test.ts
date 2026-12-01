@@ -8,7 +8,7 @@ vi.mock("node:fs/promises", async () => {
   return { ...actual, readFile: vi.fn(actual.readFile) };
 });
 
-const catalog = await loadItemCatalog("16.21");
+const catalog = await loadItemCatalog("16.23");
 afterEach(() => vi.mocked(readFile).mockClear());
 
 describe("reviewed fixed-item eligibility for adaptive shards", () => {
@@ -24,7 +24,7 @@ describe("reviewed fixed-item eligibility for adaptive shards", () => {
 
   it("accepts an empty side's fixed build without inventing stats", async () => {
     const result = await reviewAdaptiveItemBuild(catalog, []);
-    expect(result).toMatchObject({ schema: 1, dataset: "16.21", items: [] });
+    expect(result).toMatchObject({ schema: 1, dataset: "16.23", items: [] });
     expect(result.catalogSHA256).toMatch(/^[a-f0-9]{64}$/);
     expect(result.implementationSHA256).toMatch(/^[a-f0-9]{64}$/);
   });
@@ -54,8 +54,8 @@ describe("reviewed fixed-item eligibility for adaptive shards", () => {
   });
 
   it("rejects a changed source dataset or patch", async () => {
-    await expect(reviewAdaptiveItemBuild({ ...catalog, dataset: "16.22" }, [])).rejects.toThrow(/reviewed 16.21/);
-    await expect(reviewAdaptiveItemBuild({ ...catalog, patch: "26.22" }, [])).rejects.toThrow(/reviewed 16.21/);
+    await expect(reviewAdaptiveItemBuild({ ...catalog, dataset: "16.22" }, [])).rejects.toThrow(/reviewed 16.23/);
+    await expect(reviewAdaptiveItemBuild({ ...catalog, patch: "26.22" }, [])).rejects.toThrow(/reviewed 16.23/);
   });
 
   it("rejects changed values, passive text, source provenance and future catalog entries", async () => {

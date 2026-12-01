@@ -10,7 +10,7 @@ import { equipBuild, equipOptions, findItem, loadItemCatalog } from "../../pipel
 import { castWhenReady, standStill } from "../sim/helpers";
 import { ability, fighter } from "../sim/kits";
 
-const catalog = await loadItemCatalog("16.21");
+const catalog = await loadItemCatalog("16.23");
 const options = equipOptions(catalog);
 const equip = (spec: FighterSpec, ...names: string[]) => equipBuild(spec, names, catalog).spec;
 const parts = (spec: FighterSpec, ...names: string[]) => names.map(name =>

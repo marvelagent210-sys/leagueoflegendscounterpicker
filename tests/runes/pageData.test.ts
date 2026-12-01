@@ -8,21 +8,21 @@ import { DEFAULT_APP_SETTINGS, fightKey, sanitize } from "../../web/src/settings
 let pages: PlainPages;
 let data: Awaited<ReturnType<typeof loadSimData>>;
 beforeAll(async () => {
-  data = await loadSimData("16.21");
-  pages = (await loadPlainPages("16.21"))!;
+  data = await loadSimData("16.23");
+  pages = (await loadPlainPages("16.23"))!;
 });
 const fighter = async (name: string) => {
   const champion = findChampion(data.champions, name);
-  return { champion: { id: champion.id, adaptiveType: champion.adaptiveType }, spec: (await loadFighter("16.21", champion)).spec };
+  return { champion: { id: champion.id, adaptiveType: champion.adaptiveType }, spec: (await loadFighter("16.23", champion)).spec };
 };
 
 describe("the stored rune pages in plain-stat duels", () => {
   it("publish a checked bundle: every page legal, for its dataset", () => {
-    expect(validateRunePageData(pages.data, "16.21", pages.data.patch)).toBe(pages.data);
-    expect(() => validateRunePageData({ ...pages.data, dataset: "16.20" }, "16.21")).toThrow(/dataset/);
+    expect(validateRunePageData(pages.data, "16.23", pages.data.patch)).toBe(pages.data);
+    expect(() => validateRunePageData({ ...pages.data, dataset: "16.20" }, "16.23")).toThrow(/dataset/);
     const darius = pages.data.pages.Darius!;
-    expect(() => validateRunePageData({ ...pages.data, pages: { Darius: { ...darius, primary: [8010, 8010, 8010, 8010] } } }, "16.21")).toThrow(/Darius's page is not legal/);
-    expect(() => validateRunePageData({ ...pages.data, simulationFingerprint: "a" }, "16.21", undefined, "b")).toThrow(/revision/);
+    expect(() => validateRunePageData({ ...pages.data, pages: { Darius: { ...darius, primary: [8010, 8010, 8010, 8010] } } }, "16.23")).toThrow(/Darius's page is not legal/);
+    expect(() => validateRunePageData({ ...pages.data, simulationFingerprint: "a" }, "16.23", undefined, "b")).toThrow(/revision/);
   });
 
   it("equip a champion's runes with its page's shards, or a selection in their place", async () => {

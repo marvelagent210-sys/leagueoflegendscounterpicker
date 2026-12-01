@@ -154,7 +154,7 @@ describe("inconsistent catalogs fail closed", () => {
 
 describe("current patch page layout", () => {
   it("validates every primary/secondary path pair against the complete committed catalog", () => {
-    const source = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
+    const source = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
     expect(source.paths).toHaveLength(5);
     expect(source.runes).toHaveLength(62);
     expect(source.shards).toHaveLength(7);

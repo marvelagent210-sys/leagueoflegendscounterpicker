@@ -18,18 +18,18 @@ import { STORED_MATCH_SECONDS, storedRuneState } from "../../runes/pageState";
 let catalogs: PageCatalogs;
 let data: Awaited<ReturnType<typeof loadSimData>>;
 beforeAll(async () => {
-  data = await loadSimData("16.21");
-  const runes = await loadRuneCatalog(path.join(datasetDir("16.21"), "rune-sources"));
+  data = await loadSimData("16.23");
+  const runes = await loadRuneCatalog(path.join(datasetDir("16.23"), "rune-sources"));
   catalogs = {
-    runes, combat: await loadCombatRuneRules("16.21", runes), shards: await loadShardRules("16.21", runes),
-    items: await loadItemCatalog("16.21"), spells: await loadSpellCatalog("16.21"),
+    runes, combat: await loadCombatRuneRules("16.23", runes), shards: await loadShardRules("16.23", runes),
+    items: await loadItemCatalog("16.23"), spells: await loadSpellCatalog("16.23"),
   };
 });
 
 const fighterFor = async (name: string, build: string[], spells = ["Flash", "Ignite"]): Promise<PageFighter> => {
   const champion = findChampion(data.champions, name);
   return {
-    spec: (await loadFighter("16.21", champion)).spec, adaptiveType: champion.adaptiveType, build, spells,
+    spec: (await loadFighter("16.23", champion)).spec, adaptiveType: champion.adaptiveType, build, spells,
     eligibility: await reviewAdaptiveItemBuild(catalogs.items, build).catch(() => undefined),
   };
 };
@@ -112,7 +112,7 @@ describe("the per-champion page search", () => {
 
 describe("the stored pages", () => {
   it("hold one legal page per champion, of implemented or no-effect runes", async () => {
-    const file = await loadStoredPages("16.21", catalogs.runes);
+    const file = await loadStoredPages("16.23", catalogs.runes);
     expect(Object.keys(file.pages).sort()).toEqual(Object.keys(KITS).sort());
     expect(file.method.sampleSize).toBe(SAMPLE_SIZE);
     for (const entry of Object.values(file.pages)) expect(pageRunes(entry.page).every(pageCandidate)).toBe(true);

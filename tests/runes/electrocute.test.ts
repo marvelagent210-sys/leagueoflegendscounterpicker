@@ -16,8 +16,8 @@ import { ability, fighter } from "../sim/kits";
 let catalog: Awaited<ReturnType<typeof loadRuneCatalog>>;
 let rules: Awaited<ReturnType<typeof loadCombatRuneRules>>;
 beforeAll(async () => {
-  catalog = await loadRuneCatalog(path.join(datasetDir("16.21"), "rune-sources"));
-  rules = await loadCombatRuneRules("16.21", catalog);
+  catalog = await loadRuneCatalog(path.join(datasetDir("16.23"), "rune-sources"));
+  rules = await loadCombatRuneRules("16.23", catalog);
 });
 const packet = { type: "damage", damageType: "magic", amount: { base: 10 } } satisfies Effect;
 const burn: Effect = { type: "dot", damageType: "magic", total: { base: 40 }, duration: 4, interval: 1 };

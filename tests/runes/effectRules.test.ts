@@ -6,7 +6,7 @@ import { DATA_DIR } from "../../pipeline/config";
 import { buildCombatRuneRules, COMBAT_RUNE_GAME_URL, loadCombatRuneRules, type CombatRuneSourceBundle } from "../../pipeline/runes/effects";
 import type { RuneCatalog } from "../../runes/catalog";
 
-const directory = path.join(DATA_DIR, "16.21");
+const directory = path.join(DATA_DIR, "16.23");
 const originalCatalog = JSON.parse(readFileSync(path.join(directory, "rune-catalog.json"), "utf8")) as RuneCatalog;
 const originalBundle = JSON.parse(readFileSync(path.join(directory, "rune-combat-sources.json"), "utf8")) as CombatRuneSourceBundle;
 const originalGame = readFileSync(path.join(directory, "rune-game-perks.json"), "utf8");
@@ -430,7 +430,7 @@ describe("Font of Life source rules", () => {
 });
 
 describe("Aftershock source rules", () => {
-  it("uses the patch 26.21 grants and both client level curves", () => {
+  it("uses the patch 26.23 grants and both client level curves", () => {
     expect(build().aftershock).toEqual({
       modelLevel: 20, flatResistance: 45, bonusResistanceRatio: 0.75, maxResistance: 2690 / 17,
       baseDamage: 2230 / 17, bonusHealthRatio: 0.08, duration: 2.5, cooldown: 20, radius: 350,
@@ -822,7 +822,7 @@ describe("Presence of Mind detailed source rules", () => {
 describe("reviewed combat rune numeric rules", () => {
   it("reads the current Wiki formulas and cross-checks their client float32 values", () => {
     expect(build()).toMatchObject({
-      schema: 1, dataset: "16.21", patch: "26.21",
+      schema: 1, dataset: "16.23", patch: "26.23",
       absorbLife: { heal: 27 },
       pressTheAttack: { modelLevel: 20, damage: 2960 / 17, hitsRequired: 3, stackDuration: 4,
         cooldown: 6, damageIncrease: 0.08, combatDuration: 5, combatExpiryModel: "last-qualified-activity",
@@ -1219,8 +1219,8 @@ describe("reviewed combat rune numeric rules", () => {
     const input = fixture(), before = JSON.stringify(input);
     const first = build(input);
     expect(build(input)).toEqual(first);
-    expect(await loadCombatRuneRules("16.21")).toEqual(first);
-    expect(await loadCombatRuneRules("16.21", input.catalog)).toEqual(first);
+    expect(await loadCombatRuneRules("16.23")).toEqual(first);
+    expect(await loadCombatRuneRules("16.23", input.catalog)).toEqual(first);
     first.evidence[0]!.text = "changed result";
     expect(build(input).evidence[0]!.text).not.toBe("changed result");
     expect(JSON.stringify(input)).toBe(before);
@@ -1323,7 +1323,7 @@ describe("dataset and version binding", () => {
   });
 
   it("rejects redirected, unversioned or re-pinned client descriptors", () => {
-    for (const url of [COMBAT_RUNE_GAME_URL.replace("16.21", "latest"), COMBAT_RUNE_GAME_URL + "?alternate=1"]) {
+    for (const url of [COMBAT_RUNE_GAME_URL.replace("16.23", "latest"), COMBAT_RUNE_GAME_URL + "?alternate=1"]) {
       const input = fixture(); input.bundle.gameData.url = url;
       expect(() => build(input)).toThrow(/game source version or hash needs review/);
     }
@@ -1332,9 +1332,9 @@ describe("dataset and version binding", () => {
   });
 
   it("prevents a requested directory from relabeling the reviewed sources", async () => {
-    for (const dataset of ["16.20", "../16.21", "latest"]) await expect(loadCombatRuneRules(dataset)).rejects.toThrow(/expected the reviewed dataset/);
+    for (const dataset of ["16.20", "../16.23", "latest"]) await expect(loadCombatRuneRules(dataset)).rejects.toThrow(/expected the reviewed dataset/);
     const catalog = fixture().catalog; catalog.dataset = "16.20";
-    await expect(loadCombatRuneRules("16.21", catalog)).rejects.toThrow(/catalog versions differ/);
+    await expect(loadCombatRuneRules("16.23", catalog)).rejects.toThrow(/catalog versions differ/);
   });
 });
 

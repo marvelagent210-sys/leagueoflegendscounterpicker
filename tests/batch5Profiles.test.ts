@@ -4,7 +4,7 @@ import { buildProfiles } from "../pipeline/profiles/build";
 import { championData, context, records } from "./kits/helpers";
 
 const ids = ["Corki", "Draven", "KogMaw", "Sivir", "Tristana", "Twitch"];
-const json = (file: string) => JSON.parse(readFileSync(new URL(`../data/16.21/${file}`, import.meta.url), "utf8"));
+const json = (file: string) => JSON.parse(readFileSync(new URL(`../data/16.23/${file}`, import.meta.url), "utf8"));
 const built = buildProfiles(ids.map(championData), ids.flatMap(records), json("glossary.json"));
 
 describe("reviewed batch-five fallback profiles", () => {

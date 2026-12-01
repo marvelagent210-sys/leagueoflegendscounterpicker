@@ -29,8 +29,8 @@ const shaco: KitModule = {
     const box = kit.pet("Jack in the Box / Mini-Box");
     const clone = kit.pet("Hallucination");
 
-    // Backstab: 20 – 30 (based on level) (+ 20% bonus AD) on attacks from behind, affected by critical strikes.
-    const backstabWords = "Shaco's basic attacks are empowered to deal 20 – 30 (based on level) (+ 20% bonus AD) bonus physical damage when hitting an enemy from behind.";
+    // Backstab: 20 – 35 (based on level) (+ 20% bonus AD) on attacks from behind, affected by critical strikes.
+    const backstabWords = "Shaco's basic attacks are empowered to deal 20 – 35 (based on level) (+ 20% bonus AD) bonus physical damage when hitting an enemy from behind.";
     const backstab: Formula = { base: p.levelValue(backstabWords, 0), ratios: { bonusAD: p.quoted(backstabWords, 2) / 100 } };
     p.quote("This damage is affected by critical strike modifiers.");
     p.quote("Backstab's bonus damage adds to the damage instance of the original basic attack.");

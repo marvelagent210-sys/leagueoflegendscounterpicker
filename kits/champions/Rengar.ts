@@ -14,14 +14,14 @@ const rengar: KitModule = {
   champion: "Rengar",
   build(kit) {
     const p = kit.ability("I"), q = kit.ability("Q"), w = kit.ability("W"), e = kit.ability("E"), r = kit.ability("R");
-    const ferocityMax = p.quoted("stacking up 4 times"), ferocitySeconds = p.quoted("Ferocity for 1 second"), combatSeconds = p.quoted("for 10 seconds after dealing or taking damage");
+    const ferocityMax = p.quoted("stacking up 4 times"), ferocitySeconds = p.quoted("Ferocity for 1 second"), combatSeconds = p.quoted("prevented from expiring for 10 seconds after dealing damage, excluding periodic or proc damage, or upon taking any damage");
     const ferocitySpeed = p.levelValue("30 / 40 / 50 (based on level)% bonus movement speed") / 100, ferocitySpeedSeconds = p.quoted("movement speed for 1.5 seconds");
     const brushSeconds = p.quoted("lingers for 0.35 seconds"), leapRange = p.field("range"), leapLanding = p.field("targetRange"), leapSpeed = p.field("speed");
     const leapGain = p.quoted("generates 1 Ferocity"), trophyWindow = p.quoted("within 3 seconds of damaging them");
     const trophySeries = p.seriesIn("Trophies grant bonus attack damage");
     if (trophySeries.kind !== "variable") throw new Error("Rengar requires the pinned trophy series");
     const trophyFirst = Number(trophySeries.values[0]) / 100;
-    p.quote("not refreshing on subsequent triggers"); p.quote("excluding damage dealt by damage over time or proc effects");
+    p.quote("not refreshing on subsequent triggers");
     p.quote("While grounded or rooted"); p.quote("Go off even if Rengar loses sight of the target"); p.quote("Not go off if the dash was interrupted");
     const qDamage = q.formula("Additional Physical Damage"), qEmpDamage: Formula = { base: q.levelValue("damage is modified to deal 35 – 240"), ratios: { AD: q.quoted("(+ 20% AD)") / 100 } };
     const qAS = q.quoted("gains 40% bonus attack speed") / 100, qAttacks = ({ two: 2 } as const)[q.quote("next two basic attacks").split(" ")[1] as "two"];
@@ -38,7 +38,8 @@ const rengar: KitModule = {
     e.gameQuote('"mMissileWidth":70.0', empoweredMissileObject); e.quote("The target is rooted instead of slowed");
     e.quote("This ability will cast from wherever the caster is at the end of the cast time");
     e.quote("he will buffer them and cast them when Bola Strike completes");
-    const rDuration = r.number("Effect Duration"), rSpeed = r.fraction("Bonus Movement Speed"), rFade = r.quoted("After a 2-second delay"), rCamouflageCap = r.quoted("camouflage can only last up to 14 seconds");
+    const rDuration = r.number("Effect Duration"), rSpeed = r.fraction("Bonus Movement Speed"), rFade = r.quoted("After a 2-second delay");
+    r.quote("After a 2-second delay, he also becomes camouflaged and gains Unseen Predator");
     const rRevealRange = r.field("effectRadius"), rMarkedRange = r.quoted("within 1600 range"), rDetection = r.quoted("Detection Radius: 710"), rBonus = r.quoted("deals 100% AD") / 100, rArmor = r.number("Armor Reduction"), rArmorSeconds = r.quoted("armor reduction for 4 seconds");
     r.quote("Attacking or casting abilities other than Savagery ends Thrill of the Hunt immediately"); r.textField("cooldownStart"); r.quote("If the attack is prevented or blocked");
     p.gameQuote('"name":"MaxFerocity","values":[4.0,4.0,4.0,4.0,4.0,4.0,4.0]');
@@ -53,7 +54,7 @@ const rengar: KitModule = {
     kit.assume("Savagery grants the pinned ordinary damage, not the outdated blurb's guaranteed critical strike. Each cast gives 40% AS for its next two declared attacks within three seconds. Ordinary and empowered AS instances stack; a later Savagery replaces a still-unused first-attack damage empowerment. Empowered Q additionally grants the level-20 107% AS for five seconds when its attack is consumed. Its ordinary cooldown begins at first attack launch or empowerment expiration. No miss-preservation or permanent-Ferocity bugs are invented.");
     kit.assume("Battle Roar heals from actual health lost in the preceding 1.5 seconds, excluding shield absorption and overkill. Monster-class sources store 100%; other sources store 50%. Grey health remains available to both normal and empowered casts until its original expiry. Each actual eligible area body receives separately guarded magic damage; only explicit monsters take the level-20 monster bonus. Empowered W cleanses all removable crowd control, including suppression, and is castable while disabled except during stasis; it grants no invented immunity. Q and W wait until Bola Strike's nonzero cast finishes rather than bypassing its sourced buffer rule; the simulator has no player-input queue.");
     kit.assume("Bola Strike is a finite first-contact projectile that independently respects spell shield, parry and projectile walls. Its empowered root inherits the ordinary 1.75-second control duration because the exact template says rooted instead of slowed without a separate duration. Both variants grant two seconds of true sight. The primary wiki 140 width and binary 70 collision radius agree; released bolas finish after caster death.");
-    kit.assume("Thrill of the Hunt starts its 20-second duration on cast, gains camouflage after two seconds, and caps camouflage at 14 seconds. Primary wiki detection radius 710 takes precedence over the binary's conflicting 750. It reveals the actual opposing champion on entry to 3500 for the remaining effect, marks them within 1600, and breaks on attack declaration or non-Q ability declaration. Its extra basic damage precedes the four-second flat armor reduction and requires an unblocked connected attack. The source's unquantified very short residual attack mark is conservatively limited to the declared attack. No allies, alert UI, or multi-champion detection are invented.");
+    kit.assume("Thrill of the Hunt starts its 20-second duration on cast, and gains camouflage after two seconds until it ends. Primary wiki detection radius 710 takes precedence over the binary's conflicting 750. It reveals the actual opposing champion on entry to 3500 for the remaining effect, marks them within 1600, and breaks on attack declaration or non-Q ability declaration. Its extra basic damage precedes the four-second flat armor reduction and requires an unblocked connected attack. The source's unquantified very short residual attack mark is conservatively limited to the declared attack. No allies, alert UI, or multi-champion detection are invented.");
     kit.assume("The ordinary policy reserves offensive Thrill of the Hunt in hold and trade modes and preserves completed-trade retreat. Ferocity uses the wiki's level-20 extrapolations; the primary 50% empowered movement speed takes precedence over the binary's level-19 60% breakpoint.");
 
     const predator = (self: Unit, brush: boolean, tick: number) => !ccTypes(self).has("root") && !ccTypes(self).has("ground") && (brush || hasState(self, "camouflage") || tick < Number(self.memory.brushUntil ?? -1));
@@ -132,7 +133,7 @@ const rengar: KitModule = {
           if (ctx.memory.hunt) {
             if (!ctx.self.alive || ctx.tick >= Number(ctx.memory.huntUntil)) endR(ctx);
             else {
-              if (ctx.tick >= Number(ctx.memory.huntFade) && ctx.tick < Number(ctx.memory.huntFade) + ticks(rCamouflageCap) && !hasState(ctx.self, "camouflage")) applyEffect(ctx.world, ctx.self, ctx.self, { type: "state", state: "camouflage", duration: Math.min(Number(ctx.memory.huntUntil) - ctx.tick, ticks(rCamouflageCap)) / 30, value: rDetection }, { ability: byKey("R"), scale: 1 });
+              if (ctx.tick >= Number(ctx.memory.huntFade) && ctx.tick < Number(ctx.memory.huntUntil) && !hasState(ctx.self, "camouflage")) applyEffect(ctx.world, ctx.self, ctx.self, { type: "state", state: "camouflage", duration: (Number(ctx.memory.huntUntil) - ctx.tick) / 30, value: rDetection }, { ability: byKey("R"), scale: 1 });
               if (ctx.enemy.alive && Math.abs(ctx.self.x - ctx.enemy.x) <= rRevealRange) applyEffect(ctx.world, ctx.self, ctx.enemy, { type: "state", state: "revealed", duration: (Number(ctx.memory.huntUntil) - ctx.tick) / 30 }, { ability: byKey("R"), scale: 1 });
             }
           }

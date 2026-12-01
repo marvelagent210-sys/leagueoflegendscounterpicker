@@ -11,13 +11,13 @@ import type { CombatRuneRules } from "../../runes/effectRules";
 import { FIRST_COMBAT_RUNE_IDS, equipRuneEffects, runeMatchupSpecs, validateCombatRuneSelection } from "../../runes/effects";
 import { fighter as baseFighter } from "../sim/kits";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
 const allIds = catalog.runes.map((rune) => rune.id);
 /** Zero mitigation keeps the packet expectations focused on hook composition. */
 const fighter = (options: Parameters<typeof baseFighter>[0] = {}): FighterSpec =>
   baseFighter({ ...options, base: { armor: 0, mr: 0, ...options.base } });
 const rules: CombatRuneRules = {
-  schema: 1, dataset: "16.21", patch: "26.21",
+  schema: 1, dataset: "16.23", patch: "26.23",
   conditioning: { armor: 8, magicResistance: 8, totalRatio: 0.03, unlockSeconds: 720 },
   gatheringStorm: { intervalSeconds: 600, forceCoefficient: 4, adRatio: 0.6, apRatio: 1 },
   absoluteFocus: { modelLevel: 20, healthThreshold: 0.7, adaptiveForce: 564 / 17, adRatio: 0.6, apRatio: 1 },

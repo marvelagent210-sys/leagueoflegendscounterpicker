@@ -1474,6 +1474,8 @@ function resolveAbilityHit(world: World, caster: Unit, target: Unit, ability: Ab
   if (spellShield && ability.flags?.spellShield !== false) {
     consumeSpellShield(world, caster, target, ability, effects, packetOrigin(world, caster));
     log(world, target.side, `spell shield blocks ${ability.name}`);
+    const shielded = caster.spec.hooks?.onOwnAbilitySpellShielded;
+    if (shielded) runHook(() => shielded({ ...hookContext(world, caster, ability, target), scale }));
     return;
   }
   const dodged = (ability.flags?.dodge ?? ability.flags?.parry) === true && hasState(target, "dodgeAttacks");

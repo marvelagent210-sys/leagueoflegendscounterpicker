@@ -11,7 +11,7 @@ import { STAGES, stageOf, withStage } from "../../web/src/stages";
 
 let rules: CombatRuneRules;
 let pages: PlainPages;
-beforeAll(async () => { pages = (await loadPlainPages("16.21"))!; rules = pages.data.combat; });
+beforeAll(async () => { pages = (await loadPlainPages("16.23"))!; rules = pages.data.combat; });
 
 describe("game-stage presets at level 20", () => {
   it("late game is the precomputed results' setup", () => {
@@ -47,10 +47,10 @@ describe("game-stage presets at level 20", () => {
   });
 
   it("equips every champion's page at every stage", async () => {
-    const data = await loadSimData("16.21");
+    const data = await loadSimData("16.23");
     for (const id of Object.keys(pages.data.pages)) {
       const champion = findChampion(data.champions, id);
-      const spec = (await loadFighter("16.21", champion)).spec;
+      const spec = (await loadFighter("16.23", champion)).spec;
       for (const stage of Object.values(STAGES)) {
         expect(() => equipPlainPage(spec, { id, adaptiveType: champion.adaptiveType }, pages.data, pages.shards, undefined, stage.runes), `${id} at ${stage.id}`).not.toThrow();
       }

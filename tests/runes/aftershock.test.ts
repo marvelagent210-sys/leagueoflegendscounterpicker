@@ -26,8 +26,8 @@ const stun: Effect = { type: "cc", cc: "stun", duration: 0.5 };
 let catalog: Awaited<ReturnType<typeof loadRuneCatalog>>;
 let rules: Awaited<ReturnType<typeof loadCombatRuneRules>>;
 beforeAll(async () => {
-  catalog = await loadRuneCatalog(path.join(datasetDir("16.21"), "rune-sources"));
-  rules = await loadCombatRuneRules("16.21", catalog);
+  catalog = await loadRuneCatalog(path.join(datasetDir("16.23"), "rune-sources"));
+  rules = await loadCombatRuneRules("16.23", catalog);
 });
 
 const equip = (spec: FighterSpec, selection = [ID], overgrowthDeaths?: number) =>

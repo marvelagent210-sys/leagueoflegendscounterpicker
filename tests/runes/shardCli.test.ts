@@ -6,7 +6,7 @@ import type { RuneCatalog } from "../../runes/catalog";
 import { REPO_ROOT } from "../../pipeline/config";
 import { shardOption } from "../../pipeline/runes/shardOptions";
 
-const catalog = JSON.parse(readFileSync(path.join(REPO_ROOT, "data/16.21/rune-catalog.json"), "utf8")) as RuneCatalog;
+const catalog = JSON.parse(readFileSync(path.join(REPO_ROOT, "data/16.23/rune-catalog.json"), "utf8")) as RuneCatalog;
 
 describe("explicit duel shard arguments", () => {
   it("keeps omissions separate from a selection and accepts repeated cross-row shards", () => {
@@ -28,14 +28,14 @@ describe("explicit duel shard arguments", () => {
 
 function duel(...args: string[]) {
   return spawnSync(process.execPath, ["--import", path.join(REPO_ROOT, "node_modules/tsx/dist/loader.mjs"),
-    path.join(REPO_ROOT, "pipeline/cli/duel.ts"), "Darius", "Garen", "--dataset", "16.21", ...args],
+    path.join(REPO_ROOT, "pipeline/cli/duel.ts"), "Darius", "Garen", "--dataset", "16.23", ...args],
   { cwd: REPO_ROOT, encoding: "utf8", timeout: 25_000 });
 }
 
 describe("manual duels with stat shards", () => {
   it.each(["5005,5001,5001", "5008,5008,5011"])("runs Kai'Sa with explicit shards %s and reports evolution eligibility", (selection) => {
     const result = spawnSync(process.execPath, ["--import", path.join(REPO_ROOT, "node_modules/tsx/dist/loader.mjs"),
-      path.join(REPO_ROOT, "pipeline/cli/duel.ts"), "Kaisa", "Garen", "--dataset", "16.21", "--gold", "0", "--shards", selection],
+      path.join(REPO_ROOT, "pipeline/cli/duel.ts"), "Kaisa", "Garen", "--dataset", "16.23", "--gold", "0", "--shards", selection],
     { cwd: REPO_ROOT, encoding: "utf8", timeout: 25_000 });
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toContain("stat shards:");

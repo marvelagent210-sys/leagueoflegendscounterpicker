@@ -18,8 +18,8 @@ import { kit } from "../kits/helpers";
 import { idle, lasting, ticksOf } from "../sim/helpers";
 import { ability, fighter, RANGED } from "../sim/kits";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
-const rules = await loadCombatRuneRules("16.21", catalog);
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
+const rules = await loadCombatRuneRules("16.23", catalog);
 const label = "Grasp of the Undying";
 const magic: Effect = { type: "damage", damageType: "magic", amount: { base: 40 } };
 const summon: PetSpec = { kind: "fixture", name: "Targetable summon", hp: 1000, armor: 0, mr: 0,

@@ -8,17 +8,17 @@ import { buildsApply, shownResults } from "../../web/src/builds";
 import { matchupCacheKey, needsSimulation } from "../../web/src/sim/cache";
 import { DEFAULT_APP_SETTINGS, fightKey, sanitize, shardSelections, shardsSelected, simulationKey, swapShardSides } from "../../web/src/settings";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
 const data: StatShardData = {
-  schema: 1, dataset: "16.21", patch: "26.21", simulationFingerprint: "revision-a",
+  schema: 1, dataset: "16.23", patch: "26.23", simulationFingerprint: "revision-a",
   catalog: { schema: 1, dataset: catalog.dataset, patch: catalog.patch, shards: catalog.shards, shardSlots: catalog.shardSlots },
-  rules: await loadShardRules("16.21", catalog),
+  rules: await loadShardRules("16.23", catalog),
 };
 
 describe("compact browser shard inputs", () => {
   it("accepts the compiled sources and returns an independent snapshot", () => {
     const input = structuredClone(data);
-    const validated = validateStatShardData(input, "16.21", "26.21", "revision-a");
+    const validated = validateStatShardData(input, "16.23", "26.23", "revision-a");
     expect(validated).toEqual(data);
     input.catalog.shards[0]!.name = "Changed";
     input.catalog.shardSlots[0]![0] = 9999;
@@ -28,32 +28,32 @@ describe("compact browser shard inputs", () => {
 
   it("rejects another dataset, patch, source revision or an unbound compact file", () => {
     expect(() => validateStatShardData(data, "16.22", "26.22")).toThrow(/dataset/);
-    expect(() => validateStatShardData(data, "16.21", "26.22")).toThrow(/patch/);
-    expect(() => validateStatShardData(data, "16.21", "26.21", "revision-b")).toThrow(/source revision/);
+    expect(() => validateStatShardData(data, "16.23", "26.22")).toThrow(/patch/);
+    expect(() => validateStatShardData(data, "16.23", "26.23", "revision-b")).toThrow(/source revision/);
     const unbound = { ...data, simulationFingerprint: undefined };
-    expect(() => validateStatShardData(unbound, "16.21", "26.21", "revision-a")).toThrow(/source revision/);
-    expect(validateStatShardData(unbound, "16.21").simulationFingerprint).toBeUndefined();
+    expect(() => validateStatShardData(unbound, "16.23", "26.23", "revision-a")).toThrow(/source revision/);
+    expect(validateStatShardData(unbound, "16.23").simulationFingerprint).toBeUndefined();
   });
 
   it("rejects catalog layouts and inventory that no longer match the reviewed sources", () => {
     const layout = structuredClone(data); layout.catalog.shardSlots[0]![0] = 5011;
-    expect(() => validateStatShardData(layout, "16.21")).toThrow(/rows/);
+    expect(() => validateStatShardData(layout, "16.23")).toThrow(/rows/);
     const duplicate = structuredClone(data); duplicate.catalog.shards[1] = duplicate.catalog.shards[0]!;
-    expect(() => validateStatShardData(duplicate, "16.21")).toThrow(/inventory/);
+    expect(() => validateStatShardData(duplicate, "16.23")).toThrow(/inventory/);
     const missing = structuredClone(data); missing.catalog.shards.pop();
-    expect(() => validateStatShardData(missing, "16.21")).toThrow(/seven/);
+    expect(() => validateStatShardData(missing, "16.23")).toThrow(/seven/);
     const future = structuredClone(data); future.catalog.shards[0]!.id = 5999;
-    expect(() => validateStatShardData(future, "16.21")).toThrow(/inventory/);
+    expect(() => validateStatShardData(future, "16.23")).toThrow(/inventory/);
   });
 
   it("rejects changed numeric rules and incomplete or changed pinned evidence", () => {
     const rule = structuredClone(data); rule.rules.healthPerLevel = 9;
-    expect(() => validateStatShardData(rule, "16.21")).toThrow(/healthPerLevel/);
+    expect(() => validateStatShardData(rule, "16.23")).toThrow(/healthPerLevel/);
     const revision = structuredClone(data); revision.rules.evidence[0]!.revid++;
-    expect(() => validateStatShardData(revision, "16.21")).toThrow(/evidence/);
+    expect(() => validateStatShardData(revision, "16.23")).toThrow(/evidence/);
     const missing = structuredClone(data); missing.rules.evidence = missing.rules.evidence.filter((entry) => entry.title !== "Tenacity");
-    expect(() => validateStatShardData(missing, "16.21")).toThrow(/six/);
-    expect(() => validateStatShardData(null, "16.21")).toThrow(/object/);
+    expect(() => validateStatShardData(missing, "16.23")).toThrow(/six/);
+    expect(() => validateStatShardData(null, "16.23")).toThrow(/object/);
   });
 
   it("labels the compiled level-20 amounts instead of the client's 180-health endpoint", () => {

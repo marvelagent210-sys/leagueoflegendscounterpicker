@@ -13,8 +13,8 @@ import { NO_DUEL_EFFECT_RUNES, NO_DUEL_EFFECT_RUNE_IDS, equipRuneEffects, valida
 import { createWorld, runWorld } from "../../engine/sim/simulate";
 import { kit } from "../kits/helpers";
 
-const catalog = await loadRuneCatalog(path.join(DATA_DIR, "16.21", "rune-sources"));
-const rules = await loadCombatRuneRules("16.21", catalog);
+const catalog = await loadRuneCatalog(path.join(DATA_DIR, "16.23", "rune-sources"));
+const rules = await loadCombatRuneRules("16.23", catalog);
 
 describe("runes without effects in a duel", () => {
   it("are the nine Group 2 runes whose effects need gold, wards, trinkets, potions, out-of-combat time or turrets", () => {
@@ -29,9 +29,9 @@ describe("runes without effects in a duel", () => {
   });
 
   it("the committed catalog and report carry the status and its reason", () => {
-    const committed = JSON.parse(readFileSync(path.join(DATA_DIR, "16.21", "rune-catalog.json"), "utf8")) as typeof catalog;
+    const committed = JSON.parse(readFileSync(path.join(DATA_DIR, "16.23", "rune-catalog.json"), "utf8")) as typeof catalog;
     expect(committed.runes.filter((entry) => entry.combatStatus === "no-duel-effect")).toHaveLength(9);
-    const report = readFileSync(path.join(DATA_DIR, "16.21", "reports", "runes.md"), "utf8");
+    const report = readFileSync(path.join(DATA_DIR, "16.23", "reports", "runes.md"), "utf8");
     expect(report).toContain("| Demolish | 8446 | No effect in a duel: it damages turrets, and a duel has none |");
   });
 

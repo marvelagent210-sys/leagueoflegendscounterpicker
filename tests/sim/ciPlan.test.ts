@@ -20,8 +20,8 @@ describe("a refresh request", () => {
   it("reads the file, and the workflow's inputs over it", () => {
     const file = { dataset: "16.20", matrices: ["builds"], recompute: ["Darius"], shards: { builds: 3 }, note: "why" };
     expect(parseRequest(file, {}, kits)).toEqual({ dataset: "16.20", matrices: ["builds"], recompute: ["Darius"], shards: { builds: 3 } });
-    expect(parseRequest(file, { REFRESH_DATASET: "16.21", REFRESH_MATRICES: "sim, builds", REFRESH_RECOMPUTE: "Garen,Jax", REFRESH_SHARDS: "ignored" }, kits)).toEqual({
-      dataset: "16.21",
+    expect(parseRequest(file, { REFRESH_DATASET: "16.23", REFRESH_MATRICES: "sim, builds", REFRESH_RECOMPUTE: "Garen,Jax", REFRESH_SHARDS: "ignored" }, kits)).toEqual({
+      dataset: "16.23",
       matrices: ["sim", "builds"],
       recompute: ["Garen", "Jax"],
       shards: { builds: 3 },
@@ -62,7 +62,7 @@ describe("shards", () => {
     expect(shardCount(14878, SECONDS_PER_PAIRING.builds)).toBe(MAX_SHARDS);
     // More than that still runs on the twenty runners that run at once, each for longer.
     expect(shardCount(30000, SECONDS_PER_PAIRING.builds)).toBe(MAX_SHARDS);
-    // 26.21's plain-stats refresh: 9,522 pairings of about 6.7 s.
+    // 26.23's plain-stats refresh: 9,522 pairings of about 6.7 s.
     expect(shardCount(9522, SECONDS_PER_PAIRING.sim)).toBe(5);
     expect(shardCount(172, SECONDS_PER_PAIRING.sim)).toBe(1);
     // As requested, but no shard without a pairing.
@@ -73,8 +73,8 @@ describe("shards", () => {
   it("share the twenty jobs that run at once between the matrices, so that their shards end together", () => {
     const work = (sim: number, builds: number) => ({ sim: { pending: sim, secondsPerPairing: SECONDS_PER_PAIRING.sim }, builds: { pending: builds, secondsPerPairing: SECONDS_PER_PAIRING.builds } });
     const minutes = (pending: number, seconds: number, shards: number) => (pending * seconds) / shards / THREADS / 60;
-    // 10,222 plain-stats pairings (26.21's refresh) and the whole build matrix. Sized apart they
-    // would make 5 and 20 shards, and five of the 25 would wait for a runner (26.21's did); together,
+    // 10,222 plain-stats pairings (26.23's refresh) and the whole build matrix. Sized apart they
+    // would make 5 and 20 shards, and five of the 25 would wait for a runner (26.23's did); together,
     // 20 shards, each matrix's as long as whole shards allow: 71 and 84 minutes.
     const counts = planShards(work(10222, 14878));
     expect(counts).toEqual({ sim: 4, builds: 16, boots: 0 });

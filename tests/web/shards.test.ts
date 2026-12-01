@@ -16,14 +16,14 @@ import { DEFAULT_APP_SETTINGS, type AppSettings } from "../../web/src/settings";
 import { kitFor, runMatchup, type SimSource } from "../../web/src/sim/run";
 import { fighter } from "../sim/kits";
 
-const DIR = path.join(import.meta.dirname, "..", "..", "data", "16.21");
+const DIR = path.join(import.meta.dirname, "..", "..", "data", "16.23");
 const read = <T>(file: string): T => JSON.parse(readFileSync(path.join(DIR, file), "utf8")) as T;
 const champions = new Map(read<ChampionDataset>("champions.json").champions.map((champion) => [champion.id, champion]));
 const catalog = read<RuneCatalog>("rune-catalog.json");
-const rules = await loadShardRules("16.21", catalog);
+const rules = await loadShardRules("16.23", catalog);
 const shardData: StatShardData = {
-  schema: 1, dataset: "16.21", patch: "26.21",
-  catalog: { schema: 1, dataset: "16.21", patch: "26.21", shards: catalog.shards, shardSlots: catalog.shardSlots },
+  schema: 1, dataset: "16.23", patch: "26.23",
+  catalog: { schema: 1, dataset: "16.23", patch: "26.23", shards: catalog.shards, shardSlots: catalog.shardSlots },
   rules,
 };
 

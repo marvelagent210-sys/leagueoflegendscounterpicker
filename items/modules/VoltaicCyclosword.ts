@@ -12,7 +12,7 @@ export const VoltaicCyclosword: ItemModule = {
     const firmament = item.effect("Firmament");
     const lethality = firmament.meleeRanged("your next basic attack on-hit grants you 15 (melee) / 12 (ranged) lethality for 4 seconds");
     const seconds = firmament.quoted("lethality for 4 seconds");
-    const share = firmament.meleeRanged("deals bonus physical damage equal to 9% (melee) / 7% (ranged) of the target's current health");
+    const share = firmament.meleeRanged("deals bonus physical damage equal to 8% (melee) / 6% (ranged) of the target's current health");
     const pick = (pair: { melee: number; ranged: number }) => (fighter.ranged ? pair.ranged : pair.melee);
     const energized = fighter.energized();
     energized.add({

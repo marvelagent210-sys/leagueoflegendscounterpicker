@@ -9,18 +9,18 @@ import { type MeasurementContext, type MeasurementsFile, checkMeasurements, load
 let file: MeasurementsFile;
 let context: MeasurementContext;
 beforeAll(async () => {
-  file = await loadMeasurements("16.21");
-  context = await measurementContext("16.21");
+  file = await loadMeasurements("16.23");
+  context = await measurementContext("16.23");
 });
 
 describe("in-game measurements", () => {
   it("are well formed: unique ids, known kinds, and observations that say who, when, on which version and how", () => {
     expect(file.cases.length).toBeGreaterThan(0);
     const base = file.cases[0]!;
-    const broken = (change: object) => () => validateMeasurements({ ...file, cases: [{ ...base, ...change }] } as MeasurementsFile, "16.21");
-    expect(broken({ observed: { value: 100, recordedBy: "", recordedAt: "2026-12-01", gameVersion: "26.21", method: "x" } })).toThrow(/observation needs/);
+    const broken = (change: object) => () => validateMeasurements({ ...file, cases: [{ ...base, ...change }] } as MeasurementsFile, "16.23");
+    expect(broken({ observed: { value: 100, recordedBy: "", recordedAt: "2026-12-01", gameVersion: "26.23", method: "x" } })).toThrow(/observation needs/);
     expect(broken({ kind: "dps" })).toThrow(/unknown kind/);
-    expect(() => validateMeasurements({ ...file, cases: [base, base] }, "16.21")).toThrow(/repeated/);
+    expect(() => validateMeasurements({ ...file, cases: [base, base] }, "16.23")).toThrow(/repeated/);
   });
 
   it("agree with the model where recorded, and are playable where planned", async () => {
@@ -34,7 +34,7 @@ describe("in-game measurements", () => {
   it("compare a recorded value against the tolerance", async () => {
     const entry = file.cases.find((c) => c.id === "garen-basic-attack")!;
     const [predicted] = await checkMeasurements({ ...file, cases: [entry] }, context);
-    const record = (value: number) => ({ ...entry, observed: { value, recordedBy: "test", recordedAt: "2026-12-01", gameVersion: "26.21", method: "dummy health" } });
+    const record = (value: number) => ({ ...entry, observed: { value, recordedBy: "test", recordedAt: "2026-12-01", gameVersion: "26.23", method: "dummy health" } });
     const [close] = await checkMeasurements({ ...file, cases: [record(predicted!.predicted + 0.5)] }, context);
     const [far] = await checkMeasurements({ ...file, cases: [record(predicted!.predicted * 1.2)] }, context);
     expect(close!.ok).toBe(true);

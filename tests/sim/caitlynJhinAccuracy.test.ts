@@ -49,7 +49,7 @@ describe("Caitlyn and Jhin pinned numeric/evidence contracts", () => {
     const ability = compiled[champion]!.spec.abilities.find((entry) => entry.key === key)!; expect(ability).toMatchObject({ cooldown, cost, castTime });
   });
   it("retains independently attributed pinned game continuation and rejects changed raw critical templates", () => {
-    expect(compiled.Jhin!.evidence.some((entry) => entry.revid === 0 && entry.sourceVersion?.startsWith("16.21.") && entry.url?.includes("/16.21/"))).toBe(true);
+    expect(compiled.Jhin!.evidence.some((entry) => entry.revid === 0 && entry.sourceVersion?.startsWith("16.23.") && entry.url?.includes("/16.23/"))).toBe(true);
     const changed = structuredClone(records("Caitlyn")); changed.find((entry) => entry.kind === "I")!.sources = [];
     expect(() => compileKit(championData("Caitlyn"), changed, Caitlyn)).toThrow("critical damage|0 to 80");
   });
@@ -128,7 +128,7 @@ describe("Caitlyn Q, net, finite traps and channel", () => {
     const world = worldFor("Caitlyn", 300); cast(world, "W"); through(world, 37); expect(world.units[1].statuses.some((status) => status.key === "caitlyn:trap")).toBe(false);
     through(world, 38); expect(world.units[1].statuses.some((status) => status.key === "caitlyn:trap")).toBe(true); expect(world.units[0].charges.W?.count).toBe(4);
   });
-  it("a sprung trap makes its champion immune to every trap for three seconds, wherever it lies (26.21)", () => {
+  it("a sprung trap makes its champion immune to every trap for three seconds, wherever it lies (26.23)", () => {
     const world = worldFor("Caitlyn", 300); cast(world, "W"); through(world, 38);
     expect(world.units[1].statuses.some((status) => status.key === "caitlyn:trap")).toBe(true);
     const until = Number(world.units[0].memory.caitlynTrapImmuneUntil);
@@ -365,7 +365,7 @@ describe("Caitlyn/Jhin policy, delayed prediction and budget contracts", () => {
   });
   it.each(["Caitlyn", "Jhin"] as const)("%s spends 15000 on actual stats and reflects every scenario through the normal policy", (champion) => {
     const spec = compiled[champion]!.spec, darius = kit("Darius").spec;
-    const prices = (JSON.parse(readFileSync(new URL("../../data/16.21/rules.json", import.meta.url), "utf8")) as { statPrices: StatPrices }).statPrices;
+    const prices = (JSON.parse(readFileSync(new URL("../../data/16.23/rules.json", import.meta.url), "utf8")) as { statPrices: StatPrices }).statPrices;
     const forward = simulateMatchup(spec, darius, 15000, prices, { settings: { log: true } }), reverse = simulateMatchup(darius, spec, 15000, prices);
     expect(forward.builds).toEqual([reverse.builds[1], reverse.builds[0]]);
     for (const build of forward.builds) expect(Object.values(build.spent).reduce((sum, cost) => sum + cost, 0)).toBeCloseTo(15000, 8);

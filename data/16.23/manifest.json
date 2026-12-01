@@ -1,0 +1,306 @@
+{
+  "dataset": "16.23",
+  "patch": "26.23",
+  "fetchedAt": "2026-12-01T09:37:34.979Z",
+  "ddragon": {
+    "version": "16.23.1",
+    "champions": 173
+  },
+  "cdragon": {
+    "version": "16.23.8418428+branch.releases-16-23.content.release",
+    "championDetails": 173,
+    "characterRecords": [
+      "Aatrox",
+      "Ahri",
+      "Akali",
+      "Akshan",
+      "Alistar",
+      "Ambessa",
+      "Amumu",
+      "Anivia",
+      "Annie",
+      "Aphelios",
+      "Ashe",
+      "AurelionSol",
+      "Aurora",
+      "Azir",
+      "Bard",
+      "Belveth",
+      "Blitzcrank",
+      "Brand",
+      "Braum",
+      "Briar",
+      "Caitlyn",
+      "Camille",
+      "Cassiopeia",
+      "Chogath",
+      "Corki",
+      "Darius",
+      "Diana",
+      "DrMundo",
+      "Draven",
+      "Ekko",
+      "Elise",
+      "Evelynn",
+      "Ezreal",
+      "Fiddlesticks",
+      "Fiora",
+      "Fizz",
+      "Galio",
+      "Gangplank",
+      "Garen",
+      "Gnar",
+      "GnarBig",
+      "Gragas",
+      "Graves",
+      "Gwen",
+      "Hecarim",
+      "Heimerdinger",
+      "Hwei",
+      "Illaoi",
+      "Irelia",
+      "Ivern",
+      "Janna",
+      "JarvanIV",
+      "Jax",
+      "Jayce",
+      "Jhin",
+      "Jinx",
+      "KSante",
+      "Kaisa",
+      "Kalista",
+      "Karma",
+      "Karthus",
+      "Kassadin",
+      "Katarina",
+      "Kayle",
+      "Kayn",
+      "Kennen",
+      "Khazix",
+      "Kindred",
+      "Kled",
+      "KogMaw",
+      "Leblanc",
+      "LeeSin",
+      "Leona",
+      "Lillia",
+      "Lissandra",
+      "Locke",
+      "Lucian",
+      "Lulu",
+      "Lux",
+      "Malphite",
+      "Malzahar",
+      "Maokai",
+      "MasterYi",
+      "Mel",
+      "Milio",
+      "MissFortune",
+      "MonkeyKing",
+      "Mordekaiser",
+      "Morgana",
+      "Naafiri",
+      "Nami",
+      "Nasus",
+      "Nautilus",
+      "Neeko",
+      "Nidalee",
+      "Nilah",
+      "Nocturne",
+      "Nunu",
+      "Olaf",
+      "Orianna",
+      "Ornn",
+      "Pantheon",
+      "Poppy",
+      "Pyke",
+      "Qiyana",
+      "Quinn",
+      "Rakan",
+      "Rammus",
+      "RekSai",
+      "Rell",
+      "Renata",
+      "Renekton",
+      "Rengar",
+      "Riven",
+      "Rumble",
+      "Ryze",
+      "Samira",
+      "Sejuani",
+      "Senna",
+      "Seraphine",
+      "Sett",
+      "Shaco",
+      "Shen",
+      "Shyvana",
+      "Singed",
+      "Sion",
+      "Sivir",
+      "Skarner",
+      "Smolder",
+      "Sona",
+      "Soraka",
+      "Swain",
+      "Sylas",
+      "Syndra",
+      "TahmKench",
+      "Taliyah",
+      "Talon",
+      "Taric",
+      "Teemo",
+      "Thresh",
+      "Tristana",
+      "Trundle",
+      "Tryndamere",
+      "TwistedFate",
+      "Twitch",
+      "Udyr",
+      "Urgot",
+      "Varus",
+      "Vayne",
+      "Veigar",
+      "Velkoz",
+      "Vex",
+      "Vi",
+      "Viego",
+      "Viktor",
+      "Vladimir",
+      "Volibear",
+      "Warwick",
+      "Xayah",
+      "Xerath",
+      "XinZhao",
+      "Yasuo",
+      "Yone",
+      "Yorick",
+      "Yunara",
+      "Yuumi",
+      "Zaahen",
+      "Zac",
+      "Zed",
+      "Zeri",
+      "Ziggs",
+      "Zilean",
+      "Zoe",
+      "Zyra"
+    ]
+  },
+  "wiki": {
+    "site": "https://wiki.leagueoflegends.com/en-us/",
+    "license": "CC BY-SA 3.0",
+    "championData": {
+      "title": "Module:ChampionData/data",
+      "revid": 4098040
+    },
+    "level20Table": {
+      "title": "List of champions/Statistics at level 20",
+      "revid": 3986999
+    },
+    "dataTemplates": {
+      "pages": 2437,
+      "missing": []
+    },
+    "glossary": {
+      "pages": 58,
+      "missing": [],
+      "fetchedAt": "2026-12-01T09:37:24.329Z"
+    },
+    "petPages": {
+      "pages": 27,
+      "checked": 175,
+      "missing": [],
+      "fetchedAt": "2026-12-01T09:37:26.347Z"
+    },
+    "runePages": {
+      "pages": 5,
+      "missing": [],
+      "fetchedAt": "2026-12-01T09:37:30.322Z"
+    }
+  },
+  "items": {
+    "ddragonVersion": "16.23.1",
+    "cdragonVersion": "16.23.8418428+branch.releases-16-23.content.release",
+    "itemData": {
+      "title": "Module:ItemData/data",
+      "revid": 4095269
+    },
+    "rules": [
+      {
+        "title": "Combat status",
+        "revid": 4097992
+      },
+      {
+        "title": "Critical strike",
+        "revid": 4059009
+      },
+      {
+        "title": "Template:Critical damage",
+        "revid": 4001015
+      },
+      {
+        "title": "Template:Tip data/Energized",
+        "revid": 4013385
+      },
+      {
+        "title": "Vamp",
+        "revid": 4089668
+      },
+      {
+        "title": "Heal and shield power",
+        "revid": 4021804
+      },
+      {
+        "title": "Template:Healing modifiers",
+        "revid": 4021803
+      }
+    ],
+    "fetchedAt": "2026-12-01T09:37:31.276Z"
+  },
+  "spells": {
+    "ddragonVersion": "16.23.1",
+    "spellData": {
+      "title": "Module:SpellData/data",
+      "revid": 4093627
+    },
+    "articles": [
+      {
+        "title": "Barrier",
+        "revid": 3959683
+      },
+      {
+        "title": "Cleanse",
+        "revid": 4037451
+      },
+      {
+        "title": "Exhaust",
+        "revid": 4092039
+      },
+      {
+        "title": "Flash",
+        "revid": 4008665
+      },
+      {
+        "title": "Ghost",
+        "revid": 3991260
+      },
+      {
+        "title": "Heal",
+        "revid": 3958758
+      },
+      {
+        "title": "Ignite",
+        "revid": 4053158
+      },
+      {
+        "title": "Smite",
+        "revid": 4053300
+      },
+      {
+        "title": "Teleport",
+        "revid": 4088391
+      }
+    ],
+    "fetchedAt": "2026-12-01T09:37:33.947Z"
+  }
+}

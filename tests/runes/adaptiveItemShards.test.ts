@@ -15,9 +15,9 @@ import { equipShards } from "../../runes/shards";
 import { championData, kit } from "../kits/helpers";
 import { fighter } from "../sim/kits";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
-const rules = await loadShardRules("16.21", catalog);
-const items = await loadItemCatalog("16.21");
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
+const rules = await loadShardRules("16.23", catalog);
+const items = await loadItemCatalog("16.23");
 
 function arena(spec: FighterSpec): World {
   return createWorld({ fighters: [spec, fighter()], distance: 300, modes: ["idle", "idle"] });
