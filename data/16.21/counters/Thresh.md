@@ -6,7 +6,7 @@ The duel simulator played each of the 172 other champions with a simulator kit a
 
 | # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
 |--:|---|--:|--:|--:|--:|--:|--:|--:|
-| 1 | Viego | +0.93 | +1.00 | +1.00 | +1.00 | +0.56 | +1.00 | +0.82 |
+| 1 | Viego | +0.93 | +1.00 | +1.00 | +1.00 | +0.58 | +1.00 | +0.82 |
 | 2 | Zaahen | +0.92 | +1.00 | +1.00 | +1.00 | +0.61 | +1.00 | +0.64 |
 | 3 | Darius | +0.92 | +1.00 | +1.00 | +1.00 | +0.64 | +1.00 | +0.44 |
 | 4 | Poppy | +0.92 | +1.00 | +1.00 | +1.00 | +0.48 | +1.00 | +0.89 |
