@@ -44,7 +44,7 @@ import {
 } from "./actions";
 import { type Behavior, type Command, defaultBehavior, disciplined, perceive, traitsOf } from "./behavior";
 import { cancelBasicAttackWindup, applyEffect, contactGap, dealDamage, directionTo, edgeDistance, endForcedMovement, heal, hookContext, log, notifyActualMovement, observeHealthShields, updateHostileControl, withCrowdControlContact } from "./combat";
-import { canMove, ccTypes, derive, hasState } from "./derived";
+import { canMove, ccTypes, derive, hasState, withSettledStats } from "./derived";
 import { abilityOf } from "./forms";
 import { withCastInstance } from "./castInstance";
 import { advancePets, expirePetHealth, petEffects } from "./pets";
@@ -355,8 +355,11 @@ function decide(world: World, unit: Unit, behavior: Behavior, splits: PendingSpl
   if (!unit.alive) return;
   forcedAttack(world, unit);
   for (let i = 0; i < MAX_COMMANDS_PER_TICK; i++) {
-    const view = perceive(world, unit.side);
-    const command = disciplined(view, behavior(view));
+    // Perceiving and choosing only read the units: their stats are derived once for the choice.
+    const command = withSettledStats(() => {
+      const view = perceive(world, unit.side);
+      return disciplined(view, behavior(view));
+    });
     if (!command) break;
     const result = execute(world, unit, command);
     if (result.split) splits.push(result.split);
