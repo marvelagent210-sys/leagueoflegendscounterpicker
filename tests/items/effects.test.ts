@@ -330,9 +330,10 @@ describe("item hooks", () => {
 describe("item effects in fights", () => {
   it("Blade of the Ruined King: 9% of current health on-hit for melee, and a slow on the third hit, then 15 seconds of cooldown", () => {
     const outcome = duel(equip(fighter(), "Blade of the Ruined King").spec, fighter(), { behaviors: [undefined, idle], settings: { maxSeconds: 20 } });
-    // 140 AD into 100 armor is 70; then 9% of the 1930 health left, halved by armor.
+    // 140 AD into 100 armor is 70; then 9% of the 2000 health the target had when the attack
+    // landed, halved by armor: the game computes both together (measured, annie-basic-attack-ruined-king).
     expect(hits(outcome.timeline, 0, "attack")[0]).toBe(70);
-    expect(hits(outcome.timeline, 0, "Blade of the Ruined King")[0]).toBe(Math.round(0.09 * 1930 * 0.5));
+    expect(hits(outcome.timeline, 0, "Blade of the Ruined King")[0]).toBe(Math.round(0.09 * 2000 * 0.5));
     const slows = ticksOf(outcome.timeline, 0, "inflicts slow 30% for 1.00 s");
     const attacks = ticksOf(outcome.timeline, 0, "attack deals");
     expect(slows[0]).toBe(attacks[2]);

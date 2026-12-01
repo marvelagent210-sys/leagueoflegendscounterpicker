@@ -51,14 +51,14 @@ describe("Blade of the Ruined King's passive", () => {
   it("his attacks deal 6% of the target's current health, at least 30, critically striking for 170%", () => {
     const w = worldFor(150);
     attackHit(w, w.units[0], w.units[1], false, []);
-    // The attack lands first: 6% of what is left.
-    expect(amount(w, "Blade of the Ruined King deals")).toBe(Math.round(0.06 * (HP - amount(w, "attack deals"))));
+    // 6% of the health at contact: the game computes the attack and its on-hit together.
+    expect(amount(w, "Blade of the Ruined King deals")).toBe(Math.round(0.06 * HP));
     w.units[1].hp = 300;
     attackHit(w, w.units[0], w.units[1], false, []);
     expect(amount(w, "Blade of the Ruined King deals", 1)).toBe(30);
     const crit = worldFor(150, { critChance: 1 });
     attackHit(crit, crit.units[0], crit.units[1], false, []);
-    expect(amount(crit, "Blade of the Ruined King deals")).toBe(Math.round(0.06 * 1.7 * (HP - amount(crit, "attack deals"))));
+    expect(amount(crit, "Blade of the Ruined King deals")).toBe(Math.round(0.06 * 1.7 * HP));
   });
 
   it("an ability's hit marks the enemy for 4 s; his next attack strikes again for 20% AD (+ 15% AP), with on-hit effects, and heals 150% of it", () => {

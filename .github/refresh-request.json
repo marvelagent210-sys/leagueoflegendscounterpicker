@@ -1,5 +1,5 @@
 {
-  "note": "Refresh 16.21 with the stored rune pages in the plain-stats matrix (step 6c) and the batch after it. The build matrices' pairings are unchanged, so they are reused; their provenance moves with the shared code.",
+  "note": "Refresh 16.21 after the in-game measurements: a basic attack's on-hit effects read the target's health at contact (Blade of the Ruined King measured at 600 of a 10,000-health dummy, not 6% of what the attack left).",
   "dataset": "16.21",
   "matrices": [
     "sim",
