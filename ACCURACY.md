@@ -4343,6 +4343,20 @@ champion bodies and respects terrain. This shared movement change
 requires a fresh default matrix calculation.
 [Rules](docs/runes/README.md#nimbus-cloak)
 
+## Rune pages in the plain-stats matrix and the browser (1 December 2026)
+
+The plain-stats matrix now plays each champion's stored page too, with the
+same code the browser replays it with (`runes/pageData.ts`), so a live fight
+matches the stored one: Fiora against Darius gives -0.745 in both, Udyr
+against Heimerdinger +0.815, Ahri against Garen -0.547. Refresh run 80
+recomputed all 14,878 pairings: scores moved by 0.160 on average (median
+0.011), and 1,197 pairings (8%) changed winner past ±0.05 either way. By
+champion, Rengar gained most (+0.31 on average over his pairings), then Bard,
+Brand, Braum and Shen; Diana lost most (-0.26), then Kennen, Kassadin,
+Vel'Koz and Teemo. The browser's settings can turn the pages off (its duels
+then run again without runes), and stat shards chosen there replace a page's
+shards.
+
 ## Ranking stability under scenario weights (30 November 2026)
 
 The six scenario weights are a reading of what matters in a lane, not a
