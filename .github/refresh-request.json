@@ -1,15 +1,10 @@
 {
-  "note": "Resume run 46614832917, whose build shards stopped at their time budget: every plain-stats pairing is checkpointed, and about 6,600 six-item and 6,300 boots pairings are left.",
+  "note": "Resume run 46671770868, whose last five-items shard stopped at its time budget 19 pairings short: every other pairing of the three matrices is checkpointed.",
   "dataset": "16.21",
   "matrices": [
     "sim",
     "builds",
     "boots"
   ],
-  "shards": {
-    "sim": 2,
-    "builds": 10,
-    "boots": 10
-  },
-  "resume": "46614832917"
+  "resume": "46671770868"
 }
