@@ -25,6 +25,13 @@
    "tolerance": {
     "absolute": 1,
     "relative": 0.01
+   },
+   "observed": {
+    "value": 157,
+    "recordedBy": "project owner",
+    "recordedAt": "2026-12-01",
+    "gameVersion": "not stated",
+    "method": "dummy health before and after one basic attack; dummy at 10,000 health, 0 armor, 0 magic resistance"
    }
   },
   {
@@ -50,6 +57,13 @@
    "tolerance": {
     "absolute": 1,
     "relative": 0.01
+   },
+   "observed": {
+    "value": 118,
+    "recordedBy": "project owner",
+    "recordedAt": "2026-12-01",
+    "gameVersion": "not stated",
+    "method": "dummy health before and after one minigun basic attack; dummy at 10,000 health, 0 armor, 0 magic resistance"
    }
   },
   {
@@ -75,6 +89,13 @@
    "tolerance": {
     "absolute": 1,
     "relative": 0.01
+   },
+   "observed": {
+    "value": 139,
+    "recordedBy": "project owner",
+    "recordedAt": "2026-12-01",
+    "gameVersion": "not stated",
+    "method": "dummy health before and after one Decimate, hit by the handle only; dummy at 10,000 health, 0 armor, 0 magic resistance"
    }
   },
   {
@@ -100,6 +121,13 @@
    "tolerance": {
     "absolute": 1,
     "relative": 0.01
+   },
+   "observed": {
+    "value": 260,
+    "recordedBy": "project owner",
+    "recordedAt": "2026-12-01",
+    "gameVersion": "not stated",
+    "method": "dummy health before and after one Disintegrate; dummy at 10,000 health, 0 armor, 0 magic resistance"
    }
   },
   {
@@ -150,6 +178,13 @@
    "tolerance": {
     "absolute": 1,
     "relative": 0.01
+   },
+   "observed": {
+    "value": 294,
+    "recordedBy": "project owner",
+    "recordedAt": "2026-12-01",
+    "gameVersion": "not stated",
+    "method": "dummy health before and after one Mystic Shot; dummy at 10,000 health, 0 armor, 0 magic resistance"
    }
   },
   {
@@ -225,6 +260,13 @@
    "tolerance": {
     "absolute": 1,
     "relative": 0.01
+   },
+   "observed": {
+    "value": 390,
+    "recordedBy": "project owner",
+    "recordedAt": "2026-12-01",
+    "gameVersion": "not stated",
+    "method": "dummy health before and after one Sear and its burn: 190 from Sear, then 200 from Ablaze over 4 seconds; dummy at 10,000 health, 0 armor, 0 magic resistance"
    }
   },
   {

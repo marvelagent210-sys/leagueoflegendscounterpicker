@@ -4343,6 +4343,21 @@ champion bodies and respects terrain. This shared movement change
 requires a fresh default matrix calculation.
 [Rules](docs/runes/README.md#nimbus-cloak)
 
+## First in-game measurements (1 December 2026)
+
+Six damage cases recorded in the Practice Tool (docs/MEASUREMENTS.md), at
+level 20 with every ability at its maximum rank, no items and the protocol's
+rune page, against a dummy at 10,000 health, 0 armor and 0 magic resistance,
+all agree with the model within the game's whole-number display: Garen's
+basic attack 157 (model 157.5), Jinx's minigun attack 118 (118.0), Annie's
+Disintegrate 260 (260.0), Darius's Decimate by the handle 139 (139.0, and no
+Hemorrhage, as the wiki says of the inner radius), Ezreal's Mystic Shot 294
+(293.9) and Brand's Sear 190 then 200 of Ablaze over four seconds (390.0).
+Together they check level-20 base stats and attack damage, physical and magic
+ability damage with their ratios, an ability that applies on-hit effects, and
+a percentage-of-maximum-health burn. The game version wasn't noted. The
+timings and the other five damage cases are still to record.
+
 ## Rune pages in the plain-stats matrix and the browser (1 December 2026)
 
 The plain-stats matrix now plays each champion's stored page too, with the
