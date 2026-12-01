@@ -1,0 +1,425 @@
+{
+ "schema": 1,
+ "dataset": "16.21",
+ "cases": [
+  {
+   "id": "garen-basic-attack",
+   "kind": "damage",
+   "champion": "Garen",
+   "action": "attack",
+   "steps": "Walk up to the dummy and right-click it once; stop before a second attack.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "jinx-basic-attack",
+   "kind": "damage",
+   "champion": "Jinx",
+   "action": "attack",
+   "steps": "Stand a short way off with the minigun (Q off) and attack the dummy once.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "darius-decimate-handle",
+   "kind": "damage",
+   "champion": "Darius",
+   "action": "Q",
+   "steps": "Stand touching the dummy and cast Decimate, so that the handle, not the blade, hits it.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "annie-disintegrate",
+   "kind": "damage",
+   "champion": "Annie",
+   "action": "Q",
+   "steps": "Cast Disintegrate on the dummy without Pyromania's stun stacks mattering (damage only).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "lux-light-binding",
+   "kind": "damage",
+   "champion": "Lux",
+   "action": "Q",
+   "steps": "Cast Light Binding straight at the dummy; wait out Illumination's mark (don't attack).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "ezreal-mystic-shot",
+   "kind": "damage",
+   "champion": "Ezreal",
+   "action": "Q",
+   "steps": "Cast Mystic Shot straight at the dummy (it applies on-hit effects).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "malphite-seismic-shard",
+   "kind": "damage",
+   "champion": "Malphite",
+   "action": "Q",
+   "steps": "Cast Seismic Shard on the dummy.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "veigar-baleful-strike",
+   "kind": "damage",
+   "champion": "Veigar",
+   "action": "Q",
+   "steps": "With no Phenomenal Evil stacks yet, cast Baleful Strike straight at the dummy.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "brand-sear",
+   "kind": "damage",
+   "champion": "Brand",
+   "action": "Q",
+   "steps": "Cast Sear straight at the dummy and let Blaze burn out (about 4 seconds).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "teemo-blinding-dart",
+   "kind": "damage",
+   "champion": "Teemo",
+   "action": "Q",
+   "steps": "Cast Blinding Dart on the dummy; don't attack (Toxic Shot is on attacks only).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "ahri-orb-of-deception",
+   "kind": "damage",
+   "champion": "Ahri",
+   "action": "Q",
+   "steps": "Cast Orb of Deception straight at the dummy and let it return through it.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "annie-disintegrate-timing",
+   "kind": "firstHit",
+   "champion": "Annie",
+   "action": "Q",
+   "steps": "Touching the dummy, cast Disintegrate; count frames from the key press to the damage number.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 3
+   },
+   "tolerance": {
+    "absolute": 0.07
+   }
+  },
+  {
+   "id": "lux-light-binding-timing",
+   "kind": "firstHit",
+   "champion": "Lux",
+   "action": "Q",
+   "steps": "Touching the dummy, cast Light Binding at it; count frames from the key press to the damage number.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 3
+   },
+   "tolerance": {
+    "absolute": 0.07
+   }
+  },
+  {
+   "id": "malphite-seismic-shard-timing",
+   "kind": "firstHit",
+   "champion": "Malphite",
+   "action": "Q",
+   "steps": "Touching the dummy, cast Seismic Shard; count frames from the key press to the damage number.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 3
+   },
+   "tolerance": {
+    "absolute": 0.07
+   }
+  },
+  {
+   "id": "ezreal-mystic-shot-timing",
+   "kind": "firstHit",
+   "champion": "Ezreal",
+   "action": "Q",
+   "steps": "Touching the dummy, cast Mystic Shot at it; count frames from the key press to the damage number.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 3
+   },
+   "tolerance": {
+    "absolute": 0.07
+   }
+  },
+  {
+   "id": "garen-basic-attack-timing",
+   "kind": "firstHit",
+   "champion": "Garen",
+   "action": "attack",
+   "steps": "Touching the dummy, right-click it once; count frames from the click to the damage number.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 3
+   },
+   "tolerance": {
+    "absolute": 0.07
+   }
+  },
+  {
+   "id": "jinx-basic-attack-timing",
+   "kind": "firstHit",
+   "champion": "Jinx",
+   "action": "attack",
+   "steps": "Touching the dummy with the minigun, attack once; count frames from the click to the damage number.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 3
+   },
+   "tolerance": {
+    "absolute": 0.07
+   }
+  }
+ ]
+}
