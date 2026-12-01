@@ -55,6 +55,16 @@ key press. Count the frames from the frame the key press (or click) shows to the
 damage number appears, and divide by 60. The game's server works in ticks of a thirtieth of a
 second, so a timing is only good to about ±0.07 s, which is the cases' tolerance.
 
+**Stat cases.** Standing still with nothing going on, read the number from the stats panel at the
+bottom left of the HUD (expand it for ability haste, critical strike chance and the rest). Write
+attack speed with its three decimals and critical strike chance as a fraction (75% is 0.75).
+
+**Cooldown cases.** Hover the ability and read its cooldown from the tooltip: it already counts your
+ability haste. The tolerance (0.05 s) covers the tooltip's rounding.
+
+**Rune cases.** Take the page the case names instead of the protocol's: the case's keystone, with
+runes in the other slots that change nothing measured on a lone dummy, and the protocol's shards.
+
 Then add the observation to the case:
 
 ```json
@@ -79,6 +89,40 @@ ability record and kit (`data/<dataset>/abilities/`, `kits/champions/`), the dam
 the timing. Record what you found in ACCURACY.md with the case's id. Fix the model, or, when the
 game itself is ambiguous, widen the case's tolerance with a written reason. Never delete a recorded
 observation to make the tests pass.
+
+## Which cases, in which order
+
+`npm run check:measurements -- --checklist` prints the planned cases as a list to play through,
+with what the model predicts for each ([measurement-checklist.md](measurement-checklist.md) is its
+output for 16.23). They are grouped to cover each part of the engine once, cheapest first:
+
+- **C. Stat panel and cooldowns:** screenshots that check every stat formula at once: base stats at
+  level 20, Rabadon's Deathcap's multiplier, Sterak's Gage, attack speed and critical strike chance
+  from items, movement speed from boots and items, armor, and cooldowns after ability haste and
+  ultimate haste.
+- **A. Damage:** one item or one dummy setting at a time: critical strikes, lethality and armor
+  penetration, flat magic penetration, on-hit items, Spellblade, ability power ratios with
+  Rabadon's, bleeds and poisons, and true damage.
+- **D. Runes:** keystones on the dummy: Electrocute, Arcane Comet, Summon Aery, First Strike,
+  Press the Attack, Lethal Tempo and Conqueror.
+- **B. Timing:** attack wind-ups at three attack speeds, missile flight times at range, and cast
+  times.
+
+**E. With a second player** (not yet cases: the checker plays a target dummy, and these need a
+champion on the other side, in a custom game with a friend):
+
+- crowd control durations with and without tenacity (Mercury's Treads, Legend: Tenacity);
+- slow strengths, read from the slowed champion's movement speed;
+- shields absorbing damage, and which damage types each blocks;
+- healing, life steal and Grievous Wounds;
+- spell shields and blocks: Sivir's Spell Shield, Banshee's Veil, Gwen's Hallowed Mist against
+  ranged abilities, Yasuo's Wind Wall;
+- dodges and untargetability: Fizz's Playful / Trickster, Vladimir's Sanguine Pool, Zhonya's
+  Hourglass;
+- reach: the furthest distance at which an attack or ability connects, edge to edge.
+
+They take a second kind of case (an opposing champion instead of a dummy) once the first groups are
+recorded.
 
 ## Adding cases
 

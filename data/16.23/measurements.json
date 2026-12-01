@@ -698,6 +698,1506 @@
     "gameVersion": "26.23",
     "method": "dummy health before and after one Disintegrate; dummy at 10,000 health, 0 armor, 0 magic resistance"
    }
+  },
+  {
+   "id": "annie-stat-health",
+   "kind": "stat",
+   "champion": "Annie",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) maximum health (no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    }
+   },
+   "tolerance": {
+    "absolute": 1
+   },
+   "stat": "health"
+  },
+  {
+   "id": "annie-stat-ability-power",
+   "kind": "stat",
+   "champion": "Annie",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) ability power (no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    }
+   },
+   "tolerance": {
+    "absolute": 1
+   },
+   "stat": "abilityPower"
+  },
+  {
+   "id": "annie-stat-armor",
+   "kind": "stat",
+   "champion": "Annie",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) armor (no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    }
+   },
+   "tolerance": {
+    "absolute": 1
+   },
+   "stat": "armor"
+  },
+  {
+   "id": "annie-stat-magic-resist",
+   "kind": "stat",
+   "champion": "Annie",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) magic resistance (no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    }
+   },
+   "tolerance": {
+    "absolute": 1
+   },
+   "stat": "magicResist"
+  },
+  {
+   "id": "annie-stat-attack-speed",
+   "kind": "stat",
+   "champion": "Annie",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) attack speed (three decimals) (no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    }
+   },
+   "tolerance": {
+    "absolute": 0.002
+   },
+   "stat": "attackSpeed"
+  },
+  {
+   "id": "annie-stat-move-speed",
+   "kind": "stat",
+   "champion": "Annie",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) movement speed; before 12:00, so Magical Footwear has given no boots (no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    }
+   },
+   "tolerance": {
+    "absolute": 1
+   },
+   "stat": "moveSpeed"
+  },
+  {
+   "id": "annie-stat-ability-haste",
+   "kind": "stat",
+   "champion": "Annie",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) ability haste (no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    }
+   },
+   "tolerance": {
+    "absolute": 1
+   },
+   "stat": "abilityHaste"
+  },
+  {
+   "id": "annie-stat-ability-power-rabadon-zhonya",
+   "kind": "stat",
+   "champion": "Annie",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) ability power, holding only Rabadon's Deathcap, Zhonya's Hourglass.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "items": [
+     "Rabadon's Deathcap",
+     "Zhonya's Hourglass"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1
+   },
+   "stat": "abilityPower"
+  },
+  {
+   "id": "annie-stat-armor-zhonya",
+   "kind": "stat",
+   "champion": "Annie",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) armor, holding only Zhonya's Hourglass.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "items": [
+     "Zhonya's Hourglass"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1
+   },
+   "stat": "armor"
+  },
+  {
+   "id": "garen-stat-attack-damage-steraks",
+   "kind": "stat",
+   "champion": "Garen",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) attack damage, holding only Sterak's Gage.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "items": [
+     "Sterak's Gage"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1
+   },
+   "stat": "attackDamage"
+  },
+  {
+   "id": "garen-stat-health-steraks",
+   "kind": "stat",
+   "champion": "Garen",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) maximum health, holding only Sterak's Gage.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "items": [
+     "Sterak's Gage"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1
+   },
+   "stat": "health"
+  },
+  {
+   "id": "garen-stat-move-speed-swiftness-phantom",
+   "kind": "stat",
+   "champion": "Garen",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) movement speed; before 12:00, holding only Boots of Swiftness, Phantom Dancer.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "items": [
+     "Boots of Swiftness",
+     "Phantom Dancer"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1
+   },
+   "stat": "moveSpeed"
+  },
+  {
+   "id": "jinx-stat-attack-speed-three-items",
+   "kind": "stat",
+   "champion": "Jinx",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) attack speed (three decimals), with the minigun (Q off) and no Rev'd up stacks, holding only Berserker's Greaves, Phantom Dancer, Statikk Shiv.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "items": [
+     "Berserker's Greaves",
+     "Phantom Dancer",
+     "Statikk Shiv"
+    ]
+   },
+   "tolerance": {
+    "absolute": 0.002
+   },
+   "stat": "attackSpeed"
+  },
+  {
+   "id": "jinx-stat-crit-chance-four-items",
+   "kind": "stat",
+   "champion": "Jinx",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) critical strike chance, written as a fraction (75% is 0.75), holding only Infinity Edge, Phantom Dancer, The Collector, Navori Flickerblade.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "items": [
+     "Infinity Edge",
+     "Phantom Dancer",
+     "The Collector",
+     "Navori Flickerblade"
+    ]
+   },
+   "tolerance": {
+    "absolute": 0.005
+   },
+   "stat": "critChance"
+  },
+  {
+   "id": "annie-stat-ability-haste-cosmic-malignance",
+   "kind": "stat",
+   "champion": "Annie",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) ability haste, holding only Cosmic Drive, Malignance.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "items": [
+     "Cosmic Drive",
+     "Malignance"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1
+   },
+   "stat": "abilityHaste"
+  },
+  {
+   "id": "malphite-stat-armor-thornmail-randuin",
+   "kind": "stat",
+   "champion": "Malphite",
+   "action": "none",
+   "steps": "Standing still at level 20 with the protocol's page, read from the stats panel at the bottom left of the HUD (expand it for ability haste, critical strike chance and the rest) armor, holding only Thornmail, Randuin's Omen.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "items": [
+     "Thornmail",
+     "Randuin's Omen"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1
+   },
+   "stat": "armor"
+  },
+  {
+   "id": "annie-q-cooldown",
+   "kind": "cooldown",
+   "champion": "Annie",
+   "action": "Q",
+   "steps": "Hover Q and read its cooldown in seconds from the tooltip (with the protocol page's 8 ability haste, no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    }
+   },
+   "tolerance": {
+    "absolute": 0.05
+   }
+  },
+  {
+   "id": "annie-w-cooldown",
+   "kind": "cooldown",
+   "champion": "Annie",
+   "action": "W",
+   "steps": "Hover W and read its cooldown in seconds from the tooltip (with the protocol page's 8 ability haste, no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    }
+   },
+   "tolerance": {
+    "absolute": 0.05
+   }
+  },
+  {
+   "id": "annie-e-cooldown",
+   "kind": "cooldown",
+   "champion": "Annie",
+   "action": "E",
+   "steps": "Hover E and read its cooldown in seconds from the tooltip (with the protocol page's 8 ability haste, no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    }
+   },
+   "tolerance": {
+    "absolute": 0.05
+   }
+  },
+  {
+   "id": "annie-r-cooldown",
+   "kind": "cooldown",
+   "champion": "Annie",
+   "action": "R",
+   "steps": "Hover R and read its cooldown in seconds from the tooltip (with the protocol page's 8 ability haste, no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    }
+   },
+   "tolerance": {
+    "absolute": 0.05
+   }
+  },
+  {
+   "id": "annie-r-cooldown-malignance",
+   "kind": "cooldown",
+   "champion": "Annie",
+   "action": "R",
+   "steps": "Hover R and read its cooldown in seconds from the tooltip (with the protocol page's 8 ability haste, holding only Malignance). Malignance's ultimate haste counts for R only.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "items": [
+     "Malignance"
+    ]
+   },
+   "tolerance": {
+    "absolute": 0.05
+   }
+  },
+  {
+   "id": "annie-q-cooldown-cosmic-drive",
+   "kind": "cooldown",
+   "champion": "Annie",
+   "action": "Q",
+   "steps": "Hover Q and read its cooldown in seconds from the tooltip (with the protocol page's 8 ability haste, holding only Cosmic Drive).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "items": [
+     "Cosmic Drive"
+    ]
+   },
+   "tolerance": {
+    "absolute": 0.05
+   }
+  },
+  {
+   "id": "garen-q-cooldown",
+   "kind": "cooldown",
+   "champion": "Garen",
+   "action": "Q",
+   "steps": "Hover Q and read its cooldown in seconds from the tooltip (with the protocol page's 8 ability haste, no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    }
+   },
+   "tolerance": {
+    "absolute": 0.05
+   }
+  },
+  {
+   "id": "ezreal-q-cooldown",
+   "kind": "cooldown",
+   "champion": "Ezreal",
+   "action": "Q",
+   "steps": "Hover Q and read its cooldown in seconds from the tooltip (with the protocol page's 8 ability haste, no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    }
+   },
+   "tolerance": {
+    "absolute": 0.05
+   }
+  },
+  {
+   "id": "ezreal-q-cooldown-ionian",
+   "kind": "cooldown",
+   "champion": "Ezreal",
+   "action": "Q",
+   "steps": "Hover Q and read its cooldown in seconds from the tooltip (with the protocol page's 8 ability haste, holding only Ionian Boots of Lucidity).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "items": [
+     "Ionian Boots of Lucidity"
+    ]
+   },
+   "tolerance": {
+    "absolute": 0.05
+   }
+  },
+  {
+   "id": "jinx-attack-full-crit",
+   "kind": "damage",
+   "champion": "Jinx",
+   "action": "attack",
+   "steps": "Holding Infinity Edge, Phantom Dancer, The Collector and Navori Flickerblade (100% critical strike chance: every attack crits), attack the dummy once with the minigun.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Infinity Edge",
+     "Phantom Dancer",
+     "The Collector",
+     "Navori Flickerblade"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "garen-attack-100-armor",
+   "kind": "damage",
+   "champion": "Garen",
+   "action": "attack",
+   "steps": "With the dummy at 100 armor, stand touching it and attack it once (no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 100,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "garen-attack-100-armor-youmuus",
+   "kind": "damage",
+   "champion": "Garen",
+   "action": "attack",
+   "steps": "Holding only Youmuu's Ghostblade (lethality), with the dummy at 100 armor, stand touching it and attack it once.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 100,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Youmuu's Ghostblade"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "garen-attack-100-armor-seryldas",
+   "kind": "damage",
+   "champion": "Garen",
+   "action": "attack",
+   "steps": "Holding only Serylda's Grudge, with the dummy at 100 armor, stand touching it and attack it once.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 100,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Serylda's Grudge"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "garen-attack-100-armor-dominiks",
+   "kind": "damage",
+   "champion": "Garen",
+   "action": "attack",
+   "steps": "Holding only Lord Dominik's Regards, with the dummy at 100 armor, stand touching it and attack it once.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 100,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Lord Dominik's Regards"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "annie-disintegrate-100-mr-sorcerers",
+   "kind": "damage",
+   "champion": "Annie",
+   "action": "Q",
+   "steps": "Holding only Sorcerer's Shoes (flat magic penetration), with the dummy at 100 magic resistance, cast Disintegrate on it.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 100
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Sorcerer's Shoes"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "jinx-attack-wits-end",
+   "kind": "damage",
+   "champion": "Jinx",
+   "action": "attack",
+   "steps": "Holding only Wit's End, attack the dummy once with the minigun.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Wit's End"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "jinx-attack-nashors",
+   "kind": "damage",
+   "champion": "Jinx",
+   "action": "attack",
+   "steps": "Holding only Nashor's Tooth, attack the dummy once with the minigun.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Nashor's Tooth"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "jinx-attack-terminus",
+   "kind": "damage",
+   "champion": "Jinx",
+   "action": "attack",
+   "steps": "Holding only Terminus, attack the dummy once with the minigun.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Terminus"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "jinx-attack-guinsoos",
+   "kind": "damage",
+   "champion": "Jinx",
+   "action": "attack",
+   "steps": "Holding only Guinsoo's Rageblade, attack the dummy once with the minigun.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Guinsoo's Rageblade"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "jinx-three-attacks-kraken",
+   "kind": "damage",
+   "champion": "Jinx",
+   "action": "attack+attack+attack",
+   "steps": "Holding only Kraken Slayer, attack the dummy three times in a row with the minigun (the third hit procs); read the total.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 8,
+    "items": [
+     "Kraken Slayer"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "ezreal-mystic-shot-trinity",
+   "kind": "damage",
+   "champion": "Ezreal",
+   "action": "Q",
+   "steps": "Holding only Trinity Force, cast Mystic Shot straight at the dummy (Spellblade procs on it).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Trinity Force"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "ezreal-mystic-shot-iceborn",
+   "kind": "damage",
+   "champion": "Ezreal",
+   "action": "Q",
+   "steps": "Holding only Iceborn Gauntlet, cast Mystic Shot straight at the dummy.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Iceborn Gauntlet"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "annie-disintegrate-rabadon",
+   "kind": "damage",
+   "champion": "Annie",
+   "action": "Q",
+   "steps": "Holding only Rabadon's Deathcap, cast Disintegrate on the dummy.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Rabadon's Deathcap"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "darius-attack-hemorrhage",
+   "kind": "damage",
+   "champion": "Darius",
+   "action": "attack",
+   "steps": "Attack the dummy once and let Hemorrhage's one stack bleed out (5 seconds); read the total.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "vayne-silver-bolts-100-armor",
+   "kind": "damage",
+   "champion": "Vayne",
+   "action": "attack+attack+attack",
+   "steps": "With the dummy at 100 armor, attack it three times in a row (the third procs Silver Bolts' true damage); read the total.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 100,
+     "mr": 0
+    },
+    "windowSeconds": 8
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "teemo-attack-toxic-shot",
+   "kind": "damage",
+   "champion": "Teemo",
+   "action": "attack",
+   "steps": "Attack the dummy once and let Toxic Shot's poison finish (4 seconds); read the total.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "garen-demacian-justice",
+   "kind": "damage",
+   "champion": "Garen",
+   "action": "R",
+   "steps": "With the dummy at full health (no missing health), cast Demacian Justice on it from close by.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "annie-electrocute",
+   "kind": "damage",
+   "champion": "Annie",
+   "action": "Q+W+attack",
+   "steps": "Take the page Domination: Electrocute, Taste of Blood, Deep Ward, Treasure Hunter; Resolve: Bone Plating, Unflinching, with the protocol's shards (the other runes change nothing measured). Cast Disintegrate, then Incinerate, then attack once (three hits proc Electrocute); read the total.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "runes": [
+     8112
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "annie-arcane-comet",
+   "kind": "damage",
+   "champion": "Annie",
+   "action": "Q",
+   "steps": "Take the page Sorcery: Arcane Comet, Nimbus Cloak, Celerity, Waterwalking; Resolve: Bone Plating, Unflinching, with the protocol's shards (the other runes change nothing measured). Cast Disintegrate on the dummy and let the comet land; read the total.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "runes": [
+     8229
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "annie-summon-aery",
+   "kind": "damage",
+   "champion": "Annie",
+   "action": "Q",
+   "steps": "Take the page Sorcery: Summon Aery, Nimbus Cloak, Celerity, Waterwalking; Resolve: Bone Plating, Unflinching, with the protocol's shards (the other runes change nothing measured). Cast Disintegrate on the dummy and let Aery reach it; read the total.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "runes": [
+     8214
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "annie-first-strike",
+   "kind": "damage",
+   "champion": "Annie",
+   "action": "Q",
+   "steps": "Take the page Inspiration: First Strike, Magical Footwear, Time Warp Tonic, Cosmic Insight; Resolve: Bone Plating, Unflinching, with the protocol's shards (the other runes change nothing measured). Out of combat for a while, cast Disintegrate on the dummy; read the total.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "runes": [
+     8369
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "jinx-press-the-attack",
+   "kind": "damage",
+   "champion": "Jinx",
+   "action": "attack+attack+attack+attack",
+   "steps": "Take the page Precision: Press the Attack, Presence of Mind, Legend: Haste, Last Stand; Resolve: Bone Plating, Unflinching, with the protocol's shards (the other runes change nothing measured). Attack the dummy four times in a row with the minigun (the third procs, the fourth is amplified); read the total.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 8,
+    "runes": [
+     8005
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "jinx-lethal-tempo",
+   "kind": "damage",
+   "champion": "Jinx",
+   "action": "attack+attack+attack+attack+attack+attack+attack",
+   "steps": "Take the page Precision: Lethal Tempo, Presence of Mind, Legend: Haste, Last Stand; Resolve: Bone Plating, Unflinching, with the protocol's shards (the other runes change nothing measured). Attack the dummy seven times in a row with the minigun (full stacks from the sixth); read the total.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 10,
+    "runes": [
+     8008
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "garen-conqueror",
+   "kind": "damage",
+   "champion": "Garen",
+   "action": "attack+attack+attack+attack+attack+attack",
+   "steps": "Take the page Precision: Conqueror, Presence of Mind, Legend: Haste, Last Stand; Resolve: Bone Plating, Unflinching, with the protocol's shards (the other runes change nothing measured). Attack the dummy six times in a row (twelve stacks, the most); read the total.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 10,
+    "runes": [
+     8010
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "jinx-attack-timing-berserkers",
+   "kind": "firstHit",
+   "champion": "Jinx",
+   "action": "attack",
+   "steps": "Holding only Berserker's Greaves, touching the dummy with the minigun, attack once. Count frames from the key press (or click) to the first damage number, divide by 60.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 3,
+    "items": [
+     "Berserker's Greaves"
+    ]
+   },
+   "tolerance": {
+    "absolute": 0.07
+   }
+  },
+  {
+   "id": "jinx-attack-timing-three-items",
+   "kind": "firstHit",
+   "champion": "Jinx",
+   "action": "attack",
+   "steps": "Holding Berserker's Greaves, Phantom Dancer and Statikk Shiv, touching the dummy with the minigun, attack once. Count frames from the key press (or click) to the first damage number, divide by 60.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 0,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 3,
+    "items": [
+     "Berserker's Greaves",
+     "Phantom Dancer",
+     "Statikk Shiv"
+    ]
+   },
+   "tolerance": {
+    "absolute": 0.07
+   }
+  },
+  {
+   "id": "annie-disintegrate-timing-far",
+   "kind": "firstHit",
+   "champion": "Annie",
+   "action": "Q",
+   "steps": "Standing 500 units from the dummy (about four champion widths), cast Disintegrate. Count frames from the key press (or click) to the first damage number, divide by 60.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 500,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 3
+   },
+   "tolerance": {
+    "absolute": 0.07
+   }
+  },
+  {
+   "id": "ezreal-mystic-shot-timing-far",
+   "kind": "firstHit",
+   "champion": "Ezreal",
+   "action": "Q",
+   "steps": "Standing 1,000 units from the dummy, cast Mystic Shot straight at it. Count frames from the key press (or click) to the first damage number, divide by 60.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 1000,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 3
+   },
+   "tolerance": {
+    "absolute": 0.07
+   }
+  },
+  {
+   "id": "lux-light-binding-timing-far",
+   "kind": "firstHit",
+   "champion": "Lux",
+   "action": "Q",
+   "steps": "Standing 1,000 units from the dummy, cast Light Binding straight at it. Count frames from the key press (or click) to the first damage number, divide by 60.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 1000,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 3
+   },
+   "tolerance": {
+    "absolute": 0.07
+   }
+  },
+  {
+   "id": "lux-final-spark-timing",
+   "kind": "firstHit",
+   "champion": "Lux",
+   "action": "R",
+   "steps": "Standing 500 units from the dummy, cast Final Spark at it. Count frames from the key press (or click) to the first damage number, divide by 60.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 500,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 3
+   },
+   "tolerance": {
+    "absolute": 0.07
+   }
+  },
+  {
+   "id": "caitlyn-piltover-peacemaker-timing-far",
+   "kind": "firstHit",
+   "champion": "Caitlyn",
+   "action": "Q",
+   "steps": "Standing 1,000 units from the dummy, cast Piltover Peacemaker straight at it. Count frames from the key press (or click) to the first damage number, divide by 60.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 1000,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 3
+   },
+   "tolerance": {
+    "absolute": 0.07
+   }
   }
  ]
 }
