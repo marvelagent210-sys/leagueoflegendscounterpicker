@@ -45,6 +45,11 @@ read it again: the damage is the difference. If the dummy regenerates, add up th
 numbers instead and say so in `method`. Do it twice; if the two differ, record the case's
 conditions more carefully rather than averaging.
 
+Some cases change one thing at a time from the basic ones: the dummy's armor or magic resistance
+(set in the Practice Tool's dummy options), or one item bought before the action. Buy only the item
+the case names, and nothing else, so the dummy's loss comes from that item's effect alone. A case
+whose action is a sequence (`Q+attack`) is done in that order, the second as soon as the first ends.
+
 **Timing cases.** Record the screen at **60 frames per second** with an input overlay or a visible
 key press. Count the frames from the frame the key press (or click) shows to the first frame the
 damage number appears, and divide by 60. The game's server works in ticks of a thirtieth of a

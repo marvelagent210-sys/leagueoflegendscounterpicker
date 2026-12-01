@@ -462,6 +462,193 @@
    "tolerance": {
     "absolute": 0.07
    }
+  },
+  {
+   "id": "annie-basic-attack",
+   "kind": "damage",
+   "champion": "Annie",
+   "action": "attack",
+   "steps": "Attack the dummy once (no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "annie-basic-attack-100-armor",
+   "kind": "damage",
+   "champion": "Annie",
+   "action": "attack",
+   "steps": "With the dummy at 100 armor, attack it once (no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 100,
+     "mr": 0
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "annie-disintegrate-100-mr",
+   "kind": "damage",
+   "champion": "Annie",
+   "action": "Q",
+   "steps": "With the dummy at 100 magic resistance, cast Disintegrate on it (no items).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 100
+    },
+    "windowSeconds": 6
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "annie-disintegrate-void-staff-100-mr",
+   "kind": "damage",
+   "champion": "Annie",
+   "action": "Q",
+   "steps": "Holding only Void Staff, with the dummy at 100 magic resistance, cast Disintegrate on it.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 100
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Void Staff"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "annie-disintegrate-liandrys",
+   "kind": "damage",
+   "champion": "Annie",
+   "action": "Q",
+   "steps": "Holding only Liandry's Torment, cast Disintegrate on the dummy and let the burn finish (about 6 seconds).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Liandry's Torment"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "annie-basic-attack-ruined-king",
+   "kind": "damage",
+   "champion": "Annie",
+   "action": "attack",
+   "steps": "Holding only Blade of the Ruined King, attack the dummy once.",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Blade of the Ruined King"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
+  },
+  {
+   "id": "annie-lich-bane",
+   "kind": "damage",
+   "champion": "Annie",
+   "action": "Q+attack",
+   "steps": "Holding only Lich Bane, cast Disintegrate on the dummy, then attack it once (the attack is empowered).",
+   "setup": {
+    "shards": [
+     5007,
+     5010,
+     5011
+    ],
+    "distance": 200,
+    "target": {
+     "hp": 10000,
+     "armor": 0,
+     "mr": 0
+    },
+    "windowSeconds": 6,
+    "items": [
+     "Lich Bane"
+    ]
+   },
+   "tolerance": {
+    "absolute": 1,
+    "relative": 0.01
+   }
   }
  ]
 }

@@ -50,7 +50,10 @@ export interface MeasurementCase {
   id: string;
   kind: "damage" | "firstHit";
   champion: string;
-  /** The kit's ability key (Q, W, E, R, or a stage such as Q2), or "attack" for one basic attack. */
+  /**
+   * The kit's ability key (Q, W, E, R, or a stage such as Q2), or "attack" for one basic attack;
+   * several joined by "+" ("Q+attack") are done in turn, each once the one before has finished.
+   */
   action: string;
   /** What to do in the Practice Tool, in words. */
   steps: string;
@@ -156,15 +159,24 @@ export async function predict(entry: MeasurementCase, context: MeasurementContex
   const caster = world.units[0];
   const before = world.units[1].totals.damageTaken;
   const start = world.tick;
-  if (entry.action === "attack") startAttack(world, caster);
-  else {
-    const ability = caster.spec.abilities.find((candidate) => candidate.key === entry.action);
-    if (!ability) throw new Error(`${entry.id}: ${champion.name} has no ability ${entry.action} (has ${caster.spec.abilities.map((a) => a.key).join(", ")})`);
-    startCast(world, caster, ability);
+  const actions = entry.action.split("+").map((part) => part.trim());
+  for (const action of actions) {
+    if (action === "attack") continue;
+    if (!caster.spec.abilities.some((candidate) => candidate.key === action)) {
+      throw new Error(`${entry.id}: ${champion.name} has no ability ${action} (has ${caster.spec.abilities.map((a) => a.key).join(", ")})`);
+    }
   }
+  const act = (action: string) => {
+    if (action === "attack") startAttack(world, caster);
+    else startCast(world, caster, caster.spec.abilities.find((candidate) => candidate.key === action)!);
+  };
+  act(actions[0]!);
+  let next = 1;
   const limit = start + Math.ceil((entry.setup.windowSeconds ?? 5) * TICKS_PER_SECOND);
   while (world.tick < limit && !world.result) {
     step(world, [idle, idle]);
+    // The next action starts once the caster is free again (its cast or attack wind-up done).
+    if (next < actions.length && !caster.action) act(actions[next++]!);
     if (entry.kind === "firstHit" && world.units[1].totals.damageTaken > before) return (world.tick - start) / TICKS_PER_SECOND;
   }
   if (entry.kind === "firstHit") throw new Error(`${entry.id}: no damage within ${entry.setup.windowSeconds ?? 5} seconds`);
