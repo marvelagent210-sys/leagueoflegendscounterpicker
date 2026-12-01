@@ -1,0 +1,55 @@
+# Patch monitoring (docs/IMPROVEMENT_ROADMAP.md step 8): once a week, or by hand from the
+# Actions tab, checks every source the latest dataset pins against what the wiki, Data Dragon and
+# Community Dragon serve now (npm run watch:sources). The report goes to the run's summary, and,
+# when anything changed, to one open issue per dataset, created or updated, so that a refetch
+# is a reviewed decision. It changes no data.
+name: Watch sources
+
+on:
+  schedule:
+    - cron: "17 7 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: watch-sources
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check the pinned sources
+        run: npx tsx pipeline/cli/watchSources.ts --out report.md --json report.json
+      - name: Open or update the dataset's issue when anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          changes=$(node -e 'const r = require("./report.json"); console.log(r.changed.length + r.missing.length + (r.ddragon.pinned !== r.ddragon.latest) + (r.cdragon.pinned !== r.cdragon.latest))')
+          if [ "$changes" = "0" ]; then echo "Nothing changed."; exit 0; fi
+          dataset=$(node -e 'console.log(require("./report.json").dataset)')
+          title="Source changes since dataset $dataset"
+          # An issue body holds 65,536 characters; the run's summary keeps the whole report.
+          node -e '
+            const fs = require("fs");
+            const text = fs.readFileSync("report.md", "utf8");
+            const limit = 60000;
+            const body = text.length > limit ? `${text.slice(0, limit)}\n\n… The full report is in the run summary.` : text;
+            fs.writeFileSync("body.md", `${body}\nChecked by ${process.env.RUN_URL}.\n`);
+          '
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file body.md
+          else
+            gh issue create --title "$title" --body-file body.md
+          fi

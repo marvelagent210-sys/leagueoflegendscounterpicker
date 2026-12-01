@@ -15,9 +15,11 @@ import type { FighterSpec } from "../../../engine/sim/spec";
 import { type LogEntry, type Unit, newUnit } from "../../../engine/sim/state";
 import type { Champion } from "../../../engine/types";
 import { KITS } from "../../../kits/champions/index";
+import { type RunePageData, equipPlainPage, pageRuneIds, pagedVariants } from "../../../runes/pageData";
 import type { StatShardData } from "../../../runes/shardData";
 import { equipShards } from "../../../runes/shards";
 import { type AppSettings, kitOptionsFor, scenarioOptions } from "../settings";
+import { STAGES } from "../stages";
 import type { MatchupVariant } from "./protocol";
 
 /** A champion's combat numbers at one explicitly identified point in initialization. */
@@ -84,8 +86,10 @@ export interface SimSource {
   /** The runes the simulator models (Triple Tonic). */
   runes: RuneRecord[];
   prices: StatPrices;
-  /** Compact, source-validated shard rules, loaded only for an explicit selection. */
+  /** Compact, source-validated shard rules, loaded only for an explicit selection or the stored pages. */
   statShards?(): Promise<StatShardData>;
+  /** Each champion's stored rune page with the rules to play it; undefined for a dataset without pages. */
+  runePages?(): Promise<RunePageData | undefined>;
 }
 
 // The same champion and options on another patch are different kits. WeakMap also lets
@@ -178,8 +182,11 @@ export function combatStatSnapshots(fighters: [FighterSpec, FighterSpec], settin
 export async function runMatchup(source: SimSource, you: string, enemy: string, settings: AppSettings, log: boolean, _hints: MatchupVariant[] = []): Promise<MatchupRun> {
   const selections = [settings.shards?.you, settings.shards?.enemy] as const;
   const wantsShards = selections.some((selection) => selection !== null && selection !== undefined);
-  if (wantsShards && !source.statShards) throw new Error("Stat-shard data is unavailable for this dataset; disable the shard selections or use a dataset with reviewed shard rules");
-  const shardData = wantsShards ? await source.statShards!() : undefined;
+  // The stored pages are played by default, as the precomputed matrix plays them.
+  const pageData = settings.runePages !== false && source.runePages ? await source.runePages() : undefined;
+  if ((wantsShards || pageData) && !source.statShards) throw new Error("Stat-shard data is unavailable for this dataset; disable the shard selections or use a dataset with reviewed shard rules");
+  const shardData = wantsShards || pageData ? await source.statShards!() : undefined;
+  const shardNames = (ids: readonly number[]) => ids.map((id) => `${shardData!.catalog.shards.find((shard) => shard.id === id)!.name} (${id})`).join(", ");
   const addShards = (kits: SideKit[], id: string, side: 0 | 1): SideKit[] => {
     const selection = selections[side];
     if (selection === null || selection === undefined) return kits;
@@ -188,12 +195,33 @@ export async function runMatchup(source: SimSource, you: string, enemy: string, 
       const equipped = equipShards(entry.variant.spec, selection, shardData.catalog, shardData.rules, {
         adaptiveType: source.champion(id).adaptiveType,
       });
-      const names = equipped.selection.map((id) => `${shardData.catalog.shards.find((shard) => shard.id === id)!.name} (${id})`).join(", ");
-      return { ...entry, variant: { ...entry.variant, spec: equipped.spec }, shardAssumptions: [`Stat shards: ${names}.`, ...equipped.assumptions] };
+      return { ...entry, variant: { ...entry.variant, spec: equipped.spec }, shardAssumptions: [`Stat shards: ${shardNames(equipped.selection)}.`, ...equipped.assumptions] };
     });
   };
-  const mine = addShards(await sideKits(source, you, settings), you, 0);
-  const theirs = addShards(await sideKits(source, enemy, settings), enemy, 1);
+  /** Both sides with their stored pages, a shard selection replacing a page's shards. */
+  const addPages = (mineKits: SideKit[], theirKits: SideKit[], data: RunePageData): [SideKit[], SideKit[]] => {
+    const ids = [you, enemy] as const;
+    const notes: [Set<string>, Set<string>] = [new Set(), new Set()];
+    const [a, b] = pagedVariants(mineKits.map((k) => k.variant), theirKits.map((k) => k.variant), (spec, side) => {
+      const champion = source.champion(ids[side]);
+      const stage = STAGES[settings.stage ?? "late"];
+      const equipped = equipPlainPage(spec, { id: champion.id, adaptiveType: champion.adaptiveType }, data, shardData!, selections[side] ?? undefined, stage.runes);
+      const page = data.pages[champion.id];
+      if (page) {
+        const name = (id: number) => data.catalog.runes.find((rune) => rune.id === id)?.name ?? String(id);
+        notes[side].add(`Rune page: ${pageRuneIds(page).map(name).join(", ")}; stat shards ${shardNames(selections[side] ?? page.shards)}.`);
+        if (stage.id === "late") for (const note of data.state) notes[side].add(note);
+        else notes[side].add(`Rune history of the ${stage.label.toLowerCase()} preset: ${stage.runes.matchSeconds / 60} minutes in, stacking runes at ${Math.round(stage.runes.legendShare * 100)}% of their full stacks, ${stage.runes.darkHarvestSouls} Dark Harvest Souls.`);
+      }
+      for (const assumption of equipped.assumptions) notes[side].add(assumption);
+      return equipped;
+    });
+    const withNotes = (kits: SideKit[], variants: KitVariant[], side: 0 | 1) => kits.map((kit, i) => ({ ...kit, variant: variants[i]!, shardAssumptions: [...notes[side]] }));
+    return [withNotes(mineKits, a, 0), withNotes(theirKits, b, 1)];
+  };
+  const [mine, theirs] = pageData
+    ? addPages(await sideKits(source, you, settings), await sideKits(source, enemy, settings), pageData)
+    : [addShards(await sideKits(source, you, settings), you, 0), addShards(await sideKits(source, enemy, settings), enemy, 1)];
   const options = scenarioOptions(settings);
   const result = bestMatchup(
     mine.map((m) => m.variant),

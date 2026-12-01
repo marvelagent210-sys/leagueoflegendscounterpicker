@@ -1,0 +1,15 @@
+{
+  "name": "Kit Counter Picker",
+  "short_name": "Counter Picker",
+  "description": "Every champion ranked against the enemy top laner by what its kit does at level 20. No win rates.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef2f4",
+  "theme_color": "#8a5b0c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

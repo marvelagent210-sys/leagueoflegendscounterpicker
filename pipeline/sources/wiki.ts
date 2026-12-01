@@ -133,3 +133,31 @@ export async function parsePage(title: string): Promise<{ revid: number; html: s
   });
   return { revid: response.parse.revid, html: response.parse.text };
 }
+
+interface LatestRevisionsResponse extends ApiResponse {
+  query: {
+    pages: Array<{ title: string; pageid?: number; missing?: boolean; invalid?: boolean; revisions?: Array<{ revid: number; timestamp: string }> }>;
+    normalized?: Array<{ from: string; to: string }>;
+  };
+}
+
+/**
+ * The latest revision of each title (no content), 50 titles per request: what a pinned page
+ * would be fetched at now. Titles the wiki normalizes are reported under the title asked for.
+ */
+export async function latestRevisions(titles: readonly string[]): Promise<{ revisions: Map<string, { revid: number; timestamp: string }>; missing: string[] }> {
+  const revisions = new Map<string, { revid: number; timestamp: string }>();
+  const missing = new Set<string>();
+  for (let start = 0; start < titles.length; start += MAX_TITLES_PER_REQUEST) {
+    const batch = titles.slice(start, start + MAX_TITLES_PER_REQUEST);
+    const response = await call<LatestRevisionsResponse>({ action: "query", prop: "revisions", rvprop: "ids|timestamp", titles: batch.join("|") });
+    const asked = new Map((response.query.normalized ?? []).map((entry) => [entry.to, entry.from]));
+    for (const page of response.query.pages) {
+      const title = asked.get(page.title) ?? page.title;
+      const revision = page.revisions?.[0];
+      if (page.missing || page.invalid || !revision) missing.add(title);
+      else revisions.set(title, { revid: revision.revid, timestamp: revision.timestamp });
+    }
+  }
+  return { revisions, missing: [...missing] };
+}

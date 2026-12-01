@@ -4343,6 +4343,80 @@ champion bodies and respects terrain. This shared movement change
 requires a fresh default matrix calculation.
 [Rules](docs/runes/README.md#nimbus-cloak)
 
+## Rune pages in the plain-stats matrix and the browser (1 December 2026)
+
+The plain-stats matrix now plays each champion's stored page too, with the
+same code the browser replays it with (`runes/pageData.ts`), so a live fight
+matches the stored one: Fiora against Darius gives -0.745 in both, Udyr
+against Heimerdinger +0.815, Ahri against Garen -0.547. Refresh run 80
+recomputed all 14,878 pairings: scores moved by 0.160 on average (median
+0.011), and 1,197 pairings (8%) changed winner past ±0.05 either way. By
+champion, Rengar gained most (+0.31 on average over his pairings), then Bard,
+Brand, Braum and Shen; Diana lost most (-0.26), then Kennen, Kassadin,
+Vel'Koz and Teemo. The browser's settings can turn the pages off (its duels
+then run again without runes), and stat shards chosen there replace a page's
+shards.
+
+## Ranking stability under scenario weights (30 November 2026)
+
+The six scenario weights are a reading of what matters in a lane, not a
+measurement, so the picker now shows how far each ranking depends on them.
+Every pick's scenario scores are reweighed under 400 seeded weightings, each
+weight between half and double the one set, and the pick's rank range (the
+middle 90%) is shown under its name, with how often it stays ahead of the
+pick below. On the five-items-and-boots matrix, before the plain-stats pages
+and the build search's second choice, only 5% of the top-ten picks across all
+173 enemies keep their exact place over that range, and a top-ten pick's
+range spans 7 ranks on average: against Darius, Kayle stays first, while
+Corki ranks anywhere from 4th to 7th. Small score differences between
+neighbours are mostly a matter of weighting. The reweighing keeps each kit
+variant the weights set chose (Udyr's rank split may pick another under
+others).
+
+## The build search's second choice (30 November 2026)
+
+The rune-page refresh showed that the build search often took a build that
+another of its own routes beat. Rerunning the search on 24 sampled pairings
+(48 sides) and fighting each side's routes against the other side's final
+build and spells, every scenario played: a route beat the chosen build by
+more than 0.05 for 13 sides, by 0.116 on average over all 48. The choice was
+the problem, not the routes: the previous matrix's build beat every route
+for only 2 of 46 sides. Three things made the choice miss:
+
+- The route screen plays only the all-in scenarios, with one branch each.
+  One branch counts an uncertain decisive skillshot by its expected value
+  instead of playing both outcomes; for Poppy's previous build against
+  Volibear it turned three won all-ins into three lost ones. On 60 final
+  pairings the one-branch all-ins were 0.056 from the full ones on average.
+- The routes were chosen before the summoner spells, which then change the
+  fights (Cleanse, Exhaust, Barrier).
+- Every step gives the enemy side the last answer, so the side choosing
+  first (the champion earlier in the alphabet) took most of the misses.
+
+Tried on the same pairings: playing every scenario in the route fights
+(0.100, at almost twice the time); choosing again with the spells, every
+scenario played (0.074); taking best answers in turn until they settle
+(0.065, but 7 of 7 misses on the first side, as the enemy moved last in
+cycles); and repeating the spells and the second choice until both hold
+(0.077, slower). Kept: after the spells, the routes fight again with them,
+every scenario played; each side in turn takes its best answer while that
+settles, and when the answers go round a cycle both sides take their best
+worst cases instead, so neither has the last word; builds that change take
+their spells again (`settleRoutes`, pipeline/items/search.ts). A route beats
+the choice by more than 0.05 for 8 of 48 sides (0.074 on average), the
+previous matrix's build for 5 of 46 (9 before), for 31.0 seconds a pairing
+instead of 27.5. Most of the misses left are cycles, where any one pair of
+builds leaves one side an answer.
+
+Its refresh (runs 77 to 79, which also made refreshes resumable: shards now
+stop at a time budget and upload, and a run can start from another's
+checkpoints) moved both build matrices' scores by 0.155 on average (median
+0.024), changed the winner of 8% of pairings (1,142 with six items, 1,159
+with boots, past ±0.05 either way) and gave about 55% of the sides other
+builds. The champion earlier in the alphabet, the side that chooses first,
+still averages slightly below zero (-0.044 with six items, -0.025 with boots,
+from -0.047 and -0.029), so a small first-mover disadvantage remains.
+
 ## Rune pages in the build matrices (30 November 2026)
 
 Both build matrices now play each champion's stored page: the build search

@@ -59,7 +59,8 @@ describe("combat runes with item builds, summoner spells and the build search", 
       expect(rejected.status).toBe(1);
       expect(rejected.stderr).toMatch(/--search doesn't support .* yet: they read the build being searched/);
     }
-  });
+    // The search plays a second choice of routes with the spells: about 20 s locally, more on CI.
+  }, 180_000);
 
   it("plays each side's stored page with the stored game state", () => {
     const result = duel(["Darius", "Garen"], "--page", "--enemy-page", "--items", "Black Cleaver, Sterak's Gage, Plated Steelcaps", "--enemy-items", "Trinity Force, Plated Steelcaps");

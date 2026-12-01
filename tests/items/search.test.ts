@@ -8,7 +8,7 @@ import { DATA_DIR } from "../../pipeline/config";
 import { latestDataset } from "../../pipeline/datasets";
 import { equipBuild, equipOptions, findItem, loadItemCatalog } from "../../pipeline/itemData";
 import { REVIEWED_GROUPS, buildProblems } from "../../pipeline/items/rules";
-import { type Build, type Candidate, FIGHT_CHECKED, candidatesFor, chooseRoutes, fightCheckedSwap, fits, names, profileOf, screenScore, searchSide, withCycle } from "../../pipeline/items/search";
+import { type Build, type Candidate, FIGHT_CHECKED, candidatesFor, chooseRoutes, fightCheckedSwap, settleRoutes, fits, names, profileOf, screenScore, searchSide, withCycle } from "../../pipeline/items/search";
 import { loadSimData } from "../../pipeline/simData";
 import { kit } from "../kits/helpers";
 
@@ -131,6 +131,30 @@ describe("picking between routes (Udyr's rule)", () => {
 
   it("ties go to the earlier route, the better by the estimate", () => {
     expect(chooseRoutes([[0, 0], [0, 0]])).toEqual([0, 0]);
+  });
+});
+
+describe("the second choice of routes, with the spells (settleRoutes)", () => {
+  it("takes the pair the sides' best answers settle on, starting from the routes taken", () => {
+    // You answer their route 0 with your route 1; they answer it with their route 1; you keep it.
+    const scores = [[0.1, -0.5], [0.4, 0.2]];
+    expect(settleRoutes(2, 2, (i, j) => scores[i]![j]!)).toEqual([1, 1]);
+    expect(settleRoutes(2, 2, () => 0)).toEqual([0, 0]);
+  });
+
+  it("takes both sides' best worst cases when the answers go round a cycle, so neither has the last word", () => {
+    // Matching pennies: every answer is answered back.
+    const scores = [[0.5, -0.5], [-0.5, 0.5]];
+    expect(settleRoutes(2, 2, (i, j) => scores[i]![j]!)).toEqual(chooseRoutes(scores));
+  });
+
+  it("plays each fight once, and only those it needs", () => {
+    const played: string[] = [];
+    // The routes taken already answer each other: their row and column are all it plays.
+    const scores = [[0.3, 0.6, 0.4], [0.1, 0.0, 0.9], [0.2, 0.9, 0.9]];
+    expect(settleRoutes(3, 3, (i, j) => { played.push(`${i},${j}`); return scores[i]![j]!; })).toEqual([0, 0]);
+    expect(new Set(played).size).toBe(played.length);
+    expect(played.length).toBe(5);
   });
 });
 

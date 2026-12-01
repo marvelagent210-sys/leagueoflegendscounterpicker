@@ -2,6 +2,7 @@
 import type { AbilityRecord, PetRecord, RuneRecord } from "../../../engine/abilities";
 import type { StatPrices } from "../../../engine/budget";
 import type { ChampionDataset } from "../../../engine/types";
+import { validateRunePageData, type RunePageData } from "../../../runes/pageData";
 import { validateStatShardData, type StatShardData } from "../../../runes/shardData";
 import type { SimSource } from "./run";
 
@@ -30,6 +31,7 @@ export function createSourceLoader(fetcher: JsonLoader = fetchJson): (dataUrl: s
       const byId = new Map(dataset.champions.map((champion) => [champion.id, champion]));
       const records = new Map<string, Promise<AbilityRecord[]>>();
       let statShards: Promise<StatShardData> | undefined;
+      let runePages: Promise<RunePageData | undefined> | undefined;
       return {
         champion(id) {
           const champion = byId.get(id);
@@ -53,6 +55,18 @@ export function createSourceLoader(fetcher: JsonLoader = fetchJson): (dataUrl: s
             .then((raw) => validateStatShardData(raw, dataset.dataset, dataset.patch, fingerprint));
           statShards = loaded;
           void loaded.catch(() => { if (statShards === loaded) statShards = undefined; });
+          return loaded;
+        },
+        runePages() {
+          if (runePages) return runePages;
+          // A dataset from before the stored pages publishes none: its fights have no runes.
+          const loaded = fetcher<{ runePages?: boolean }>(`${dataUrl}../index.json`)
+            .catch(() => ({ runePages: false }))
+            .then((index) => index.runePages === true
+              ? fetcher<unknown>(`${dataUrl}rune-pages.json`).then((raw) => validateRunePageData(raw, dataset.dataset, dataset.patch, fingerprint))
+              : undefined);
+          runePages = loaded;
+          void loaded.catch(() => { if (runePages === loaded) runePages = undefined; });
           return loaded;
         },
       };

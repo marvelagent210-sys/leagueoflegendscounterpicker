@@ -5,7 +5,9 @@
 # branch it ran on, and runs the tests.
 #
 # Start it by pushing a change to .github/refresh-request.json (any branch), or from the Actions
-# tab. Results are computed by the same Node.js version as local refreshes, so that both give the
+# tab. A shard stops starting pairings after SHARD_BUDGET minutes and uploads what it finished,
+# so a run that is too long for its shards fails without losing work; a request's "resume" (an
+# earlier run's id) then starts every shard and the merge from that run's checkpoints. Results are computed by the same Node.js version as local refreshes, so that both give the
 # same numbers to the last bit.
 name: Refresh
 
@@ -29,6 +31,8 @@ on:
 
 permissions:
   contents: read
+  # To read an earlier run's checkpoints when resuming it.
+  actions: read
 
 concurrency:
   group: refresh-${{ github.ref }}
@@ -36,6 +40,8 @@ concurrency:
 
 env:
   NODE_VERSION: 22.22.0
+  # Minutes a shard computes before it stops and uploads, well inside the jobs' 350.
+  SHARD_BUDGET: 320
 
 jobs:
   plan:
@@ -45,6 +51,7 @@ jobs:
       dataset: ${{ steps.plan.outputs.dataset }}
       matrices: ${{ steps.plan.outputs.matrices }}
       recompute: ${{ steps.plan.outputs.recompute }}
+      resume: ${{ steps.plan.outputs.resume }}
       sim_count: ${{ steps.plan.outputs.sim_count }}
       sim_pending: ${{ steps.plan.outputs.sim_pending }}
       sim_shards: ${{ steps.plan.outputs.sim_shards }}
@@ -86,15 +93,29 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
+      - if: needs.plan.outputs.resume != ''
+        name: Download the resumed run's checkpoints
+        uses: actions/download-artifact@v4
+        with:
+          pattern: sim-*
+          path: resumed
+          merge-multiple: true
+          run-id: ${{ needs.plan.outputs.resume }}
+          github-token: ${{ github.token }}
       - name: Compute this shard's pairings
         env:
           DATASET: ${{ needs.plan.outputs.dataset }}
           RECOMPUTE: ${{ needs.plan.outputs.recompute }}
           SHARD: ${{ matrix.shard }}/${{ needs.plan.outputs.sim_count }}
         run: |
+          shopt -s nullglob
+          for file in resumed/*.tgz; do tar -xzf "$file"; done
           args=(--dataset "$DATASET" --threads 4 --shard "$SHARD")
           if [ -n "$RECOMPUTE" ]; then args+=(--recompute "$RECOMPUTE"); fi
-          npx tsx pipeline/sim/refresh.ts "${args[@]}"
+          # Out of time, the shard keeps what it checkpointed (each pairing's file is written whole).
+          status=0
+          timeout --signal=INT "${SHARD_BUDGET}m" npx tsx pipeline/sim/refresh.ts "${args[@]}" || status=$?
+          if [ "$status" -eq 124 ]; then echo "::warning::Stopped after $SHARD_BUDGET minutes; the finished pairings are uploaded for a resumed run."; elif [ "$status" -ne 0 ]; then exit "$status"; fi
           tar -czf "sim-${{ matrix.shard }}.tgz" .cache/sim
       - uses: actions/upload-artifact@v4
         with:
@@ -120,15 +141,29 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
+      - if: needs.plan.outputs.resume != ''
+        name: Download the resumed run's checkpoints
+        uses: actions/download-artifact@v4
+        with:
+          pattern: builds-*
+          path: resumed
+          merge-multiple: true
+          run-id: ${{ needs.plan.outputs.resume }}
+          github-token: ${{ github.token }}
       - name: Compute this shard's pairings
         env:
           DATASET: ${{ needs.plan.outputs.dataset }}
           RECOMPUTE: ${{ needs.plan.outputs.recompute }}
           SHARD: ${{ matrix.shard }}/${{ needs.plan.outputs.builds_count }}
         run: |
+          shopt -s nullglob
+          for file in resumed/*.tgz; do tar -xzf "$file"; done
           args=(--dataset "$DATASET" --threads 4 --shard "$SHARD")
           if [ -n "$RECOMPUTE" ]; then args+=(--recompute "$RECOMPUTE"); fi
-          npx tsx pipeline/sim/builds.ts "${args[@]}"
+          # Out of time, the shard keeps what it checkpointed (each pairing's file is written whole).
+          status=0
+          timeout --signal=INT "${SHARD_BUDGET}m" npx tsx pipeline/sim/builds.ts "${args[@]}" || status=$?
+          if [ "$status" -eq 124 ]; then echo "::warning::Stopped after $SHARD_BUDGET minutes; the finished pairings are uploaded for a resumed run."; elif [ "$status" -ne 0 ]; then exit "$status"; fi
           tar -czf "builds-${{ matrix.shard }}.tgz" .cache/builds/*/sixItems
       - uses: actions/upload-artifact@v4
         with:
@@ -154,15 +189,29 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
+      - if: needs.plan.outputs.resume != ''
+        name: Download the resumed run's checkpoints
+        uses: actions/download-artifact@v4
+        with:
+          pattern: boots-*
+          path: resumed
+          merge-multiple: true
+          run-id: ${{ needs.plan.outputs.resume }}
+          github-token: ${{ github.token }}
       - name: Compute this shard's pairings
         env:
           DATASET: ${{ needs.plan.outputs.dataset }}
           RECOMPUTE: ${{ needs.plan.outputs.recompute }}
           SHARD: ${{ matrix.shard }}/${{ needs.plan.outputs.boots_count }}
         run: |
+          shopt -s nullglob
+          for file in resumed/*.tgz; do tar -xzf "$file"; done
           args=(--dataset "$DATASET" --format fiveItemsWithBoots --threads 4 --shard "$SHARD")
           if [ -n "$RECOMPUTE" ]; then args+=(--recompute "$RECOMPUTE"); fi
-          npx tsx pipeline/sim/builds.ts "${args[@]}"
+          # Out of time, the shard keeps what it checkpointed (each pairing's file is written whole).
+          status=0
+          timeout --signal=INT "${SHARD_BUDGET}m" npx tsx pipeline/sim/builds.ts "${args[@]}" || status=$?
+          if [ "$status" -eq 124 ]; then echo "::warning::Stopped after $SHARD_BUDGET minutes; the finished pairings are uploaded for a resumed run."; elif [ "$status" -ne 0 ]; then exit "$status"; fi
           tar -czf "boots-${{ matrix.shard }}.tgz" .cache/builds/*/fiveItemsWithBoots
       - uses: actions/upload-artifact@v4
         with:
@@ -181,6 +230,7 @@ jobs:
     timeout-minutes: 120
     permissions:
       contents: write
+      actions: read
     env:
       DATASET: ${{ needs.plan.outputs.dataset }}
       MATRICES: ${{ needs.plan.outputs.matrices }}
@@ -199,6 +249,14 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
+      - if: needs.plan.outputs.resume != ''
+        name: Download the resumed run's checkpoints
+        uses: actions/download-artifact@v4
+        with:
+          path: resumed
+          merge-multiple: true
+          run-id: ${{ needs.plan.outputs.resume }}
+          github-token: ${{ github.token }}
       - if: needs.plan.outputs.sim_count != '0'
         uses: actions/download-artifact@v4
         with:
@@ -220,7 +278,7 @@ jobs:
       - name: Unpack every shard's checkpoints
         run: |
           shopt -s nullglob
-          for file in shards/*.tgz; do tar -xzf "$file"; done
+          for file in resumed/*.tgz shards/*.tgz; do tar -xzf "$file"; done
           # Each pending pairing is checkpointed by exactly one shard.
           sim=$(find .cache/sim -name '*.json' 2>/dev/null | wc -l)
           builds=$(find .cache/builds -path '*/sixItems/*' -name '*.json' 2>/dev/null | wc -l)

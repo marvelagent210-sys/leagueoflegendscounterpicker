@@ -10,9 +10,12 @@ import { BuildLists, VariantNotes } from "../components/BuildLists";
 import { ResultsToggle } from "../components/ResultsToggle";
 import { Confidence, ErrorBox, Loading, Score, ScoreBar, percent, signed } from "../components/common";
 import { type AppData, findChampion } from "../data";
-import { useMatchupRun, useResults, useSettings } from "../hooks";
+import { useMatchupRun, useResults, useSettings, useSettingsBatch } from "../hooks";
+import { useSaved } from "../saved";
+import { currentScore } from "./SavedPage";
+import { assumptionCases, caseSettings } from "../sensitivity";
 import { routeHash } from "../routes";
-import { type AppSettings, DEFAULT_APP_SETTINGS, fightsChanged, swapShardSides, weightsChanged } from "../settings";
+import { type AppSettings, DEFAULT_APP_SETTINGS, fightKey, fightsChanged, swapShardSides, weightsChanged } from "../settings";
 import type { MatchupRun, OutcomeSummary, StatLine } from "../sim/run";
 
 export function MatchupPage({ data, youId, enemyId }: { data: AppData; youId: string; enemyId: string }) {
@@ -40,6 +43,7 @@ export function MatchupPage({ data, youId, enemyId }: { data: AppData; youId: st
           }}>Swap sides</button>
           <a href={routeHash({ page: "kit", champion: you.id })}>{you.name}'s kit</a>
           <a href={routeHash({ page: "kit", champion: enemy.id })}>{enemy.name}'s kit</a>
+          {simulated ? <SaveButton data={data} you={you.id} enemy={enemy.id} /> : null}
         </div>
         {simulated && availableModes(data).length > 1 ? <ResultsToggle matrices={data} /> : null}
       </div>
@@ -60,6 +64,27 @@ export function MatchupPage({ data, youId, enemyId }: { data: AppData; youId: st
       )}
       <Interactions data={data} you={you} enemy={enemy} />
     </>
+  );
+}
+
+/** Saves the matchup with the score shown now and the model it comes from (saved.ts). */
+function SaveButton({ data, you, enemy }: { data: AppData; you: string; enemy: string }) {
+  const { settings } = useSettings();
+  const { wanted } = useResults();
+  const { find, save, remove } = useSaved();
+  // The page's own plain-stats run (cached, not run twice), for a score the stored results don't give.
+  const run = useMatchupRun(data, you, enemy, settings, true);
+  const kept = find(you, enemy);
+  const toggle = () => {
+    if (kept) return remove(you, enemy);
+    const stored = currentScore(data, you, enemy, settings, wanted);
+    const now = stored.score === undefined && stored.results === "plain" && run.value ? { ...stored, score: run.value.score } : stored;
+    save({ you, enemy, savedAt: new Date().toISOString(), patch: data.patch, dataset: data.dataset, fingerprint: now.fingerprint, results: now.results, settingsKey: fightKey(settings), ...(now.score !== undefined ? { score: now.score } : {}) });
+  };
+  return (
+    <button type="button" className="button" aria-pressed={kept !== undefined} onClick={toggle}>
+      {kept ? "Saved: remove" : "Save comparison"}
+    </button>
   );
 }
 
@@ -109,7 +134,7 @@ function BuildsResult({ data, you, enemy }: { data: AppData; you: Champion; enem
       </div>
       <VariantNotes names={[you.name, enemy.name]} ids={[you.id, enemy.id]} variants={variants} />
       <p className="note">
-        Level 20, {BUILD_TEXT[shown]} each, with Flash and a second summoner spell, and no rune page. Each build is the one the build search found to do best against the
+        Level 20, {BUILD_TEXT[shown]} each, with Flash and a second summoner spell, and each champion's stored rune page. Each build is the one the build search found to do best against the
         other's, settled by fights between each side's best routes; then each side's second summoner spell was fought for against the other's. The searches are too slow for the browser, so these results were computed in advance at the
         default fight settings
         {weightsChanged(settings) ? ", and the scenarios are reweighed by your weights (the builds were searched with the default ones)" : ""}. The fights below, which you
@@ -125,7 +150,7 @@ function Simulation({ data, you, enemy }: { data: AppData; you: Champion; enemy:
   const run = useMatchupRun(data, you.id, enemy.id, settings, true);
   if (run.error) return <ErrorBox error={run.error} />;
   if (!run.value) return <Loading>Playing out the six scenarios…</Loading>;
-  return <Results you={you} enemy={enemy} run={run.value} settings={settings} plain={shownResults(data, wanted, settings) !== "plain"} />;
+  return <Results data={data} you={you} enemy={enemy} run={run.value} settings={settings} plain={shownResults(data, wanted, settings) !== "plain"} />;
 }
 
 const OUTCOME_LABELS: Partial<Record<ScenarioId, [string, string]>> = {
@@ -145,7 +170,7 @@ function outcomeText(o: OutcomeSummary, you: string, enemy: string): string {
 }
 
 /** The live plain-stats duels; `plain` says so in the verdict, beside the item builds' results. */
-function Results({ you, enemy, run, settings, plain }: { you: Champion; enemy: Champion; run: MatchupRun; settings: AppSettings; plain: boolean }) {
+function Results({ data, you, enemy, run, settings, plain }: { data: AppData; you: Champion; enemy: Champion; run: MatchupRun; settings: AppSettings; plain: boolean }) {
   const score = run.score;
   const fights = run.scenarios.flatMap((s) =>
     s.outcomes.map((o, i) => ({ key: `${s.id}-${i}`, label: s.outcomes.length > 1 ? (OUTCOME_LABELS[s.id]?.[i] ?? `${SCENARIO_LABELS[s.id]} ${i + 1}`) : SCENARIO_LABELS[s.id], outcome: o })),
@@ -207,6 +232,7 @@ function Results({ you, enemy, run, settings, plain }: { you: Champion; enemy: C
       </section>
 
       <CombatNumbers you={you} enemy={enemy} run={run} />
+      <Sensitivity data={data} you={you} enemy={enemy} score={run.score} settings={settings} />
       <Assumptions you={you} enemy={enemy} run={run} settings={settings} />
     </>
   );
@@ -341,6 +367,55 @@ export function CombatNumbers({ you, enemy, run }: { you: Champion; enemy: Champ
         The stat budget buys plain stats at their gold value from the wiki, each side answering the other's build; penetration is capped near what items give.
         {you.id === "Ornn" || enemy.id === "Ornn" ? " Ornn's Masterwork adds gold of its own." : ""}
       </p>
+    </section>
+  );
+}
+
+/**
+ * How much the plain-stat score depends on the kits' uncertain game-state assumptions
+ * (sensitivity.ts): each tried at a lower and a higher value, on request, as the duels take a
+ * moment each.
+ */
+function Sensitivity({ data, you, enemy, score, settings }: { data: AppData; you: Champion; enemy: Champion; score: number; settings: AppSettings }) {
+  const cases = useMemo(() => assumptionCases(you.id, enemy.id, settings), [you.id, enemy.id, settings]);
+  const caseList = useMemo(() => cases.map((entry) => caseSettings(settings, entry)), [cases, settings]);
+  const [started, setStarted] = useState(false);
+  const batch = useSettingsBatch(data, you.id, enemy.id, caseList, started && cases.length > 0);
+  if (cases.length === 0) return null;
+  const names = [you.name, enemy.name];
+  return (
+    <section className="section" aria-labelledby="sensitivity-head">
+      <h3 id="sensitivity-head">How much the uncertain assumptions matter</h3>
+      <p className="note">
+        Stacks and other history before a level-20 duel can only be assumed. These are the ones this matchup declares, each tried at a lower and a higher value with
+        everything else as set, against the plain-stat score above ({signed(score)}). The values are illustrative readings of a poorer or richer game, not measured ranges.
+      </p>
+      {!started ? (
+        <button type="button" className="button" onClick={() => setStarted(true)}>
+          Run the {cases.length} {cases.length === 1 ? "duel" : "duels"}
+        </button>
+      ) : batch.error ? (
+        <ErrorBox error={batch.error} />
+      ) : (
+        <ul className="bullets">
+          {cases.map((entry, i) => {
+            const result = batch.runs.get(String(i));
+            const change = result ? result.score - score : undefined;
+            return (
+              <li key={`${entry.champion}-${entry.key}-${entry.to}`}>
+                {names[entry.side]}, {entry.label.replace(/ \(.*\)$/, "")}: {entry.to} instead of {entry.from} gives{" "}
+                {result ? (
+                  <>
+                    <Score value={result.score} /> ({change! >= 0 ? "+" : "−"}{Math.abs(change!).toFixed(2)})
+                  </>
+                ) : (
+                  <span className="muted">running…</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </section>
   );
 }

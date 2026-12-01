@@ -27,6 +27,10 @@ export interface AppSettings {
   kitOptions: Record<string, Record<string, number>>;
   /** Optional for stored settings from before stat-shard controls existed. */
   shards?: ShardSettings;
+  /** Each champion plays its stored rune page (the default); optional for stored settings from before the pages. */
+  runePages?: boolean;
+  /** The game-stage preset (stages.ts): late game, the precomputed results', by default. */
+  stage?: "late" | "mid" | "early";
 }
 
 export const GOLD_RANGE = { min: 0, max: 20000, step: 500 } as const;
@@ -44,6 +48,8 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   weights: { ...SCENARIO_WEIGHTS },
   kitOptions: {},
   shards: { you: null, enemy: null },
+  runePages: true,
+  stage: "late",
 };
 
 /** Kit assumptions a visitor can change: each kit's options with their labels and defaults. */
@@ -83,6 +89,8 @@ export function sanitize(raw: unknown): AppSettings {
     weights: Object.fromEntries(SCENARIOS.map((id) => [id, clamp(weights[id], 0, 1, d.weights[id])])) as Record<ScenarioId, number>,
     kitOptions,
     shards: { you: sanitizeShardSelection(rawShards.you), enemy: sanitizeShardSelection(rawShards.enemy) },
+    runePages: bool(r.runePages, d.runePages ?? true),
+    stage: r.stage === "mid" || r.stage === "early" ? r.stage : "late",
   };
 }
 
@@ -101,7 +109,9 @@ export function fightKey(s: AppSettings): string {
     .sort()
     .map((champion) => `${champion}:${Object.entries(s.kitOptions[champion] ?? {}).sort().map(([k, v]) => `${k}=${v}`).join(",")}`);
   const base = [s.gold, s.reactionTime, s.environment.walls, s.environment.minions, s.environment.laneSetup, s.environment.brush, ...options].join("|");
-  return shardsSelected(s) ? `${base}|shards:${JSON.stringify(shardSelections(s))}` : base;
+  const staged = s.stage && s.stage !== "late" ? `${base}|stage:${s.stage}` : base;
+  const pages = s.runePages === false ? `${staged}|pages:off` : staged;
+  return shardsSelected(s) ? `${pages}|shards:${JSON.stringify(shardSelections(s))}` : pages;
 }
 
 /** Role-based selections: your choice applies to each counter candidate in the picker. */

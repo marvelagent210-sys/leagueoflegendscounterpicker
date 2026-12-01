@@ -12,7 +12,9 @@ import { Confidence, ErrorBox, Progress, ScaleHead, Score, ScoreBar } from "../c
 import { type AppData, findChampion } from "../data";
 import { lastEnemy, rememberEnemy, useMatchupBatch, useResults, useSettings } from "../hooks";
 import { routeHash } from "../routes";
+import { usePool } from "../pool";
 import { needsSimulation } from "../sim/cache";
+import { type RankStability, SAMPLES, SPREAD, rankStability, settledTop } from "../stability";
 
 const DEFAULT_ENEMY = "Darius";
 
@@ -86,6 +88,14 @@ function SimulatedSection({ data, enemy, hasKit }: { data: AppData; enemy: Champ
       .filter((row): row is SimulatedRowData => row !== undefined)
       .sort((a, b) => b.score - a.score || compareChampionIds(a.id, b.id));
   }, [hasKit, others, builds, custom, batch.runs, data, enemy.id, settings]);
+  // How firmly the ranking holds when the scenario weights move (stability.ts).
+  const stability = useMemo(() => rankStability(rows, settings.weights), [rows, settings.weights]);
+  const { pool } = usePool();
+  const [onlyPool, setOnlyPool] = useState(false);
+  const filtering = onlyPool && pool.length > 0;
+  // The ranks stay those of the whole ranking: the pool shows where its champions stand in it.
+  const shownRows = rows.map((row, i) => ({ row, rank: i + 1 })).filter(({ row }) => !filtering || pool.includes(row.id));
+  const settled = settledTop(rows, stability, Math.min(10, rows.length));
 
   return (
     <section className="section" aria-labelledby="simulated-head">
@@ -122,12 +132,27 @@ function SimulatedSection({ data, enemy, hasKit }: { data: AppData; enemy: Champ
             </div>
           ) : (
             <>
+              {rows.length > 1 ? (
+                <p className="note">
+                  {settled} of the first {Math.min(10, rows.length)} keep their place when each scenario weight moves between half and {SPREAD === 2 ? "double" : `${SPREAD} times`} the one set; a range under a name gives the
+                  ranks it takes then (the middle 90% of {SAMPLES} such weightings). A pick whose range overlaps its neighbours' is ahead of them only under some readings of what matters in the lane.
+                </p>
+              ) : null}
+              {pool.length > 0 ? (
+                <label className="check" htmlFor="only-pool">
+                  <input id="only-pool" type="checkbox" checked={onlyPool} onChange={(event) => setOnlyPool(event.target.checked)} />
+                  <span>Only my pool ({pool.length} {pool.length === 1 ? "champion" : "champions"}), at their ranks among all picks</span>
+                </label>
+              ) : (
+                <p className="note">Open a pick and add it to your pool to show only the champions you play.</p>
+              )}
               <ScaleHead left={`${enemy.name} wins`} right="Pick wins" />
               <ol className="rows">
-                {rows.map((row, i) => (
-                  <SimulatedRow key={row.id} data={data} enemy={enemy} rank={i + 1} row={row} />
+                {shownRows.map(({ row, rank }) => (
+                  <SimulatedRow key={row.id} data={data} enemy={enemy} rank={rank} row={row} stability={stability.get(row.id)} next={rows[rank] ? data.byId.get(rows[rank]!.id)?.name ?? rows[rank]!.id : undefined} />
                 ))}
               </ol>
+              {filtering && shownRows.length === 0 ? <p className="note">None of your pool has a duel result against {enemy.name}.</p> : null}
             </>
           )}
         </>
@@ -136,16 +161,22 @@ function SimulatedSection({ data, enemy, hasKit }: { data: AppData; enemy: Champ
   );
 }
 
-function SimulatedRow({ data, enemy, rank, row }: { data: AppData; enemy: Champion; rank: number; row: SimulatedRowData }) {
+function SimulatedRow({ data, enemy, rank, row, stability, next }: { data: AppData; enemy: Champion; rank: number; row: SimulatedRowData; stability?: RankStability; next?: string }) {
   const [open, setOpen] = useState(false);
   const { settings } = useSettings();
   const name = data.byId.get(row.id)?.name ?? row.id;
   const variants = row.builds?.variants;
+  const { inPool, toggle } = usePool();
+  const pooled = inPool(row.id);
   return (
     <li className="row" data-open={open}>
       <button type="button" className="row-main cols" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span className="rank">{rank}</span>
-        <span className="name">{name}</span>
+        <span className="name">
+          {name}
+          {pooled ? <span className="pooled" title="In your pool"> ★</span> : null}
+          {stability && stability.best !== stability.worst ? <span className="range" title="Ranks this pick takes when the scenario weights move">ranks {stability.best}–{stability.worst}</span> : null}
+        </span>
         <ScoreBar value={row.score} />
         <Score value={row.score} />
         <span className="chev" aria-hidden="true">
@@ -163,9 +194,18 @@ function SimulatedRow({ data, enemy, rank, row }: { data: AppData; enemy: Champi
               <span className="val">{row.scenarios[i] === null ? "n/a" : <Score value={row.scenarios[i]} />}</span>
             </div>
           ))}
+          {stability ? (
+            <p className="note">
+              With each scenario weight between half and double the one set, {name} ranks {stability.best === stability.worst ? `${stability.best} every time` : `between ${stability.best} and ${stability.worst}`}
+              {next ? ` and stays ahead of ${next} in ${Math.round(stability.aheadOfNext * 100)}% of the weightings` : ""}.
+            </p>
+          ) : null}
           {row.builds ? <BuildLists names={[name, enemy.name]} builds={row.builds.builds} loadouts={row.builds.loadouts} /> : null}
           <VariantNotes names={[name, enemy.name]} ids={[row.id, enemy.id]} variants={variants} />
           <div className="row-links">
+            <button type="button" className="button" aria-pressed={pooled} onClick={() => toggle(row.id)}>
+              {pooled ? "★ In my pool: remove" : "☆ Add to my pool"}
+            </button>
             <a href={routeHash({ page: "matchup", you: row.id, enemy: enemy.id })}>
               {name} vs {enemy.name}: fights and numbers
             </a>

@@ -19,6 +19,13 @@
  *    screen fight against the other side's build says so (fightCheckedSwap).
  * 6. With `loadouts`, the sides then choose their summoner spells for the builds
  *    taken (pipeline/loadouts/search.ts), and the matchup's result is played with them.
+ * 7. The routes then fight again holding those spells, every scenario played, and the sides
+ *    choose again (settleRoutes): best answers in turn while they settle, best worst cases when
+ *    they go round a cycle. Builds that change take their spells again. The screen of step 4
+ *    sees neither the spells nor the trades, spacing and escapes, nor both outcomes of a
+ *    decisive skillshot, and chose a route a fight with the spells beat by more than 0.05 for
+ *    13 of 48 sampled sides (by 0.116 on average); with the second choice, 8 of 48 (0.074),
+ *    for about an eighth more time (ACCURACY.md, "The build search's second choice").
  *
  * The result is the best build found within the model, not a guaranteed optimum.
  */
@@ -87,6 +94,8 @@ export interface SearchOptions {
   fightChecked?: readonly string[];
   /** The sides' summoner spells chosen too, for the builds taken, from this catalog; none by default. */
   loadouts?: { spells: SpellCatalog; options?: LoadoutOptions };
+  /** With loadouts: after the spells are chosen, the routes fight again with them, every scenario played, and the sides choose again (settleRoutes); the default. */
+  reconsider?: boolean;
   /** Items each side's builds leave out, by name (a rune page's adaptive review: pipeline/runes/matrixPages.ts). */
   excluded?: [readonly string[], readonly string[]];
 }
@@ -99,7 +108,7 @@ export interface SearchOptions {
  */
 export const FIGHT_CHECKED: readonly string[] = ["Mercurial Scimitar"];
 
-const DEFAULTS: Required<Omit<SearchOptions, "loadouts" | "excluded">> = { format: "sixItems", width: 8, perProfile: 1, rounds: 4, routes: 3, stacked: true, calibrate: true, screen: true, fightChecked: FIGHT_CHECKED };
+const DEFAULTS: Required<Omit<SearchOptions, "loadouts" | "excluded">> = { reconsider: true, format: "sixItems", width: 8, perProfile: 1, rounds: 4, routes: 3, stacked: true, calibrate: true, screen: true, fightChecked: FIGHT_CHECKED };
 
 /**
  * The build with `item` in place of the item whose loss the estimate (`value`) feels least, when
@@ -256,6 +265,8 @@ export interface SearchedMatchup {
   calibrations?: [CalibrationFight, CalibrationFight];
   /** The sides' summoner spells, when the search chooses them. */
   loadouts?: SearchedLoadouts;
+  /** Whether the second choice of routes, with the spells, took other builds (SearchOptions.reconsider). */
+  reconsidered?: boolean;
   seconds: { calibration: number; search: number; fights: number; loadouts?: number };
 }
 
@@ -327,12 +338,29 @@ export function searchMatchup(you: FighterSpec, enemy: FighterSpec, catalog: Ite
     }
   }
   let loadouts: SearchedLoadouts | undefined;
+  let reconsidered = false;
   if (options.loadouts) {
     const { spells, options: settings } = options.loadouts;
     const catalogs = { items: catalog, spells };
     const sides = [{ spec: you, build: names(builds[0]) }, { spec: enemy, build: names(builds[1]) }] as const;
     loadouts = searchLoadouts([sides[0], sides[1]], catalogs, settings);
     taken = [equipLoadout(sides[0], loadouts.loadouts[0], catalogs), equipLoadout(sides[1], loadouts.loadouts[1], catalogs)];
+    if (o.reconsider) {
+      // The routes again, every scenario played, each side holding the spells it chose.
+      const options = builds.map((b, s) => [b, ...routes[s as 0 | 1]].filter((x, i, all) => all.findIndex((y) => keyOf(y.items) === keyOf(x.items)) === i));
+      const held = options.map((list, s) => list.map((b) => equipLoadout({ spec: champions[s as 0 | 1], build: names(b) }, loadouts!.loadouts[s as 0 | 1], catalogs)));
+      const [r, c] = settleRoutes(held[0]!.length, held[1]!.length, (i, j) => runScenarios(...matchupSpecs(held[0]![i]!, held[1]![j]!)).score);
+      if (r !== 0 || c !== 0) {
+        builds[0] = options[0]![r]!;
+        builds[1] = options[1]![c]!;
+        reconsidered = true;
+        const next = [{ spec: you, build: names(builds[0]) }, { spec: enemy, build: names(builds[1]) }] as const;
+        const before = loadouts.seconds;
+        loadouts = searchLoadouts([next[0], next[1]], catalogs, settings);
+        loadouts = { ...loadouts, seconds: loadouts.seconds + before };
+        taken = [equipLoadout(next[0], loadouts.loadouts[0], catalogs), equipLoadout(next[1], loadouts.loadouts[1], catalogs)];
+      }
+    }
   }
   const result = runScenarios(...matchupSpecs(...taken));
   const fought = performance.now();
@@ -347,7 +375,7 @@ export function searchMatchup(you: FighterSpec, enemy: FighterSpec, catalog: Ite
     score: result.score,
     rounds,
     ...(calibrations ? { calibrations } : {}),
-    ...(loadouts ? { loadouts } : {}),
+    ...(loadouts ? { loadouts, reconsidered } : {}),
     seconds: { calibration: (ready - started) / 1000, search: (searched - ready) / 1000, fights: (fought - searched) / 1000 - (loadoutSeconds ?? 0), ...(loadoutSeconds !== undefined ? { loadouts: loadoutSeconds } : {}) },
   };
 }
@@ -401,4 +429,34 @@ export function chooseRoutes(scores: readonly (readonly number[])[]): [number, n
     }
   });
   return [row, column];
+}
+
+
+/**
+ * The sides' second choice of routes (`rows` yours, `columns` theirs, `fight(i, j)` your score),
+ * starting from the routes they took (0, 0): each side in turn takes its best answer to the
+ * other's route. If that settles, the pair it settles on is taken, each the best answer to the
+ * other; if it comes back to a pair it has seen, the answers go round a cycle, and the sides take
+ * their best worst cases over every pair (chooseRoutes), so that neither gets the last word.
+ * Fights are played once each, only as needed.
+ */
+export function settleRoutes(rows: number, columns: number, fight: (row: number, column: number) => number): [number, number] {
+  const cache = new Map<number, number>();
+  const score = (i: number, j: number) => {
+    const key = i * columns + j;
+    if (!cache.has(key)) cache.set(key, fight(i, j));
+    return cache.get(key)!;
+  };
+  const indices = (count: number) => Array.from({ length: count }, (_, k) => k);
+  let [r, c] = [0, 0];
+  const seen = new Set<number>([0]);
+  for (;;) {
+    const row = indices(rows).reduce((best, i) => (score(i, c) > score(best, c) + 1e-12 ? i : best), r);
+    const column = indices(columns).reduce((best, j) => (score(row, j) < score(row, best) - 1e-12 ? j : best), c);
+    if (row === r && column === c) return [r, c];
+    [r, c] = [row, column];
+    if (seen.has(r * columns + c)) break;
+    seen.add(r * columns + c);
+  }
+  return chooseRoutes(indices(rows).map((i) => indices(columns).map((j) => score(i, j))));
 }

@@ -2,13 +2,15 @@
 import { wikiUrl } from "../../engine/abilityText";
 import { type BuildMatrices, type ResultsMode, buildsApply, matrixOf, shownResults } from "./builds";
 import { ErrorBox, Loading } from "./components/common";
-import { loadAppData } from "./data";
+import { type AppData, loadAppData } from "./data";
 import { ResultsContext, SettingsContext, useAsync, useHashRoute, useResults, useSettings, useStoredResults, useStoredSettings } from "./hooks";
 import { KitPage } from "./pages/KitPage";
 import { MatchupPage } from "./pages/MatchupPage";
 import { PickerPage } from "./pages/PickerPage";
+import { SavedPage } from "./pages/SavedPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { type Route, routeHash } from "./routes";
+import { savedCopy, useOnline } from "./offline";
 import { type AppSettings, DEFAULT_APP_SETTINGS, fightsChanged, shardsSelected, weightsChanged } from "./settings";
 
 export function App() {
@@ -22,6 +24,7 @@ export function App() {
       <ResultsContext.Provider value={results}>
         <div className="page">
           <Masthead route={route} patch={data.value?.patch} />
+          <OfflineBanner data={data.value} />
           <CustomBanner route={route} matrices={data.value} />
           <main className="section">
             {data.error ? <ErrorBox error={data.error} /> : null}
@@ -33,6 +36,8 @@ export function App() {
                 <KitPage key={route.champion} data={data.value} championId={route.champion} />
               ) : route.page === "settings" ? (
                 <SettingsPage data={data.value} />
+              ) : route.page === "saved" ? (
+                <SavedPage data={data.value} />
               ) : (
                 <PickerPage data={data.value} {...(route.enemy ? { enemyId: route.enemy } : {})} />
               )
@@ -86,6 +91,9 @@ function Masthead({ route, patch }: { route: Route; patch: string | undefined })
         <a href={routeHash({ page: "picker" })} aria-current={current("picker")}>
           Picker
         </a>
+        <a href={routeHash({ page: "saved" })} aria-current={current("saved")}>
+          Saved
+        </a>
         <a href={routeHash({ page: "settings" })} aria-current={current("settings")}>
           Settings
         </a>
@@ -97,12 +105,30 @@ function Masthead({ route, patch }: { route: Route; patch: string | undefined })
 /** What the visitor's settings change, for the results shown. */
 function customText(settings: AppSettings, matrices: BuildMatrices | undefined, wanted: ResultsMode): string | undefined {
   if (shardsSelected(settings)) return "Your stat shards apply to plain-stat duels calculated in this browser.";
+  if (settings.stage && settings.stage !== "late") return `${settings.stage === "mid" ? "Mid" : "Early"}-game preset: level-20 duels with less gold, fewer stacks and less rune history, run in your browser.`;
+  if (settings.runePages === false) return "Rune pages are off: plain-stat duels run in your browser without runes.";
   if (shownResults(matrices, wanted, settings) !== "plain") {
     if (weightsChanged(settings)) return "Scores use your scenario weights; the builds were searched with the default ones.";
     return fightsChanged(settings) ? "Your gold is for plain stats: the item builds buy their own items." : undefined;
   }
   if (fightsChanged(settings)) return matrixOf(matrices, wanted) && !buildsApply(settings) ? "Duels run in your browser with your settings, on plain stats: the item builds hold for the default fight settings." : "Duels run in your browser with your settings.";
   return weightsChanged(settings) ? "Scores use your scenario weights." : undefined;
+}
+
+/** Offline, which copy the app is reading: the one kept on this device, and its model. */
+function OfflineBanner({ data }: { data: AppData | undefined }) {
+  const online = useOnline();
+  if (online) return null;
+  const copy = savedCopy();
+  return (
+    <div className="custom-banner" role="status">
+      <span className="tag custom">Offline</span>
+      <span>
+        Results come from the copy kept on this device{data ? `: patch ${data.patch}, model ${data.simulationFingerprint.slice(0, 7)}` : ""}.
+        {copy ? ` Saved for offline use ${new Date(copy.savedAt).toLocaleDateString()}.` : " Only pages opened before are kept: save the app for offline use in the settings when you're back online."}
+      </span>
+    </div>
+  );
 }
 
 function CustomBanner({ route, matrices }: { route: Route; matrices: BuildMatrices | undefined }) {
