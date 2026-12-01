@@ -26,12 +26,8 @@ describe("browser shard provenance and default pairing reuse", () => {
       simulationProvenance("16.23"), buildsProvenance("16.23"),
       pairInputs("16.23", "sim"), pairInputs("16.23", "builds", "sixItems"),
     ]);
-    const target = path.join(REPO_ROOT, file);
-    vi.mocked(readFile).mockImplementation(async (...args) => {
-      const value = await actual.readFile(...args);
-      if (path.resolve(String(args[0])) !== target) return value;
-      return typeof value === "string" ? `${value}\n` : Buffer.concat([value, Buffer.from("\n")]);
-    });
+    // A code change: pair keys read code as it runs, so a module needs a statement, not a newline.
+    appendTo(file, file.endsWith(".ts") ? "\nexport const provenanceProbe = 1;\n" : "\n");
     const [changedPlain, changedBuilds, changedPlainPairs, changedBuildPairs] = await Promise.all([
       simulationProvenance("16.23"), buildsProvenance("16.23"),
       pairInputs("16.23", "sim"), pairInputs("16.23", "builds", "sixItems"),
@@ -45,4 +41,23 @@ describe("browser shard provenance and default pairing reuse", () => {
     if (changesBuildWorker) expect(changedBuildPairs.shared).not.toBe(buildPairs.shared);
     else expect(changedBuildPairs).toEqual(buildPairs);
   });
+
+  it("keeps every pairing when a module's comments change, and still marks the browser's results", async () => {
+    const [plain, plainPairs, buildPairs] = await Promise.all([simulationProvenance("16.23"), pairInputs("16.23", "sim"), pairInputs("16.23", "builds", "sixItems")]);
+    appendTo("items/equip.ts", "\n/** A note: what runs is unchanged. */\n");
+    const [changedPlain, changedPlainPairs, changedBuildPairs] = await Promise.all([simulationProvenance("16.23"), pairInputs("16.23", "sim"), pairInputs("16.23", "builds", "sixItems")]);
+    expect(changedPlain.fingerprint).not.toBe(plain.fingerprint);
+    expect(changedPlainPairs).toEqual(plainPairs);
+    expect(changedBuildPairs).toEqual(buildPairs);
+  });
 });
+
+/** Reads `file` (from the repository) with `text` appended, until the test ends. */
+function appendTo(file: string, text: string): void {
+  const target = path.join(REPO_ROOT, file);
+  vi.mocked(readFile).mockImplementation(async (...args) => {
+    const value = await actual.readFile(...args);
+    if (path.resolve(String(args[0])) !== target) return value;
+    return typeof value === "string" ? `${value}${text}` : Buffer.concat([value, Buffer.from(text)]);
+  });
+}

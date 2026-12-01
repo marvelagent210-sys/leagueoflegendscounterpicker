@@ -4406,6 +4406,21 @@ Each champion's rune page is searched again for 16.23 on GitHub's runners
 since 16.23's own is computed with those pages; then the three matrices are
 refreshed.
 
+## Faster refreshes, the same results (1 December 2026)
+
+The fight engine and the refresh got faster without changing a result. A benchmark of 60 plain-stats matchups and two full build searches (Jax against Darius, Lux against Garen) writes every score, scenario and build; after each change its output was compared byte for byte with the output before any of them, and was the same.
+
+| Change | Plain stats | Build searches |
+|---|---|---|
+| Before | 69.6 s | 39.2 s |
+| Stats derived once per decision (`withSettledStats` around perceiving and choosing) | 64.6 s | 32.5 s |
+| Each unit's stat cache on the unit; crowd control read in one pass; the stat allocation valued in one scope | 61.1 s | 32.8 s |
+| Run as a plain JavaScript bundle with a larger young generation (the workflows) | 52.2 s | 28.6 s |
+
+Timings on one shared machine vary by about 5%. The bundles were also checked on real work: a plain-stats shard (10 pairings), a build shard (4 pairings) and Annie's rune page search wrote the same checkpoints and page as tsx, apart from the build checkpoints' recorded seconds. Pairings are now keyed by code as it runs (compiled, without comments or types), so an edit that only touches comments or types reuses every stored pairing.
+
+Left out, because each could change results unnoticed: a change counter in place of checking each unit's stat inputs (every in-place change to a status or stat, across the engine and the kits, would have to bump it), and reusing hook contexts or making them a class (kits spread contexts with another enemy and keep them across ticks). The shard limit stays at 20: the repository's plan runs 20 jobs at once, and the 4-core runners are already used on 4 threads.
+
 ## The adaptive shard with Rabadon's Deathcap and four other items (1 December 2026)
 
 The adaptive shard picks AD or AP once, at the start of a fight, by comparing purchased bonus AD

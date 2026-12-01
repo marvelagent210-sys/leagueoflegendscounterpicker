@@ -20,11 +20,12 @@
  */
 import { createHash } from "node:crypto";
 import { existsSync, statSync } from "node:fs";
-import { readFile, readdir } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { transformSync } from "esbuild";
 import { DEFAULT_BUDGET } from "../../engine/budget";
 import type { Champion, ChampionDataset } from "../../engine/types";
-import { KITS } from "../../kits/champions/index";
+import { KIT_MODULE_NAMES, KITS } from "../../kits/champions/index";
 import { REPO_ROOT, datasetDir } from "../config";
 
 export type MatrixKind = "sim" | "builds";
@@ -121,16 +122,19 @@ export async function codeClosure(roots: readonly string[]): Promise<string[]> {
   return [...seen].sort();
 }
 
-/** Each kit's module file, by champion id: kits/champions/<file>.ts whose default export is that champion's kit. */
+/**
+ * Each kit's module file, by champion id: kits/champions/<file>.ts, as the registry imports it. Read
+ * from the registry rather than by loading each file, so that a bundled refresh (pipeline/cli/bundle.ts)
+ * finds the same files.
+ */
 export async function kitFiles(): Promise<Map<string, string>> {
+  const registry = await readFile(path.join(REPO_ROOT, REGISTRY), "utf8");
+  const imported = new Set([...registry.matchAll(/^import (\w+) from "\.\/(\w+)";$/gm)].filter(([, name, file]) => name === file).map(([, name]) => name!));
   const files = new Map<string, string>();
-  for (const name of (await readdir(path.join(REPO_ROOT, KIT_DIR))).sort()) {
-    if (!name.endsWith(".ts")) continue;
-    const file = `${KIT_DIR}/${name}`;
-    if (file === REGISTRY) continue;
-    const module = (await import(path.join(REPO_ROOT, file))) as { default?: { champion?: unknown } };
-    const champion = module.default?.champion;
-    if (typeof champion === "string" && KITS[champion] === module.default) files.set(champion, file);
+  for (const [champion, name] of Object.entries(KIT_MODULE_NAMES).sort(([, a], [, b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+    const file = `${KIT_DIR}/${name}.ts`;
+    if (!imported.has(name) || !existsSync(path.join(REPO_ROOT, file))) throw new Error(`The kit registry names ${name} for ${champion}, but doesn't import ${file}`);
+    files.set(champion, file);
   }
   const missing = Object.keys(KITS).filter((id) => !files.has(id));
   if (missing.length > 0) throw new Error(`No kit module file found for ${missing.join(", ")}`);
@@ -150,8 +154,17 @@ async function readOptionalJson(file: string): Promise<unknown> {
   }
 }
 
+/**
+ * A source file as it runs: compiled by esbuild (the compiler tsx and the bundles use), without
+ * comments, types or layout. Pairings are keyed by it, so an edit that only changes comments or
+ * types keeps every stored pairing; one that changes what runs does not.
+ */
+export function runtimeCode(file: string, source: string): string {
+  return transformSync(source, { loader: /\.tsx?$/.test(file) ? (file.endsWith(".tsx") ? "tsx" : "ts") : "js", format: "esm", target: "node22", legalComments: "none", minifyWhitespace: true, sourcefile: file }).code;
+}
+
 async function codeHashes(files: readonly string[]): Promise<Array<[string, string]>> {
-  return Promise.all(files.map(async (file): Promise<[string, string]> => [file, sha256(await readFile(path.join(REPO_ROOT, file)))]));
+  return Promise.all(files.map(async (file): Promise<[string, string]> => [file, sha256(runtimeCode(file, await readFile(path.join(REPO_ROOT, file), "utf8")))]));
 }
 
 /** The item catalog as fights read it: its items, groups, transforms, search rules and rule pages, without provenance. */
@@ -228,7 +241,7 @@ export async function pairInputs(dataset: string, kind: MatrixKind, format?: str
     const champion = champions.get(id);
     if (!champion) continue;
     keys[id] = kitKey({
-      module: await readFile(path.join(REPO_ROOT, file)),
+      module: runtimeCode(file, await readFile(path.join(REPO_ROOT, file), "utf8")),
       champion,
       abilities: await readJsonFile(path.join(dir, "abilities", `${id}.json`)),
       pets: await readOptionalJson(path.join(dir, "pets", `${id}.json`)),

@@ -248,6 +248,8 @@ Both refreshes, and `npm run build:data`, compute only the pairings whose inputs
 - one key for what every fight shares: the code the fight runs (the worker and every module it imports, kit modules aside), the stat prices and the runes, and for item builds the item catalog and the build format;
 - one key per kit: its module, and its champion, ability and pet records.
 
+Code enters as it runs: compiled by esbuild, without comments, types or layout (`runtimeCode`), so an edit that only changes comments or types reuses every pairing.
+
 Provenance enters neither: wiki revision ids, game-file versions, URLs and hashes, and the patch a champion last changed in. A refresh takes a pairing's result from the dataset's own matrix, or else from the previous dataset's, when the shared key and both kits' keys are unchanged, and computes the rest (`pipeline/sim/reuse.ts`). So a refetch that changes no data computes nothing, a change to one kit recomputes its 172 pairings, and a change to the engine (or, for item builds, to any item) recomputes all of them. A kit's key covers its whole records, so a wiki edit to an ability's notes counts as a change even when the kit reads nothing of it: moving to patch 26.21 changed 76 kits (their records, or their modules for the new wording), so 10,222 of the 14,878 plain-stats pairings (69%) were computed again and 4,656 reused.
 
 ```sh
@@ -257,6 +259,10 @@ npm run build:sim -- --shard 0/4  # the first of four shares of the pending pair
 ```
 
 `--plan` computes and writes nothing. `--shard i/N` computes only the i-th of N even shares of the pending pairings (counting from 0) and writes only their checkpoints, so that separate machines can split a refresh; a run without `--shard`, given the shards' checkpoints, then writes the outputs. `--recompute Darius,Garen` computes those champions' pairings again whatever is stored, to check that a refresh reproduces its results.
+
+### Speed
+
+The workflows run the refresh, the build matrices and the rune page search from plain JavaScript bundles (`npm run bundle`, `pipeline/cli/bundle.ts`, into `.bundle/`) instead of through tsx, with a larger young generation (`NODE_OPTIONS=--max-semi-space-size=64`). Both give the same results byte for byte; tsx's esbuild keeps function names by wrapping every closure a fight creates in a naming call, about a tenth of the time. Locally, `npm run bundle && node .bundle/refresh.mjs ...` runs as `npm run build:sim -- ...` does.
 
 ### Sharded refreshes
 

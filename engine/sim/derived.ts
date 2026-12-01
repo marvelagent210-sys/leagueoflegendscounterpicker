@@ -109,7 +109,10 @@ export function hasState(unit: Unit, state: string): boolean {
 }
 
 export function ccTypes(unit: Unit): Set<CCType> {
-  return new Set(unit.statuses.filter((s) => s.kind === "cc" && statIsActive(s, unit.statuses)).map((s) => s.key as CCType));
+  // One pass, without the intermediate arrays: called for both units every tick.
+  const types = new Set<CCType>();
+  for (const s of unit.statuses) if (s.kind === "cc" && statIsActive(s, unit.statuses)) types.add(s.key as CCType);
+  return types;
 }
 
 type StatConversions = NonNullable<FighterSpec["statConversions"]>;
@@ -129,8 +132,30 @@ interface DerivedCache {
   value: Derived;
 }
 
-/** Inputs can mutate in place; object identity or array length does not establish freshness. */
-const cache = new WeakMap<Unit, DerivedCache>();
+/**
+ * Each unit's cache, on the unit itself: a property lookup is cheaper than a map's, and derive runs
+ * millions of times a refresh. Not enumerable, so copies of a unit (`{ ...unit }`, cloneWorld)
+ * start without one. Inputs can mutate in place; object identity or array length does not
+ * establish freshness, so an entry is checked against the unit's inputs before it is used.
+ */
+interface DerivedSlot {
+  entry: DerivedCache | undefined;
+  /** The settled scope this unit's stats were last settled in, and those stats. */
+  settledIn: number;
+  settled: Derived | undefined;
+}
+const SLOT = Symbol("derived");
+type Slotted = Unit & { [SLOT]?: DerivedSlot };
+
+function slotOf(unit: Unit): DerivedSlot {
+  const slotted = unit as Slotted;
+  let slot = slotted[SLOT];
+  if (!slot) {
+    slot = { entry: undefined, settledIn: 0, settled: undefined };
+    Object.defineProperty(unit, SLOT, { value: slot, enumerable: false, writable: false, configurable: false });
+  }
+  return slot;
+}
 
 function sameDerivedInputs(unit: Unit, previous: DerivedCache): boolean {
   // Keep these primitive reads aligned with computeDerived. The regression fixtures
@@ -191,8 +216,9 @@ function sameDerivedInputs(unit: Unit, previous: DerivedCache): boolean {
   return true;
 }
 
-/** Units' derived stats while `withSettledStats` runs: derived and checked once, then reused. */
-let settled: Map<Unit, Derived> | undefined;
+/** The current settled scope (see withSettledStats), or 0 outside one; each scope has a new number. */
+let settledScope = 0;
+let scopes = 0;
 
 /**
  * Runs `read` with every unit's derived stats settled: the first derive of a unit is checked as
@@ -201,40 +227,43 @@ let settled: Map<Unit, Derived> | undefined;
  * their statuses on every derive was half its time.
  */
 export function withSettledStats<T>(read: () => T): T {
-  if (settled) return read();
-  settled = new Map();
+  if (settledScope) return read();
+  settledScope = ++scopes;
   try {
     return read();
   } finally {
-    settled = undefined;
+    settledScope = 0;
   }
 }
 
 export function derive(unit: Unit): Derived {
-  const known = settled?.get(unit);
-  if (known) return known;
-  const hit = cache.get(unit);
-  if (hit && sameDerivedInputs(unit, hit)) {
-    settled?.set(unit, hit.value);
-    return hit.value;
+  const slot = slotOf(unit);
+  if (settledScope && slot.settledIn === settledScope) return slot.settled!;
+  const hit = slot.entry;
+  let value: Derived;
+  if (hit && sameDerivedInputs(unit, hit)) value = hit.value;
+  else {
+    value = computeDerived(unit);
+    const conditioning = unit.spec.statConversions?.conditioningResistance;
+    slot.entry = {
+      base: { ...unit.spec.base, attackSpeed: { ...unit.spec.base.attackSpeed } },
+      bonus: unit.spec.bonus ? { ...unit.spec.bonus } : undefined,
+      healthMultiplier: unit.healthMultiplier,
+      controlResistance: unit.controlResistance,
+      conditioning: unit.conditioning,
+      conditioningHp: unit.conditioning && (conditioning?.armor || conditioning?.mr) ? unit.hp : undefined,
+      absoluteFocus: unit.absoluteFocus,
+      absoluteFocusHp: unit.absoluteFocus ? unit.hp : undefined,
+      conversions: unit.spec.statConversions ? { ...unit.spec.statConversions, ...(unit.spec.statConversions.attackDamageMultiplier ? { attackDamageMultiplier: { ...unit.spec.statConversions.attackDamageMultiplier } } : {}) } : undefined,
+      statuses: unit.statuses.map(({ kind, key, value, source, ability, memoKey, tenacityGroup, bypassSlowImmune, requiresShield, whileCC, slowStackGroup }) =>
+        ({ kind, key, value, source, ability, memoKey, tenacityGroup, bypassSlowImmune, requiresShield, whileCC, slowStackGroup })),
+      value,
+    };
   }
-  const value = computeDerived(unit);
-  settled?.set(unit, value);
-  const conditioning = unit.spec.statConversions?.conditioningResistance;
-  cache.set(unit, {
-    base: { ...unit.spec.base, attackSpeed: { ...unit.spec.base.attackSpeed } },
-    bonus: unit.spec.bonus ? { ...unit.spec.bonus } : undefined,
-    healthMultiplier: unit.healthMultiplier,
-    controlResistance: unit.controlResistance,
-    conditioning: unit.conditioning,
-    conditioningHp: unit.conditioning && (conditioning?.armor || conditioning?.mr) ? unit.hp : undefined,
-    absoluteFocus: unit.absoluteFocus,
-    absoluteFocusHp: unit.absoluteFocus ? unit.hp : undefined,
-    conversions: unit.spec.statConversions ? { ...unit.spec.statConversions, ...(unit.spec.statConversions.attackDamageMultiplier ? { attackDamageMultiplier: { ...unit.spec.statConversions.attackDamageMultiplier } } : {}) } : undefined,
-    statuses: unit.statuses.map(({ kind, key, value, source, ability, memoKey, tenacityGroup, bypassSlowImmune, requiresShield, whileCC, slowStackGroup }) =>
-      ({ kind, key, value, source, ability, memoKey, tenacityGroup, bypassSlowImmune, requiresShield, whileCC, slowStackGroup })),
-    value,
-  });
+  if (settledScope) {
+    slot.settledIn = settledScope;
+    slot.settled = value;
+  }
   return value;
 }
 

@@ -30,6 +30,9 @@ concurrency:
 
 env:
   NODE_VERSION: 22.22.0
+  # A larger young generation: fights allocate many short-lived objects, and collecting them less
+  # often makes build searches about 7% faster. Worker threads take the flag too; results are unchanged.
+  NODE_OPTIONS: --max-semi-space-size=64
   PARTS: 20
 
 jobs:
@@ -75,6 +78,8 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
+      # Plain JavaScript computes the same results as tsx, faster (pipeline/cli/bundle.ts).
+      - run: npm run bundle
       - name: Search this part's champions
         env:
           DATASET: ${{ needs.plan.outputs.dataset }}
@@ -83,7 +88,7 @@ jobs:
         run: |
           args=(--dataset "$DATASET" --part "$PART" --out "pages-${{ matrix.part }}.json")
           if [ -n "$BUILDS_FROM" ]; then args+=(--builds-from "$BUILDS_FROM"); fi
-          npx tsx pipeline/cli/runePages.ts "${args[@]}"
+          node .bundle/runePages.mjs "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: pages-${{ matrix.part }}
@@ -110,6 +115,8 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
+      # Plain JavaScript computes the same results as tsx, faster (pipeline/cli/bundle.ts).
+      - run: npm run bundle
       - uses: actions/download-artifact@v4
         with:
           pattern: pages-*
@@ -118,7 +125,7 @@ jobs:
       - name: Merge the parts into the dataset's pages
         run: |
           files=$(ls parts/pages-*.json | paste -sd, -)
-          npx tsx pipeline/cli/runePages.ts --dataset "$DATASET" --merge "$files"
+          node .bundle/runePages.mjs --dataset "$DATASET" --merge "$files"
       - name: Commit the pages to the branch
         run: |
           git add "data/$DATASET/rune-pages.json"
