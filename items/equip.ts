@@ -557,6 +557,7 @@ function equipForm(form: FighterSpec, build: ItemRecord[], context: ItemContext,
     base,
     bonus,
     ...(adaptiveAd || adaptiveApShare ? { adaptiveStart: { ad: adaptiveAd, apShare: adaptiveApShare } } : {}),
+    heldItems: build.map((record) => ({ name: record.name, kind: record.kind, stats: record.stats })),
     attack: { ...form.attack, ...(onHit.length ? { onHit: [...(form.attack.onHit ?? []), ...onHit] } : {}) },
     abilities,
   };

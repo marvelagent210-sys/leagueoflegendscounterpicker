@@ -1380,6 +1380,8 @@ export interface FighterSpec {
    * share of AP (Rabadon's Deathcap's Magical Opus). It grants nothing itself.
    */
   adaptiveStart?: { ad: number; apShare: number };
+  /** The items the fighter holds (after Tear transformations), as runes that read the build see them. */
+  heldItems?: readonly { name: string; kind: string; stats: Readonly<Record<string, number>> }[];
   attack: AttackSpec;
   abilities: AbilitySpec[];
   /** Reviewed source classifications keyed by spell name, shared across this kit's forms. */

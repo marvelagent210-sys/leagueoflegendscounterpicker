@@ -34,6 +34,8 @@ export function storedRuneState(rules: CombatRuneRules, selection: readonly numb
   const legend = has(9103) ? rules.legendBloodline : has(9104) ? rules.legendAlacrity : has(9105) ? rules.legendHaste : undefined;
   if (legend) options.legendPoints = legend.maxStacks * legend.pointsPerStack;
   if (has(8021)) options.energizedCharges = 100;
+  // Jack of All Trades and Magical Footwear read the build equipped after the page.
+  if (has(8316) || has(8304)) { options.heldItems = "build"; options.reviewedAdaptiveBuild = true; }
   if (has(8451)) options.overgrowthDeaths = rules.overgrowth.thresholdUnits;
   if (has(8236) || has(8429) || has(8345)) options.matchSeconds = STORED_MATCH_SECONDS;
   if (has(8226) && resourceType === "Mana") options.manaflowHistory = { stacks: rules.manaflowBand.maxMana / rules.manaflowBand.manaPerStack, timerSeconds: 0 };

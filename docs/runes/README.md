@@ -1626,7 +1626,9 @@ their effects while Endless Hunger's Famine doesn't, and the patch notes naming 
 Jack of All Trades and Magical Footwear read the fighter's declared held items (`heldItems`):
 the duel passes each side's fixed build (Tears as their stacked forms), and a plain-stat duel holds
 none, so both then do nothing and say why. Jack's adaptive force takes the adaptive shard's
-reviewed build, as below.
+reviewed build, as below. A stored page equips before the build it is searched or played with,
+so its `heldItems` is `"build"`: both runes read the items equipped on the fighter afterwards
+(`FighterSpec.heldItems`) when the fight starts.
 
 ## Combat runes with items, summoner spells and the build search
 
@@ -1679,7 +1681,7 @@ under its assumptions. `npm run duel -- <you> <enemy> --page [--enemy-page]` pla
 - **Candidates**: pages legal by the source layout, holding runes with a duel implementation or
   none (a rune with no duel effect stands in its row when nothing there screened strictly better).
   Guardian, which needs allies, has no duel effect. Jack of All Trades and Magical Footwear read the
-  build being searched, so they are left out. A page with a purchased-stat adaptive rune or the adaptive shard needs every
+  build equipped after the page when the fight starts. A page with a purchased-stat adaptive rune or the adaptive shard needs every
   sampled build to pass the adaptive review.
 - **Greedy search**: every keystone with its path's first runes; then the best two keystones'
   rows one by one, the secondary path (each with its first pair), that path's pairs, and the

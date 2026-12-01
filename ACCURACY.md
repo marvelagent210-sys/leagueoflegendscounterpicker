@@ -4420,6 +4420,16 @@ With the comparison complete as the model plays it, the adaptive review accepts 
 the build matrices' searches for those pages may take them. The choice isn't made again during
 the fight, as the game does when the two stats cross; a cross needs nearly equal AD and AP.
 
+## Jack of All Trades and Magical Footwear in the stored pages (1 December 2026)
+
+The page search left out Jack of All Trades and Magical Footwear, which read the held items, as a
+stored page is equipped before the build it is searched or played with. The item equip now records
+the held items on the fighter (`FighterSpec.heldItems`), and a stored page's options ask both runes
+to read them when the fight starts (`heldItems: "build"`), so the page search may choose them and
+each build the build search tries plays them with its own items. Without items (the plain-stats
+matrix, the browser) both do nothing. Jack's adaptive force relies on the adaptive review the page
+already needs.
+
 ## First in-game measurements (1 December 2026)
 
 Six damage cases recorded in the Practice Tool (docs/MEASUREMENTS.md), at

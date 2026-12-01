@@ -70,13 +70,13 @@ describe("the per-champion page search", () => {
     expect(pageSample(ids, "Aatrox")).toEqual(pageSample(ids, "Darius").map((id, i) => (id === "Aatrox" ? pageSample(ids, "Aatrox")[i]! : id)));
   });
 
-  it("chooses among implemented and no-effect runes (Guardian, which needs allies, among them), never the build-reading runes", () => {
+  it("chooses among implemented and no-effect runes: Guardian, which needs allies, and the build-reading runes, which read the build equipped after the page", () => {
     expect(pageCandidate(8010)).toBe(true);
     expect(pageCandidate(8137)).toBe(true);
     expect(pageCandidate(8465)).toBe(true);
     expect(pageCandidate(8313)).toBe(false);
-    expect(pageCandidate(8304)).toBe(false);
-    expect(pageCandidate(8316)).toBe(false);
+    expect(pageCandidate(8304)).toBe(true);
+    expect(pageCandidate(8316)).toBe(true);
   });
 
   it("equips a whole page on both sides with items and spells", async () => {

@@ -22,7 +22,7 @@ export interface AdaptiveItemEligibility {
 // Reviewed for 26.23: Voltaic Cyclosword's Firmament share (an on-hit, no stat) and Overlord's
 // Bloodmail (already unsupported below) are the item changes; adaptive eligibility is unchanged.
 const REVIEWED_CATALOG = "134fe0c60b52e517b3427661405a00378d9284b8d705319305ef08dc88e17818";
-const REVIEWED_IMPLEMENTATION = "ddd42a1254e573266a8e27f219746d55d34218ad25e87ee1482ef89d8429db4a";
+const REVIEWED_IMPLEMENTATION = "0f170567a98ae27c1d165503ec9174baad2accc2f6266bba16dfd7ef21552bcc";
 // Rabadon's Deathcap, Overlord's Bloodmail, Blackfire Torch, Hubris and Mejai's Soulstealer were
 // rejected until their passives entered the comparison at the fight's start (ItemDefinition.adaptive):
 // Magical Opus as a share of AP, Tyranny from purchased bonus health, Glory's pre-fight stacks as

@@ -88,6 +88,29 @@ describe("Jack of All Trades", () => {
   });
 });
 
+describe("the build equipped after the page (\"build\")", () => {
+  // The build matrices and the page search equip a page, then the build they search.
+  const holding = (spec: ReturnType<typeof fighter>, items: HeldItem[]) => ({ ...spec, heldItems: items });
+  it("Jack of All Trades counts the held items when the fight starts, as with items declared up front", () => {
+    const items = held("Infinity Edge", "Thornmail");
+    const declared = started(equipRuneEffects(fighter({ bonus: { ad: 100, ap: 0 } }), [8316], catalog, rules, { heldItems: items, adaptiveType: "Magic", reviewedAdaptiveBuild: true }).spec);
+    const deferred = started(holding(equipRuneEffects(fighter({ bonus: { ad: 100, ap: 0 } }), [8316], catalog, rules, { heldItems: "build", adaptiveType: "Magic", reviewedAdaptiveBuild: true }).spec, items));
+    expect(statusValue(deferred.units[0], "rune:jack:haste")).toBe(statusValue(declared.units[0], "rune:jack:haste"));
+    expect(statusValue(deferred.units[0], "rune:jack:adaptive")).toBeCloseTo(statusValue(declared.units[0], "rune:jack:adaptive"), 12);
+    // Without items (the plain-stats matrix, the browser) it gives nothing.
+    const bare = started(equipRuneEffects(fighter(), [8316], catalog, rules, { heldItems: "build", adaptiveType: "Magic", reviewedAdaptiveBuild: true }).spec);
+    expect(statusValue(bare.units[0], "rune:jack:haste")).toBe(0);
+    expect(() => equipRuneEffects(fighter(), [8316], catalog, rules, { heldItems: "build", adaptiveType: "Magic" })).toThrow(/reviewed item pool/);
+  });
+
+  it("Magical Footwear adds its speed when the held items include boots", () => {
+    const booted = started(holding(equipRuneEffects(fighter(), [8304], catalog, rules, { heldItems: "build" }).spec, held("Plated Steelcaps", "Thornmail")));
+    const bare = started(holding(equipRuneEffects(fighter(), [8304], catalog, rules, { heldItems: "build" }).spec, held("Thornmail")));
+    expect(statusValue(booted.units[0], "rune:magical-footwear")).toBe(10);
+    expect(statusValue(bare.units[0], "rune:magical-footwear")).toBe(0);
+  });
+});
+
 describe("Magical Footwear", () => {
   it("gives boots 10 more bonus movement speed, and nothing without boots", () => {
     const booted = started(equipRuneEffects(fighter(), [8304], catalog, rules, { heldItems: held("Plated Steelcaps", "Thornmail") }).spec);
