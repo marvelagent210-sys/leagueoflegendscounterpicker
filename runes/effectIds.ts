@@ -15,6 +15,7 @@ export const NO_DUEL_EFFECT_RUNES: Readonly<Record<number, { name: string; quote
   8321: { name: "Cash Back", quote: "Upon purchasing a [[Legendary item]], you are automatically refunded {{fd|7.5}}% of its total {{g|gold}} cost.", reason: "it refunds gold on purchases; a duel's builds are bought before it starts" },
   8352: { name: "Time Warp Tonic", quote: "Upon consuming a potion ({{ii|Health Potion|icononly=true}}{{ii|Refillable Potion|icononly=true}})", reason: "it strengthens potions, and a duel's fighters carry none" },
   8360: { name: "Unsealed Spellbook", quote: "being [[combat status|out-of-combat]] for 5 seconds, you can swap one of your equipped [[summoner spell]]s", reason: "it swaps summoner spells after five seconds out of combat; a duel's summoner spells are chosen before it starts (the loadout search), and a swapped-in spell is one of those choices" },
+  8465: { name: "Guardian", quote: "While within 350 units of an allied {{tip|champion}}, you raise your ''Guard''.", reason: "it raises its Guard only near an allied champion, or on allies hit by your abilities, and a duel has none" },
   8446: { name: "Demolish", quote: "Basic attacks {{tip|on-hit}} against {{tip|turrets}} apply a stack of ''Demolish''", reason: "it damages turrets, and a duel has none" },
 };
 export const NO_DUEL_EFFECT_RUNE_IDS = Object.keys(NO_DUEL_EFFECT_RUNES).map(Number) as readonly number[];

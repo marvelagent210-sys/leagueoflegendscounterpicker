@@ -17,8 +17,8 @@ const catalog = await loadRuneCatalog(path.join(DATA_DIR, "16.23", "rune-sources
 const rules = await loadCombatRuneRules("16.23", catalog);
 
 describe("runes without effects in a duel", () => {
-  it("are the nine Group 2 runes whose effects need gold, wards, trinkets, potions, out-of-combat time or turrets", () => {
-    expect([...NO_DUEL_EFFECT_RUNE_IDS].sort((a, b) => a - b)).toEqual([8135, 8137, 8140, 8141, 8306, 8321, 8352, 8360, 8446]);
+  it("are the ten runes whose effects need gold, wards, trinkets, potions, out-of-combat time, turrets or allies", () => {
+    expect([...NO_DUEL_EFFECT_RUNE_IDS].sort((a, b) => a - b)).toEqual([8135, 8137, 8140, 8141, 8306, 8321, 8352, 8360, 8446, 8465]);
     for (const id of NO_DUEL_EFFECT_RUNE_IDS) {
       const rune = catalog.runes.find((entry) => entry.id === id)!;
       expect(rune.name).toBe(NO_DUEL_EFFECT_RUNES[id]!.name);
@@ -30,7 +30,7 @@ describe("runes without effects in a duel", () => {
 
   it("the committed catalog and report carry the status and its reason", () => {
     const committed = JSON.parse(readFileSync(path.join(DATA_DIR, "16.23", "rune-catalog.json"), "utf8")) as typeof catalog;
-    expect(committed.runes.filter((entry) => entry.combatStatus === "no-duel-effect")).toHaveLength(9);
+    expect(committed.runes.filter((entry) => entry.combatStatus === "no-duel-effect")).toHaveLength(10);
     const report = readFileSync(path.join(DATA_DIR, "16.23", "reports", "runes.md"), "utf8");
     expect(report).toContain("| Demolish | 8446 | No effect in a duel: it damages turrets, and a duel has none |");
   });

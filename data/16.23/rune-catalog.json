@@ -1212,7 +1212,8 @@
         "sha256": "82696b6e6af22eebaa2f1493a2853a5da21a9e9755f7c0a1bfc8d6e83100e467",
         "content": "{{{{{1<noinclude>|Rune data</noinclude>}}}|Guardian|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}\n|released     = Season 2018\n|path         = Resolve\n|slot         = Keystone\n|description  = {{sbc|Passive:}} While within 350 units of an allied {{tip|champion}}, you raise your ''Guard''. Allied champions you affect with [[unit-targeted]] [[champion ability|abilities]] are also ''Guarded'' for 3 seconds, regardless of distance.\n|description2 = If you or a ''Guarded'' ally would take {{pp|50 + (165-50)/17*(x-1) for 20}} damage within {{fd|2.5}} seconds or lethal damage from an enemy champion, {{tip|monster}} or {{tip|turret}}, you both gain a {{tip|shield}} for {{pp|40 + (150-40)/17*(x-1) for 20}} {{as|(+ 20% of your AP)}} {{as|(+ 6% of your '''bonus''' health)}} for 2 seconds.\n|description3 = ''Guardian'' only goes on {{sti|cooldown}} when the shield is triggered.\n|range        = 350 / {{tt|Global|Targeted Guard}}\n|cooldown     = {{pp|75 + (40-75)/17*(x-1) for 20}}\n}}"
       },
-      "combatStatus": "not-implemented"
+      "combatStatus": "no-duel-effect",
+      "noDuelEffect": "it raises its Guard only near an allied champion, or on allies hit by your abilities, and a duel has none"
     },
     {
       "id": 8473,

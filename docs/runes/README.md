@@ -1676,8 +1676,8 @@ under its assumptions. `npm run duel -- <you> <enemy> --page [--enemy-page]` pla
   runes.
 - **Candidates**: pages legal by the source layout, holding runes with a duel implementation or
   none (a rune with no duel effect stands in its row when nothing there screened strictly better).
-  Guardian has neither; Jack of All Trades and Magical Footwear read the build being searched, so
-  they are left out. A page with a purchased-stat adaptive rune or the adaptive shard needs every
+  Guardian, which needs allies, has no duel effect. Jack of All Trades and Magical Footwear read the
+  build being searched, so they are left out. A page with a purchased-stat adaptive rune or the adaptive shard needs every
   sampled build to pass the adaptive review.
 - **Greedy search**: every keystone with its path's first runes; then the best two keystones'
   rows one by one, the secondary path (each with its first pair), that path's pairs, and the
@@ -1706,7 +1706,7 @@ results, so a changed page recomputes only that champion's pairings.
 
 ## Runes without effects in a duel
 
-Nine runes act only on things a one-against-one duel doesn't have. Each is reviewed in
+Ten runes act only on things a one-against-one duel doesn't have. Each is reviewed in
 `runes/effectIds.ts` (`NO_DUEL_EFFECT_RUNES`) with the words of its pinned wiki template that
 show where its effect acts; the catalog build fails if a template stops containing them. Their
 catalog status is `no-duel-effect`, the report shows the reason, and a manual duel accepts them
@@ -1723,6 +1723,7 @@ on a legal page: they equip nothing and add their reason to the duel's assumptio
 | Time Warp Tonic | 8352 | "Upon consuming a potion" | the fighters carry no potions |
 | Unsealed Spellbook | 8360 | "out-of-combat for 5 seconds, you can swap one of your equipped summoner spells" | summoner spells are chosen before the duel (the loadout search) |
 | Demolish | 8446 | "Basic attacks on-hit against turrets" | turrets |
+| Guardian | 8465 | "While within 350 units of an allied champion, you raise your Guard" | allies |
 
 ```sh
 npm run duel -- Darius Garen --combat-runes 8010,8306

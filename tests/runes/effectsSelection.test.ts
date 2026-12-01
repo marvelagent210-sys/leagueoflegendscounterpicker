@@ -263,7 +263,7 @@ describe("explicit partial combat-rune selections", () => {
   });
 
   it("does not quietly equip an unsupported rune or a stat-shard ID", () => {
-    expect(() => validateCombatRuneSelection(catalog, [8465])).toThrow(/no combat implementation/);
+    expect(() => validateCombatRuneSelection(catalog, [8313])).toThrow(/no combat implementation/);
     expect(() => validateCombatRuneSelection(catalog, [5005])).toThrow(/no combat implementation/);
   });
 

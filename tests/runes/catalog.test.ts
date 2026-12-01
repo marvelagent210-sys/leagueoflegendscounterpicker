@@ -76,10 +76,10 @@ describe("patch 26.23 rune source catalog", () => {
     expect(() => build(client)).toThrow(/reviewed client scaling-health shard description changed/);
   });
 
-  it("distinguishes partial manual effects, runes without duel effects, unimplemented runes and the narrow Triple Tonic status", () => {
+  it("distinguishes partial manual effects, runes without duel effects and the narrow Triple Tonic status, with no rune left unimplemented", () => {
     const catalog = build();
-    expect(catalog.runes.filter((entry) => entry.combatStatus === "not-implemented")).toHaveLength(1);
-    expect(catalog.runes.filter((entry) => entry.combatStatus === "no-duel-effect").map((entry) => entry.id).sort((a, b) => a - b)).toEqual([8135, 8137, 8140, 8141, 8306, 8321, 8352, 8360, 8446]);
+    expect(catalog.runes.filter((entry) => entry.combatStatus === "not-implemented")).toHaveLength(0);
+    expect(catalog.runes.filter((entry) => entry.combatStatus === "no-duel-effect").map((entry) => entry.id).sort((a, b) => a - b)).toEqual([8135, 8137, 8140, 8141, 8306, 8321, 8352, 8360, 8446, 8465]);
     expect(catalog.runes.filter((entry) => entry.combatStatus === "manual-effects").map((entry) => entry.id).sort((a, b) => a - b)).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8105, 8106, 8112, 8126, 8128, 8139, 8143, 8210, 8214, 8224, 8226, 8229, 8230, 8232, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8304, 8316, 8345, 8347, 8351, 8369, 8401, 8410, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 8992, 9101, 9103, 9104, 9105, 9111, 9923]);
     expect(catalog.runes.find((entry) => entry.id === 8401)).toMatchObject({ name: "Shield Bash", pathId: 8400, slot: 1, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8451)).toMatchObject({ name: "Overgrowth", pathId: 8400, slot: 3, combatStatus: "manual-effects" });
