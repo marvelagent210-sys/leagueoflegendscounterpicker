@@ -4406,6 +4406,12 @@ Each champion's rune page is searched again for 16.23 on GitHub's runners
 since 16.23's own is computed with those pages; then the three matrices are
 refreshed.
 
+## Hubris's Eminence (2 December 2026)
+
+Hubris's Eminence is modeled: a takedown grants "15 (melee) / 10 (ranged) (+ 3 (melee) / 2 (ranged) per stack) bonus attack damage for 90 seconds", and each takedown a permanent stack. A duel is taken as fought soon after a takedown, by a level-20 full build: the bonus active for the whole fight, from 10 stacks by default (45 bonus AD melee, 30 ranged), chosen with the project owner. Both are options (`stacks`, and `active` 0 for no recent takedown). The bonus counts as bought AD, so the adaptive shard sees it, as Mejai's Soulstealer's pre-fight Glory. 95 of 116 items now have every effect modeled.
+
+Reviewed with the project owner and left out as useless in a 1v1: Bastionbreaker's Sabotage, Death's Dance's Defy, Endless Hunger's Feast and Hexoptics C44's Arcane Aim (a kill or takedown ends the duel), Horizon Focus's Focus (it marks only champions near the one Hypershot already marked), Hullbreaker's Boarding Party (minions), The Collector's Taxes (gold) and Umbral Glaive's Blackout (wards).
+
 ## Heartsteel's Goliath (2 December 2026)
 
 Heartsteel's Goliath is modeled: "Gain 0% – 30% (based on maximum health) increased size", which the wiki's Unit size page (revision 4046606) gives as "+3% per 1000 maximum health, maximum 30%", and size scales the gameplay radius: the hitbox, and the reach of basic attacks and edge-to-edge spells ("The latter in particular add both the caster's and the target's gameplay radius to their effective reach"). Size modifiers add (`ItemDefinition.size`); the holder's gameplay radius is set once, from maximum health at the fight's start (base and bought health, and Colossal Consumption's stacks from before the fight). Health gained during the fight doesn't grow it, and kits' fixed reach numbers don't follow it. A level-20 holder with about 3,300 maximum health is 10% bigger (65 radius to 71.4); at 10,000, 30%. 94 of 116 items now have every effect modeled.

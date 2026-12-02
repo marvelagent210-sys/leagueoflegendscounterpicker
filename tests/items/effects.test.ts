@@ -493,3 +493,18 @@ describe("Heartsteel's Goliath", () => {
     expect(inAttackRange(withIt.units[1], withIt.units[0])).toBe(true);
   });
 });
+
+describe("Hubris's Eminence", () => {
+  it("gives 15 (+ 3 per stack) bonus AD to a melee holder, 10 (+ 2) to a ranged one, from a takedown before the fight: 10 stacks by default", () => {
+    const melee = equip(fighter(), "Hubris");
+    expect(melee.spec.bonus?.ad).toBe(55 + 15 + 3 * 10);
+    const ranged = equip(fighter({ attack: RANGED }), "Hubris");
+    expect(ranged.spec.bonus?.ad).toBe(55 + 10 + 2 * 10);
+    expect(melee.coverage.find((entry) => entry.item === "Hubris")!.modeled).toContain("Eminence");
+  });
+
+  it("takes other stacks, or no recent takedown, as options", () => {
+    expect(equipBuild(fighter(), ["Hubris"], catalog, { options: { Hubris: { stacks: 0 } } }).spec.bonus?.ad).toBe(55 + 15);
+    expect(equipBuild(fighter(), ["Hubris"], catalog, { options: { Hubris: { active: 0 } } }).spec.bonus?.ad).toBe(55);
+  });
+});

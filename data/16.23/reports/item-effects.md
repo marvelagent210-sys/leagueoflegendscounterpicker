@@ -2,7 +2,7 @@
 
 What the duel simulator makes of each item (items/, PLAN.md §13, M8): the effects it models from the item's wiki text, what it leaves out and why, and the simplifications it makes. Every number comes from the wiki's text: a quote that is no longer there fails the build.
 
-116 items (the 113 of the catalog and 3 transformed Tear items): 5 have stats only, 94 have every effect modeled, 9 have none that can act in a duel, and the rest leave part out.
+116 items (the 113 of the catalog and 3 transformed Tear items): 5 have stats only, 95 have every effect modeled, 8 have none that can act in a duel, and the rest leave part out.
 
 The rules the items follow beyond their own text come from pinned wiki pages: Combat status (revision 4097992), Critical strike (revision 4059009), Template:Critical damage (revision 4001015), Template:Tip data/Energized (revision 4013385), Vamp (revision 4089668), Heal and shield power (revision 4021804), Template:Healing modifiers (revision 4021803).
 
@@ -195,7 +195,11 @@ Modeled: Hypershot.
 
 ### Hubris
 
-- Left out: Eminence: a takedown ends the duel.
+Modeled: Eminence.
+- Assumed: Eminence: a takedown within 90 seconds before the fight, with 10 stacks: 45 bonus AD for the whole fight.
+- Assumed: Eminence: a takedown within 90 seconds before the fight, with 10 stacks: 30 bonus AD for the whole fight.
+- Option: Eminence stacks from takedowns before the fight (option `stacks`, default 10)
+- Option: Eminence's bonus active (a takedown within the last 90 seconds): 1, or 0 for none (option `active`, default 1)
 
 ### Hullbreaker
 

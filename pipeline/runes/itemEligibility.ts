@@ -22,11 +22,11 @@ export interface AdaptiveItemEligibility {
 // Reviewed for 26.23: Voltaic Cyclosword's Firmament share (an on-hit, no stat) and Overlord's
 // Bloodmail (already unsupported below) are the item changes; adaptive eligibility is unchanged.
 const REVIEWED_CATALOG = "134fe0c60b52e517b3427661405a00378d9284b8d705319305ef08dc88e17818";
-const REVIEWED_IMPLEMENTATION = "4a6d344ec0b4f5c7662586950c9fa0df6f361c9c8c17bb06de9eedbdb4f210cf";
+const REVIEWED_IMPLEMENTATION = "9ebf3a94128d719139b83d182526204a4efa89ef56922f2d71f1ac004737b269";
 // Rabadon's Deathcap, Overlord's Bloodmail, Blackfire Torch, Hubris and Mejai's Soulstealer were
 // rejected until their passives entered the comparison at the fight's start (ItemDefinition.adaptive):
 // Magical Opus as a share of AP, Tyranny from purchased bonus health, Glory's pre-fight stacks as
-// bonus; Blackfire's burn and Retribution give none at the start, and Hubris's Eminence isn't modeled.
+// bonus; Blackfire's burn and Retribution give none at the start, and Hubris's Eminence its pre-fight bonus (10 stacks, active, by default).
 const UNSUPPORTED: Readonly<Record<string, string>> = {};
 
 /** The items the review rejects, for searches that must leave them out. */

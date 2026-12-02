@@ -1648,8 +1648,8 @@ with items and spells for melee (Darius against Garen), mage (Ahri against Annie
   adaptive shard does; with items they need its reviewed fixed build. Item passives that grant AD
   or AP during the fight count as they stand at its start (`ItemDefinition.adaptive`): Rabadon's
   Deathcap's 30% more AP, Overlord's Bloodmail's Tyranny AD from purchased bonus health, Mejai's
-  Soulstealer's pre-fight Glory; Blackfire Torch's AP while its burn runs counts none at the start,
-  and Hubris's Eminence isn't modeled.
+  Soulstealer's pre-fight Glory, Hubris's Eminence AD from a takedown before the fight (10 stacks
+  by default); Blackfire Torch's AP while its burn runs counts none at the start.
 - **Summoner spells and item actives.** Each rune counts the sources its pinned description
   names. Electrocute's names summoner spells and item effects; Summon Aery's page says it "is
   special cased to trigger on the application of the first tick of Ignite". Scorch and Manaflow

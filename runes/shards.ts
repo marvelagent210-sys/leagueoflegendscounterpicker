@@ -181,7 +181,7 @@ export function equipShards(
     "The spacing scenario qualifies using base movement speeds; movement-speed shards change movement during fights but do not create a new spacing scenario.",
   ];
   if (options.withItems && selection.includes(5008)) {
-    assumptions.push("Adaptive selection uses the reviewed fixed build's eligible AD/AP pool. Awe and Void Infusion do not qualify. Item passives that grant AD or AP during the fight count as they stand at its start: Rabadon's Deathcap's 30% more AP, Overlord's Bloodmail's Tyranny AD from purchased bonus health (Retribution gives none at full health), Mejai's Soulstealer's pre-fight Glory; Blackfire Torch's AP while its burn runs counts none, and Hubris's Eminence isn't modeled. The choice isn't made again during the fight.");
+    assumptions.push("Adaptive selection uses the reviewed fixed build's eligible AD/AP pool. Awe and Void Infusion do not qualify. Item passives that grant AD or AP during the fight count as they stand at its start: Rabadon's Deathcap's 30% more AP, Overlord's Bloodmail's Tyranny AD from purchased bonus health (Retribution gives none at full health), Mejai's Soulstealer's pre-fight Glory; Hubris's Eminence AD from a takedown before the fight (10 stacks by default); Blackfire Torch's AP while its burn runs counts none. The choice isn't made again during the fight.");
   }
   if (Object.values(spec.forms ?? { main: spec }).some((form) => form.id === "kai-sa")) {
     assumptions.push("Rune AD, AP and attack speed improve combat stats but do not qualify for Kai'Sa's Living Weapon evolutions; attack-speed shards still shorten Supercharge's charge time.");

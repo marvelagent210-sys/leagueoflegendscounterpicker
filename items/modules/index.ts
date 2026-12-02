@@ -52,6 +52,7 @@ import { LudensEcho } from "./LudensEcho";
 import { Malignance } from "./Malignance";
 import { Manamune } from "./Manamune";
 import { MawOfMalmortius } from "./MawOfMalmortius";
+import { Hubris } from "./Hubris";
 import { MejaisSoulstealer } from "./MejaisSoulstealer";
 import { MercurialScimitar } from "./MercurialScimitar";
 import { MikaelsBlessing } from "./MikaelsBlessing";
@@ -157,6 +158,7 @@ const MODULES: ItemModule[] = [
   Malignance,
   Manamune,
   MawOfMalmortius,
+  Hubris,
   MejaisSoulstealer,
   MercurialScimitar,
   MikaelsBlessing,
