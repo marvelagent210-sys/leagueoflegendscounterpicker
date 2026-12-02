@@ -66,6 +66,7 @@ const mordekaiser: KitModule = {
     const steal = r.quoted("healing himself for 10% of their maximum health and reducing their current ability power", 0) / 100;
     const realmRadius = r.field("effectRadius");
     kit.assume("Obliterate always hits an isolated enemy (no minions in its line).");
+    kit.assume("Realm of Death's stolen attack speed is a tenth of the enemy's total, moved as bonus attack speed through each side's attack speed ratio; for a fixed attack speed (Jhin, ratio 0) the base attack speed stands in for the ratio.");
     kit.assume(`Death's Grasp's claw, ${e.field("width")} units wide, is a ground area the enemy can step out of; its pull takes 0.25 seconds.`);
     kit.assume(`Indestructible's shield doesn't decay; Mordekaiser recasts it ${holdShield} seconds later to heal for what is left.`);
     kit.assume("Realm of Death is centered between the two champions; neither can leave it for its duration.");
@@ -138,8 +139,11 @@ const mordekaiser: KitModule = {
             take("MR", steal * (theirs.mr.base + theirs.mr.bonus));
             // Attack speed: a tenth of their total, in each side's own bonus attack speed.
             const speed = steal * theirs.attackSpeed;
-            ctx.apply({ type: "stat", stat: "attackSpeed", amount: flat(-speed / enemy.spec.base.attackSpeed.ratio), duration: realmSeconds });
-            ctx.apply({ type: "stat", stat: "attackSpeed", amount: flat(speed / self.spec.base.attackSpeed.ratio), duration: realmSeconds }, true);
+            // A fixed attack speed (Jhin's ratio of 0) takes its base in the ratio's place: the stolen
+            // speed still lowers its bonus attack speed (which Jhin turns into AD) instead of dividing by 0.
+            const ratio = (unit: typeof self) => unit.spec.base.attackSpeed.ratio || unit.spec.base.attackSpeed.base;
+            ctx.apply({ type: "stat", stat: "attackSpeed", amount: flat(-speed / ratio(enemy)), duration: realmSeconds });
+            ctx.apply({ type: "stat", stat: "attackSpeed", amount: flat(speed / ratio(self)), duration: realmSeconds }, true);
             // Maximum health: the enemy loses it from its current health too; Mordekaiser keeps his health share.
             const health = steal * theirs.maxHp;
             const share = self.hp / mine.maxHp;
