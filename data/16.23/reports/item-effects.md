@@ -2,7 +2,7 @@
 
 What the duel simulator makes of each item (items/, PLAN.md §13, M8): the effects it models from the item's wiki text, what it leaves out and why, and the simplifications it makes. Every number comes from the wiki's text: a quote that is no longer there fails the build.
 
-116 items (the 113 of the catalog and 3 transformed Tear items): 5 have stats only, 93 have every effect modeled, 9 have none that can act in a duel, and the rest leave part out.
+116 items (the 113 of the catalog and 3 transformed Tear items): 5 have stats only, 94 have every effect modeled, 9 have none that can act in a duel, and the rest leave part out.
 
 The rules the items follow beyond their own text come from pinned wiki pages: Combat status (revision 4097992), Critical strike (revision 4059009), Template:Critical damage (revision 4001015), Template:Tip data/Energized (revision 4013385), Vamp (revision 4089668), Heal and shield power (revision 4021804), Template:Healing modifiers (revision 4021803).
 
@@ -158,8 +158,8 @@ Modeled: Wrath, Seething Strike.
 
 ### Heartsteel
 
-Modeled: Colossal Consumption.
-- Left out: Goliath: size changes the gameplay radius (wiki "Unit size"), which sets the reach of basic attacks and edge-to-edge spells; the simulator keeps every champion's radius fixed.
+Modeled: Colossal Consumption, Goliath.
+- Assumed: Goliath: 30% bigger at 10000 maximum health, evenly below it, from maximum health at the fight's start (base, bought, and Colossal Consumption's stacks before the fight); it scales the holder's gameplay radius. Health gained during the fight doesn't grow it, and kits' fixed reach numbers don't follow it.
 - Assumed: Colossal Consumption stacks while the enemy is within 700 units of the holder's edge; the permanent health it gives is pre-mitigation damage's 10%.
 - Option: Bonus health Colossal Consumption gave before the fight (option `stacked`, default 0)
 

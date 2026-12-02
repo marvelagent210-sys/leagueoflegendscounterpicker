@@ -4406,6 +4406,12 @@ Each champion's rune page is searched again for 16.23 on GitHub's runners
 since 16.23's own is computed with those pages; then the three matrices are
 refreshed.
 
+## Heartsteel's Goliath (2 December 2026)
+
+Heartsteel's Goliath is modeled: "Gain 0% – 30% (based on maximum health) increased size", which the wiki's Unit size page (revision 4046606) gives as "+3% per 1000 maximum health, maximum 30%", and size scales the gameplay radius: the hitbox, and the reach of basic attacks and edge-to-edge spells ("The latter in particular add both the caster's and the target's gameplay radius to their effective reach"). Size modifiers add (`ItemDefinition.size`); the holder's gameplay radius is set once, from maximum health at the fight's start (base and bought health, and Colossal Consumption's stacks from before the fight). Health gained during the fight doesn't grow it, and kits' fixed reach numbers don't follow it. A level-20 holder with about 3,300 maximum health is 10% bigger (65 radius to 71.4); at 10,000, 30%. 94 of 116 items now have every effect modeled.
+
+Left as they were, for want of a current source: Runaan's Hurricane's bolts and Titanic Hydra's cone to other enemies (in a duel only pets). Wind's Fury's tooltip gives the bolts "in front of you" (180°) and no range; the item pages' ranges (375, 700) are old versions'.
+
 ## Faster refreshes, the same results (1 December 2026)
 
 The fight engine and the refresh got faster without changing a result. A benchmark of 60 plain-stats matchups and two full build searches (Jax against Darius, Lux against Garen) writes every score, scenario and build; after each change its output was compared byte for byte with the output before any of them, and was the same.

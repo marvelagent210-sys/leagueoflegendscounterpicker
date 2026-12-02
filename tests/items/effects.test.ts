@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { abilityHit, applyEffect, attackHit, dealDamage, heal, hookContext } from "../../engine/sim/combat";
-import { costOf, startCast } from "../../engine/sim/actions";
+import { costOf, inAttackRange, startCast } from "../../engine/sim/actions";
 import { resolveAttackOnPet } from "../../engine/sim/attackPet";
 import { spawnPet } from "../../engine/sim/pets";
 import { createWorld, step } from "../../engine/sim/simulate";
@@ -456,5 +456,40 @@ describe("the item modules", () => {
         expect(entry.modeled.includes(name) || entry.unmodeled.some((text) => text.startsWith(`${name}:`)), `${entry.item}: ${name}`).toBe(true);
       }
     }
+  });
+});
+
+describe("Heartsteel's Goliath", () => {
+  it("makes the holder 3% bigger per 1,000 maximum health, to 30%: its gameplay radius grows with it", () => {
+    const plain = fighter();
+    const held = equip(plain, "Heartsteel");
+    const health = plain.base.hp + 900;
+    expect(held.spec.base.radius).toBeCloseTo(plain.base.radius * (1 + 0.03 * health / 1000), 9);
+    // Capped at 30%, from 10,000 maximum health.
+    const huge = equip(fighter({ base: { hp: 20000 } }), "Heartsteel");
+    expect(huge.spec.base.radius).toBeCloseTo(plain.base.radius * 1.3, 9);
+    expect(held.coverage.find((entry) => entry.item === "Heartsteel")!.modeled).toContain("Goliath");
+    // Without Heartsteel the radius stays as it was.
+    expect(equip(plain, "Warmog's Armor").spec.base.radius).toBe(plain.base.radius);
+  });
+
+  it("lets the holder's attacks reach further, and the enemy's reach the holder from further", () => {
+    const plain = fighter({ base: { hp: 9100 } });
+    const held = matchupSpecs(equip(plain, "Heartsteel"), equip(fighter()))[0];
+    const grown = held.base.radius - plain.base.radius;
+    expect(grown).toBeGreaterThan(15);
+    // Centers just beyond the unequipped pair's reach, within the bigger holder's.
+    const centers = plain.base.radius + fighter().base.radius + plain.attack.range + grown / 2;
+    const placed = (a: FighterSpec, b: FighterSpec) => {
+      const w = createWorld({ fighters: [a, b], distance: 0, modes: ["idle", "idle"] });
+      w.units[0].x = 0; w.units[1].x = centers;
+      return w;
+    };
+    const without = placed(plain, fighter()), withIt = placed(held, fighter());
+    expect(inAttackRange(without.units[0], without.units[1])).toBe(false);
+    expect(inAttackRange(withIt.units[0], withIt.units[1])).toBe(true);
+    // And the enemy, with the same range, reaches the bigger holder from there.
+    expect(inAttackRange(without.units[1], without.units[0])).toBe(false);
+    expect(inAttackRange(withIt.units[1], withIt.units[0])).toBe(true);
   });
 });

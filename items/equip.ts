@@ -81,6 +81,13 @@ export interface ItemDefinition {
   /** What the item does that the simulator leaves out, each with why. */
   unmodeled?: string[];
   /**
+   * Its size modifier (Heartsteel's Goliath: 0.3 is 30% bigger) given the holder's maximum health
+   * at the fight's start. Size modifiers add up, and size scales the gameplay radius: the hitbox,
+   * and the reach of basic attacks and edge-to-edge spells, both the holder's and the enemy's
+   * against it (wiki "Unit size", revision 4046606).
+   */
+  size?: (maxHealth: number) => number;
+  /**
    * What the item's passive adds, at the fight's start, to adaptive force's comparison of bonus
    * AD with AP, given the holder's purchased bonus stats: stats its hooks grant during the fight.
    */
@@ -551,6 +558,14 @@ function equipForm(form: FighterSpec, build: ItemRecord[], context: ItemContext,
     const start = definition.adaptive?.(bonus);
     adaptiveAd += start?.ad ?? 0;
     adaptiveApShare += start?.apShare ?? 0;
+  }
+  // Size, from maximum health at the fight's start: base and bought health, and the items' own.
+  const sizes = built.flatMap(({ definition }) => (definition.size ? [definition.size] : []));
+  if (sizes.length) {
+    const ownHealth = built.flatMap(({ definition }) => definition.permanent ?? []).reduce((sum, entry) => sum + ("stat" in entry && entry.stat === "health" ? entry.value : 0), 0);
+    const maxHealth = base.hp + (bonus.hp ?? 0) + ownHealth;
+    const modifier = sizes.reduce((sum, size) => sum + size(maxHealth), 0);
+    base.radius = form.base.radius * (1 + modifier);
   }
   const spec: FighterSpec = {
     ...form,
