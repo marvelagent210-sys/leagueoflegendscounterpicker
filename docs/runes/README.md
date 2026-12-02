@@ -192,7 +192,7 @@ Triumph have no history flag; a selected Legend still requires that side's
 explicit `--legend-points` or `--enemy-legend-points`, including zero. No pre-duel
 Presence or Triumph entitlement is inferred. Presence requires an explicit
 Mana or Energy resource type and rejects other types without substituting
-Triumph; complete-page automatic substitutions remain unfinished.
+Triumph; automatic substitutions on stored pages remain unfinished.
 Cheap Shot and Taste of Blood share Domination's first lesser row. Pick one
 of them alongside any compatible selections. Scorch occupies Sorcery's
 final lesser row and can accompany either rune on a two-path page.
@@ -303,9 +303,9 @@ Compatibility limits remain explicit:
   regeneration rather than a heal event, respects the existing regeneration
   modifiers, and clears when the champion is dead or fallen.
 
-Full pages, the remaining keystones and historical-state effects, champion-specific
-substitutions, item compatibility, separate amplifier packets and automatic rune
-selection require further implementation and validation. These fifty-one catalog entries are
+Historical-state effects, champion-specific substitutions and separate amplifier
+packets require further implementation and validation (every champion's stored page and its search have existed since 29 November, with item builds,
+and every keystone is modeled or reviewed as having no effect in a 1v1). These fifty-one catalog entries are
 marked `manual-effects`; that status identifies this limited manual interface,
 not complete rune-page fidelity.
 
@@ -968,7 +968,7 @@ spend all 100 when that attack hits. Exact threshold ordering, fractional charge
 immediate healing and reduced-effectiveness ability interactions are simulator
 choices. The manual implementation covers champion-body targets. The source’s
 15% healing against minions is retained for reference. Shared Energized items,
-complete rune pages and browser combat-rune selection remain open work.
+and browser combat-rune selection remain open work (every champion's stored page and its search have existed since 29 November).
 [Mechanics gaps](MECHANICS_GAPS.md#fleet-footwork)
 
 The champion-specific rules include these cases.
@@ -1105,7 +1105,7 @@ is marked outdated; its V26.09 note describes separate amplifier instances.
 Those separate instances and interactions with pre-modifier mechanics are not
 implemented by this aggregate approximation. Item raw hooks chain with it by
 multiplication; fixed builds and the build search now accept combat runes
-([Combat runes with items, summoner spells and the build search](#combat-runes-with-items-summoner-spells-and-the-build-search)). Full pages, browser effect controls and rune-aware allocation remain unfinished.
+([Combat runes with items, summoner spells and the build search](#combat-runes-with-items-summoner-spells-and-the-build-search)). Browser effect controls and rune-aware allocation remain unfinished (every champion's stored page and its search have existed since 29 November).
 
 The Press the Attack release retained **71 complete page objects**, preserving all 63
 previous objects and adding eight full pages. The thirteen-page preparation
@@ -1190,8 +1190,8 @@ Exact Mana or Energy resource types are required; other types fail without
 automatic Triumph substitution. Select only one of Presence, Absorb Life and
 Triumph. One Legend is compatible with its side's explicit points; Presence
 needs no history flag. Stat shards remain available, and fixed items and the
-build search now accept these runes ([Combat runes with items, summoner spells and the build search](#combat-runes-with-items-summoner-spells-and-the-build-search)); full pages, browser effect controls
-and rune-aware allocation remain unfinished. Allocation stays at the no-rune reference.
+build search now accept these runes ([Combat runes with items, summoner spells and the build search](#combat-runes-with-items-summoner-spells-and-the-build-search)); browser effect controls
+and rune-aware allocation remain unfinished (every champion's stored page and its search have existed since 29 November). Allocation stays at the no-rune reference.
 
 The native CLI checks cover these commands, including resource-limited combat
 on either selected side and Mana/Energy bodies with explicit shards:
@@ -1304,8 +1304,8 @@ All 22 jobs and **9,280 tests across 266 files** passed, with five existing skip
 Both matrix freshness checks, all 24 formerly stale-file tests and the production
 build passed. The offline catalog freshness check passed again on 12 November.
 The [accuracy log](../../ACCURACY.md) records exact source/data identities and
-validation receipts. Full pages, browser combat-rune controls, item/rune
-composition and rune-aware allocation/search remain unfinished. Roadmap step 1
+validation receipts. Browser combat-rune controls and rune-aware
+allocation remain unfinished (every champion's stored page and its search have existed since 29 November, with item builds). Roadmap step 1
 remains in progress.
 
 ### Legend: Bloodline: life steal and the cap-health award
@@ -1399,9 +1399,9 @@ in 19 and decoded builds/item sets in nine; variants and spending are unchanged.
 All 22 workflow jobs and 9,151 tests across 262 files passed, with five existing
 skips. See the [accuracy log](../../ACCURACY.md) for the complete comparison and
 validation receipts. The build search remains heuristic, and these changes do
-not establish a global optimum or measured live-game accuracy. Full pages,
-browser combat-rune controls, item/rune composition and rune-aware
-allocation/search remain unfinished.
+not establish a global optimum or measured live-game accuracy. Browser
+combat-rune controls and rune-aware allocation remain unfinished
+(every champion's stored page and its search have existed since 29 November, with item builds).
 
 ### Legend: Haste and qualified cooldowns
 
@@ -1475,8 +1475,8 @@ and 186 changed build payloads, including 182 changed aggregate scores. The
 full suite passed 8,977 tests across 258 files with five existing skips; both
 matrix freshness checks and the final production build pass. See the
 [accuracy log](../../ACCURACY.md) for the complete result comparison.
-Full pages, browser combat-rune controls, rune-aware allocation/search and general
-farm/assist/monster progression remain unfinished. No new in-game measurements
+Browser combat-rune controls, rune-aware allocation and general
+farm/assist/monster progression remain unfinished (every champion's stored page and its search have existed since 29 November). No new in-game measurements
 are claimed.
 
 ### Legend: Alacrity: declared history and champion-kill progress
@@ -1537,7 +1537,7 @@ stat conversion.
 Runtime progress uses the existing kill-hook phase after the kit's own callback.
 The retained sources do not establish complete live-game ordering relative to
 every champion kill effect. Full farm/assist/monster progression,
-browser controls, full pages and rune-aware allocation remain unfinished.
+browser controls and rune-aware allocation remain unfinished (every champion's stored page and its search have existed since 29 November).
 
 The [incremental refresh](https://github.com/marvelagent210-sys/leagueoflegendscounterpicker/actions/runs/42382830823)
 computed all 172 affected Garen pairings in each default matrix and reused the
@@ -1840,8 +1840,8 @@ selected effects.
 
 Shard bonuses use the existing no-shard reference allocation of the stat budget;
 they affect actual fights and variant selection. Spacing admission still uses
-base movement speeds. These controls select stat shards; full rune-page effects
-and item-build shard search remain unfinished.
+base movement speeds. These controls select stat shards; since 1 December the browser also plays each
+champion's stored page, shards included, with the build matrices' items.
 
 The browser downloads a compact seven-shard bundle with compiled rules and source
 references. The atomic export checks the complete retained source catalog and
