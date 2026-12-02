@@ -1,10 +1,9 @@
 {
-  "note": "Resume run 46671770868, whose last five-items shard stopped at its time budget 19 pairings short: every other pairing of the three matrices is checkpointed.",
-  "dataset": "16.21",
+  "note": "Patch 26.23: refresh dataset 16.23 (all three matrices) with its rune pages, Heartsteel's Goliath, Hubris's Eminence and the faster refresh (bundles, queued forty-minute shards).",
+  "dataset": "16.23",
   "matrices": [
     "sim",
     "builds",
     "boots"
-  ],
-  "resume": "46671770868"
+  ]
 }
