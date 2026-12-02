@@ -167,7 +167,7 @@ describe("All Out's original absolute healing threshold", () => {
 });
 
 describe("before-kit maximum-health shield snapshots", () => {
-  it.each([["Malphite", 0.1], ["Galio", 0.135]] as const)
+  it.each([["Malphite", 0.1], ["Galio", 0.2]] as const)
   ("includes seeded Bloodline health in %s's setup shield and later recharge", (id, share) => {
     const source = champion(id), bare = arena(source), initial = arena(seeded(source)), earned = arena(source);
     const shields = (world: World) => world.units[0].statuses.filter(status => status.kind === "shield").reduce((total, status) => total + status.value, 0);

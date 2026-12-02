@@ -57,7 +57,7 @@ describe("wave-2 kits read the wiki at level 20", () => {
     const compiled = kit("Chogath");
     expect(compiled.spec.attack.range).toBeCloseTo(125 + 8 * 7.7, 6);
     expect(compiled.spec.start).toMatchObject([{ type: "stat", stat: "health", amount: { base: 1280 } }]);
-    expect(ability("Chogath", "Q").delivery).toEqual({ kind: "circle", range: 950, radius: 125, delay: 0.627, centered: true });
+    expect(ability("Chogath", "Q").delivery).toEqual({ kind: "circle", range: 950, radius: 250, delay: 0.627, centered: true });
     expect(ability("Chogath", "R").onHit).toEqual([{ type: "damage", damageType: "true", amount: { base: 650 + 8 * 16, ratios: { AP: 0.5, bonusHP: 0.1 } } }]);
     expect(ability("Chogath", "R").delivery).toEqual({ kind: "target", range: 175 + 20 });
     expect(ability("Chogath", "E").cooldownAfter).toBe("empower");
@@ -295,7 +295,7 @@ describe("wave-2 kits read the wiki at level 20", () => {
     expect(gnar.forms?.["Mega Gnar"]?.attack).toMatchObject({ range: 175, ranged: false });
     expect(ability("Gnar", "Q")).toMatchObject({ cooldown: 10, castTime: 0.25, delivery: { kind: "line", range: 1125, width: 110, speed: 1950 } });
     expect(ability("Gnar", "Q").onHit).toEqual([
-      { type: "damage", damageType: "physical", amount: { base: 165, ratios: { AD: 1.25 } } },
+      { type: "damage", damageType: "physical", amount: { base: 165, ratios: { AD: 1.35 } } },
       { type: "cc", cc: "slow", strength: 0.35, duration: 2 },
     ]);
     // The leaps land 0.6 s after they start, however far they go.

@@ -12,18 +12,18 @@ let catalog: ItemCatalog;
 let pages: MatrixPages;
 let data: Awaited<ReturnType<typeof loadSimData>>;
 beforeAll(async () => {
-  data = await loadSimData("16.21");
-  catalog = await loadItemCatalog("16.21");
-  pages = (await loadMatrixPages("16.21", catalog))!;
+  data = await loadSimData("16.23");
+  catalog = await loadItemCatalog("16.23");
+  pages = (await loadMatrixPages("16.23", catalog))!;
 });
 
 const side = async (name: string): Promise<MatrixSide> => {
   const champion = findChampion(data.champions, name);
-  return { id: champion.id, spec: (await loadFighter("16.21", champion)).spec, adaptiveType: champion.adaptiveType };
+  return { id: champion.id, spec: (await loadFighter("16.23", champion)).spec, adaptiveType: champion.adaptiveType };
 };
 
 describe("the stored rune pages in the build matrices", () => {
-  it("leave the adaptive review's unsupported items out of a side whose page compares purchased AD with AP", async () => {
+  it("leave the adaptive review's unsupported items (none now but Sterak's Gage on forms with different base AD) out of a side whose page compares purchased AD with AP", async () => {
     const reviewed = Object.keys(pages.pages).find((id) => pageNeedsReview(pages.pages[id]!))!;
     const plain = Object.keys(pages.pages).find((id) => !pageNeedsReview(pages.pages[id]!))!;
     const a = await side(reviewed), b = await side(plain);

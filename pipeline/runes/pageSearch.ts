@@ -25,7 +25,6 @@ import type { RuneCatalog } from "../../runes/catalog";
 import { NO_DUEL_EFFECT_RUNE_IDS, MANUAL_COMBAT_RUNE_IDS } from "../../runes/effectIds";
 import type { CombatRuneRules } from "../../runes/effectRules";
 import { equipRuneEffects, runeMatchupSpecs, type EquippedRuneEffects } from "../../runes/effects";
-import { HELD_ITEM_RUNE_IDS } from "../../runes/buildReading";
 import { validateRunePage, type RunePage } from "../../runes/pages";
 import { storedRuneState } from "../../runes/pageState";
 import type { ShardRules } from "../../runes/shardRules";
@@ -73,7 +72,8 @@ export interface PageFighter {
 
 /** Runes a page may hold: implemented in duels or without a duel effect, and not reading the build. */
 export function pageCandidate(id: number): boolean {
-  return ((MANUAL_COMBAT_RUNE_IDS as readonly number[]).includes(id) || NO_DUEL_EFFECT_RUNE_IDS.includes(id)) && !HELD_ITEM_RUNE_IDS.includes(id);
+  // Jack of All Trades and Magical Footwear read the build equipped after the page (runes/pageState.ts).
+  return (MANUAL_COMBAT_RUNE_IDS as readonly number[]).includes(id) || NO_DUEL_EFFECT_RUNE_IDS.includes(id);
 }
 
 /** A side with its page (none: no runes or shards) equipped, before items. */

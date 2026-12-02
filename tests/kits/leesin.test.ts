@@ -35,7 +35,7 @@ const summon=(world:World,x:number,owner:0|1=1,extra:Partial<PetSpec>={}):Pet=>s
 
 describe("Lee Sin ordinary production at the unchanged full budget",()=>{
  it.each(["Darius","Heimerdinger"])("runs all six scenarios against %s with strict reflected scores and exact builds",(opponentId)=>{
-  const prices=(JSON.parse(readFileSync(new URL("../../data/16.21/rules.json",import.meta.url),"utf8")) as {statPrices:StatPrices}).statPrices,opponent=kit(opponentId).spec;
+  const prices=(JSON.parse(readFileSync(new URL("../../data/16.23/rules.json",import.meta.url),"utf8")) as {statPrices:StatPrices}).statPrices,opponent=kit(opponentId).spec;
   const forward=simulateMatchup(compiled.spec,opponent,15000,prices,{settings:{log:true}}),reverse=simulateMatchup(opponent,compiled.spec,15000,prices);
   expect(forward.scenarios).toHaveLength(6);expect(forward.builds).toEqual([reverse.builds[1],reverse.builds[0]]);expect(Number.isFinite(forward.score)).toBe(true);expect(Math.abs(forward.score+reverse.score)).toBeLessThan(1e-10);
   for(const [index,scenario] of forward.scenarios.entries()){const other=reverse.scenarios[[1,0,2,3,4,5][index]!]!;if(scenario.score===undefined)expect(other.score).toBeUndefined();else expect(Math.abs(scenario.score+other.score!)).toBeLessThan(1e-10);expect(scenario.outcomes.every((o)=>Number.isFinite(o.seconds)&&o.hp.every(Number.isFinite))).toBe(true);}
@@ -50,7 +50,7 @@ describe("Lee Sin immutable eight-template source contract",()=>{
   const rows=records("LeeSin");expect(rows).toHaveLength(8);
   expect(rows.map((r)=>r.page.revid).sort()).toEqual([4007641,4016969,4015078,4026428,4070797,4088340,3992654,4088339].sort());
   expect(new Set(compiled.evidence.filter((e)=>e.revid).map((e)=>e.revid))).toEqual(new Set(rows.map((r)=>r.page.revid)));
-  for(const row of rows){expect(row.sources?.[0]?.page).toEqual(row.page);expect(row.sources?.[0]?.text[0]).toContain("|champion     = Lee Sin");expect(row.sources?.[0]?.text[0]).toContain("|notes");for(const source of row.gameSources!){expect(source.url).toBe("https://raw.communitydragon.org/16.21/game/data/characters/leesin/leesin.bin.json");expect(source.version).toBe("16.21.8342754+branch.releases-16-21.content.release");expect(source.sha256).toBe("0b7cfd2a53acee3353e15e3007f99d7a518a45498425f6ffcef1751e6e806bbe");expect(JSON.parse(source.text[0]!).objectPath).toBe(source.object);}}
+  for(const row of rows){expect(row.sources?.[0]?.page).toEqual(row.page);expect(row.sources?.[0]?.text[0]).toContain("|champion     = Lee Sin");expect(row.sources?.[0]?.text[0]).toContain("|notes");for(const source of row.gameSources!){expect(source.url).toBe("https://raw.communitydragon.org/16.23/game/data/characters/leesin/leesin.bin.json");expect(source.version).toBe("16.23.8418428+branch.releases-16-23.content.release");expect(source.sha256).toBe("3f0aea5d1a26bd571ab0bbb43d8ce48872d685e3f7c7881ecf3c45cfbab9f296");expect(JSON.parse(source.text[0]!).objectPath).toBe(source.object);}}
  });
  it("reads independent first/recast costs and first-cast cooldown clocks",()=>{
   const ctx=new KitContext(championData("LeeSin"),records("LeeSin"));expect(ctx.ability("Sonic Wave").formula("Physical Damage")).toEqual({base:180,ratios:{bonusAD:.9}});expect(ctx.ability("Tempest").formula("Magic Damage")).toEqual({base:135,ratios:{AD:.9}});expect(ctx.ability("Safeguard").formula("Shield Strength")).toEqual({base:240,ratios:{AP:.8}});

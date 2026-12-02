@@ -6,7 +6,7 @@ import type { RuneCatalog } from "../../runes/catalog";
 import { REPO_ROOT } from "../../pipeline/config";
 import { shardOption } from "../../pipeline/runes/shardOptions";
 
-const catalog = JSON.parse(readFileSync(path.join(REPO_ROOT, "data/16.21/rune-catalog.json"), "utf8")) as RuneCatalog;
+const catalog = JSON.parse(readFileSync(path.join(REPO_ROOT, "data/16.23/rune-catalog.json"), "utf8")) as RuneCatalog;
 
 describe("explicit duel shard arguments", () => {
   it("keeps omissions separate from a selection and accepts repeated cross-row shards", () => {
@@ -28,14 +28,14 @@ describe("explicit duel shard arguments", () => {
 
 function duel(...args: string[]) {
   return spawnSync(process.execPath, ["--import", path.join(REPO_ROOT, "node_modules/tsx/dist/loader.mjs"),
-    path.join(REPO_ROOT, "pipeline/cli/duel.ts"), "Darius", "Garen", "--dataset", "16.21", ...args],
+    path.join(REPO_ROOT, "pipeline/cli/duel.ts"), "Darius", "Garen", "--dataset", "16.23", ...args],
   { cwd: REPO_ROOT, encoding: "utf8", timeout: 25_000 });
 }
 
 describe("manual duels with stat shards", () => {
   it.each(["5005,5001,5001", "5008,5008,5011"])("runs Kai'Sa with explicit shards %s and reports evolution eligibility", (selection) => {
     const result = spawnSync(process.execPath, ["--import", path.join(REPO_ROOT, "node_modules/tsx/dist/loader.mjs"),
-      path.join(REPO_ROOT, "pipeline/cli/duel.ts"), "Kaisa", "Garen", "--dataset", "16.21", "--gold", "0", "--shards", selection],
+      path.join(REPO_ROOT, "pipeline/cli/duel.ts"), "Kaisa", "Garen", "--dataset", "16.23", "--gold", "0", "--shards", selection],
     { cwd: REPO_ROOT, encoding: "utf8", timeout: 25_000 });
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toContain("stat shards:");
@@ -93,13 +93,13 @@ describe("manual duels with stat shards", () => {
     expect(result.stdout).toContain("Counter score for Darius:");
   });
 
+  it.each(["Rabadon's Deathcap", "Overlord's Bloodmail", "Blackfire Torch", "Hubris", "Mejai's Soulstealer"])("plays the adaptive shard with %s, its passive counted as it stands at the fight's start", (item) => {
+    const result = duel("--items", item, "--shards", "5008,5001,5001");
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toContain("Counter score for Darius:");
+  });
+
   it.each([
-    [["--items", "Rabadon's Deathcap", "--shards", "5008,5001,5001"], /Rabadon's Deathcap.*not supported/],
-    [["--items", "Overlord's Bloodmail", "--shards", "5008,5001,5001"], /Overlord's Bloodmail.*not supported/],
-    [["--items", "Blackfire Torch", "--shards", "5008,5001,5001"], /Blackfire Torch.*not supported/],
-    [["--items", "Hubris", "--shards", "5008,5001,5001"], /Hubris.*not supported/],
-    [["--items", "Mejai's Soulstealer", "--shards", "5008,5001,5001"], /Mejai's Soulstealer.*not supported/],
-    [["--enemy-items", "Rabadon's Deathcap", "--enemy-shards", "5008,5001,5001"], /Rabadon's Deathcap.*not supported/],
     [["--search", "--shards", "5005,5001,5001"], /not supported by --search/],
     [["--shards=5005,5001,5001"], /Unknown option/],
     [["--enemy-shards"], /requires a value/],

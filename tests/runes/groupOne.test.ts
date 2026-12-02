@@ -20,8 +20,8 @@ import { ability, fighter } from "../sim/kits";
 let catalog: Awaited<ReturnType<typeof loadRuneCatalog>>;
 let rules: Awaited<ReturnType<typeof loadCombatRuneRules>>;
 beforeAll(async () => {
-  catalog = await loadRuneCatalog(path.join(datasetDir("16.21"), "rune-sources"));
-  rules = await loadCombatRuneRules("16.21", catalog);
+  catalog = await loadRuneCatalog(path.join(datasetDir("16.23"), "rune-sources"));
+  rules = await loadCombatRuneRules("16.23", catalog);
 });
 
 const source = (): FighterSpec => ({
@@ -42,12 +42,12 @@ const spellHit = (world: World, amount = 10) =>
 const ownerEvents = (world: World, fragment: string) => world.log.filter(e => e.side === 0 && e.text.includes(fragment));
 
 describe("Group 1 native duel effects", () => {
-  it("registers the new effects within legal pages, while Guardian requires allies", () => {
+  it("registers the new effects within legal pages; Guardian, which needs allies, equips nothing", () => {
     expect(validateCombatRuneSelection(catalog, [8229,8232,8106])).toEqual([8106,8229,8232]);
     expect(validateCombatRuneSelection(catalog, [8351,8345,8410,8106])).toEqual([8106,8345,8351,8410]);
     expect(() => validateCombatRuneSelection(catalog, [8229,8214])).toThrow();
     expect(() => validateCombatRuneSelection(catalog, [8347,8410])).toThrow();
-    expect(() => validateCombatRuneSelection(catalog, [8465])).toThrow(/no combat implementation/);
+    expect(validateCombatRuneSelection(catalog, [8465])).toEqual([8465]);
   });
 
   it("launches Comet only on qualified damage and lands on tick 24 with capped range scaling", () => {

@@ -11,7 +11,7 @@ Status: milestones 1 to 4 of 8 are done, milestone 5 is built and waiting for re
 - waves 1 and 2: 49 top laners, plus all 124 other champions in nineteen expansion batches, with source-backed mechanics tests;
 - the web app: picker, matchup, kit and settings pages, with a private Codespaces preview;
 - items: the item catalog, every item's effects, duels with fixed or searched builds, and the build matrix, which plays the build search for every pairing and which the app shows once built.
-- runes with a source-backed catalog, structural page validation and all seven stat shards in manual duels and browser plain-stat duels. Fifty-one partial combat effects are available in manual duels, with the stat budget, fixed item builds, summoner spells or the build search, including Arcane Comet, Summon Aery, Deathfire Touch, First Strike, Dark Harvest, Sudden Impact, Electrocute, Hail of Blades, Nimbus Cloak, Celerity, Axiom Arcanist, Manaflow Band, Transcendence, Absolute Focus, Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Grasp of the Undying and all four Precision keystones. Full rune effects and page search remain in progress. [Rune rules and examples](docs/runes/README.md)
+- runes with a source-backed catalog, structural page validation and all seven stat shards in manual duels and browser plain-stat duels. Fifty-one partial combat effects are available in manual duels, with the stat budget, fixed item builds, summoner spells or the build search, including Arcane Comet, Summon Aery, Deathfire Touch, First Strike, Dark Harvest, Sudden Impact, Electrocute, Hail of Blades, Nimbus Cloak, Celerity, Axiom Arcanist, Manaflow Band, Transcendence, Absolute Focus, Gathering Storm, Conditioning, Unflinching, Revitalize, Cheap Shot, Scorch, Taste of Blood, Font of Life, Aftershock, Grasp of the Undying and all four Precision keystones. Every champion has a stored rune page, searched with the build matrices' items and played in both build matrices and the browser; every rune is modeled or reviewed as having no effect in a 1v1 (Triple Tonic only for Udyr), and some mechanics questions remain open. [Rune rules and examples](docs/runes/README.md)
 
 Every champion has a kit, so between any two the ranking comes from simulated duels under the displayed settings and kit assumptions. Beside it, the ledger estimates how the abilities interact without playing the fight out. The app labels these bases **Simulated** and **Interaction estimate**; neither certifies every mechanic or decision. See [PLAN.md](PLAN.md) for the plan and progress.
 
@@ -143,15 +143,15 @@ npm run duel -- Darius Sion --gold 0 --combat-runes 9111 --log brawl
                                              # Triumph needs no starting-history flag; Sion's post-death combat can keep the duel active for its heal
 npm run duel -- Darius Sion --gold 0 --combat-runes 9111,9103 --legend-points 1499 --log brawl
                                              # legal Triumph plus Bloodline: declared points belong to Bloodline, and both heal terms precede its cap award
-npm run duel -- Lucian Sion --dataset 16.21 --gold 0 --combat-runes 8005 --log brawl
+npm run duel -- Lucian Sion --dataset 16.23 --gold 0 --combat-runes 8005 --log brawl
                                              # Press the Attack is an explicit partial keystone selection
-npm run duel -- Lucian Sion --dataset 16.21 --gold 0 --combat-runes 8005,9111,9104,8014 --legend-points 0
+npm run duel -- Lucian Sion --dataset 16.23 --gold 0 --combat-runes 8005,9111,9104,8014 --legend-points 0
                                              # one Precision choice per row; only the named effects are equipped
-npm run duel -- Lucian Sion --dataset 16.21 --gold 0 --combat-runes 8021 --energized-charges 100 --enemy-combat-runes 8021 --enemy-energized-charges 0 --log brawl
-npm run duel -- Lucian Sion --dataset 16.21 --gold 0 --combat-runes 8008 --enemy-combat-runes 8008 --log brawl
-npm run duel -- Garen Mordekaiser --dataset 16.21 --gold 0 --combat-runes 8010 --enemy-combat-runes 8010 --log brawl
-npm run duel -- Kled Braum --dataset 16.21 --gold 0 --combat-runes 8437,8473 --enemy-combat-runes 8473 --log brawl
-npm run duel -- Camille Malphite --dataset 16.21 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
+npm run duel -- Lucian Sion --dataset 16.23 --gold 0 --combat-runes 8021 --energized-charges 100 --enemy-combat-runes 8021 --enemy-energized-charges 0 --log brawl
+npm run duel -- Lucian Sion --dataset 16.23 --gold 0 --combat-runes 8008 --enemy-combat-runes 8008 --log brawl
+npm run duel -- Garen Mordekaiser --dataset 16.23 --gold 0 --combat-runes 8010 --enemy-combat-runes 8010 --log brawl
+npm run duel -- Kled Braum --dataset 16.23 --gold 0 --combat-runes 8437,8473 --enemy-combat-runes 8473 --log brawl
+npm run duel -- Camille Malphite --dataset 16.23 --gold 0 --combat-runes 8401,8437,8473 --enemy-combat-runes 8401 --log brawl
 npm run duel -- KogMaw Garen --items "Nashor's Tooth, Guinsoo's Rageblade, Rabadon's Deathcap, Sorcerer's Shoes, Lich Bane, Zhonya's Hourglass" --enemy-items "Stridebreaker, Black Cleaver, Plated Steelcaps, Sterak's Gage, Dead Man's Plate, Spirit Visage"
                                              # item builds instead of the stat budget
 npm run duel -- Ahri Malphite --search       # the build search picks both builds and second spells (--format fiveItemsWithBoots for boots)
@@ -180,9 +180,9 @@ A Precision keystone can accompany a compatible first-row choice, one declared L
 Verified manual examples for the retained dataset:
 
 ```sh
-npm run duel -- Cassiopeia Sion --dataset 16.21 --gold 0 --combat-runes 8009 --log brawl
-npm run duel -- Sion Cassiopeia --dataset 16.21 --gold 0 --enemy-combat-runes 8009 --log brawl
-npm run duel -- Cassiopeia Akali --dataset 16.21 --gold 0 --combat-runes 8009 --enemy-combat-runes 8009 --shards 5005,5001,5011 --enemy-shards 5008,5008,5001 --log brawl
+npm run duel -- Cassiopeia Sion --dataset 16.23 --gold 0 --combat-runes 8009 --log brawl
+npm run duel -- Sion Cassiopeia --dataset 16.23 --gold 0 --enemy-combat-runes 8009 --log brawl
+npm run duel -- Cassiopeia Akali --dataset 16.23 --gold 0 --combat-runes 8009 --enemy-combat-runes 8009 --shards 5005,5001,5011 --enemy-shards 5008,5008,5001 --log brawl
 ```
 
 With `--items` and `--enemy-items`, each side holds a build of up to six items instead of the stat budget, checked against the build rules (`pipeline/items/rules.ts`): one pair of boots, no item twice, one item of each one-per-build group. A full build is six items, or five items and boots: the two formats the build search will toggle between. Tear items are fully stacked (Manamune is Muramana) unless `--unstacked`, and `--item-option "Heartsteel.stacked=600"` changes an item's option. The output lists what each build's items leave out and assumes. Every item's effects are modeled from its wiki text, or left out with a reason ([item effects](data/16.21/reports/item-effects.md)).
@@ -248,6 +248,8 @@ Both refreshes, and `npm run build:data`, compute only the pairings whose inputs
 - one key for what every fight shares: the code the fight runs (the worker and every module it imports, kit modules aside), the stat prices and the runes, and for item builds the item catalog and the build format;
 - one key per kit: its module, and its champion, ability and pet records.
 
+Code enters as it runs: compiled by esbuild, without comments, types or layout (`runtimeCode`), so an edit that only changes comments or types reuses every pairing.
+
 Provenance enters neither: wiki revision ids, game-file versions, URLs and hashes, and the patch a champion last changed in. A refresh takes a pairing's result from the dataset's own matrix, or else from the previous dataset's, when the shared key and both kits' keys are unchanged, and computes the rest (`pipeline/sim/reuse.ts`). So a refetch that changes no data computes nothing, a change to one kit recomputes its 172 pairings, and a change to the engine (or, for item builds, to any item) recomputes all of them. A kit's key covers its whole records, so a wiki edit to an ability's notes counts as a change even when the kit reads nothing of it: moving to patch 26.21 changed 76 kits (their records, or their modules for the new wording), so 10,222 of the 14,878 plain-stats pairings (69%) were computed again and 4,656 reused.
 
 ```sh
@@ -258,15 +260,35 @@ npm run build:sim -- --shard 0/4  # the first of four shares of the pending pair
 
 `--plan` computes and writes nothing. `--shard i/N` computes only the i-th of N even shares of the pending pairings (counting from 0) and writes only their checkpoints, so that separate machines can split a refresh; a run without `--shard`, given the shards' checkpoints, then writes the outputs. `--recompute Darius,Garen` computes those champions' pairings again whatever is stored, to check that a refresh reproduces its results.
 
+### Speed
+
+The workflows run the refresh, the build matrices and the rune page search from plain JavaScript bundles (`npm run bundle`, `pipeline/cli/bundle.ts`, into `.bundle/`) instead of through tsx, with a larger young generation (`NODE_OPTIONS=--max-semi-space-size=64`). Both give the same results byte for byte; tsx's esbuild keeps function names by wrapping every closure a fight creates in a naming call, about a tenth of the time. Locally, `npm run bundle && node .bundle/refresh.mjs ...` runs as `npm run build:sim -- ...` does.
+
+Within a shard, the four threads take pairings from one shared queue (`pipeline/sim/queue.ts`), so none idles while another has a long share left. The rune page search keeps a champion's stored page when what its search reads is unchanged: the search's code and the rune, item, summoner spell and rule files, the champion's kit, and each sampled opponent's kit with both sides' builds and spells (`pageKey`, `pipeline/sim/pairKeys.ts`); a kit fix searches again only that champion and those whose sample plays it.
+
 ### Sharded refreshes
 
 The [refresh workflow](.github/workflows/refresh.yml) runs a refresh on GitHub's runners, split into shards that run side by side. Push a change to [`.github/refresh-request.json`](.github/refresh-request.json) on a branch, or start the workflow from the Actions tab:
 
 ```json
-{ "dataset": "16.21", "matrices": ["sim", "builds", "boots"], "recompute": [], "shards": { "builds": 20 } }
+{ "dataset": "16.23", "matrices": ["sim", "builds", "boots"], "recompute": [], "shards": { "builds": 20 } }
 ```
 
-Every field is optional: the newest dataset, all three matrices (plain stats, six-item builds, and five items and boots), nothing forced. Without a shard count, the matrices share 20 shards, the number of jobs GitHub runs at once: a shard per hour of computing on a four-core runner, at most 20 in all, split between the matrices so that their shards end together (`pipeline/sim/ciPlan.ts`). The plan job counts the pending pairings (`--plan`); each shard computes its share (`--shard i/N`) and uploads its checkpoints; the last job reads them all back, writes the outputs, checks them (`--check`), commits them to the branch and runs the tests. Runners use the same Node.js version as local refreshes, so both give the same numbers to the last bit. On a public repository the standard runners cost nothing, and twenty of them make a full refresh of the build matrix (about 78 processor-hours) take about an hour. Its first run computed Darius's pairings again on five runners and reproduced every committed result exactly, six minutes from the push to the commit ([ACCURACY.md](ACCURACY.md)). Patch 26.21's refresh, 10,222 plain-stats pairings and the whole build matrix (98 processor-hours), took two hours from the push to the commit. The runners take 20 jobs at a time, so 5 of its 25 shards waited for one. The plan now shares the 20 between the matrices: for that refresh, 4 plain-stats and 16 build shards of about 72 minutes each.
+Every field is optional: the newest dataset, all three matrices (plain stats, six-item builds, and five items and boots), nothing forced. Without a shard count, the matrices share shards of about forty minutes of computing each on a four-core runner (at most 200), split so that every shard is about as long (`pipeline/sim/ciPlan.ts`). GitHub runs 20 jobs at once and queues the rest, each taken by the first runner free: runners differ in speed (26.23's five-items shards of 1,488 pairings each took 154 to 320 minutes), so short shards keep a slow runner from holding up the refresh. The plan job counts the pending pairings (`--plan`); each shard computes its share (`--shard i/N`) and uploads its checkpoints; the last job reads them all back, writes the outputs, checks them (`--check`), commits them to the branch and runs the tests. Runners use the same Node.js version as local refreshes, so both give the same numbers to the last bit. On a public repository the standard runners cost nothing, and twenty of them make a full refresh of the build matrix (about 78 processor-hours) take about an hour. Its first run computed Darius's pairings again on five runners and reproduced every committed result exactly, six minutes from the push to the commit ([ACCURACY.md](ACCURACY.md)). Patch 26.21's refresh, 10,222 plain-stats pairings and the whole build matrix (98 processor-hours), took two hours from the push to the commit. The runners take 20 jobs at a time, so 5 of its 25 shards waited for one. For that refresh the plan now makes 6 plain-stats and 86 build shards of about forty minutes each (pairing costs measured on the 16.23 refresh: 5.3 processor-seconds a plain-stats pairing, 55.3 a six-item one and 61.8 a five-items-and-boots one).
+
+### Rune pages on GitHub's runners
+
+Each champion's rune page takes about ten minutes to search, so a new patch's pages are searched by the [rune pages workflow](.github/workflows/rune-pages.yml) in 20 parts side by side, then merged into `data/<dataset>/rune-pages.json` and committed to the branch. Push a change to [`.github/rune-pages-request.json`](.github/rune-pages-request.json), or start it from the Actions tab:
+
+```json
+{ "dataset": "16.23", "buildsFrom": "16.21" }
+```
+
+`buildsFrom` takes the builds and summoner spells from another dataset's build matrix (`npm run build:pages -- --builds-from 16.21`): a new patch's pages are searched before its own build matrix exists, since that matrix is computed with them. Run the refresh after the pages are committed.
+
+### Patch preparation
+
+The [patch preparation workflow](.github/workflows/patch.yml) runs every Wednesday after patch monitoring, or from the Actions tab. When Data Dragon has a newer patch than the newest dataset, it fetches the patch, builds its dataset with `npm run build:data -- --skip-duels --problems <file>` (which lists every curated passage, interaction profile and kit that no longer checks out instead of stopping at the first), builds the items, summoner spells and runes, rebuilds the rune source bundles (`npm run fetch:rune-sources -- --dataset <new> --from <previous>`), compares the parsed data with the previous patch's, and opens a pull request on a `patch-<dataset>` branch. Its description is the review list: the failing passages and kits, any failed step, the rune sources' wiki diffs, the parsed changes, and the remaining steps (rune review tables, tests, rune pages, refresh). The workflow needs permission to open pull requests (Settings → Actions → General); without it, it pushes the branch and leaves the list in its run summary. A pull request opened by the workflow doesn't start the other workflows until a commit is pushed to it.
 
 ## Data pipeline
 
@@ -279,6 +301,8 @@ npm run fetch -- --only items      # refetch just the item catalog's sources
 npm run fetch -- --only item-rules # refetch just the wiki rule pages item effects quote (Energized, combat status, ...)
 npm run fetch -- --only spells     # refetch just the summoner spells' sources
 npm run build:data   # rebuild data/<dataset>/ from those downloads, with the pairings whose inputs changed
+npm run build:data -- --skip-duels --problems review.md # a new patch: list every curated passage and kit that no longer checks out
+npm run fetch:rune-sources -- --dataset 16.25 --from 16.23 # a new patch's rune source bundles, with the changed pages' diffs
 npm run build:items  # rebuild the item catalog (items.json, reports/items.md, reports/item-effects.md)
 npm run build:summoners # rebuild the summoner spell catalog (summoners.json, reports/summoners.md)
 ```

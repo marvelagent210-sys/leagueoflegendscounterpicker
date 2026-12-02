@@ -47,7 +47,7 @@ describe("Kassadin source audit and innate protection", () => {
   it("reads every passive/QWER revision, all mana formulas and the variable Riftwalk cost ladder", () => {
     const value = compiled();
     expect(value.spec.abilities.map((ability) => ability.key)).toEqual(["Q", "W", "E", "R"]);
-    expect(new Set(value.evidence.map((entry) => entry.revid))).toEqual(new Set([3913958, 4060362, 4022982, 4007623, 4060363]));
+    expect(new Set(value.evidence.map((entry) => entry.revid))).toEqual(new Set([3913958, 4098421, 4022982, 4007623, 4060363]));
     expect(spell(worldFor(), "Q")).toMatchObject({ cooldown: 7, cost: 80, castTime: .25, delivery: { kind: "target", range: 650, missileSpeed: 1400 } });
     expect(spell(worldFor(), "E")).toMatchObject({ cooldown: 17, cost: 80, castTime: .25, delivery: { kind: "area", far: 600 } });
     expect(spell(worldFor(), "R")).toMatchObject({ cooldown: 2, castTime: .25, delivery: { kind: "blink", distance: 500, minDistance: 0, hitRadius: 270, hitCentered: true } });
@@ -548,7 +548,7 @@ describe("Kassadin default behavior, budget and reflection", () => {
   it("preserves both builds, every scenario and opposite counter scores at 15,000 gold after reflecting Darius", () => {
     const spec = compiled().spec;
     const darius = kit("Darius").spec;
-    const prices = (JSON.parse(readFileSync(new URL("../../data/16.21/rules.json", import.meta.url), "utf8")) as { statPrices: StatPrices }).statPrices;
+    const prices = (JSON.parse(readFileSync(new URL("../../data/16.23/rules.json", import.meta.url), "utf8")) as { statPrices: StatPrices }).statPrices;
     const forward = simulateMatchup(spec, darius, 15000, prices);
     const reverse = simulateMatchup(darius, spec, 15000, prices);
     expect(forward.builds).toEqual([reverse.builds[1], reverse.builds[0]]);

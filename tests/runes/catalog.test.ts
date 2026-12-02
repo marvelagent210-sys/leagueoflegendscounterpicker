@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { buildRuneCatalog, RUNE_SOURCE_FILES, type RuneSourceManifest, runeWikiTitle, runesReport } from "../../pipeline/runes/catalog";
 import { DATA_DIR } from "../../pipeline/config";
 
-const SOURCE_DIRECTORY = path.join(DATA_DIR, "16.21", "rune-sources");
+const SOURCE_DIRECTORY = path.join(DATA_DIR, "16.23", "rune-sources");
 const originalManifest = JSON.parse(readFileSync(path.join(SOURCE_DIRECTORY, "manifest.json"), "utf8")) as RuneSourceManifest;
 const originalFiles = Object.fromEntries(RUNE_SOURCE_FILES.map((filename) => [filename, readFileSync(path.join(SOURCE_DIRECTORY, filename), "utf8")]));
 const sha = (content: string) => createHash("sha256").update(content).digest("hex");
@@ -28,7 +28,7 @@ function edit<T>(input: Bundle, filename: string, change: (data: T) => void): vo
 
 const build = (input = fixture()) => buildRuneCatalog(input.manifest, input.files);
 
-describe("patch 26.21 rune source catalog", () => {
+describe("patch 26.23 rune source catalog", () => {
   it("contains every current path, rune and shard in both official inventories", () => {
     const catalog = build();
     expect(catalog.paths.map((entry) => entry.id)).toEqual([8000, 8100, 8200, 8300, 8400]);
@@ -76,10 +76,10 @@ describe("patch 26.21 rune source catalog", () => {
     expect(() => build(client)).toThrow(/reviewed client scaling-health shard description changed/);
   });
 
-  it("distinguishes partial manual effects, runes without duel effects, unimplemented runes and the narrow Triple Tonic status", () => {
+  it("distinguishes partial manual effects, runes without duel effects and the narrow Triple Tonic status, with no rune left unimplemented", () => {
     const catalog = build();
-    expect(catalog.runes.filter((entry) => entry.combatStatus === "not-implemented")).toHaveLength(1);
-    expect(catalog.runes.filter((entry) => entry.combatStatus === "no-duel-effect").map((entry) => entry.id).sort((a, b) => a - b)).toEqual([8135, 8137, 8140, 8141, 8306, 8321, 8352, 8360, 8446]);
+    expect(catalog.runes.filter((entry) => entry.combatStatus === "not-implemented")).toHaveLength(0);
+    expect(catalog.runes.filter((entry) => entry.combatStatus === "no-duel-effect").map((entry) => entry.id).sort((a, b) => a - b)).toEqual([8135, 8137, 8140, 8141, 8306, 8321, 8352, 8360, 8446, 8465]);
     expect(catalog.runes.filter((entry) => entry.combatStatus === "manual-effects").map((entry) => entry.id).sort((a, b) => a - b)).toEqual([8005, 8008, 8009, 8010, 8014, 8017, 8021, 8105, 8106, 8112, 8126, 8128, 8139, 8143, 8210, 8214, 8224, 8226, 8229, 8230, 8232, 8233, 8234, 8236, 8237, 8242, 8275, 8299, 8304, 8316, 8345, 8347, 8351, 8369, 8401, 8410, 8429, 8437, 8439, 8444, 8451, 8453, 8463, 8473, 8992, 9101, 9103, 9104, 9105, 9111, 9923]);
     expect(catalog.runes.find((entry) => entry.id === 8401)).toMatchObject({ name: "Shield Bash", pathId: 8400, slot: 1, combatStatus: "manual-effects" });
     expect(catalog.runes.find((entry) => entry.id === 8451)).toMatchObject({ name: "Overgrowth", pathId: 8400, slot: 3, combatStatus: "manual-effects" });
@@ -140,7 +140,7 @@ describe("source provenance and version guards", () => {
 
   it.each(RUNE_SOURCE_FILES)("rejects unpinned or redirected metadata for %s", (filename) => {
     const input = fixture();
-    input.manifest.files[filename]!.url = input.manifest.files[filename]!.url.replace("16.21", "latest") + "?alternate=1";
+    input.manifest.files[filename]!.url = input.manifest.files[filename]!.url.replace("16.23", "latest") + "?alternate=1";
     expect(() => build(input)).toThrow(/exact versioned source/);
   });
 
@@ -151,7 +151,7 @@ describe("source provenance and version guards", () => {
   });
 
   it("rejects invalid datasets, invalid digests, malformed JSON and unexpected inputs", () => {
-    const badDataset = fixture(); badDataset.manifest.dataset = "../16.21";
+    const badDataset = fixture(); badDataset.manifest.dataset = "../16.23";
     expect(() => build(badDataset)).toThrow(/dataset must/);
     const badHash = fixture(); badHash.manifest.files["perks.json"]!.sha256 = "missing";
     expect(() => build(badHash)).toThrow(/source hash is invalid/);

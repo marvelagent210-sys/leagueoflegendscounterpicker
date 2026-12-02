@@ -11,7 +11,7 @@ import { fetchRuneCatalogSources, promoteRuneSources } from "../../pipeline/rune
 vi.mock("../../pipeline/lib/http", () => ({ fetchText: vi.fn() }));
 vi.mock("../../pipeline/sources/wiki", () => ({ getPages: vi.fn() }));
 
-const directory = path.join(REPO_ROOT, "data/16.21/rune-sources");
+const directory = path.join(REPO_ROOT, "data/16.23/rune-sources");
 const input = (name: string) => readFileSync(path.join(directory, name), "utf8");
 const pages = JSON.parse(input("wiki-pages.json"));
 function hashes() {
@@ -63,7 +63,7 @@ describe("rune source fetch failures", () => {
   it("preserves every previous input if one required wiki page is missing", async () => {
     const before = hashes();
     vi.mocked(getPages).mockResolvedValue({ pages: pages.filter((page: { title: string }) => page.title !== "Rune"), missing: ["Rune"] });
-    await expect(fetchRuneCatalogSources("16.21")).rejects.toThrow(/Incomplete rune wiki sources: Rune/);
+    await expect(fetchRuneCatalogSources("16.23")).rejects.toThrow(/Incomplete rune wiki sources: Rune/);
     expect(hashes()).toEqual(before);
     expect(vi.mocked(getPages).mock.calls[0]![0]).toContain("Template:Rune data Jack of All Trades");
     expect(vi.mocked(getPages).mock.calls[0]![0]).toHaveLength(63);
@@ -75,13 +75,13 @@ describe("rune source fetch failures", () => {
     client.styles[0].slots[0].perks.reverse();
     vi.mocked(fetchText).mockImplementation(async (url) =>
       url.endsWith("perkstyles.json") ? JSON.stringify(client) : input(new URL(url).pathname.split("/").at(-1)!));
-    await expect(fetchRuneCatalogSources("16.21")).rejects.toThrow(/differs between official sources/);
+    await expect(fetchRuneCatalogSources("16.23")).rejects.toThrow(/differs between official sources/);
     expect(hashes()).toEqual(before);
   });
 
   it("rejects a dataset path before making a request or touching inputs", async () => {
     const before = hashes();
-    await expect(fetchRuneCatalogSources("../16.21")).rejects.toThrow(/Expected a dataset/);
+    await expect(fetchRuneCatalogSources("../16.23")).rejects.toThrow(/Expected a dataset/);
     expect(fetchText).not.toHaveBeenCalled();
     expect(getPages).not.toHaveBeenCalled();
     expect(hashes()).toEqual(before);

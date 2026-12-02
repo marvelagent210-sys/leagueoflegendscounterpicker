@@ -43,8 +43,8 @@ const yasuo: KitModule = {
     q.quote("Spell shield does not prevent a stack of Gathering Storm from being gained");
     q.quote("In either case Yasuo still gains a stack of Gathering Storm and his whirlwind knock-up cannot be negated by parries");
     // The source's pp widget supplies the formula and coordinates discarded by formatted
-    // custominfo: revision 4072892, formula=0.35-0.035 per 24% bonus attack speed.
-    if (q.record.page.revid !== 4072892) throw new Error("Yasuo's Steel Tempest cast-time curve needs review against the new source revision");
+    // custominfo: revision 4093865, formula=0.35-0.035 per 24% bonus attack speed.
+    if (q.record.page.revid !== 4093865) throw new Error("Yasuo's Steel Tempest cast-time curve needs review against the new source revision");
     kit.evidence.push({ ability: q.name, page: q.record.page.title, revid: q.record.page.revid, text: "Cast-time source widget: 0.35-0.035 per 24% bonus attack speed; thrust capped at 50% reduction at 120%, whirlwind capped at 20% reduction at 48%." });
     const tempestCast = (unit: Unit, floor: number) => Math.max(floor, thrustCast - 0.035 * Math.max(0, derive(unit).bonusAttackSpeed) / 0.24);
     const breathSeconds = r.quoted("knocks up all nearby airborne enemy champions for 1 second", 0);

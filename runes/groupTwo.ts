@@ -46,11 +46,28 @@ export function jackStacks(rules: CombatRuneRules["jackOfAllTrades"], items: rea
 
 export function buildJackOfAllTrades(
   sourceRules: CombatRuneRules["jackOfAllTrades"],
-  items: readonly HeldItem[] | undefined,
+  items: readonly HeldItem[] | "build" | undefined,
   adaptiveType: "Physical" | "Magic" | undefined,
   reviewed: boolean,
 ): { hooks?: KitHooks; assumptions: string[] } {
   const rules = checkedJackRules(sourceRules);
+  if (items === "build") {
+    // The build is equipped after the page: count its items when the fight starts.
+    if (adaptiveType !== "Physical" && adaptiveType !== "Magic") throw new Error("Jack of All Trades' adaptive force requires the champion's adaptive type");
+    if (!reviewed) throw new Error("Jack of All Trades with a build read at the fight's start requires the adaptive shard's reviewed item pool");
+    return {
+      assumptions: [
+        "Jack of All Trades counts the stat types of the build equipped after the page, read when the fight starts (each item's shop stats and the item-effect stats its article names).",
+        "Jack of All Trades' adaptive force compares purchased bonus AD with AP as the adaptive shard does (shard stats excluded; equal amounts follow the champion's adaptive type).",
+      ],
+      hooks: {
+        onStart(ctx: HookContext) {
+          const built = buildJackOfAllTrades(sourceRules, ctx.self.spec.heldItems ?? [], adaptiveType, true);
+          built.hooks?.onStart?.(ctx);
+        },
+      },
+    };
+  }
   if (!items) throw new Error("Jack of All Trades requires the fighter's declared held items (none for a fight without items)");
   const stacks = jackStacks(rules, items);
   const haste = stacks * rules.hastePerStack;
@@ -87,8 +104,14 @@ export function checkedFootwearRules(value: CombatRuneRules["magicalFootwear"]):
   return { ...value };
 }
 
-export function buildMagicalFootwear(sourceRules: CombatRuneRules["magicalFootwear"], items: readonly HeldItem[] | undefined): { hooks?: KitHooks; assumptions: string[] } {
+export function buildMagicalFootwear(sourceRules: CombatRuneRules["magicalFootwear"], items: readonly HeldItem[] | "build" | undefined): { hooks?: KitHooks; assumptions: string[] } {
   const rules = checkedFootwearRules(sourceRules);
+  if (items === "build") {
+    return {
+      assumptions: [`Magical Footwear's boots grant ${rules.bootsMoveSpeed} more bonus movement speed when the build equipped after the page holds boots, read when the fight starts; without boots it does nothing.`],
+      hooks: { onStart: (ctx: HookContext) => buildMagicalFootwear(sourceRules, ctx.self.spec.heldItems ?? []).hooks?.onStart?.(ctx) },
+    };
+  }
   if (!items) throw new Error("Magical Footwear requires the fighter's declared held items (none for a fight without items)");
   const boots = items.some((item) => item.kind === "boots");
   const assumptions = [

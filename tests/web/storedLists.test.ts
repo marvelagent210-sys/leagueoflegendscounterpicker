@@ -15,7 +15,7 @@ describe("lists kept on the device: the champion pool and saved comparisons", ()
   });
 
   it("keep a comparison only with its matchup, its time, its model and its settings", () => {
-    const entry = { you: "Garen", enemy: "Darius", savedAt: "2026-11-30T00:00:00Z", patch: "26.21", dataset: "16.21", fingerprint: "abc", results: "plain", settingsKey: "k", score: 0.4 };
+    const entry = { you: "Garen", enemy: "Darius", savedAt: "2026-11-30T00:00:00Z", patch: "26.23", dataset: "16.23", fingerprint: "abc", results: "plain", settingsKey: "k", score: 0.4 };
     expect(isSaved(entry)).toBe(true);
     expect(isSaved({ ...entry, score: undefined })).toBe(true);
     expect(isSaved({ ...entry, fingerprint: undefined })).toBe(false);

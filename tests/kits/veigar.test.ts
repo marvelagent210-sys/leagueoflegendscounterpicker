@@ -18,7 +18,7 @@ import { championData, kit, pets, records, runes } from "./helpers";
 
 const compile = (stacks = 0) => compileKit(championData("Veigar"), records("Veigar"), Veigar, { phenomenalEvilStacks: stacks }, pets("Veigar"), runes());
 const veigar = compile();
-const prices = (JSON.parse(readFileSync(new URL("../../data/16.21/rules.json", import.meta.url), "utf8")) as { statPrices: StatPrices }).statPrices;
+const prices = (JSON.parse(readFileSync(new URL("../../data/16.23/rules.json", import.meta.url), "utf8")) as { statPrices: StatPrices }).statPrices;
 const ability = (spec: FighterSpec, key: string) => spec.abilities.find((a) => a.key === key)!;
 const dummy = () => fighter({ base: { hp: 10000, armor: 0, mr: 0, moveSpeed: 0, hpRegen: 0 } });
 function worldFor(stacks = 0, ap = 100): World {

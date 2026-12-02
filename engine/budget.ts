@@ -742,6 +742,11 @@ function validateBudget(gold: number, prices: StatPrices): void {
 export function allocate(spec: FighterSpec, enemy: FighterSpec, gold: number, prices: StatPrices, step = BUDGET_STEP): Allocation {
   validateBudget(gold, prices);
   if (!Number.isFinite(step) || step <= 0) throw new RangeError("Allocation step must be finite and positive");
+  // One valuation scope: every score values a new unit against the same, unchanged enemy unit.
+  return budgetScope(() => allocateIn(spec, enemy, gold, prices, step));
+}
+
+function allocateIn(spec: FighterSpec, enemy: FighterSpec, gold: number, prices: StatPrices, step: number): Allocation {
   const foe = unitOf(valued(enemy, enemy.bonus ?? {}), 1);
   const score = (bonus: BonusStats) => value(unitOf(valued(spec, bonus), 0), foe);
   let bonus: BonusStats = {};

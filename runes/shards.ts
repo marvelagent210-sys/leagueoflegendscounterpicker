@@ -136,7 +136,10 @@ export function equipShards(
           if (adaptive && ![boughtAd, boughtAp].every((number) => Number.isFinite(number) && number >= 0)) {
             throw new Error("Adaptive shard selection requires finite, nonnegative purchased bonus AD and AP");
           }
-          const physical = boughtAd === boughtAp ? adaptiveType === "Physical" : boughtAd > boughtAp;
+          // Item passives that grant AD or AP in the fight count as they stand at its start.
+          const passives = ctx.self.spec.adaptiveStart;
+          const eligibleAd = boughtAd + (passives?.ad ?? 0), eligibleAp = boughtAp * (1 + (passives?.apShare ?? 0));
+          const physical = eligibleAd === eligibleAp ? adaptiveType === "Physical" : eligibleAd > eligibleAp;
           const bonus: BonusStats = { ...previous };
           const add = (key: keyof BonusStats, amount: number) => { if (amount) bonus[key] = (bonus[key] ?? 0) + amount; };
           const ad = physical ? adaptive * rules.adaptiveAdRatio : 0;
@@ -178,7 +181,7 @@ export function equipShards(
     "The spacing scenario qualifies using base movement speeds; movement-speed shards change movement during fights but do not create a new spacing scenario.",
   ];
   if (options.withItems && selection.includes(5008)) {
-    assumptions.push("Adaptive selection uses the reviewed fixed build's eligible AD/AP pool. Awe and Void Infusion do not qualify. Rabadon's Deathcap, Overlord's Bloodmail, Blackfire Torch, Hubris and Mejai's Soulstealer require additional passive eligibility support and are rejected.");
+    assumptions.push("Adaptive selection uses the reviewed fixed build's eligible AD/AP pool. Awe and Void Infusion do not qualify. Item passives that grant AD or AP during the fight count as they stand at its start: Rabadon's Deathcap's 30% more AP, Overlord's Bloodmail's Tyranny AD from purchased bonus health (Retribution gives none at full health), Mejai's Soulstealer's pre-fight Glory; Hubris's Eminence AD from a takedown before the fight (10 stacks by default); Blackfire Torch's AP while its burn runs counts none. The choice isn't made again during the fight.");
   }
   if (Object.values(spec.forms ?? { main: spec }).some((form) => form.id === "kai-sa")) {
     assumptions.push("Rune AD, AP and attack speed improve combat stats but do not qualify for Kai'Sa's Living Weapon evolutions; attack-speed shards still shorten Supercharge's charge time.");

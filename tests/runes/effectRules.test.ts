@@ -6,7 +6,7 @@ import { DATA_DIR } from "../../pipeline/config";
 import { buildCombatRuneRules, COMBAT_RUNE_GAME_URL, loadCombatRuneRules, type CombatRuneSourceBundle } from "../../pipeline/runes/effects";
 import type { RuneCatalog } from "../../runes/catalog";
 
-const directory = path.join(DATA_DIR, "16.21");
+const directory = path.join(DATA_DIR, "16.23");
 const originalCatalog = JSON.parse(readFileSync(path.join(directory, "rune-catalog.json"), "utf8")) as RuneCatalog;
 const originalBundle = JSON.parse(readFileSync(path.join(directory, "rune-combat-sources.json"), "utf8")) as CombatRuneSourceBundle;
 const originalGame = readFileSync(path.join(directory, "rune-game-perks.json"), "utf8");
@@ -430,7 +430,7 @@ describe("Font of Life source rules", () => {
 });
 
 describe("Aftershock source rules", () => {
-  it("uses the patch 26.21 grants and both client level curves", () => {
+  it("uses the patch 26.23 grants and both client level curves", () => {
     expect(build().aftershock).toEqual({
       modelLevel: 20, flatResistance: 45, bonusResistanceRatio: 0.75, maxResistance: 2690 / 17,
       baseDamage: 2230 / 17, bonusHealthRatio: 0.08, duration: 2.5, cooldown: 20, radius: 350,
@@ -686,7 +686,7 @@ describe("Presence of Mind detailed source rules", () => {
     expect(evidence).toContain("then +8 per level until level 19, then +4 per level");
     expect(evidence).toContain("will be consumed even if the user is at maximum");
     expect(evidence).toContain("No longer increases the resource beyond the maximum amount");
-    expect(evidence).toContain("Mana Restoration'' isn't a tracked stat");
+    expect(evidence).toContain("Mana Restoration'' takes place independently of the stat");
     expect(evidence).toContain("maximum''' energy}} is increased by {{as|100|energy}}");
   });
 
@@ -822,7 +822,7 @@ describe("Presence of Mind detailed source rules", () => {
 describe("reviewed combat rune numeric rules", () => {
   it("reads the current Wiki formulas and cross-checks their client float32 values", () => {
     expect(build()).toMatchObject({
-      schema: 1, dataset: "16.21", patch: "26.21",
+      schema: 1, dataset: "16.23", patch: "26.23",
       absorbLife: { heal: 27 },
       pressTheAttack: { modelLevel: 20, damage: 2960 / 17, hitsRequired: 3, stackDuration: 4,
         cooldown: 6, damageIncrease: 0.08, combatDuration: 5, combatExpiryModel: "last-qualified-activity",
@@ -854,20 +854,20 @@ describe("reviewed combat rune numeric rules", () => {
       ["Cooldown", 4050188],
       ["Coup de Grace", 3860002],
       ["Cut Down", 4014921],
-      ["Damage", 4084890],
+      ["Damage", 4093386],
       ["Damage modifier", 4050138],
       ["Haste", 4070414],
       ["Haste/Reducing ability cooldowns", 4039444],
       ["Healing", 4041638],
       ["Health regeneration", 4073061],
-      ["Kill", 4053216],
+      ["Kill", 4096907],
       ["Last Stand", 3926332],
       ["Legend: Alacrity", 3980881],
       ["Legend: Haste", 3980882],
       ["Second Wind", 4012933],
       ["Takedown", 4081718],
       ["Template:Data Udyr/Bridge Between", 3983420],
-      ["Template:Data Udyr/Wingborne Storm", 4008208],
+      ["Template:Data Udyr/Wingborne Storm", 4093276],
       ["Template:Rune data Absorb Life", 3997095],
       ["Template:Rune data Coup de Grace", 3859780],
       ["Template:Rune data Cut Down", 3859781],
@@ -875,13 +875,13 @@ describe("reviewed combat rune numeric rules", () => {
       ["Template:Rune data Legend: Alacrity", 3958705],
       ["Template:Rune data Legend: Haste", 3958696],
       ["Template:Rune data Second Wind", 3960974],
-      ["True damage", 4052642],
+      ["True damage", 4093645],
       ["Udyr", 3991262],
       ["Unit", 4085583],
       ["Health", 4073062],
       ["Legend: Bloodline", 4021767],
       ["Life steal", 4060425],
-      ["Template:Data Galio/Shield of Durand", 3990299],
+      ["Template:Data Galio/Shield of Durand", 4095256],
       ["Template:Data K'Sante/All Out", 4051537],
       ["Template:Data Kled/Dismounted Skaarl the Cowardly Lizard", 4038397],
       ["Template:Data Kled/Skaarl the Cowardly Lizard", 4058479],
@@ -890,7 +890,7 @@ describe("reviewed combat rune numeric rules", () => {
       ["Template:Data Pyke/Gift of the Drowned Ones", 4007005],
       ["Template:Data Vladimir/Crimson Pact", 4073468],
       ["Template:Rune data Legend: Bloodline", 3971359],
-      ["Assist", 4016680],
+      ["Assist", 4096904],
       ["Heal and shield power", 4021804],
       ["Template:Rune data Triumph", 3825924],
       ["Triumph", 3980916],
@@ -900,10 +900,10 @@ describe("reviewed combat rune numeric rules", () => {
       ["Death", 4051174],
       ["Energy", 4073066],
       ["Mana", 4073064],
-      ["Mana regeneration", 4073055],
+      ["Mana regeneration", 4098272],
       ["Presence of Mind", 4062635],
       ["Range type", 4089646],
-      ["Rune", 4091810],
+      ["Rune", 4094440],
       ["Template:Data Akali/Twilight Shroud", 4007406],
       ["Template:Data Ryze/Arcane Mastery", 4059875],
       ["Template:Range difference", 4060743],
@@ -912,9 +912,9 @@ describe("reviewed combat rune numeric rules", () => {
       ["Template:Tip data/Zombie state", 4060726],
       ["Template:Zombie state info", 3905023],
       ["Adaptive force", 4063874],
-      ["Attack effects", 4084301],
+      ["Attack effects", 4098247],
       ["Basic attack", 4091314],
-      ["Combat status", 4058480],
+      ["Combat status", 4097992],
       ["Press the Attack", 4082445],
       ["Stack", 4093072],
       ["Template:Rune data Press the Attack", 4015574],
@@ -935,12 +935,12 @@ describe("reviewed combat rune numeric rules", () => {
       ["Cast instance", 4069908],
       ["Template:Tip data/Cast instance", 4069909],
       ["Template:Data Kayle/Divine Ascent", 4051190],
-      ["Template:Data Garen/Judgment", 4009435],
+      ["Template:Data Garen/Judgment", 4097376],
       ["Template:Data Wukong/Cyclone", 4021867],
       ["Template:Data Mordekaiser/Darkness Rise", 4070051],
       ["Template:Rune data Grasp of the Undying", 4058228],
       ["Grasp of the Undying", 4052352],
-      ["Template:Data Azir/Arise!", 4044339],
+      ["Template:Data Azir/Arise!", 4095252],
       ["Template:Data Gangplank/Parrrley", 4063653],
       ["Template:Data Urgot/Purge", 4058781],
       ["Template:Rune data Bone Plating", 3985159],
@@ -949,9 +949,9 @@ describe("reviewed combat rune numeric rules", () => {
       ["Template:Data Kled/Violent Tendencies", 4072987],
       ["Template:Rune data Shield Bash", 4044093],
       ["Shield Bash", 4015237],
-      ["Shield", 4021810],
+      ["Shield", 4093144],
       ["Template:Data Hwei/Pool of Reflection", 3992645],
-      ["Template:Data Kled/Chaaaaaaaarge!!!", 4070347],
+      ["Template:Data Kled/Chaaaaaaaarge!!!", 4093278],
       ["Template:Data Nunu/Absolute Zero", 4088349],
       ["Template:Data Mordekaiser/Indestructible", 4016354],
       ["Template:Data Camille/Adaptive Defenses", 4051341],
@@ -997,14 +997,14 @@ describe("reviewed combat rune numeric rules", () => {
       ["Template:Rune data Manaflow Band", 4058510],
       ["Manaflow Band", 4058511],
       ["Template:Rune data Axiom Arcanist", 3948848],
-      ["Axiom Arcanist", 4050881],
+      ["Axiom Arcanist", 4098045],
       ["Area of effect", 4056271],
       ["Template:Rune data Celerity", 3825860],
       ["Celerity", 4047756],
       ["Template:Rune data Nimbus Cloak", 4023241],
       ["Nimbus Cloak", 4023242],
       ["Template:Rune data Hail of Blades", 4060661],
-      ["Hail of Blades", 4088333],
+      ["Hail of Blades", 4092071],
       ["Template:Rune data Electrocute", 4060699],
       ["Electrocute", 4015230],
       ["Template:Rune data Sudden Impact", 3825916],
@@ -1026,14 +1026,14 @@ describe("reviewed combat rune numeric rules", () => {
       ["Template:Rune data Cosmic Insight", 3825866],
       ["Cosmic Insight", 3980959],
       ["Template:Rune data Glacial Augment", 4033154],
-      ["Glacial Augment", 4015113],
+      ["Glacial Augment", 4098548],
       ["Template:Rune data First Strike", 4058238],
       ["First Strike", 4065516],
       ["Template:Rune data Approach Velocity", 3980961],
       ["Approach Velocity", 3980960],
       ["Template:Rune data Deathfire Touch", 4023190],
       ["Deathfire Touch", 4064330],
-      ["Total Biscuit of Everlasting Will", 3971313],
+      ["Total Biscuit of Everlasting Will", 4097052],
       ["Guardian", 4022966],
       ["Template:Rune data Jack of All Trades", 4046578],
       ["Template:Rune data Magical Footwear", 3825896],
@@ -1043,60 +1043,60 @@ describe("reviewed combat rune numeric rules", () => {
       ["Jack of All Trades", 4047523],
     ]);
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 155))))
-      .toBe("e8ddb0f38259c95af56089835108b9748fe7a3bc3f2036bf65cb362f6054d2a8");
+      .toBe("984f745d7ccbb377bcb91b48d8e5553a15bb2594e2457031ede256a3f22fb2c0");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 153))))
-      .toBe("ecb1ac4b218ca19da80d9f9f5bf476d7d730cf78f641bf02dc8bbab0f4ea368e");
+      .toBe("db1b8e7286769401baa6b5700b7148fa381fb0dbf4cd576481a0fd7c10f8af2e");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 151))))
-      .toBe("5c0654b4000001d26f42ea0bc375f28a7e54324296b2fb40a53e604d42f8551b");
+      .toBe("64edddb78cf43670a96d58698d6568a2962960e3d395c9b39f67776d63a5f181");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 148))))
-      .toBe("011eed41eccfbe6b38a1c5474fd2fcbb472ae874ebbf16fad30c834ba9f43bd3");
+      .toBe("c68424fee00e21d4ef8b1ee2773660cbe133f381eda0b86d8a8bf4a25ea790a7");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 146))))
-      .toBe("eead74a8fd781daafae4f1074f06afa47ed20aad54a45be6db85d2a67d6d128f");
+      .toBe("fdc470ab540b62abefbd89c0f10e007da298de184b1e6f8c8cf6ff8b25b257df");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 144))))
-      .toBe("e67be5598f7e182f11874199388db9703d75f0640c85c8fd1d814b6f8b8e0672");
+      .toBe("776beb9dc8d42d21559cef2a3960e5b5fedce45185b5a33f27fe9bafaae7c15a");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 142))))
-      .toBe("a200e6653fb45d65ff9f7b613266477324be402ed56d78a387258a95e96651d2");
+      .toBe("e8872d261b6731203067e7add04549aecb8a9d0d684e0a158cff1e5dad079ef1");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 140))))
-      .toBe("4c66b5ff234990444e78b1d27012e18b51db5fa572ce070f428ebdbb50db1812");
+      .toBe("76ae8da3466eca2cf4f42c1977a72b35e7e0628ca3075f2684da1a2ae312ab81");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 134))))
-      .toBe("bec9de39a9491aa70e28de3ceff96f2a4ad323c5d5e6b3f8edbf9def0c0f3802");
+      .toBe("f26df970dba1e4e28cb668698af9444fed35a742510dd25918ef63c1a9051771");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 132))))
-      .toBe("c32f50d645541926a6002ce9c857c85ba20a39b452d3f39dea363ba886a1a705");
+      .toBe("f191b6b41609519f3c55afa7a34a843046165dc240bd80127f15e4f83e3f0273");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 128))))
-      .toBe("89d69fceaf5472491fc93ae855aafde31a001bfda04bc70b15cfde9301257cdd");
+      .toBe("29da9287c033666c4dd3f5da5108ba2f38ea412c5c32d5c8b0bb191fb8a0bfa6");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 126))))
-      .toBe("37a99b59a7ac2be1f2193ddbfe97a61db10c521e3d35b3f0929ee00198aa025e");
+      .toBe("80855750f47566a2e5014d44d7db733603d52943cfaead6a0a8e16968028fd95");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 42))))
-      .toBe("e226a7cfeb994f2c09911fc2c6bbf812a86b9267bf1f854e9abbe4efaeec4274");
+      .toBe("37b967b6c8186329d099c7300551cca0959aa471abc8a28e8fa032ca346dfb71");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 47))))
-      .toBe("30b2308ee9059b00f8effc7cd4c850248affa93142c16aa0f7779d773c8cbac1");
+      .toBe("dd083669af0cd415ca9d2c2822b30f05a3b70b41b0c5830cc8130b64bd1e0887");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 63))))
-      .toBe("7aabdf6a53e50da3ad8f3003c3aa57d396bdaeaa97e5d9437999898dcb34d876");
+      .toBe("d4049e186b11d21ec0cf16526acc5e6afe31c1712029c554544fe09856131c1a");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 71))))
-      .toBe("3815191530203e108b4426841a4fb59c476e14be9430dd6907dae104a266c449");
+      .toBe("749e69024b4887e9093f31dc376e486ed24998a91b70b8222a0b85d3812e3a72");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 82))))
-      .toBe("3709677749ded83a50d8ac439cb7415780319a6e86536dc8bd971b4a0d8f2862");
+      .toBe("d337a53d7b2404e14895545cc469bf1820c51a50372aeb421b04381eeb8ed067");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 90))))
-      .toBe("2fcb83a6bd54cf8eda8cd749fd23adb0ec7e09142df8c7b06b7cd22a48f893a0");
+      .toBe("6d53e88389d76def969d7c26fa9aca95e856f0b9ce72d54b544981149c57444d");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 95))))
-      .toBe("69c3c557408546429863411d73de7e3fa9e5dcd72d7e755e78ecc871ccbeab84");
+      .toBe("2654deb1d3f766edffcb161739c25fae4304bdbd8b2aaebc3e7e8340f7b99239");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 99))))
-      .toBe("17b7fb33bf7812b6fed4ce84ee79a6d3c5bbe59f01886eae7ae178afdc0493ea");
+      .toBe("61213dcf3d3f5ef81b395b7600589a9d7a05244c0c40fdf0f8adb5e6f63298d4");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 107))))
-      .toBe("2c98468d3c43ce964d4b945aec065113013dca0f53e8b442ac2fb9962c867b9c");
+      .toBe("a917170481b45f4b66ab6ac8cdf96f665fa2603749b6b992d8d4a2c15276392b");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 109))))
-      .toBe("157c9b00d6015d90427e1085d41feedfd57f5a2bd3c1a01103da253dbf6811ba");
+      .toBe("c71f75cbd3be8a2bb5bf8090afe4559c232403922afd1cad57cafa273df2a79a");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 116))))
-      .toBe("8db8a8516ebe5fcdcde2a0ed85682ab71466d669dbe4fdf9b22946510e1f6bf6");
+      .toBe("4657c0c5840f2abc18b8f3166f4232733a4bcd98308625b9dcbc486303c77033");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 120))))
-      .toBe("afe95d44eaf5772c153a3178a2d0f5e892f03682bdcd35932e090c64675ff9a2");
+      .toBe("78d6c4077c7b9465914175a2d5a3d99397597b22b29c33ef97cd165e8b0a3bad");
     expect(sha(JSON.stringify(originalBundle.pages.slice(0, 122))))
-      .toBe("afb0e71133960857e7600c8ecb4a11053aae234aeed74b05a1f83919330b25fa");
+      .toBe("c532c330480892f2d81dedf06f78b30f87c47fdbec9cb17fe8f3619d896d5024");
     for (const page of originalBundle.pages) expect(sha(page.content)).toBe(page.sha256);
     expect(originalGame.length).toBeGreaterThan(2_000_000);
     expect(Object.keys(JSON.parse(originalGame) as object)).toHaveLength(335);
     expect(originalBundle.gameData).toEqual({ url: COMBAT_RUNE_GAME_URL, sha256: sha(originalGame) });
-    expect(sha(originalGame)).toBe("f0212502bb1180c0920a1be7074af8de2e6d4cefe3fc51f2a0ca9e08116a2c9f");
+    expect(sha(originalGame)).toBe("e8197c15f04f567e1297989de1e28c9f7a3656ae0df45646685ccf9a5be9b63d");
     const evidence = build().evidence;
     expect(new Set(evidence.map((entry) => entry.title)).size).toBe(193);
     for (const excerpt of evidence) {
@@ -1219,8 +1219,8 @@ describe("reviewed combat rune numeric rules", () => {
     const input = fixture(), before = JSON.stringify(input);
     const first = build(input);
     expect(build(input)).toEqual(first);
-    expect(await loadCombatRuneRules("16.21")).toEqual(first);
-    expect(await loadCombatRuneRules("16.21", input.catalog)).toEqual(first);
+    expect(await loadCombatRuneRules("16.23")).toEqual(first);
+    expect(await loadCombatRuneRules("16.23", input.catalog)).toEqual(first);
     first.evidence[0]!.text = "changed result";
     expect(build(input).evidence[0]!.text).not.toBe("changed result");
     expect(JSON.stringify(input)).toBe(before);
@@ -1323,7 +1323,7 @@ describe("dataset and version binding", () => {
   });
 
   it("rejects redirected, unversioned or re-pinned client descriptors", () => {
-    for (const url of [COMBAT_RUNE_GAME_URL.replace("16.21", "latest"), COMBAT_RUNE_GAME_URL + "?alternate=1"]) {
+    for (const url of [COMBAT_RUNE_GAME_URL.replace("16.23", "latest"), COMBAT_RUNE_GAME_URL + "?alternate=1"]) {
       const input = fixture(); input.bundle.gameData.url = url;
       expect(() => build(input)).toThrow(/game source version or hash needs review/);
     }
@@ -1332,9 +1332,9 @@ describe("dataset and version binding", () => {
   });
 
   it("prevents a requested directory from relabeling the reviewed sources", async () => {
-    for (const dataset of ["16.20", "../16.21", "latest"]) await expect(loadCombatRuneRules(dataset)).rejects.toThrow(/expected the reviewed dataset/);
+    for (const dataset of ["16.20", "../16.23", "latest"]) await expect(loadCombatRuneRules(dataset)).rejects.toThrow(/expected the reviewed dataset/);
     const catalog = fixture().catalog; catalog.dataset = "16.20";
-    await expect(loadCombatRuneRules("16.21", catalog)).rejects.toThrow(/catalog versions differ/);
+    await expect(loadCombatRuneRules("16.23", catalog)).rejects.toThrow(/catalog versions differ/);
   });
 });
 

@@ -8,7 +8,7 @@ vi.mock("node:fs/promises", async () => {
   return { ...actual, readFile: vi.fn(actual.readFile) };
 });
 
-const catalog = await loadItemCatalog("16.21");
+const catalog = await loadItemCatalog("16.23");
 afterEach(() => vi.mocked(readFile).mockClear());
 
 describe("reviewed fixed-item eligibility for adaptive shards", () => {
@@ -24,7 +24,7 @@ describe("reviewed fixed-item eligibility for adaptive shards", () => {
 
   it("accepts an empty side's fixed build without inventing stats", async () => {
     const result = await reviewAdaptiveItemBuild(catalog, []);
-    expect(result).toMatchObject({ schema: 1, dataset: "16.21", items: [] });
+    expect(result).toMatchObject({ schema: 1, dataset: "16.23", items: [] });
     expect(result.catalogSHA256).toMatch(/^[a-f0-9]{64}$/);
     expect(result.implementationSHA256).toMatch(/^[a-f0-9]{64}$/);
   });
@@ -43,19 +43,13 @@ describe("reviewed fixed-item eligibility for adaptive shards", () => {
     expect(names).toEqual(["Archangel's Staff", "Manamune", "Winter's Approach"]);
   });
 
-  it.each([
-    ["Rabadon's Deathcap", /source-qualified AP amplification/],
-    ["Overlord's Bloodmail", /dynamic eligible AD/],
-    ["Blackfire Torch", /dynamic eligible AP/],
-    ["Hubris", /pre-fight AD buff/],
-    ["Mejai's Soulstealer", /Glory stack gains and losses/],
-  ] as const)("rejects unsupported adaptive eligibility for %s", async (name, reason) => {
-    await expect(reviewAdaptiveItemBuild(catalog, [name])).rejects.toThrow(reason);
+  it.each(["Rabadon's Deathcap", "Overlord's Bloodmail", "Blackfire Torch", "Hubris", "Mejai's Soulstealer"])("reviews %s, whose passive enters the comparison as it stands at the fight's start", async (name) => {
+    expect((await reviewAdaptiveItemBuild(catalog, [name])).items).toEqual([name]);
   });
 
   it("rejects a changed source dataset or patch", async () => {
-    await expect(reviewAdaptiveItemBuild({ ...catalog, dataset: "16.22" }, [])).rejects.toThrow(/reviewed 16.21/);
-    await expect(reviewAdaptiveItemBuild({ ...catalog, patch: "26.22" }, [])).rejects.toThrow(/reviewed 16.21/);
+    await expect(reviewAdaptiveItemBuild({ ...catalog, dataset: "16.22" }, [])).rejects.toThrow(/reviewed 16.23/);
+    await expect(reviewAdaptiveItemBuild({ ...catalog, patch: "26.22" }, [])).rejects.toThrow(/reviewed 16.23/);
   });
 
   it("rejects changed values, passive text, source provenance and future catalog entries", async () => {

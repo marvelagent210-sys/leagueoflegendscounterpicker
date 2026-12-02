@@ -7,7 +7,7 @@ import { MANUAL_COMBAT_RUNE_IDS } from "../../runes/effectIds";
 
 function duel(champions: [string, string], ...args: string[]) {
   return spawnSync(process.execPath, ["--import", path.join(REPO_ROOT, "node_modules/tsx/dist/loader.mjs"),
-    path.join(REPO_ROOT, "pipeline/cli/duel.ts"), ...champions, "--dataset", "16.21", ...args],
+    path.join(REPO_ROOT, "pipeline/cli/duel.ts"), ...champions, "--dataset", "16.23", ...args],
   { cwd: REPO_ROOT, encoding: "utf8", timeout: 120_000 });
 }
 const score = (output: string) => /Counter score for \S+: ([-+][\d.]+)/.exec(output)?.[1];
@@ -40,10 +40,9 @@ describe("combat runes with item builds, summoner spells and the build search", 
     expect(result.stdout).toContain("Magical Footwear's boots grant 10 more bonus movement speed");
   });
 
-  it("holds the purchased-stat adaptive runes to the adaptive shard's reviewed builds", () => {
-    const rejected = duel(["Ahri", "Annie"], "--items", "Rabadon's Deathcap", "--combat-runes", "8010");
-    expect(rejected.status).toBe(1);
-    expect(rejected.stderr).toMatch(/Conqueror compare purchased AD with AP: Adaptive shards with Rabadon's Deathcap are not supported yet/);
+  it("holds the purchased-stat adaptive runes to the adaptive shard's reviewed builds, Rabadon's Deathcap among them", () => {
+    const reviewed = duel(["Ahri", "Annie"], "--items", "Rabadon's Deathcap", "--combat-runes", "8010");
+    expect(reviewed.status, reviewed.stderr).toBe(0);
     // Press the Attack compares the live stats, item passives included.
     const live = duel(["Lucian", "Annie"], "--items", "Rabadon's Deathcap", "--combat-runes", "8005");
     expect(live.status, live.stderr).toBe(0);

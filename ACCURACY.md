@@ -4343,6 +4343,137 @@ champion bodies and respects terrain. This shared movement change
 requires a fresh default matrix calculation.
 [Rules](docs/runes/README.md#nimbus-cloak)
 
+## Patch 26.23 (1 December 2026)
+
+Dataset 16.23 is built from the 26.23 downloads (Data Dragon 16.23.1,
+CommunityDragon 16.23). Every curated passage pinned at a wiki revision 26.23
+changed was read again against the wiki's diff and re-pinned: 46 ability and
+rule pages, 18 of the 193 rune source pages and the game-file excerpts whose
+values moved (Galio's Shield of Durand, Naafiri's Darkin Daggers and Call of
+the Pack). The rule pages (Assist, Kill, Combat status, Damage, Mana
+regeneration and others) gained notes that no duel reads.
+
+Seventeen kits quoted changed text; ten of them changed what the duel does:
+
+- Mel's rework: Radiant Barrage's first bolt is 60 (+ 25% AP) and a hit on a
+  champion takes up to a second off its cooldown; Rebuttal is a 400-radius
+  nova that destroys enemy projectiles, shields and speeds her for 2 seconds,
+  and sends a bolt back for each projectile it caught (up to 7) once it ends,
+  rather than reflecting them; Solar Snare roots for 1 to 2.2 seconds by how
+  far the orb flew. The nova is taken at its full radius from the start (the
+  wiki gives no sizes for its expansion), and the root grows linearly with
+  the orb's travel (the wiki gives its two ends).
+- Akshan's Heroic Swing shots apply on-attack effects too, at 25%.
+- Azir's soldiers apply on-hit and on-attack effects at 67%, not 50%.
+- Annie's Tibbers hits for 30 / 50 / 70 (+ 10% AP), burns for 2.5 / 3.75 / 5
+  (+ 1% AP), and has 150% of Annie's bonus health added to his own.
+- Evelynn: a spell shield blocks Hate Spike's spikes and Last Caress but not
+  their consumption of Hate Spike's marks; an Allure mark triggered by a basic
+  attack on a shielded target is spent, its effects blocked; and Last Caress's
+  shorter Demon Shade cooldown starts once its cast time ends. The engine has
+  a new hook for the caster of a spell-shielded ability (onOwnAbilitySpellShielded).
+- Tristana's Buster Shot stuns a displacement-immune target; only the
+  knockback is stopped.
+- Vel'Koz's Life Form Disintegration Ray starts after 0.25 seconds, ticks
+  every 0.25 seconds with its first tick at once and the rest from 0.35
+  seconds, ten ticks in all, as its maximum damage (950) holds.
+- Maokai's Sapling Toss has no damage cap against non-champions.
+- Rengar's camouflage lasts all of Thrill of the Hunt (the 14-second cap was a
+  bug, fixed).
+- Locke's Soul Ignition lasts 5 seconds, not 6.
+
+The others moved numbers the kits read (Naafiri's 22% AD, Shaco's 20 – 35
+backstab, Sett's Knuckle Down, which now states the attack's own 100% AD in its
+value) or wording only (Aphelios, Aurelion Sol, Rengar's Ferocity, Seraphine,
+Yasuo's pinned revision). Items: Voltaic Cyclosword's Firmament deals 8% /
+6% of current health (was 9% / 7%), and Overlord's Bloodmail's 40 AD and 0 –
+10% Retribution come from the data. The adaptive-shard item review was renewed
+for the 16.23 catalog; neither change touches it.
+
+Cho'Gath's Rupture is back to a 250 radius: a wiki edit in August halved it
+to 125 as a guess, and November's revision reverted it. 16.20 and 16.21 played
+the halved radius. The golden matchup "Gwen beats Cho'Gath (clear)" was
+reviewed on 16.20 with it; with the full radius Cho'Gath won (-0.20 for
+Gwen). The engine already kept out an ability cast from beyond Hallowed Mist,
+but Gwen raised the mist only on cooldown, after the opening Rupture. She now
+raises it against an immobilizing or heavy ability (a tenth of her health)
+cast from beyond its 480 radius, as the game lets her block Rupture: Gwen
+beats Cho'Gath by +0.41 again (confirmed by the project owner, who notes the
+mist blocks Rupture from outside).
+
+Each champion's rune page is searched again for 16.23 on GitHub's runners
+(`.github/workflows/rune-pages.yml`, 20 parts) with 16.21's build matrix,
+since 16.23's own is computed with those pages; then the three matrices are
+refreshed.
+
+## Patch 26.23: the 16.23 refresh (2 December 2026)
+
+Dataset 16.23 (patch 26.23) is refreshed in full on GitHub Actions ([run 46865356174](https://github.com/marvelagent210-sys/leagueoflegendscounterpicker/actions/runs/46865356174)): 14,878 pairings in each of the plain-stats, six-item and five-items-and-boots matrices, 190 shards on the free plan's 20 runners, 7 hours 4 minutes from start to commit. It is the first refresh with the bundles, the shared thread queue and the queued forty-minute shards, and with every champion's 26.23 rune page. An earlier run (46794255733) stopped on Jhin vs Mordekaiser: Realm of Death divided Jhin's stolen attack speed by his attack speed ratio of 0, fixed in the kit; its checkpoints couldn't be resumed, being keyed by every input (kits included), so the refresh ran again in full.
+
+Against 16.21, the mean change of a pairing's score is 0.18 (plain stats), 0.26 (six items) and 0.24 (five items and boots), and the winner changed in 11.1%, 15.9% and 14.7% of pairings. Most of it follows the rune pages rather than the patch: all 173 stored pages changed and 120 changed keystone, among them champions with no change of their own in 26.23 (Diana Stormraider's Surge to Lethal Tempo, Alistar Hail of Blades to Lethal Tempo, Xayah Grasp of the Undying to Conqueror, Tryndamere Lethal Tempo to Grasp, Nocturne Lethal Tempo to Stormraider's Surge), and several of the new keystones are unlikely choices (Veigar and Katarina Conqueror, Rakan Stormraider's Surge). The page search's choice between pages that score about the same is unstable from one dataset to the next; keeping the previous page unless another beats it by a margin is the planned remedy. The champions whose own data or kit changed in 26.23 move with them: Locke (-0.47 to -0.69, six items), Mel (-0.21 to +0.03), Gwen (-0.13 to +0.07, her Hallowed Mist against abilities cast from beyond it) and Maokai.
+
+The planner's pairing costs are measured on this refresh: 5.3 processor-seconds a plain-stats pairing (6.7 on 26.20, before today's speed work), 55.3 a six-item one and 61.8 a five-items-and-boots one (21.8 and 22.9 on 26.20, before the build search chose rune pages and summoner spells).
+
+## Hubris's Eminence (2 December 2026)
+
+Hubris's Eminence is modeled: a takedown grants "15 (melee) / 10 (ranged) (+ 3 (melee) / 2 (ranged) per stack) bonus attack damage for 90 seconds", and each takedown a permanent stack. A duel is taken as fought soon after a takedown, by a level-20 full build: the bonus active for the whole fight, from 10 stacks by default (45 bonus AD melee, 30 ranged), chosen with the project owner. Both are options (`stacks`, and `active` 0 for no recent takedown). The bonus counts as bought AD, so the adaptive shard sees it, as Mejai's Soulstealer's pre-fight Glory. Counted for a 1v1, 114 of 116 items now have everything that can act in one modeled: only Runaan's Hurricane's bolts and Titanic Hydra's cone, on pets, are left out. Against most champions they are exact: their damage to other enemies has nothing to hit. Played in fights, untargetable units (Azir's Sand Soldiers, Illaoi's Tentacles, Jhin's Lotus Traps, Maokai's Saplings, Syndra's Dark Spheres, Zed's Shadows) and units that die to a number of hits (Gangplank's Powder Kegs) are never hit by area damage, and Kalista, Kled, Nidalee, Orianna, Quinn, Senna and Teemo have no pets in fights; Wukong's Decoy and LeBlanc's Mirror Image can be hit, but damage to them is inconsequential (the project owner, from the game; the Hydras' Cleave, modeled, hits them as it does). The gap is against the 9 champions with units the two items can hit: Annie, Elise, Heimerdinger, Ivern, Malzahar, Naafiri, Shaco, Yorick and Zyra. The item report lists effects that can't act in a 1v1 apart, as having no effect, not as gaps (`noDuelEffect`).
+
+Reviewed with the project owner and left out as useless in a 1v1: Bastionbreaker's Sabotage, Death's Dance's Defy, Endless Hunger's Feast and Hexoptics C44's Arcane Aim (a kill or takedown ends the duel), Horizon Focus's Focus (it marks only champions near the one Hypershot already marked), Hullbreaker's Boarding Party (minions), The Collector's Taxes (gold) and Umbral Glaive's Blackout (wards).
+
+## Heartsteel's Goliath (2 December 2026)
+
+Heartsteel's Goliath is modeled: "Gain 0% – 30% (based on maximum health) increased size", which the wiki's Unit size page (revision 4046606) gives as "+3% per 1000 maximum health, maximum 30%", and size scales the gameplay radius: the hitbox, and the reach of basic attacks and edge-to-edge spells ("The latter in particular add both the caster's and the target's gameplay radius to their effective reach"). Size modifiers add (`ItemDefinition.size`); the holder's gameplay radius is set once, from maximum health at the fight's start (base and bought health, and Colossal Consumption's stacks from before the fight). Health gained during the fight doesn't grow it, and kits' fixed reach numbers don't follow it. A level-20 holder with about 3,300 maximum health is 10% bigger (65 radius to 71.4); at 10,000, 30%. 94 of 116 items then had every effect modeled, counting effects that can't act in a 1v1 as left out (see Hubris's Eminence, above, for the count by what a 1v1 can contain).
+
+Left as they were, for want of a current source: Runaan's Hurricane's bolts and Titanic Hydra's cone to other enemies (in a duel only pets). Wind's Fury's tooltip gives the bolts "in front of you" (180°) and no range; the item pages' ranges (375, 700) are old versions'.
+
+## Faster refreshes, the same results (1 December 2026)
+
+The fight engine and the refresh got faster without changing a result. A benchmark of 60 plain-stats matchups and two full build searches (Jax against Darius, Lux against Garen) writes every score, scenario and build; after each change its output was compared byte for byte with the output before any of them, and was the same.
+
+| Change | Plain stats | Build searches |
+|---|---|---|
+| Before | 69.6 s | 39.2 s |
+| Stats derived once per decision (`withSettledStats` around perceiving and choosing) | 64.6 s | 32.5 s |
+| Each unit's stat cache on the unit; crowd control read in one pass; the stat allocation valued in one scope | 61.1 s | 32.8 s |
+| Run as a plain JavaScript bundle with a larger young generation (the workflows) | 52.2 s | 28.6 s |
+
+Timings on one shared machine vary by about 5%. The bundles were also checked on real work: a plain-stats shard (10 pairings), a build shard (4 pairings) and Annie's rune page search wrote the same checkpoints and page as tsx, apart from the build checkpoints' recorded seconds. Pairings are now keyed by code as it runs (compiled, without comments or types), so an edit that only touches comments or types reuses every stored pairing.
+
+Then, also without changing a result:
+
+- Threads take pairings from a shared queue instead of fixed shares; a plain-stats shard computed on four threads this way wrote the same results as on two threads before.
+- Shards are about forty minutes of computing (`TARGET_SECONDS`), more of them than the 20 jobs that run at once: the rest queue, each taken by the first free runner. The resumed 26.23 refresh's five-items shards, 1,488 pairings each, took 154 to 320 minutes on different runners; with long shards the slowest runner set the refresh's length, or stopped it at the time budget.
+- `computeDerived` totals every stat status in one pass instead of one pass per stat, adding in the same order from zero.
+- The rune page search keeps a stored page whose search inputs are unchanged (`pageKey`). Annie's page, searched and stored, was kept by the next search, entry for entry.
+
+Tried and left out: keying a kit by the record fields it reads while compiling, to skip wiki edits it ignores. Kits read the wording too, in their evidence checks, so the key kept 59 of 173 kits across 26.21 → 26.23, against 60 for the whole records.
+
+Left out, because each could change results unnoticed: a change counter in place of checking each unit's stat inputs (every in-place change to a status or stat, across the engine and the kits, would have to bump it), and reusing hook contexts or making them a class (kits spread contexts with another enemy and keep them across ticks). The shard limit stays at 20: the repository's plan runs 20 jobs at once, and the 4-core runners are already used on 4 threads.
+
+## The adaptive shard with Rabadon's Deathcap and four other items (1 December 2026)
+
+The adaptive shard picks AD or AP once, at the start of a fight, by comparing purchased bonus AD
+with AP, so it rejected the five items whose passive AD or AP the purchases miss, and a page with
+it (125 of 173 stored pages) searched builds without them. Each item module can now say what its
+passive adds to that comparison at the fight's start (`ItemDefinition.adaptive`, gathered as
+`FighterSpec.adaptiveStart`): Rabadon's Deathcap's Magical Opus as 30% more AP, Overlord's
+Bloodmail's Tyranny as 2.5% of the purchased bonus health in AD (Retribution gives none at full
+health). Mejai's Soulstealer's pre-fight Glory was already a purchased-style bonus; Blackfire
+Torch's 4% more AP while its burn runs gives none at the start; Hubris's Eminence isn't modeled.
+With the comparison complete as the model plays it, the adaptive review accepts all five, and
+the build matrices' searches for those pages may take them. The choice isn't made again during
+the fight, as the game does when the two stats cross; a cross needs nearly equal AD and AP.
+
+## Jack of All Trades and Magical Footwear in the stored pages (1 December 2026)
+
+The page search left out Jack of All Trades and Magical Footwear, which read the held items, as a
+stored page is equipped before the build it is searched or played with. The item equip now records
+the held items on the fighter (`FighterSpec.heldItems`), and a stored page's options ask both runes
+to read them when the fight starts (`heldItems: "build"`), so the page search may choose them and
+each build the build search tries plays them with its own items. Without items (the plain-stats
+matrix, the browser) both do nothing. Jack's adaptive force relies on the adaptive review the page
+already needs.
+
 ## First in-game measurements (1 December 2026)
 
 Six damage cases recorded in the Practice Tool (docs/MEASUREMENTS.md), at
@@ -4358,8 +4489,9 @@ ability damage with their ratios, an ability that applies on-hit effects, and
 a percentage-of-maximum-health burn. They were recorded on game version
 26.23, two patches past this dataset's 26.21; the parsed 26.23 data (the
 patch rehearsal of 30 November) changes none of the six measured abilities or
-base stats (Garen's Judgment and Annie's Tibbers have new text only), so the
-comparison holds. The timings and five of the other damage cases are still to
+base stats (Garen's Judgment has new text only; Annie's Tibbers and Ezreal's
+Essence Flux and Trueshot Barrage change, but none of the measured abilities
+do), so the comparison holds. The timings and five of the other damage cases are still to
 record.
 
 ## Annie measurements: resistances, penetration and items (1 December 2026)

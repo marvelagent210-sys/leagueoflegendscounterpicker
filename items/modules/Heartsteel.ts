@@ -18,6 +18,14 @@ export const Heartsteel: ItemModule = {
     const growth = meal.quoted(words, 2) / 100;
     const cooldown = meal.quoted(words, 3);
     const lifeSteal = item.tagged("OnHitAppliesLifeSteal");
+    // Goliath: 3% bigger per 1,000 maximum health, to 30% at 10,000 (wiki "Unit size": "+3% per 1000 maximum health, maximum 30%").
+    const goliath = item.effect("Goliath");
+    goliath.quote("Gain 0% – 30% (based on maximum health) increased size.");
+    const bySize = goliath.series("increased size");
+    if (bySize.kind !== "variable" || bySize.variable !== "maximum health") throw new Error(`${item.name}: Goliath's size should depend on maximum health`);
+    const topSize = Number(bySize.values.at(-1)) / 100;
+    const sizePerHealth = topSize / Number(bySize.points.at(-1));
+    item.assume(`Goliath: ${topSize * 100}% bigger at ${Number(bySize.points.at(-1))} maximum health, evenly below it, from maximum health at the fight's start (base, bought, and Colossal Consumption's stacks before the fight); it scales the holder's gameplay radius. Health gained during the fight doesn't grow it, and kits' fixed reach numbers don't follow it.`);
     const stacks = memo(item.name, "stacks");
     const nextStack = memo(item.name, "nextStack");
     const ready = memo(item.name, "ready");
@@ -58,7 +66,8 @@ export const Heartsteel: ItemModule = {
           ctx.self.hp += growth * dealt;
         },
       },
-      unmodeled: ["Goliath: size changes the gameplay radius (wiki \"Unit size\"), which sets the reach of basic attacks and edge-to-edge spells; the simulator keeps every champion's radius fixed."],
+      // Colossal Consumption's health from before the fight (its hook gives it at the start) counts too.
+      size: (maxHealth) => Math.min(topSize, (maxHealth + (options.stacked ?? 0)) * sizePerHealth),
     };
   },
 };

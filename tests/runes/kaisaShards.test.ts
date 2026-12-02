@@ -14,9 +14,9 @@ import { championData, kit } from "../kits/helpers";
 import { standStill } from "../sim/helpers";
 import { fighter } from "../sim/kits";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
-const rules = await loadShardRules("16.21", catalog);
-const items = await loadItemCatalog("16.21");
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
+const rules = await loadShardRules("16.23", catalog);
+const items = await loadItemCatalog("16.23");
 const kaisa = kit("Kaisa");
 const champion = championData("Kaisa");
 

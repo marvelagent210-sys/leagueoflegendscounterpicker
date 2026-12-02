@@ -31,14 +31,14 @@ const noPets = (world: World) => { world.pets = world.pets.filter((p) => p.owner
 function summon(world: World, x: number, extra: Partial<PetSpec> = {}): Pet { return spawnPet(world, world.units[1], { kind: "fixture", name: "Actual summon", hp: 10000, armor: 0, mr: 0, radius: 25, moveSpeed: 0, duration: 30, ...extra }, x); }
 const shieldTotal = (unit: Unit) => unit.statuses.filter((s) => s.kind === "shield").reduce((sum, s) => sum + s.value, 0);
 describe("Naafiri source contract", () => {
- it("compiles exact five revisions and the actual pet record", () => { expect(compiled.evidence.some(row => row.revid === 4025794)).toBe(true); expect(new Set(compiled.evidence.filter(row => row.revid && row.revid !== 4025794).map(row => row.revid))).toEqual(new Set(records("Naafiri").map(row => row.page.revid))); });
+ it("compiles exact five revisions and the actual pet record", () => { expect(compiled.evidence.some(row => row.revid === 4092638)).toBe(true); expect(new Set(compiled.evidence.filter(row => row.revid && row.revid !== 4092638).map(row => row.revid))).toEqual(new Set(records("Naafiri").map(row => row.page.revid))); });
  it("uses the current W/R layout and primary max-rank quantities", () => { expect(ability("W").name).toBe("The Call of the Pack"); expect(ability("R").name).toBe("Hounds' Pursuit"); expect(["Q", "W", "E", "R"].map(key => [ability(key).cooldown, ability(key).cost, ability(key).castTime])).toEqual([[7,90,.25],[18,60,.75],[7,40,0],[80,100,0]]); });
  it("fails closed when source geometry or pet article notes disappear", () => { const altered = structuredClone(records("Naafiri")); delete altered.find(row => row.kind === "I")!.gameSources; expect(() => compileKit(championData("Naafiri"), altered, Naafiri, {}, pets("Naafiri"))).toThrow("pinned game data"); });
 });
 describe("Naafiri ordinary production", () => {
  it("reserves actually ready R in trade and hold and honors completed retreat", () => { for (const mode of ["trade","hold"] as const) { const world=worldFor(150); world.modes[0]=mode; expect(canCast(world,world.units[0],ability("R"))).toBe(true); expect(compiled.spec.behavior!(perceive(world,0))).not.toEqual({kind:"cast",ability:"R"}); world.modes[0]="trade"; world.units[0].memory.tradeDone=true; expect(compiled.spec.behavior!(perceive(world,0))).toEqual({kind:"move",direction:-1}); } });
  it("runs all six full-budget scenarios with strict reflected scores/builds and QWER casts", () => {
-  const prices=(JSON.parse(readFileSync(new URL("../../data/16.21/rules.json",import.meta.url),"utf8")) as {statPrices:StatPrices}).statPrices, opponent=kit("Darius").spec;
+  const prices=(JSON.parse(readFileSync(new URL("../../data/16.23/rules.json",import.meta.url),"utf8")) as {statPrices:StatPrices}).statPrices, opponent=kit("Darius").spec;
   const forward=simulateMatchup(compiled.spec,opponent,15000,prices,{settings:{log:true}}),reverse=simulateMatchup(opponent,compiled.spec,15000,prices);
   expect(forward.builds).toEqual([reverse.builds[1],reverse.builds[0]]); expect(Math.abs(forward.score+reverse.score)).toBeLessThan(1e-12); expect(forward.scenarios).toHaveLength(6);
   for(const [index,scenario] of forward.scenarios.entries()){ const reflected=reverse.scenarios[[1,0,2,3,4,5][index]!]!;if(scenario.score===undefined)expect(reflected.score).toBeUndefined();else expect(Math.abs(scenario.score+reflected.score!)).toBeLessThan(1e-12); expect(scenario.outcomes.every(outcome=>Number.isFinite(outcome.seconds)&&outcome.hp.every(Number.isFinite))).toBe(true); }
@@ -76,7 +76,7 @@ describe("Darkin Daggers actual contacts and independent recasts", () => {
   const world=worldFor();noPets(world);const self=world.units[0],target=world.units[1];self.hp-=500;
   abilityHit(world,self,target,ability("Q"),ability("Q").onHit!);const before=self.hp,missing=1-target.hp/derive(target).maxHp;
   abilityHit(world,self,target,ability("Q2"),ability("Q2").onHit!);
-  expect(target.totals.damageTaken).toBeCloseTo(75+75+215+120+missing*180,10);expect(self.hp-before).toBe(145);
+  expect(target.totals.damageTaken).toBeCloseTo(75+75+215+120+missing*180,10);expect(self.hp-before).toBe(160);
   expect(target.statuses.some(status=>status.kind==="dot")).toBe(false);const damage=target.totals.damageTaken;through(world,160);expect(target.totals.damageTaken).toBe(damage);
  });
  it("consumes only this caster's actual pet bleed and cannot restore it from a stale contact view", () => {
@@ -132,14 +132,14 @@ describe("Darkin Daggers actual contacts and independent recasts", () => {
 
 describe("Call of the Pack declaration and finite hunt",()=>{
  it("starts untargetability, ghosting, AD and pet vanish at declaration and permits movement during the cast",()=>{
-  const world=worldFor(800),self=world.units[0],baseAD=derive(self).ad;cast(world,"W");expect(isUntargetable(self,world.units[1])).toBe(true);expect(self.statuses.some(status=>status.key==="ghosted")).toBe(true);expect(derive(self).ad).toBeCloseTo(baseAD*1.2);expect(packs(world).every(pack=>pack.memory.hidden==="W")).toBe(true);
+  const world=worldFor(800),self=world.units[0],baseAD=derive(self).ad;cast(world,"W");expect(isUntargetable(self,world.units[1])).toBe(true);expect(self.statuses.some(status=>status.key==="ghosted")).toBe(true);expect(derive(self).ad).toBeCloseTo(baseAD*1.22);expect(packs(world).every(pack=>pack.memory.hidden==="W")).toBe(true);
   expect(self.action?.kind).toBe("cast");const before=self.x;step(world,[()=>({kind:"move",direction:1}),standStill]);expect(self.x).toBeGreaterThan(before);
  });
  it("reappears pets at0.9seconds, ends untargetability at1second and adds exactlytwo pets at1.25seconds",()=>{
   const world=worldFor();cast(world,"W");through(world,26);expect(packs(world).every(pack=>pack.memory.hidden==="W")).toBe(true);through(world,27);expect(packs(world).every(pack=>!pack.memory.hidden)).toBe(true);through(world,29);expect(isUntargetable(world.units[0],world.units[1])).toBe(true);through(world,30);expect(isUntargetable(world.units[0],world.units[1])).toBe(false);through(world,37);expect(packs(world)).toHaveLength(5);through(world,38);expect(packs(world)).toHaveLength(7);
  });
  it("recomputes20%totalAD without self-compounding and removes buffs and oldest extras on time",()=>{
-  const world=worldFor(),self=world.units[0],baseAD=derive(self).ad;cast(world,"W");through(world,100);expect(derive(self).ad).toBeCloseTo(baseAD*1.2);applyEffect(world,self,self,{type:"stat",stat:"AD",amount:{base:50},duration:10},{scale:1});through(world,101);expect(derive(self).ad).toBeCloseTo((baseAD+50)*1.2);
+  const world=worldFor(),self=world.units[0],baseAD=derive(self).ad;cast(world,"W");through(world,100);expect(derive(self).ad).toBeCloseTo(baseAD*1.22);applyEffect(world,self,self,{type:"stat",stat:"AD",amount:{base:50},duration:10},{scale:1});through(world,101);expect(derive(self).ad).toBeCloseTo((baseAD+50)*1.22);
   const extra=packs(world).filter(pack=>pack.memory.extra);expect(extra).toHaveLength(2);through(world,150);expect(packs(world)).toHaveLength(5);expect(derive(self).ad).toBeCloseTo(baseAD+50);expect(self.statuses.some(status=>status.memoKey==="buff:naafiri:huntMS"&&status.value>0)).toBe(false);
  });
  it("casting R extends only the existing hunt by1.75seconds up tofive remaining seconds",()=>{

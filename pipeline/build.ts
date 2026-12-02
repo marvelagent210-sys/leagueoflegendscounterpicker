@@ -99,6 +99,16 @@ async function duels(dataset: string, patch: string, simulated: string[], pairs:
 
 async function main(): Promise<void> {
   const dataset = argValue("--dataset") ?? (await latestDataset(RAW_DIR, "ddragon"));
+  // --problems <file>: a new patch's review list. Curated evidence and kits that no longer check
+  // out are written there, all of them, instead of stopping the build at the first; the build
+  // goes on without them and fails at the end (patch preparation, .github/workflows/patch.yml).
+  const problemsFile = argValue("--problems");
+  const problems: string[] = [];
+  const problem = (where: string, error: unknown) => {
+    if (!problemsFile) throw error;
+    problems.push(`- **${where}**: ${(error instanceof Error ? error.message : String(error)).split("\n")[0]}`);
+  };
+  if (problemsFile && !process.argv.includes("--skip-duels")) throw new Error("--problems needs --skip-duels");
   const raw = rawDir(dataset);
   const out = datasetDir(dataset);
   const manifest = await readJson<Manifest>(path.join(out, "manifest.json"));
@@ -164,7 +174,11 @@ async function main(): Promise<void> {
     const championChecks = checkValues(records, game, client.spells.map((spell) => spell.name));
     // Extends level-based values to levels 19-20 in place, before the records are written.
     const championLinks = linkLevelSeries(records, game);
-    attachEvidence(records, champion.id, { bin: (character) => evidenceBins.get(character), wikitext: (title) => wikitext.get(title), revision: (title) => revisions.get(title), version: manifest.cdragon.version, dataset });
+    try {
+      attachEvidence(records, champion.id, { bin: (character) => evidenceBins.get(character), wikitext: (title) => wikitext.get(title), revision: (title) => revisions.get(title), version: manifest.cdragon.version, dataset });
+    } catch (error) {
+      problem(`${champion.id}, curated evidence`, error);
+    }
     checks.push(...championChecks);
     links.push(...championLinks);
     await writeJson(path.join(out, "abilities", `${champion.id}.json`), records);
@@ -205,7 +219,8 @@ async function main(): Promise<void> {
 
   const profiles = buildProfiles(champions, abilities.records, glossary);
   if (profiles.staleOverrides.length > 0) {
-    throw new Error(`Curated data no longer matches the wiki:\n${profiles.staleOverrides.join("\n")}`);
+    if (problemsFile) for (const stale of profiles.staleOverrides) problem("Interaction profiles", new Error(stale));
+    else throw new Error(`Curated data no longer matches the wiki:\n${profiles.staleOverrides.join("\n")}`);
   }
   for (const kit of profiles.kits) await writeJson(path.join(out, "profiles", `${kit.champion}.json`), kit);
   log(`Profiles: ${profiles.kits.length} kits; ${profiles.descriptionOnly.length} effects read only from descriptions`);
@@ -216,7 +231,11 @@ async function main(): Promise<void> {
   for (const [id, module] of Object.entries(KITS).sort(([a], [b]) => a.localeCompare(b))) {
     const champion = byId.get(id);
     if (!champion) throw new Error(`Simulator kit for unknown champion ${id}`);
-    compiled.set(id, compileKit(champion, abilities.records.filter((record) => record.champion === id), module, {}, pets.get(id) ?? [], runes));
+    try {
+      compiled.set(id, compileKit(champion, abilities.records.filter((record) => record.champion === id), module, {}, pets.get(id) ?? [], runes));
+    } catch (error) {
+      problem(`${id}, kit`, error);
+    }
   }
   const simulated = [...compiled.keys()];
   const pairs: Array<[string, string]> = simulated.flatMap((you, i) => simulated.slice(i + 1).map((enemy): [string, string] => [you, enemy]));
@@ -259,6 +278,11 @@ async function main(): Promise<void> {
       `(${abilities.legacy.length} pages of removed abilities skipped); ` +
       `${parsedShare}% of leveling values fully parsed (see reports/abilities.md)`,
   );
+  if (problemsFile) {
+    await writeText(problemsFile, problems.length ? `${problems.join("\n")}\n` : "");
+    log(`Review: ${problems.length} curated passages, profiles or kits no longer check out (${problemsFile})`);
+    if (problems.length) process.exitCode = 1;
+  }
 }
 
 main().catch((error: unknown) => {

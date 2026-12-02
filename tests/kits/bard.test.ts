@@ -73,12 +73,12 @@ describe("Meeps", () => {
 });
 
 describe("Cosmic Binding", () => {
-  it("240 (+ 80% AP) and a 60% slow for 1.8 s; with the wall 300 behind the enemy, a stun", () => {
+  it("260 (+ 100% AP) and a 60% slow for 1.8 s; with the wall 300 behind the enemy, a stun", () => {
     const w = worldFor(500, { ap: 100 });
     step(w, idle);
     cast(w, "Q");
     wait(w, 0.7);
-    expect(amount(w, "Cosmic Binding deals")).toBe(240 + 80);
+    expect(amount(w, "Cosmic Binding deals")).toBe(260 + 100);
     const stun = w.units[1].statuses.find((s) => s.kind === "cc" && s.key === "stun")!;
     expect((stun.endTick - stun.startTick) / 30).toBeCloseTo(1.8);
     const open = worldFor(500, {}, undefined, false);

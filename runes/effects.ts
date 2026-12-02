@@ -327,7 +327,8 @@ function checkedOptions(selection: readonly number[], value: RuneEquipOptions | 
     result.waterwalkingRiver = river === "all" ? river : [river[0], river[1]];
   }
   // Held items and the adaptive choice inform Jack of All Trades and Magical Footwear; a duel may pass them whatever it selects.
-  if (value.heldItems !== undefined) {
+  if (value.heldItems === "build") result.heldItems = "build";
+  else if (value.heldItems !== undefined) {
     if (!Array.isArray(value.heldItems) || value.heldItems.some((item) => !record(item) || typeof item.name !== "string" || typeof item.kind !== "string" || !record(item.stats)
       || Object.values(item.stats).some((amount) => typeof amount !== "number" || !Number.isFinite(amount)))) {
       throw new Error("heldItems must list items with a name, kind and finite shop stats");

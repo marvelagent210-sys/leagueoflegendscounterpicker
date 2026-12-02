@@ -40,8 +40,11 @@ const velkoz: KitModule = {
     e.quote("Displacement immunity will also resist the application of the stun");
     e.gameQuoted("mSpell.DataValues.MoveDistance.values: [225,225,225,225,225,225,225]");
     e.quote("This ability will cast from wherever the caster is at the start of the cast time");
-    const rDelay = r.quoted("After a 0.2-second delay"), rDuration = r.quoted("for up to 2.6 seconds");
-    const rInterval = r.quoted("every 0.2 seconds"), rStacks = r.quoted("every 0.7 seconds"), rRecast = r.quoted("after 1 second");
+    const rDelay = r.quoted("After a 0.25-second delay"), rDuration = r.quoted("for up to 2.6 seconds");
+    // The first tick lands at once, the rest every 0.25 s from 0.35 s on: ten ticks in all, the most the wiki's maximum damage holds.
+    const rFirstWait = r.quoted("The first tick of damage is dealt instantly, while the remaining ticks are applied at the specified tick rate after 0.35 seconds of the target being hit", 0);
+    const rTicks = Math.round(r.baseOf("Maximum Damage") / r.baseOf("Damage Per Tick"));
+    const rInterval = r.quoted("every 0.25 seconds"), rStacks = r.quoted("every 0.7 seconds"), rRecast = r.quoted("after 1 second");
     const rSlow = r.quoted("slows them by 20%") / 100, rSlowSeconds = r.quoted("lingering for 1 second"), rCooldown = r.cooldown();
     const rayTick = r.formula("Damage Per Tick"), rayTotal = r.formula("Maximum Damage"), rRange = r.field("range"), rWidth = r.field("width");
     r.quote("The beam hits in a rectangular shape, intersecting with the edge of an enemy gameplay radius");
@@ -50,7 +53,7 @@ const velkoz: KitModule = {
     kit.assume("Deconstruction and Researched start empty and expire at their exact seven-second boundary. Connected unblocked basic attacks refresh existing marks; parried, dodged and blocked attacks do not refresh them, since the pinned interaction note is unresolved. The separately guarded passive proc follows its spell-shield flag, with ordinary spell parry semantics.");
     kit.assume("Void Rift's collapse occurs 0.75 seconds after its 0.25-second opening delay, at cast +1 second. Its formed prefix grows at the pinned 1700 speed and retains the 95-unit rear section; projectile-wall stopping is quantized to the collision tick. The pinned text does not identify the collapse delay's reference.");
     kit.assume("Tectonic Disruption's sampled distance delay is interpolated linearly and begins after its cast time; origin and target location are captured at cast declaration. Version-pinned game data supplies MoveDistance 225, but its close-range directional knockback is omitted because the qualifying proximity threshold and forced-movement speed remain unpinned. Displacement immunity suppresses both stun and airborne, while preserving damage and Deconstruction.");
-    kit.assume("Life Form Disintegration Ray retains its declaration direction on the duel axis; transverse steering and the unsourced angular speed are excluded. The beam starts after 0.2 seconds and its thirteen pulses land at cast +0.4 through +2.8 seconds. The independent Deconstruction clock starts at beam opening and fires at +0.9,+1.6,+2.3 seconds; simultaneous clocks resolve Deconstruction before damage. Beam packets use ordinary spell shields/parry because the pinned R record lacks the interaction table.");
+    kit.assume("Life Form Disintegration Ray retains its declaration direction on the duel axis; transverse steering and the unsourced angular speed are excluded. The beam starts after 0.25 seconds; its ten pulses land at cast +0.25, then +0.6 through +2.6 seconds every 0.25, the target taken as in the beam from its start. The independent Deconstruction clock starts at beam opening and fires at +0.95,+1.65,+2.35 seconds; simultaneous clocks resolve Deconstruction before damage. Beam packets use ordinary spell shields/parry because the pinned R record lacks the interaction table.");
     kit.assume("Void Rift, Tectonic Disruption and the ray use actual one-axis ground/rectangle overlap rather than fabricated lateral projectile outcomes. Enemy normal-HP pets receive spatial spell damage and separate Deconstruction but never champion research; hit-count and untargetable pets retain their existing exclusions. Basic attacks on pets do not refresh their Deconstruction under the current attack-pet hook API.");
     kit.assume("The stat budget uses one full nominal W collapse, one Q and E per cooldown, and an initially researched full ray for its true-damage reference. Passive procs are estimated from qualifying Q/W/E contacts and the independent three ray stack events; this reference omits misses, mana clipping, opening stored W charges and evolving research.");
 
@@ -138,8 +141,9 @@ const velkoz: KitModule = {
             ctx.memory.rayStackNext = ctx.tick + ticks(rDelay + rStacks);
             ctx.memory.rayPulses = 0;
             const direction = Number(ctx.memory.rayDirection ?? 1);
-            for (let pulse = 1; pulse <= Math.round(rDuration / rInterval); pulse += 1) {
-              ctx.world.zones.push({ id: ctx.world.nextId++, owner: ctx.self.side, kind: "delayedArea", seenTick: ctx.tick, x: ctx.self.x + direction * rRange / 2, radius: rRange / 2, startTick: ctx.tick, endTick: ctx.tick + ticks(rDelay + pulse * rInterval), ability: rayMagic.key, onHit: rayMagic.onHit, scale: 1, connects: true, noPets: true, memory: { rayPulse: true, channelStart: ctx.tick } });
+            const pulseTimes = Array.from({ length: rTicks }, (_, i) => (i === 0 ? 0 : rFirstWait + (i - 1) * rInterval)).filter((at) => at < rDuration);
+            for (const at of pulseTimes) {
+              ctx.world.zones.push({ id: ctx.world.nextId++, owner: ctx.self.side, kind: "delayedArea", seenTick: ctx.tick, x: ctx.self.x + direction * rRange / 2, radius: rRange / 2, startTick: ctx.tick, endTick: ctx.tick + ticks(rDelay + at), ability: rayMagic.key, onHit: rayMagic.onHit, scale: 1, connects: true, noPets: true, memory: { rayPulse: true, channelStart: ctx.tick } });
             }
           }
         },

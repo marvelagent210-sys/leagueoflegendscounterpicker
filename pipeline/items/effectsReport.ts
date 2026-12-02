@@ -28,6 +28,7 @@ function itemSection(record: ItemRecord, catalog: ItemCatalog): string[] {
   const equipped = fighters.map((spec) => equipItems(spec, [record], { modules: ITEM_MODULES, source }));
   const modeled = [...new Set(equipped.flatMap((e) => e.coverage[0]!.modeled))].map((name) => effectLabel(record, name));
   const left = [...new Set(equipped.flatMap((e) => e.coverage[0]!.unmodeled))];
+  const inert = [...new Set(equipped.flatMap((e) => e.coverage[0]!.noDuelEffect))];
   const optionList = Object.entries(ITEM_MODULES[record.name]?.options ?? {});
   // Option values are listed as options, not as assumptions.
   const assumptions = [...new Set(equipped.flatMap((e) => e.assumptions))].map((text) => text.replace(`${record.name}: `, "")).filter((text) => !optionList.some(([, option]) => text.startsWith(`${option.label}: `)));
@@ -36,6 +37,7 @@ function itemSection(record: ItemRecord, catalog: ItemCatalog): string[] {
   if (record.effects.length === 0) lines.push("Stats only.");
   if (modeled.length) lines.push(`Modeled: ${modeled.join(", ")}.`);
   for (const text of left) lines.push(`- Left out: ${text}`);
+  for (const text of inert) lines.push(`- No effect in a 1v1: ${text}`);
   for (const text of assumptions) lines.push(`- Assumed: ${text}`);
   for (const text of options) lines.push(`- Option: ${text}`);
   lines.push("");
@@ -50,14 +52,16 @@ export function itemEffectsReport(catalog: ItemCatalog): string {
     return equipItems(spec, [record], { modules: ITEM_MODULES, source }).coverage[0]!;
   });
   const statsOnly = all.filter((record) => record.effects.length === 0).length;
-  const full = covered.filter((entry, i) => all[i]!.effects.length > 0 && entry.unmodeled.length === 0).length;
-  const none = covered.filter((entry) => entry.modeled.length === 0 && entry.unmodeled.length > 0).length;
+  // Complete: nothing that could act in a 1v1 is missing (effects that can't act in one aren't gaps).
+  const complete = covered.filter((entry) => entry.unmodeled.length === 0).length;
+  const gaps = covered.filter((entry) => entry.unmodeled.length > 0).map((entry) => entry.item);
+  const inert = covered.filter((entry) => entry.noDuelEffect.length > 0).length;
   const lines = [
     `# Item effects, patch ${catalog.patch}`,
     "",
     "What the duel simulator makes of each item (items/, PLAN.md §13, M8): the effects it models from the item's wiki text, what it leaves out and why, and the simplifications it makes. Every number comes from the wiki's text: a quote that is no longer there fails the build.",
     "",
-    `${all.length} items (the ${catalog.items.length} of the catalog and ${catalog.transforms.length} transformed Tear items): ${statsOnly} have stats only, ${full} have every effect modeled, ${none} have none that can act in a duel, and the rest leave part out.`,
+    `${all.length} items (the ${catalog.items.length} of the catalog and ${catalog.transforms.length} transformed Tear items): ${complete} have everything that can act in a 1v1 modeled${gaps.length ? `; ${gaps.join(" and ")} leave${gaps.length === 1 ? "s" : ""} out damage to pets` : ""}. ${statsOnly} have stats only, and ${inert} have effects that can't act in a 1v1 (allies, a takedown that ends the duel, gold, minions, wards), listed below as having no effect.`,
     "",
     `The rules the items follow beyond their own text come from pinned wiki pages: ${catalog.rulePages.map((page) => `${page.title} (revision ${page.revid})`).join(", ")}.`,
     "",

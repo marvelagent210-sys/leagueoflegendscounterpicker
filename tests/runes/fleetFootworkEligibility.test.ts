@@ -15,8 +15,8 @@ import { kit } from "../kits/helpers";
 import { idle } from "../sim/helpers";
 import { fighter } from "../sim/kits";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
-const rules = await loadCombatRuneRules("16.21", catalog);
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
+const rules = await loadCombatRuneRules("16.23", catalog);
 const charges = (world: World, side: 0 | 1 = 0) => world.units[side].memory["rune:fleet-footwork:charges"];
 
 function arena(id: string, initial = 0, distance = 100, options: Record<string, number> = {}) {
@@ -177,7 +177,7 @@ describe("Fleet on native champion contacts", () => {
     step(world, [idle, idle]); cast(world, "W"); through(world, 15);
     fire(world); through(world, world.tick + 15);
     expect(contacts).toHaveLength(1);
-    expect(contacts[0]).toMatchObject({ attack: true, scale: .5 });
+    expect(contacts[0]).toMatchObject({ attack: true, scale: .67 });
     expect(charges(world)).toBe(100);
     world.pets = [];
     through(world, world.units[0].attackReadyTick);

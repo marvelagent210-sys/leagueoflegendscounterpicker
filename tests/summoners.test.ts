@@ -13,7 +13,7 @@ const spell = (id: string, name: string, cooldown: number, range: number, modes:
 
 /** Data Dragon's list, cut down: two spells Summoner's Rift offers and two it doesn't. */
 const DDRAGON: DDragonSummoners = {
-  version: "16.21.1",
+  version: "16.23.1",
   data: {
     SummonerFlash: spell("SummonerFlash", "Flash", 300, 425, ["ARAM", "CLASSIC"]),
     SummonerSmite: spell("SummonerSmite", "Smite", 15, 500, ["CLASSIC", "URF"]),
@@ -50,7 +50,7 @@ const GLOSSARY = [
 ];
 
 function catalog(ddragon = DDRAGON, articles = ARTICLES): SpellCatalog {
-  return buildSpellCatalog({ dataset: "16.21", patch: "26.21", ddragon, spellData: page("Module:SpellData/data", MODULE, 10), articles, glossary: GLOSSARY, championData });
+  return buildSpellCatalog({ dataset: "16.23", patch: "26.23", ddragon, spellData: page("Module:SpellData/data", MODULE, 10), articles, glossary: GLOSSARY, championData });
 }
 
 /** A series' value at a champion level: one value a level, or values at listed levels ("1 to 20 by 1"). */
@@ -111,7 +111,7 @@ describe("summoner spell records", () => {
       ["Stealth", 23, "Exhaust and Ignite break stealth."],
       ["Damage", 24, "* Item: this includes summoner spell damage against champions."],
     ]);
-    expect(() => buildSpellCatalog({ dataset: "16.21", patch: "26.21", ddragon: DDRAGON, spellData: page("Module:SpellData/data", MODULE, 10), articles: ARTICLES, glossary: GLOSSARY.slice(1), championData })).toThrow("The glossary downloads lack Template:Tip data/Cast-inhibiting crowd control");
+    expect(() => buildSpellCatalog({ dataset: "16.23", patch: "26.23", ddragon: DDRAGON, spellData: page("Module:SpellData/data", MODULE, 10), articles: ARTICLES, glossary: GLOSSARY.slice(1), championData })).toThrow("The glossary downloads lack Template:Tip data/Cast-inhibiting crowd control");
   });
 });
 

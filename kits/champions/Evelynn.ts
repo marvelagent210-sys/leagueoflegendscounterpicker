@@ -4,8 +4,8 @@ import { abilityHasteFor } from "../../engine/sim/cooldowns";
 import { cooldownAfterHaste } from "../../engine/rules/timing";
 import { canCast } from "../../engine/sim/actions";
 import { defaultBehavior, react, type Behavior } from "../../engine/sim/behavior";
-import { abilityHitPet, canTarget, directionTo, observeMovementSegment } from "../../engine/sim/combat";
-import { derive, evaluate } from "../../engine/sim/derived";
+import { abilityHitPet, canTarget, consumeSpellShield, directionTo, observeMovementSegment } from "../../engine/sim/combat";
+import { derive, evaluate, hasState } from "../../engine/sim/derived";
 import type { AbilitySpec, Effect, HookContext } from "../../engine/sim/spec";
 import { petFormulaTarget } from "../../engine/sim/petTarget";
 import type { Status, Unit, World } from "../../engine/sim/state";
@@ -23,7 +23,9 @@ const evelynn: KitModule = {
     const shadeHeal = p.levelValue("heals herself for 15 – 150 (based on level)", 1);
     const shadeDetection = p.quoted("Detection Radius: 700");
     p.quoted("From level 6 onward");
-    p.quote("cooldown incurs upon starting the attack windup");
+    p.quote("Demon Shade incurs its cooldown and breaks the stealth upon starting the windup of a basic attack or starting the cast time of an ability that breaks stealth");
+    // Last Caress's shorter cooldown starts once its cast time ends: Demon Shade returns 0.75 s after the blink, 0.5 s after the cast.
+    p.quote("Last Caress will reduce Demon Shade's cooldown after its cast time but before its blink delay, causing Evelynn to enter Demon Shade 0.75 seconds after blinking");
     const qDamage = q.formula("Magic Damage"), qBonus = q.formula("Bonus Magic Damage");
     const qMarkSeconds = q.quoted("marking them for 4 seconds");
     const qMarks = q.quoted("next 3 basic attacks");
@@ -36,7 +38,10 @@ const evelynn: KitModule = {
     const spikeSpeed = q.gameQuoted('"mInitialSpeed":3000.0', 0, spikeObject);
     const spikeAcceleration = q.gameQuoted('"mAcceleration":-4200.0', 0, spikeObject);
     const spikeFloor = q.gameQuoted('"mMinSpeed":800.0', 0, spikeObject);
-    q.quote("The dart applies spell damage and the spikes deal area damage");
+    q.quote("The dart applies spell damage, the spikes deal area damage and the mark deals proc damage");
+    q.quote("Spell shield will block the dart, preventing the mark application, and the spikes");
+    q.quote("Spell shield will stop the dart, Whiplash and Empowered Whiplash from consuming marks");
+    q.quote("Spell shield will not stop the spikes or Last Caress from consuming marks and dealing the bonus damage, despite blocking the ability");
     q.quote("This ability will cast from wherever the caster is at the start of the cast time");
     q.quote("A nearby visible enemy is required to recast");
     const wSeconds = w.quoted("curse for 5 seconds");
@@ -48,7 +53,8 @@ const evelynn: KitModule = {
     const wCost = w.cost(), wCooldown = w.cooldown(), wRange = w.field("targetRange");
     w.quote("Casting Allure does not break Demon Shade nor its fade into it");
     w.quote("mark application on a target cannot be blocked by spell shield");
-    w.quote("mark's consumption will not occur if the ability is blocked by a spell shield");
+    w.quote("Triggering the mark with an ability that is blocked by a spell shield will not consume the mark");
+    w.quote("Triggering the mark with a basic attack will consume it but block the effects");
     w.quote("reduction will be applied to the attack or ability that triggers it");
     w.quote("Allure will restart its cooldown whenever the mark debuff is removed");
     const eDamage = e.formula("Magic Damage"), empoweredDamage = ee.formula("Empowered Magic Damage");
@@ -192,8 +198,8 @@ const evelynn: KitModule = {
         onAttack(ctx) { clearShade(ctx, shadeWait); },
         onCastStart(ctx) {
           if (ctx.ability.key === "W" || ctx.ability.activation === "internal") return;
-          clearShade(ctx, ctx.ability.key === "R" ? shadeRWait : shadeWait);
-          if (ctx.ability.key === "R") ctx.memory.shadeAt = ctx.tick + ticks(shadeRWait);
+          clearShade(ctx, ctx.ability.key === "R" ? rCast + shadeRWait : shadeWait);
+          if (ctx.ability.key === "R") ctx.memory.shadeAt = ctx.tick + ticks(rCast + shadeRWait);
           if (ctx.ability.key === "R") {
             ctx.memory.rDirection = directionTo(ctx.self, ctx.enemy) * (ctx.aim?.direction ?? 1);
             ctx.memory["castDirection:R"] = ctx.memory.rDirection;
@@ -222,7 +228,15 @@ const evelynn: KitModule = {
           if (prefix.length) ctx.effects.unshift(...prefix);
         },
         onAbilityHit(ctx) { if (ctx.ability.key === "W") ctx.memory.allureTarget = ctx.enemy.side; },
-        onAttackBeforeDamage(ctx) { for (const effect of [...consumeAllure(ctx), ...qProc(ctx)]) ctx.apply(effect); },
+        onAttackBeforeDamage(ctx) {
+          // An attack on a spell-shielded target spends the Allure mark, and the shield blocks its effects.
+          const allure = consumeAllure(ctx);
+          const shielded = allure.length > 0 && hasState(ctx.enemy, "spellShield");
+          if (shielded) consumeSpellShield(ctx.world, ctx.self, ctx.enemy);
+          for (const effect of [...(shielded ? [] : allure), ...qProc(ctx)]) ctx.apply(effect);
+        },
+        // A spell shield blocks the spikes and Last Caress but not their consumption of Hate Spike marks.
+        onOwnAbilitySpellShielded(ctx) { if (ctx.ability.key === "Q2" || ctx.ability.key === "R") for (const effect of qProc(ctx)) ctx.apply(effect); },
         onDamageTaken(ctx) {
           if (ctx.mitigated > 0 && (!ctx.petSource || ctx.enemy.spec.targetClass === "champion")) clearShade(ctx, shadeHurtWait);
         },

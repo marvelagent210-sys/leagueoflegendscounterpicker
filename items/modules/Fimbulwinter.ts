@@ -16,7 +16,7 @@ export const Fimbulwinter: ItemModule = {
     const share = lasting.quoted(words, 1) / 100;
     const seconds = lasting.quoted(words, 2);
     const cooldown = lasting.quoted(words, 3);
-    if (!fighter.mana) return { unmodeled: ["Awe: the champion has no mana.", "Everlasting: its shield is a share of mana, which the champion doesn't have."] };
+    if (!fighter.mana) return { noDuelEffect: ["Awe: the champion has no mana.", "Everlasting: its shield is a share of mana, which the champion doesn't have."] };
     item.assume("Everlasting's larger shield needs more than one enemy champion nearby, which a duel doesn't have.");
     const seen = memo(item.name, "seen");
     const ready = memo(item.name, "ready");

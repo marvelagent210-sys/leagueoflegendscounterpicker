@@ -15,9 +15,9 @@ import { equipShards } from "../../runes/shards";
 import { championData, kit } from "../kits/helpers";
 import { fighter } from "../sim/kits";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
-const rules = await loadShardRules("16.21", catalog);
-const items = await loadItemCatalog("16.21");
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
+const rules = await loadShardRules("16.23", catalog);
+const items = await loadItemCatalog("16.23");
 
 function arena(spec: FighterSpec): World {
   return createWorld({ fighters: [spec, fighter()], distance: 300, modes: ["idle", "idle"] });
@@ -77,12 +77,13 @@ describe("adaptive shards on reviewed fixed item builds", () => {
     expect(world.units[0].spec.bonus?.ap).toBe(30);
   });
 
-  it.each([0, 12])("rejects Mejai's dynamic Glory even with %s pre-fight stacks", async (stacks) => {
-    // Zero starting stacks can still gain AP after killing a protected-death
-    // opponent; nonzero stacks can also lose AP while launched packets remain.
-    await expect(equipped(fighter(), ["Mejai's Soulstealer", "Infinity Edge"], "Physical", {
+  it.each([[0, "Physical"], [12, "Magic"]] as const)("counts Mejai's pre-fight Glory (%s stacks) and selects %s", async (stacks, expected) => {
+    // Glory as the fight starts; the item module plays no gain or loss during the duel, so the
+    // choice matches the fight it is made for.
+    const world = arena(await equipped(fighter(), ["Mejai's Soulstealer", "Infinity Edge"], "Physical", {
       options: { "Mejai's Soulstealer": { stacks } },
-    })).rejects.toThrow(/Mejai.*not supported/);
+    }));
+    expect(runeType(world)).toBe(expected);
   });
 
   it.each([[9, "Physical", 72], [10, "Magic", 75]] as const)

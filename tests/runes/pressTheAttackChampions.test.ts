@@ -14,8 +14,8 @@ import { kit } from "../kits/helpers";
 import { idle } from "../sim/helpers";
 import { fighter } from "../sim/kits";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
-const rules = await loadCombatRuneRules("16.21", catalog);
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
+const rules = await loadCombatRuneRules("16.23", catalog);
 const prefix = "rune:press-the-attack:";
 function arena(id: string) {
   const reports: DamageReport[] = [];

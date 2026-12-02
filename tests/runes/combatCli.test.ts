@@ -14,7 +14,7 @@ import { loadCombatRuneRules } from "../../pipeline/runes/effects";
 import { loadShardRules } from "../../pipeline/runes/shardRules";
 import { findChampion, loadSimData } from "../../pipeline/simData";
 
-const catalog = JSON.parse(readFileSync(path.join(REPO_ROOT, "data/16.21/rune-catalog.json"), "utf8")) as RuneCatalog;
+const catalog = JSON.parse(readFileSync(path.join(REPO_ROOT, "data/16.23/rune-catalog.json"), "utf8")) as RuneCatalog;
 
 describe("explicit duel combat-rune arguments", () => {
   it("distinguishes omission from a canonical, detached partial selection for either side", () => {
@@ -34,7 +34,7 @@ describe("explicit duel combat-rune arguments", () => {
     expect(() => combatRuneOption(["--combat-runes", "8444", "--combat-runes", "8014"], "--combat-runes", catalog)).toThrow(/given once/);
     expect(() => combatRuneOption(["--combat-runes"], "--combat-runes", catalog)).toThrow(/requires/);
     expect(() => combatRuneOption(["--combat-runes", "--log", "brawl"], "--combat-runes", catalog)).toThrow(/requires/);
-    expect(() => combatRuneOption(["--combat-runes", "8465"], "--combat-runes", catalog)).toThrow(/no combat implementation/);
+    expect(() => combatRuneOption(["--combat-runes", "8313"], "--combat-runes", catalog)).toThrow(/no combat implementation/);
     expect(() => combatRuneOption(["--combat-runes", "8014,8014"], "--combat-runes", catalog)).toThrow(/cannot repeat/);
     expect(() => combatRuneOption(["--combat-runes", "8014,8017"], "--combat-runes", catalog)).toThrow(/same path row/);
   });
@@ -42,7 +42,7 @@ describe("explicit duel combat-rune arguments", () => {
 
 function duel(champions: [string, string], ...args: string[]) {
   return spawnSync(process.execPath, ["--import", path.join(REPO_ROOT, "node_modules/tsx/dist/loader.mjs"),
-    path.join(REPO_ROOT, "pipeline/cli/duel.ts"), ...champions, "--dataset", "16.21", ...args],
+    path.join(REPO_ROOT, "pipeline/cli/duel.ts"), ...champions, "--dataset", "16.23", ...args],
   { cwd: REPO_ROOT, encoding: "utf8", timeout: 40_000 });
 }
 
@@ -63,7 +63,7 @@ describe("manual duels with partial combat-rune effects", () => {
   let shardRules: Awaited<ReturnType<typeof loadShardRules>>;
   beforeAll(async () => {
     [data, combatRules, shardRules] = await Promise.all([
-      loadSimData("16.21"), loadCombatRuneRules("16.21", catalog), loadShardRules("16.21", catalog),
+      loadSimData("16.23"), loadCombatRuneRules("16.23", catalog), loadShardRules("16.23", catalog),
     ]);
   });
 
@@ -124,7 +124,7 @@ describe("manual duels with partial combat-rune effects", () => {
     [["--combat-runes"], /requires a value/],
     [["--enemy-combat-runes", ""], /requires comma-separated/],
     [["--combat-runes", "8444", "--combat-runes", "8014"], /given once/],
-    [["--enemy-combat-runes", "8465"], /no combat implementation/],
+    [["--enemy-combat-runes", "8313"], /no combat implementation/],
     [["--combat-runes", "8014,8017"], /same path row/],
     [["--combat-runes=8014"], /Unknown option/],
   ] as const)("fails unsupported or malformed inputs before presenting a score: %s", (args, expected) => {

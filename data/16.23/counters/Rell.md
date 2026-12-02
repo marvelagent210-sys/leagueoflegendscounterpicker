@@ -1,0 +1,429 @@
+# Counters to Rell (patch 26.23)
+
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Rell: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Rell wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Rell --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Vayne | +0.89 | +1.00 | +1.00 | +1.00 | +0.24 | +1.00 | +1.00 |
+| 2 | Nilah | +0.88 | +1.00 | +1.00 | +1.00 | +0.42 | +1.00 | +0.30 |
+| 3 | Bel'Veth | +0.85 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.52 |
+| 4 | Olaf | +0.85 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.78 |
+| 5 | Yorick | +0.85 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.90 |
+| 6 | Nasus | +0.84 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.82 |
+| 7 | Trundle | +0.84 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.78 |
+| 8 | Zeri | +0.83 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.74 |
+| 9 | Kog'Maw | +0.82 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.51 |
+| 10 | Ashe | +0.82 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.54 |
+| 11 | Lulu | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.05 |
+| 12 | Fiora | +0.81 | +1.00 | +1.00 | +1.00 | −0.18 | +1.00 | +0.75 |
+| 13 | Nocturne | +0.81 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.59 |
+| 14 | Teemo | +0.81 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.37 |
+| 15 | Gwen | +0.80 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.39 |
+| 16 | Aurora | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.20 |
+| 17 | Braum | +0.80 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.25 |
+| 18 | Quinn | +0.80 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | −0.31 |
+| 19 | Xayah | +0.80 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.22 |
+| 20 | Dr. Mundo | +0.80 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.38 |
+| 21 | Corki | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.07 |
+| 22 | Sett | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.07 |
+| 23 | Aphelios | +0.80 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.28 |
+| 24 | Kayle | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.02 |
+| 25 | Tryndamere | +0.80 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.25 |
+| 26 | Darius | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.16 |
+| 27 | Karma | +0.80 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.19 |
+| 28 | Jax | +0.80 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.25 |
+| 29 | Diana | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.05 |
+| 30 | Kled | +0.79 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.22 |
+| 31 | Volibear | +0.79 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | +0.31 |
+| 32 | Aatrox | +0.79 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.03 |
+| 33 | Yunara | +0.79 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | −0.03 |
+| 34 | Neeko | +0.79 | +1.00 | +1.00 | +1.00 | −0.03 | +0.98 | −0.08 |
+| 35 | Gnar | +0.79 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.06 |
+| 36 | Ivern | +0.79 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.14 |
+| 37 | Sivir | +0.79 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.14 |
+| 38 | Zaahen | +0.79 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.04 |
+| 39 | Twisted Fate | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | −0.17 |
+| 40 | Zilean | +0.79 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.00 |
+| 41 | Viego | +0.79 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.05 |
+| 42 | Kalista | +0.78 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.03 |
+| 43 | Lee Sin | +0.78 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.02 |
+| 44 | Xin Zhao | +0.77 | +1.00 | +1.00 | +1.00 | −0.15 | +1.00 | −0.04 |
+| 45 | Jinx | +0.77 | +0.98 | +0.99 | +1.00 | −0.12 | +0.95 | +0.05 |
+| 46 | Graves | +0.75 | +1.00 | +1.00 | +1.00 | +0.12 | +0.50 | −0.31 |
+| 47 | Gangplank | +0.75 | +1.00 | +1.00 | +1.00 | +0.07 | +0.00 | +0.76 |
+| 48 | Malzahar | +0.75 | +0.85 | +1.00 | +1.00 | −0.08 | +1.00 | −0.08 |
+| 49 | Illaoi | +0.75 | +1.00 | +0.83 | +0.97 | +0.01 | +0.89 | +0.06 |
+| 50 | Kai'Sa | +0.73 | +0.88 | +1.00 | +1.00 | −0.19 | +1.00 | −0.15 |
+| 51 | Morgana | +0.70 | +0.84 | +0.92 | +0.94 | −0.10 | +0.87 | −0.02 |
+| 52 | Sion | +0.70 | +1.00 | +1.00 | +1.00 | −0.12 | −0.03 | +0.41 |
+| 53 | Yasuo | +0.69 | +1.00 | +1.00 | +1.00 | −0.09 | −0.12 | +0.36 |
+| 54 | Cho'Gath | +0.67 | +1.00 | +1.00 | +1.00 | −0.09 | −0.19 | +0.08 |
+| 55 | Heimerdinger | +0.66 | +0.46 | +1.00 | +1.00 | −0.01 | +0.95 | +0.04 |
+| 56 | K'Sante | +0.65 | +1.00 | +1.00 | +1.00 | +0.18 | −1.00 | +0.44 |
+| 57 | Poppy | +0.64 | +1.00 | +1.00 | +1.00 | +0.10 | −1.00 | +0.41 |
+| 58 | Udyr | +0.63 | +1.00 | +1.00 | +1.00 | −0.06 | −1.00 | +0.70 |
+| 59 | Garen | +0.62 | +1.00 | +1.00 | +1.00 | +0.04 | −1.00 | +0.34 |
+| 60 | Camille | +0.62 | +1.00 | +1.00 | +1.00 | −0.12 | −1.00 | +0.70 |
+| 61 | Master Yi | +0.61 | +1.00 | +1.00 | +1.00 | −0.16 | −1.00 | +0.78 |
+| 62 | Shyvana | +0.61 | +1.00 | +1.00 | +1.00 | −0.10 | −1.00 | +0.51 |
+| 63 | Mordekaiser | +0.61 | +1.00 | +1.00 | +1.00 | −0.08 | −1.00 | +0.44 |
+| 64 | Elise | +0.61 | +1.00 | +1.00 | +1.00 | +0.09 | −1.00 | −0.09 |
+| 65 | Wukong | +0.61 | +1.00 | +1.00 | +1.00 | +0.11 | −1.00 | −0.17 |
+| 66 | Malphite | +0.60 | +1.00 | +1.00 | +1.00 | −0.08 | −1.00 | +0.22 |
+| 67 | Alistar | +0.59 | +1.00 | +1.00 | +1.00 | −0.05 | −1.00 | +0.01 |
+| 68 | Maokai | +0.59 | +1.00 | +1.00 | +1.00 | −0.08 | −1.00 | +0.08 |
+| 69 | Rammus | +0.59 | +1.00 | +1.00 | +1.00 | −0.14 | −1.00 | +0.21 |
+| 70 | Yone | +0.59 | +1.00 | +1.00 | +1.00 | −0.14 | −1.00 | +0.20 |
+| 71 | Renekton | +0.59 | +1.00 | +1.00 | +1.00 | −0.10 | −1.00 | +0.08 |
+| 72 | Vi | +0.59 | +1.00 | +1.00 | +1.00 | −0.14 | −1.00 | +0.17 |
+| 73 | Rumble | +0.57 | +0.90 | +1.00 | +1.00 | −0.10 | −1.00 | +0.28 |
+| 74 | Ezreal | +0.57 | +0.99 | +0.16 | +1.00 | −0.02 | +0.96 | −0.18 |
+| 75 | Milio | +0.56 | +0.96 | +0.50 | +0.52 | +0.10 | +0.74 | −0.04 |
+| 76 | Lillia | +0.55 | −0.01 | +1.00 | +1.00 | −0.09 | +1.00 | +0.41 |
+| 77 | Varus | +0.54 | +1.00 | +0.00 | +1.00 | −0.09 | +1.00 | +0.14 |
+| 78 | Leona | +0.48 | +0.53 | +1.00 | +1.00 | −0.08 | −1.00 | +0.17 |
+| 79 | Briar | +0.45 | −0.33 | +1.00 | +1.00 | −0.23 | +1.00 | +0.35 |
+| 80 | Annie | +0.36 | +1.00 | +0.03 | +0.03 | +0.00 | +1.00 | +0.02 |
+| 81 | Orianna | +0.34 | +0.00 | +1.00 | +1.00 | −0.07 | −1.00 | +0.04 |
+| 82 | Tristana | +0.31 | +1.00 | −1.00 | +1.00 | +0.00 | +1.00 | +0.28 |
+| 83 | Cassiopeia | +0.31 | −0.85 | +0.96 | +0.96 | −0.11 | +1.00 | +0.25 |
+| 84 | Samira | +0.31 | −0.05 | +0.91 | +1.00 | −0.01 | −1.00 | −0.06 |
+| 85 | Lucian | +0.31 | −1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.46 |
+| 86 | Azir | +0.28 | +1.00 | −1.00 | +1.00 | −0.18 | +1.00 | +0.17 |
+| 87 | Zac | +0.24 | +0.55 | +0.21 | +0.60 | −0.14 | −0.57 | +0.12 |
+| 88 | Jarvan IV | +0.22 | +1.00 | +1.00 | −1.00 | −0.03 | −1.00 | +0.48 |
+| 89 | Jhin | +0.18 | −1.00 | +1.00 | +1.00 | −0.12 | +0.03 | −0.07 |
+| 90 | Syndra | +0.18 | +0.21 | +0.00 | +0.00 | +0.06 | +1.00 | +0.37 |
+| 91 | Kayn | +0.15 | +0.88 | +0.88 | −1.00 | −0.05 | −1.00 | +0.24 |
+| 92 | Jayce | +0.15 | +0.00 | +0.00 | +1.00 | +0.19 | −1.00 | +0.35 |
+| 93 | Warwick | +0.10 | −1.00 | +1.00 | +1.00 | −0.07 | −1.00 | +0.23 |
+| 94 | Taric | +0.09 | +0.20 | +0.11 | +0.05 | −0.06 | +0.03 | +0.14 |
+| 95 | Pantheon | +0.08 | −1.00 | +1.00 | +1.00 | −0.16 | −1.00 | +0.05 |
+| 96 | Vel'Koz | +0.05 | +0.42 | −0.35 | +0.59 | +0.07 | −1.00 | +0.10 |
+| 97 | Tahm Kench | +0.00 | +0.01 | +0.03 | +0.06 | −0.08 | −0.16 | +0.18 |
+| 98 | Singed | −0.05 | +0.09 | +0.09 | +0.04 | −0.08 | −1.00 | +0.12 |
+| 99 | Nami | −0.10 | −0.09 | −0.08 | −0.08 | −0.11 | −0.16 | −0.08 |
+| 100 | Draven | −0.10 | +1.00 | −1.00 | −1.00 | −0.02 | +1.00 | −0.02 |
+| 101 | Anivia | −0.11 | −0.09 | −0.12 | −0.13 | −0.13 | −0.10 | −0.00 |
+| 102 | Irelia | −0.19 | −0.51 | +0.11 | +0.11 | −0.14 | −1.00 | +0.25 |
+| 103 | Hwei | −0.22 | −0.07 | −0.49 | −0.48 | −0.03 | +0.09 | +0.23 |
+| 104 | Viktor | −0.26 | −1.00 | −0.00 | +0.08 | −0.13 | −0.06 | +0.06 |
+| 105 | Ambessa | −0.28 | +1.00 | −1.00 | −1.00 | −0.00 | −1.00 | +0.41 |
+| 106 | Fizz | −0.30 | +1.00 | −1.00 | −1.00 | −0.02 | −1.00 | +0.15 |
+| 107 | Shen | −0.30 | +1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.04 |
+| 108 | Akshan | −0.31 | +1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.02 |
+| 109 | Caitlyn | −0.31 | +1.00 | −1.00 | −1.00 | −0.07 | −0.93 | −0.24 |
+| 110 | Lux | −0.41 | −1.00 | −1.00 | +0.65 | −0.10 | −0.26 | +0.03 |
+| 111 | Janna | −0.41 | +0.15 | −1.00 | −1.00 | −0.06 | +0.15 | −0.12 |
+| 112 | Smolder | −0.42 | −1.00 | −1.00 | +0.00 | −0.08 | +1.00 | −0.11 |
+| 113 | Ahri | −0.44 | −0.13 | −1.00 | −1.00 | −0.01 | +0.33 | +0.26 |
+| 114 | Vex | −0.49 | −1.00 | −0.30 | −0.27 | −0.11 | −1.00 | +0.13 |
+| 115 | Soraka | −0.49 | −0.16 | −1.00 | −0.46 | −0.04 | −1.00 | −0.12 |
+| 116 | Swain | −0.50 | −0.52 | −0.96 | −0.34 | −0.08 | −0.52 | +0.04 |
+| 117 | Rakan | −0.59 | −1.00 | −1.00 | −1.00 | −0.06 | +1.00 | +0.46 |
+| 118 | Riven | −0.60 | −1.00 | −1.00 | +0.00 | −0.09 | −1.00 | +0.33 |
+| 119 | Kennen | −0.62 | −1.00 | −1.00 | −1.00 | −0.02 | +0.63 | +0.44 |
+| 120 | Ryze | −0.66 | −1.00 | −0.96 | −0.96 | −0.12 | +0.61 | −0.36 |
+| 121 | Aurelion Sol | −0.67 | −1.00 | −1.00 | −1.00 | +0.32 | −0.25 | +0.05 |
+| 122 | Bard | −0.69 | −0.99 | −0.91 | −0.99 | −0.11 | −0.08 | +0.08 |
+| 123 | Brand | −0.70 | −0.55 | −1.00 | −1.00 | −0.11 | −1.00 | +0.06 |
+| 124 | Rek'Sai | −0.71 | −1.00 | −1.00 | −1.00 | −0.14 | +0.00 | +0.31 |
+| 125 | Mel | −0.71 | −1.00 | −1.00 | −1.00 | −0.11 | +0.09 | −0.10 |
+| 126 | Rengar | −0.72 | −1.00 | −1.00 | −1.00 | +0.41 | −1.00 | +0.28 |
+| 127 | Veigar | −0.73 | −1.00 | −1.00 | −1.00 | −0.01 | −0.21 | −0.12 |
+| 128 | Karthus | −0.75 | −1.00 | −1.00 | −1.00 | −0.12 | −0.30 | −0.06 |
+| 129 | Sylas | −0.75 | −1.00 | −1.00 | −1.00 | +0.22 | −1.00 | +0.29 |
+| 130 | Ziggs | −0.76 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | +0.50 |
+| 131 | Blitzcrank | −0.77 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.03 |
+| 132 | Nautilus | −0.78 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.25 |
+| 133 | Ornn | −0.78 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | +0.16 |
+| 134 | Nunu & Willump | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.22 |
+| 135 | Kassadin | −0.79 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | +0.50 |
+| 136 | Twitch | −0.79 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | +0.18 |
+| 137 | Kha'Zix | −0.79 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | +0.60 |
+| 138 | Gragas | −0.80 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.20 |
+| 139 | Hecarim | −0.80 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | +0.03 |
+| 140 | Zed | −0.80 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | +0.49 |
+| 141 | Xerath | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.14 |
+| 142 | Qiyana | −0.80 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.26 |
+| 143 | Sejuani | −0.80 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | +0.19 |
+| 144 | Evelynn | −0.80 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | +0.12 |
+| 145 | Galio | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.09 |
+| 146 | Amumu | −0.80 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | +0.26 |
+| 147 | LeBlanc | −0.80 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | +0.07 |
+| 148 | Lissandra | −0.80 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.13 |
+| 149 | Taliyah | −0.81 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | +0.32 |
+| 150 | Naafiri | −0.81 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | +0.09 |
+| 151 | Zyra | −0.81 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.09 |
+| 152 | Sona | −0.81 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.05 |
+| 153 | Miss Fortune | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.10 |
+| 154 | Locke | −0.81 | −1.00 | −1.00 | −1.00 | −0.16 | −1.00 | +0.25 |
+| 155 | Urgot | −0.81 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.06 |
+| 156 | Talon | −0.81 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | +0.17 |
+| 157 | Thresh | −0.81 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.17 |
+| 158 | Akali | −0.81 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | +0.08 |
+| 159 | Kindred | −0.82 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | +0.04 |
+| 160 | Shaco | −0.82 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.13 |
+| 161 | Zoe | −0.82 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | −0.04 |
+| 162 | Katarina | −0.82 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | −0.14 |
+| 163 | Seraphine | −0.82 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.00 |
+| 164 | Skarner | −0.82 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | −0.00 |
+| 165 | Fiddlesticks | −0.82 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | +0.08 |
+| 166 | Senna | −0.83 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | −0.08 |
+| 167 | Ekko | −0.83 | −1.00 | −1.00 | −1.00 | −0.16 | −1.00 | −0.04 |
+| 168 | Nidalee | −0.83 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | −0.13 |
+| 169 | Vladimir | −0.83 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | −0.06 |
+| 170 | Renata Glasc | −0.83 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | −0.36 |
+| 171 | Yuumi | −0.83 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | −0.27 |
+| 172 | Pyke | −0.84 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | −0.28 |
+
+## Interaction ledger estimates
+
+Every champion ranked by what its kit does against Rell's, from the interaction ledger: projectile blocks, spell shields,
+parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
+interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
+
+"For" sums the interactions in the champion's favor, "against" those in Rell's; net = for − against.
+A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
+Run `npm run matchup -- <champion> Rell` for the full ledger of a matchup, with sources.
+
+### Top 10
+
+#### 1. Nocturne (net +1.84)
+
+- **0.90** spell shield: Shroud of Darkness's spell shield blocks Rell's Ferromancy: Crash Down. Spell shield for 1.5 s, long enough to use ahead of Ferromancy: Crash Down. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Rell W Ferromancy: Crash Down)
+- **0.90** spell shield: Shroud of Darkness's spell shield blocks Rell's Ferromancy: Mount Up. Spell shield for 1.5 s, long enough to use ahead of Ferromancy: Mount Up. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Rell W Ferromancy: Mount Up)
+- **0.63** spell shield: Shroud of Darkness's spell shield blocks Rell's Full Tilt. Spell shield for 1.5 s, long enough to use ahead of Full Tilt. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Rell E Full Tilt)
+
+#### 2. Udyr (net +1.83)
+
+- **1.00** cc immunity: Blazing Stampede makes Udyr immune to Rell's Ferromancy: Crash Down (airborne, stun). Immune for 1.5 s, long enough to use ahead of Ferromancy: Crash Down. (Udyr E Blazing Stampede → Rell W Ferromancy: Crash Down)
+- **1.00** cc immunity: Blazing Stampede makes Udyr immune to Rell's Ferromancy: Mount Up (airborne, stun). Immune for 1.5 s, long enough to use ahead of Ferromancy: Mount Up. (Udyr E Blazing Stampede → Rell W Ferromancy: Mount Up)
+- **0.80** cc immunity: Blazing Stampede makes Udyr immune to Rell's Magnet Storm (airborne, kinematics). Immune for 1.5 s, long enough to use ahead of Magnet Storm. (Udyr E Blazing Stampede → Rell R Magnet Storm)
+
+#### 3. Fizz (net +1.68)
+
+- **1.00** untargetable: Playful makes Fizz untargetable, dodging Rell's Ferromancy: Crash Down. Untargetable for 0.75 s; Ferromancy: Crash Down takes 0.63 s to land, enough to react. (Fizz E Playful → Rell W Ferromancy: Crash Down)
+- **0.80** untargetable: Playful makes Fizz untargetable, dodging Rell's Magnet Storm. Untargetable for 0.75 s; Magnet Storm takes 0.25 s to land, enough to react. (Fizz E Playful → Rell R Magnet Storm)
+- **0.70** untargetable: Playful makes Fizz untargetable, dodging Rell's Shattering Strike. Untargetable for 0.75 s; Shattering Strike takes 0.4 s to land, enough to react. (Fizz E Playful → Rell Q Shattering Strike)
+
+#### 4. Maokai (net +1.67)
+
+- **1.00** untargetable: Twisted Advance makes Maokai untargetable, dodging Rell's Ferromancy: Crash Down. Untargetable for 1.4 s; Ferromancy: Crash Down takes 0.63 s to land, enough to react. (Maokai W Twisted Advance → Rell W Ferromancy: Crash Down)
+- **0.80** untargetable: Twisted Advance makes Maokai untargetable, dodging Rell's Magnet Storm. Untargetable for 1.4 s; Magnet Storm takes 0.25 s to land, enough to react. (Maokai W Twisted Advance → Rell R Magnet Storm)
+- **0.66** untargetable: Twisted Advance makes Maokai untargetable, dodging Rell's Shattering Strike. Untargetable for 1.4 s; Shattering Strike takes 0.4 s to land, enough to react. (Maokai W Twisted Advance → Rell Q Shattering Strike)
+
+#### 5. Morgana (net +1.60)
+
+- **0.80** cc immunity: Black Shield makes Morgana immune to Rell's Magnet Storm (airborne, kinematics). Immune for 5 s, long enough to use ahead of Magnet Storm. (Morgana E Black Shield → Rell R Magnet Storm)
+- **0.78** cc immunity: Black Shield makes Morgana immune to Rell's Ferromancy: Crash Down (airborne, stun). Immune for 5 s, long enough to use ahead of Ferromancy: Crash Down. (Morgana E Black Shield → Rell W Ferromancy: Crash Down)
+- **0.78** cc immunity: Black Shield makes Morgana immune to Rell's Ferromancy: Mount Up (airborne, stun). Immune for 5 s, long enough to use ahead of Ferromancy: Mount Up. (Morgana E Black Shield → Rell W Ferromancy: Mount Up)
+
+#### 6. Fiora (net +1.59)
+
+- **0.90** parry: Riposte parries Rell's Magnet Storm and stuns back. Parry for 0.75 s; Magnet Storm takes 0.25 s to land, enough to react. Negating Magnet Storm's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Rell R Magnet Storm)
+- **0.88** parry: Riposte parries Rell's Ferromancy: Crash Down and stuns back. Parry for 0.75 s; Ferromancy: Crash Down takes 0.63 s to land, enough to react. Negating Ferromancy: Crash Down's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Rell W Ferromancy: Crash Down)
+- **0.62** parry: Riposte parries Rell's Shattering Strike and stuns back. Parry for 0.75 s; Shattering Strike takes 0.4 s to land, enough to react. Negating Shattering Strike's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Rell Q Shattering Strike)
+
+#### 7. Sivir (net +1.58)
+
+- **0.73** spell shield: Spell Shield's spell shield blocks Rell's Ferromancy: Crash Down. Spell shield for 1.5 s, long enough to use ahead of Ferromancy: Crash Down. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Rell W Ferromancy: Crash Down)
+- **0.73** spell shield: Spell Shield's spell shield blocks Rell's Ferromancy: Mount Up. Spell shield for 1.5 s, long enough to use ahead of Ferromancy: Mount Up. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Rell W Ferromancy: Mount Up)
+- **0.51** spell shield: Spell Shield's spell shield blocks Rell's Full Tilt. Spell shield for 1.5 s, long enough to use ahead of Full Tilt. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Rell E Full Tilt)
+
+#### 8. Rengar (net +1.46)
+
+- **0.80** cleanse: Battle Roar cleanses Rell's Ferromancy: Crash Down (airborne, stun) after it lands. 10 s cooldown; usable while crowd controlled. (Rengar W Battle Roar → Rell W Ferromancy: Crash Down)
+- **0.80** cleanse: Battle Roar cleanses Rell's Ferromancy: Mount Up (airborne, stun) after it lands. 10 s cooldown; usable while crowd controlled. (Rengar W Battle Roar → Rell W Ferromancy: Mount Up)
+- **0.64** cleanse: Battle Roar cleanses Rell's Magnet Storm (airborne) after it lands. 10 s cooldown; usable while crowd controlled. Doesn't remove kinematics. (Rengar W Battle Roar → Rell R Magnet Storm)
+
+#### 9. Bard (net +1.43)
+
+- **0.80** untargetable: Tempered Fate makes Bard untargetable, dodging Rell's Magnet Storm. Untargetable for 2.5 s, long enough to use ahead of Magnet Storm. (Bard R Tempered Fate → Rell R Magnet Storm)
+- **0.48** untargetable: Tempered Fate makes Bard untargetable, dodging Rell's Ferromancy: Crash Down. Untargetable for 2.5 s, long enough to use ahead of Ferromancy: Crash Down. (Bard R Tempered Fate → Rell W Ferromancy: Crash Down)
+- **0.48** untargetable: Tempered Fate makes Bard untargetable, dodging Rell's Ferromancy: Mount Up. Untargetable for 2.5 s, long enough to use ahead of Ferromancy: Mount Up. (Bard R Tempered Fate → Rell W Ferromancy: Mount Up)
+
+#### 10. Lissandra (net +1.37)
+
+- **0.80** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Rell's Magnet Storm. Untargetable for 2.5 s, long enough to use ahead of Magnet Storm. (Lissandra R Frozen Tomb → Rell R Magnet Storm)
+- **0.48** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Rell's Ferromancy: Crash Down. Untargetable for 2.5 s, long enough to use ahead of Ferromancy: Crash Down. (Lissandra R Frozen Tomb → Rell W Ferromancy: Crash Down)
+- **0.48** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Rell's Ferromancy: Mount Up. Untargetable for 2.5 s, long enough to use ahead of Ferromancy: Mount Up. (Lissandra R Frozen Tomb → Rell W Ferromancy: Mount Up)
+
+### Full ranking
+
+| # | Champion | Net | For | Against | Hard counters |
+|--:|---|--:|--:|--:|---|
+| 1 | Nocturne | +1.84 | 1.84 | 0.00 |  |
+| 2 | Udyr | +1.83 | 1.83 | 0.00 |  |
+| 3 | Fizz | +1.68 | 1.68 | 0.00 |  |
+| 4 | Maokai | +1.67 | 1.67 | 0.00 |  |
+| 5 | Morgana | +1.60 | 1.60 | 0.00 |  |
+| 6 | Fiora | +1.59 | 1.59 | 0.00 |  |
+| 7 | Sivir | +1.58 | 1.58 | 0.00 |  |
+| 8 | Rengar | +1.46 | 1.46 | 0.00 |  |
+| 9 | Bard | +1.43 | 1.43 | 0.00 |  |
+| 10 | Lissandra | +1.37 | 1.37 | 0.00 |  |
+| 11 | Gwen | +1.36 | 1.36 | 0.00 |  |
+| 12 | Xayah | +1.33 | 1.33 | 0.00 |  |
+| 13 | Aurora | +1.24 | 1.24 | 0.00 |  |
+| 14 | Gangplank | +1.24 | 1.24 | 0.00 |  |
+| 15 | Rek'Sai | +1.23 | 1.23 | 0.00 |  |
+| 16 | Vladimir | +1.22 | 1.59 | 0.37 |  |
+| 17 | Olaf | +1.22 | 1.22 | 0.00 |  |
+| 18 | Jax | +1.19 | 1.19 | 0.00 | attack dodge (Counter Strike) |
+| 19 | Evelynn | +1.17 | 1.17 | 0.00 |  |
+| 20 | Shaco | +1.17 | 1.17 | 0.00 |  |
+| 21 | Zaahen | +1.17 | 1.17 | 0.00 |  |
+| 22 | Camille | +1.12 | 1.12 | 0.00 |  |
+| 23 | Teemo | +1.08 | 1.08 | 0.00 | blind (Blinding Dart), blind (Blinding Dart) |
+| 24 | Kled | +1.07 | 1.07 | 0.00 |  |
+| 25 | Zed | +1.06 | 1.06 | 0.00 |  |
+| 26 | Kalista | +1.02 | 1.02 | 0.00 |  |
+| 27 | Alistar | +0.98 | 0.98 | 0.00 |  |
+| 28 | Milio | +0.89 | 0.89 | 0.00 |  |
+| 29 | Vex | +0.89 | 0.89 | 0.00 |  |
+| 30 | Kayle | +0.85 | 0.85 | 0.00 |  |
+| 31 | Nilah | +0.83 | 0.83 | 0.00 | attack dodge (Jubilant Veil) |
+| 32 | Jinx | +0.80 | 0.80 | 0.00 | dash stop (Flame Chompers!) |
+| 33 | Hwei | +0.77 | 0.77 | 0.00 | dash stop (Grim Visage) |
+| 34 | Viktor | +0.73 | 0.73 | 0.00 | dash stop (Gravity Field) |
+| 35 | Ahri | +0.71 | 0.71 | 0.00 | dash stop (Charm) |
+| 36 | Veigar | +0.67 | 0.67 | 0.00 | dash stop (Event Horizon) |
+| 37 | Sion | +0.63 | 1.24 | 0.61 |  |
+| 38 | Cassiopeia | +0.62 | 0.62 | 0.00 | grounding (Miasma) |
+| 39 | Lulu | +0.55 | 0.55 | 0.00 |  |
+| 40 | Xin Zhao | +0.55 | 0.55 | 0.00 |  |
+| 41 | Yone | +0.54 | 0.54 | 0.00 |  |
+| 42 | Singed | +0.49 | 0.49 | 0.00 | grounding (Mega Adhesive) |
+| 43 | K'Sante | +0.47 | 0.47 | 0.00 |  |
+| 44 | Malphite | +0.47 | 0.47 | 0.00 |  |
+| 45 | Garen | +0.46 | 0.46 | 0.00 |  |
+| 46 | Nasus | +0.35 | 0.35 | 0.00 |  |
+| 47 | Master Yi | +0.33 | 1.36 | 1.03 |  |
+| 48 | Amumu | +0.29 | 0.29 | 0.00 |  |
+| 49 | Zeri | +0.28 | 0.28 | 0.00 |  |
+| 50 | Kindred | +0.27 | 0.27 | 0.00 |  |
+| 51 | Twitch | +0.27 | 0.27 | 0.00 |  |
+| 52 | Vayne | +0.27 | 0.27 | 0.00 |  |
+| 53 | Sona | +0.26 | 0.26 | 0.00 |  |
+| 54 | Hecarim | +0.25 | 0.25 | 0.00 |  |
+| 55 | Aphelios | +0.24 | 0.24 | 0.00 |  |
+| 56 | Ashe | +0.24 | 0.24 | 0.00 |  |
+| 57 | Illaoi | +0.24 | 0.24 | 0.00 |  |
+| 58 | Jarvan IV | +0.24 | 0.24 | 0.00 |  |
+| 59 | Ornn | +0.24 | 0.24 | 0.00 |  |
+| 60 | Renata Glasc | +0.24 | 0.24 | 0.00 |  |
+| 61 | Sett | +0.24 | 0.24 | 0.00 |  |
+| 62 | Shyvana | +0.24 | 0.24 | 0.00 |  |
+| 63 | Tristana | +0.24 | 0.24 | 0.00 |  |
+| 64 | Volibear | +0.24 | 0.24 | 0.00 |  |
+| 65 | Yunara | +0.24 | 0.24 | 0.00 |  |
+| 66 | Draven | +0.22 | 0.22 | 0.00 |  |
+| 67 | Kai'Sa | +0.22 | 0.22 | 0.00 |  |
+| 68 | Senna | +0.22 | 0.22 | 0.00 |  |
+| 69 | Corki | +0.20 | 0.20 | 0.00 |  |
+| 70 | Elise | +0.20 | 0.20 | 0.00 |  |
+| 71 | Ezreal | +0.20 | 0.20 | 0.00 |  |
+| 72 | Smolder | +0.20 | 0.20 | 0.00 |  |
+| 73 | Zilean | +0.20 | 0.20 | 0.00 |  |
+| 74 | Zoe | +0.20 | 0.20 | 0.00 |  |
+| 75 | Gnar | +0.19 | 0.19 | 0.00 |  |
+| 76 | Jayce | +0.18 | 0.18 | 0.00 |  |
+| 77 | Kennen | +0.18 | 0.18 | 0.00 |  |
+| 78 | Lux | +0.18 | 0.18 | 0.00 |  |
+| 79 | Nidalee | +0.18 | 0.18 | 0.00 |  |
+| 80 | Samira | +0.18 | 0.18 | 0.00 |  |
+| 81 | Azir | +0.17 | 0.17 | 0.00 |  |
+| 82 | Mel | +0.17 | 0.17 | 0.00 |  |
+| 83 | Seraphine | +0.17 | 0.17 | 0.00 |  |
+| 84 | Soraka | +0.17 | 0.17 | 0.00 |  |
+| 85 | Ziggs | +0.17 | 0.17 | 0.00 |  |
+| 86 | Anivia | +0.16 | 0.16 | 0.00 |  |
+| 87 | Kog'Maw | +0.16 | 0.16 | 0.00 |  |
+| 88 | Orianna | +0.16 | 0.16 | 0.00 |  |
+| 89 | Zyra | +0.16 | 0.16 | 0.00 |  |
+| 90 | Annie | +0.15 | 0.15 | 0.00 |  |
+| 91 | Brand | +0.14 | 0.14 | 0.00 |  |
+| 92 | Graves | +0.14 | 0.14 | 0.00 |  |
+| 93 | Nami | +0.14 | 0.14 | 0.00 |  |
+| 94 | Neeko | +0.14 | 0.14 | 0.00 |  |
+| 95 | Syndra | +0.14 | 0.14 | 0.00 |  |
+| 96 | Karma | +0.13 | 0.13 | 0.00 |  |
+| 97 | LeBlanc | +0.13 | 0.13 | 0.00 |  |
+| 98 | Heimerdinger | +0.12 | 0.12 | 0.00 |  |
+| 99 | Swain | +0.12 | 0.12 | 0.00 |  |
+| 100 | Thresh | +0.11 | 0.11 | 0.00 |  |
+| 101 | Mordekaiser | +0.08 | 0.08 | 0.00 |  |
+| 102 | Urgot | +0.08 | 0.08 | 0.00 |  |
+| 103 | Rakan | +0.06 | 0.06 | 0.00 |  |
+| 104 | Lillia | +0.05 | 0.05 | 0.00 |  |
+| 105 | Aatrox | 0.00 | 0.00 | 0.00 |  |
+| 106 | Akali | 0.00 | 0.00 | 0.00 |  |
+| 107 | Ambessa | 0.00 | 0.00 | 0.00 |  |
+| 108 | Bel'Veth | 0.00 | 0.00 | 0.00 |  |
+| 109 | Blitzcrank | 0.00 | 0.00 | 0.00 |  |
+| 110 | Braum | 0.00 | 0.00 | 0.00 |  |
+| 111 | Briar | 0.00 | 0.00 | 0.00 |  |
+| 112 | Cho'Gath | 0.00 | 0.00 | 0.00 |  |
+| 113 | Darius | 0.00 | 0.00 | 0.00 |  |
+| 114 | Diana | 0.00 | 0.00 | 0.00 |  |
+| 115 | Dr. Mundo | 0.00 | 0.00 | 0.00 |  |
+| 116 | Ekko | 0.00 | 0.00 | 0.00 |  |
+| 117 | Irelia | 0.00 | 0.00 | 0.00 |  |
+| 118 | Kassadin | 0.00 | 0.00 | 0.00 |  |
+| 119 | Kha'Zix | 0.00 | 0.00 | 0.00 |  |
+| 120 | Lee Sin | 0.00 | 0.00 | 0.00 |  |
+| 121 | Leona | 0.00 | 0.00 | 0.00 |  |
+| 122 | Locke | 0.00 | 0.00 | 0.00 |  |
+| 123 | Wukong | 0.00 | 0.00 | 0.00 |  |
+| 124 | Nautilus | 0.00 | 0.00 | 0.00 |  |
+| 125 | Qiyana | 0.00 | 0.00 | 0.00 |  |
+| 126 | Renekton | 0.00 | 0.00 | 0.00 |  |
+| 127 | Riven | 0.00 | 0.00 | 0.00 |  |
+| 128 | Rumble | 0.00 | 0.00 | 0.00 |  |
+| 129 | Sejuani | 0.00 | 0.00 | 0.00 |  |
+| 130 | Skarner | 0.00 | 0.00 | 0.00 |  |
+| 131 | Sylas | 0.00 | 0.00 | 0.00 |  |
+| 132 | Talon | 0.00 | 0.00 | 0.00 |  |
+| 133 | Taric | 0.00 | 0.00 | 0.00 |  |
+| 134 | Trundle | 0.00 | 0.00 | 0.00 |  |
+| 135 | Tryndamere | 0.00 | 0.00 | 0.00 |  |
+| 136 | Yasuo | 0.00 | 0.00 | 0.00 |  |
+| 137 | Yorick | 0.00 | 0.00 | 0.00 |  |
+| 138 | Yuumi | -0.14 | 1.86 | 2.00 |  |
+| 139 | Aurelion Sol | -0.24 | 0.14 | 0.38 |  |
+| 140 | Poppy | -0.31 | 0.69 | 1.00 | dash stop (Steadfast Presence) |
+| 141 | Varus | -0.32 | 0.18 | 0.50 |  |
+| 142 | Ivern | -0.56 | 0.11 | 0.67 |  |
+| 143 | Malzahar | -0.66 | 1.34 | 2.00 |  |
+| 144 | Quinn | -0.69 | 0.22 | 0.91 |  |
+| 145 | Pyke | -0.69 | 0.00 | 0.69 |  |
+| 146 | Gragas | -0.75 | 0.00 | 0.75 |  |
+| 147 | Viego | -0.77 | 0.24 | 1.01 |  |
+| 148 | Rammus | -0.90 | 0.35 | 1.25 |  |
+| 149 | Shen | -1.07 | 1.18 | 2.25 | attack block (Spirit's Refuge) |
+| 150 | Kayn | -1.08 | 1.17 | 2.25 |  |
+| 151 | Caitlyn | -1.16 | 0.24 | 1.40 |  |
+| 152 | Akshan | -1.18 | 0.19 | 1.37 |  |
+| 153 | Lucian | -1.19 | 0.21 | 1.40 |  |
+| 154 | Miss Fortune | -1.20 | 0.20 | 1.40 |  |
+| 155 | Jhin | -1.23 | 0.17 | 1.40 |  |
+| 156 | Vel'Koz | -1.24 | 0.16 | 1.40 |  |
+| 157 | Karthus | -1.29 | 0.11 | 1.40 |  |
+| 158 | Katarina | -1.32 | 0.00 | 1.32 |  |
+| 159 | Xerath | -1.43 | 0.16 | 1.59 |  |
+| 160 | Twisted Fate | -1.50 | 0.25 | 1.75 |  |
+| 161 | Zac | -1.51 | 0.63 | 2.14 | dash stop (Stretching Strikes) |
+| 162 | Vi | -1.52 | 0.24 | 1.76 |  |
+| 163 | Ryze | -1.60 | 0.15 | 1.75 |  |
+| 164 | Warwick | -1.74 | 1.42 | 3.16 |  |
+| 165 | Pantheon | -1.75 | 0.73 | 2.48 |  |
+| 166 | Janna | -1.78 | 0.22 | 2.00 |  |
+| 167 | Fiddlesticks | -2.10 | 0.11 | 2.21 |  |
+| 168 | Taliyah | -2.24 | 0.16 | 2.40 |  |
+| 169 | Naafiri | -2.25 | 0.00 | 2.25 |  |
+| 170 | Tahm Kench | -2.26 | 0.00 | 2.26 |  |
+| 171 | Nunu & Willump | -2.33 | 0.00 | 2.33 |  |
+| 172 | Galio | -2.91 | 0.00 | 2.91 |  |

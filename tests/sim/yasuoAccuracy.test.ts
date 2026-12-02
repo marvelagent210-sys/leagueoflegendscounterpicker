@@ -96,7 +96,7 @@ describe("Last Breath's critical-only bonus armor ignorance", () => {
     before = enemy.totals.damageTaken;
     const q = spell(self.spec, "Q");
     abilityHit(critical, self, enemy, q, q.onHit ?? []);
-    expect(enemy.totals.damageTaken - before).toBeCloseTo(120 / 3 + 1.05 * derive(self).ad * 1.9 / 2.4, 6);
+    expect(enemy.totals.damageTaken - before).toBeCloseTo(120 / 3 + 1 * derive(self).ad * 1.9 / 2.4, 6);
   });
 
   it("averages critical and noncritical damage after their distinct armor mitigation", () => {

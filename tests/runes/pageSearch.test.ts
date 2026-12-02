@@ -18,18 +18,18 @@ import { STORED_MATCH_SECONDS, storedRuneState } from "../../runes/pageState";
 let catalogs: PageCatalogs;
 let data: Awaited<ReturnType<typeof loadSimData>>;
 beforeAll(async () => {
-  data = await loadSimData("16.21");
-  const runes = await loadRuneCatalog(path.join(datasetDir("16.21"), "rune-sources"));
+  data = await loadSimData("16.23");
+  const runes = await loadRuneCatalog(path.join(datasetDir("16.23"), "rune-sources"));
   catalogs = {
-    runes, combat: await loadCombatRuneRules("16.21", runes), shards: await loadShardRules("16.21", runes),
-    items: await loadItemCatalog("16.21"), spells: await loadSpellCatalog("16.21"),
+    runes, combat: await loadCombatRuneRules("16.23", runes), shards: await loadShardRules("16.23", runes),
+    items: await loadItemCatalog("16.23"), spells: await loadSpellCatalog("16.23"),
   };
 });
 
 const fighterFor = async (name: string, build: string[], spells = ["Flash", "Ignite"]): Promise<PageFighter> => {
   const champion = findChampion(data.champions, name);
   return {
-    spec: (await loadFighter("16.21", champion)).spec, adaptiveType: champion.adaptiveType, build, spells,
+    spec: (await loadFighter("16.23", champion)).spec, adaptiveType: champion.adaptiveType, build, spells,
     eligibility: await reviewAdaptiveItemBuild(catalogs.items, build).catch(() => undefined),
   };
 };
@@ -70,12 +70,13 @@ describe("the per-champion page search", () => {
     expect(pageSample(ids, "Aatrox")).toEqual(pageSample(ids, "Darius").map((id, i) => (id === "Aatrox" ? pageSample(ids, "Aatrox")[i]! : id)));
   });
 
-  it("chooses among implemented and no-effect runes, never Guardian or the build-reading runes", () => {
+  it("chooses among implemented and no-effect runes: Guardian, which needs allies, and the build-reading runes, which read the build equipped after the page", () => {
     expect(pageCandidate(8010)).toBe(true);
     expect(pageCandidate(8137)).toBe(true);
-    expect(pageCandidate(8465)).toBe(false);
-    expect(pageCandidate(8304)).toBe(false);
-    expect(pageCandidate(8316)).toBe(false);
+    expect(pageCandidate(8465)).toBe(true);
+    expect(pageCandidate(8313)).toBe(false);
+    expect(pageCandidate(8304)).toBe(true);
+    expect(pageCandidate(8316)).toBe(true);
   });
 
   it("equips a whole page on both sides with items and spells", async () => {
@@ -89,13 +90,14 @@ describe("the per-champion page search", () => {
     expect(b.spells?.spells.map((spell) => spell.name)).toEqual(["Flash", "Ghost"]);
   });
 
-  it("refuses a purchased-stat page on a build the adaptive review rejects", async () => {
+  it("refuses a purchased-stat page on a build without the adaptive review, and reviews Rabadon's Deathcap", async () => {
     expect(pageNeedsReview(CONQUEROR)).toBe(true);
     expect(pageNeedsReview(DOMINATION)).toBe(true);
     expect(pageNeedsReview({ ...DOMINATION, shards: [5005, 5010, 5011] })).toBe(false);
     const ahri = await fighterFor("Ahri", ["Rabadon's Deathcap"]);
-    expect(ahri.eligibility).toBeUndefined();
-    expect(() => equipPage(ahri, CONQUEROR, catalogs)).toThrow(/adaptive review/);
+    expect(ahri.eligibility?.items).toEqual(["Rabadon's Deathcap"]);
+    expect(() => equipPage(ahri, CONQUEROR, catalogs)).not.toThrow();
+    expect(() => equipPage({ ...ahri, eligibility: undefined }, CONQUEROR, catalogs)).toThrow(/adaptive review/);
   });
 
   it("returns a legal page and the screens behind it", async () => {
@@ -112,7 +114,7 @@ describe("the per-champion page search", () => {
 
 describe("the stored pages", () => {
   it("hold one legal page per champion, of implemented or no-effect runes", async () => {
-    const file = await loadStoredPages("16.21", catalogs.runes);
+    const file = await loadStoredPages("16.23", catalogs.runes);
     expect(Object.keys(file.pages).sort()).toEqual(Object.keys(KITS).sort());
     expect(file.method.sampleSize).toBe(SAMPLE_SIZE);
     for (const entry of Object.values(file.pages)) expect(pageRunes(entry.page).every(pageCandidate)).toBe(true);

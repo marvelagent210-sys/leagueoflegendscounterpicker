@@ -9,7 +9,7 @@ import { ASSUMPTION_ALTERNATIVES, assumptionCases, caseSettings } from "../../we
 import { DEFAULT_APP_SETTINGS, sanitize } from "../../web/src/settings";
 import { type SimSource, kitFor } from "../../web/src/sim/run";
 
-const DIR = path.join(import.meta.dirname, "..", "..", "data", "16.21");
+const DIR = path.join(import.meta.dirname, "..", "..", "data", "16.23");
 const read = <T>(file: string): T => JSON.parse(readFileSync(path.join(DIR, file), "utf8")) as T;
 const champions = new Map(read<ChampionDataset>("champions.json").champions.map((c) => [c.id, c]));
 const source: SimSource = {

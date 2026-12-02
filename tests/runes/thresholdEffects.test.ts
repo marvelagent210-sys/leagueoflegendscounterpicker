@@ -11,7 +11,7 @@ import { thresholdEnemyHooks } from "../../runes/thresholdEffects";
 import { fighter } from "../sim/kits";
 
 const rules: CombatRuneRules = {
-  schema: 1, dataset: "16.21", patch: "26.21",
+  schema: 1, dataset: "16.23", patch: "26.23",
   conditioning: { armor: 8, magicResistance: 8, totalRatio: 0.03, unlockSeconds: 720 },
   gatheringStorm: { intervalSeconds: 600, forceCoefficient: 4, adRatio: 0.6, apRatio: 1 },
   absoluteFocus: { modelLevel: 20, healthThreshold: 0.7, adaptiveForce: 564 / 17, adRatio: 0.6, apRatio: 1 },

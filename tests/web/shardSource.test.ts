@@ -6,16 +6,16 @@ import type { RuneCatalog } from "../../runes/catalog";
 import type { StatShardData } from "../../runes/shardData";
 import { createSourceLoader, type JsonLoader } from "../../web/src/sim/source";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
-const rules = await loadShardRules("16.21", catalog);
-const champions = JSON.parse(readFileSync("data/16.21/champions.json", "utf8")) as ChampionDataset;
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
+const rules = await loadShardRules("16.23", catalog);
+const champions = JSON.parse(readFileSync("data/16.23/champions.json", "utf8")) as ChampionDataset;
 const dataUrl = "https://test/current/";
 
 function shardData(fingerprint = "revision-a"): StatShardData {
   return {
-    schema: 1, dataset: "16.21", patch: "26.21", simulationFingerprint: fingerprint,
+    schema: 1, dataset: "16.23", patch: "26.23", simulationFingerprint: fingerprint,
     catalog: {
-      schema: 1, dataset: "16.21", patch: "26.21",
+      schema: 1, dataset: "16.23", patch: "26.23",
       shardSlots: structuredClone(catalog.shardSlots), shards: structuredClone(catalog.shards),
     },
     rules: structuredClone(rules),
@@ -71,7 +71,7 @@ describe("browser stat-shard source loading", () => {
     });
     const source = await load(dataUrl, "revision-a");
     await expect(source.statShards!()).rejects.toThrow("Shard data offline");
-    await expect(source.statShards!()).resolves.toMatchObject({ dataset: "16.21", simulationFingerprint: "revision-a" });
+    await expect(source.statShards!()).resolves.toMatchObject({ dataset: "16.23", simulationFingerprint: "revision-a" });
     expect(await load(dataUrl, "revision-a")).toBe(source);
     expect(shardRequests()).toHaveLength(2);
     expect(fetcher.mock.calls.filter(([url]) => url.endsWith("champions.json"))).toHaveLength(1);
@@ -92,7 +92,7 @@ describe("browser stat-shard source loading", () => {
     const { load, shardRequests } = loader(() => attempts++ === 0 ? invalid : shardData());
     const source = await load(dataUrl, "revision-a");
     await expect(source.statShards!()).rejects.toThrow(message);
-    await expect(source.statShards!()).resolves.toMatchObject({ dataset: "16.21", patch: "26.21", simulationFingerprint: "revision-a" });
+    await expect(source.statShards!()).resolves.toMatchObject({ dataset: "16.23", patch: "26.23", simulationFingerprint: "revision-a" });
     expect(shardRequests()).toHaveLength(2);
   });
 

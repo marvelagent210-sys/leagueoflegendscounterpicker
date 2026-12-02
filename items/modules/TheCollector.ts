@@ -14,7 +14,7 @@ export const TheCollector: ItemModule = {
           if (ctx.enemy.alive && ctx.enemy.hp > 0 && ctx.enemy.hp < below * derive(ctx.enemy).maxHp) applyFrom(ctx, item.label, { type: "execute", threshold: { base: 0, ratios: { targetMaxHP: below } } });
         },
       },
-      unmodeled: ["Taxes: gold doesn't matter in a duel."],
+      noDuelEffect: ["Taxes: gold doesn't matter in a duel."],
     };
   },
 };

@@ -33,8 +33,8 @@ function pet(w: World, x = 150, hp = 5000) { return spawnPet(w, w.units[1], { ki
 
 describe("Ezreal pinned numeric and contact contracts", () => {
   it("reads every pinned ability revision and exact versioned global-range evidence", () => {
-    expect(ez.evidence.map((e) => e.revid)).toEqual(expect.arrayContaining([3932280, 4064006, 4059864, 3989862, 4013235]));
-    expect(ez.evidence.some((e) => e.sourceVersion === "16.21.8342754+branch.releases-16-21.content.release" && e.sourceSha256?.length === 64)).toBe(true);
+    expect(ez.evidence.map((e) => e.revid)).toEqual(expect.arrayContaining([3932280, 4064006, 4095254, 3989862, 4095255]));
+    expect(ez.evidence.some((e) => e.sourceVersion === "16.23.8418428+branch.releases-16-23.content.release" && e.sourceSha256?.length === 64)).toBe(true);
     expect(ability(ez.spec, "R").delivery).toMatchObject({ range: 25000, piercing: true });
   });
   it("Q deals 120 + 130% total AD + 40% AP without critical amplification", () => {
@@ -73,9 +73,9 @@ describe("Ezreal pinned numeric and contact contracts", () => {
   it("the exact pinned general blind exception preserves Mystic Shot's damage and refund", () => {
     const w = worldFor(ez.spec); w.units[0].cooldownReady.Q = 135; applyEffect(w, w.units[1], w.units[0], { type: "cc", cc: "blind", duration: 5 }, { scale: 1 }); hit(w, "Q"); expect(w.units[1].totals.damageTaken).toBeCloseTo(120 + 1.3 * derive(w.units[0]).ad + 40); expect(w.units[0].cooldownReady.Q).toBe(90); expect(ez.evidence.some((e) => e.revid === 4061028 && e.text.includes("Blind has no effect"))).toBe(true);
   });
-  it("W detonation is exactly 300 + 100% bonus AD + 90% AP and an ability refunds its mana plus sixty", () => {
+  it("W detonation is exactly 300 + 115% bonus AD + 100% AP and an ability refunds its mana plus sixty", () => {
     const w = worldFor(ez.spec); w.units[0].resource = 100; hit(w, "W"); hit(w, "Q");
-    expect(w.units[1].totals.damageTaken).toBeCloseTo(490 + 120 + 1.3 * derive(w.units[0]).ad + 40); expect(w.units[0].resource).toBe(200);
+    expect(w.units[1].totals.damageTaken).toBeCloseTo(515 + 120 + 1.3 * derive(w.units[0]).ad + 40); expect(w.units[0].resource).toBe(200);
     expect(w.units[1].statuses.some((s) => s.key === "ezreal:flux")).toBe(false);
   });
   it("a shielded triggering ability leaves W attached and grants no detonation mana", () => {
@@ -103,7 +103,7 @@ describe("Ezreal pinned numeric and contact contracts", () => {
   it("a Flux-marked champion takes priority over a nearer pet and E refunds 130 mana on detonation", () => {
     const w = worldFor(ez.spec, 700), target = pet(w, 500); hit(w, "W"); w.units[0].resource = 200; cast(w, "E", { direction: 1, distance: 475 }); through(w, 8);
     expect(w.missiles.find((m) => m.source === "E")?.pet).toBeUndefined(); through(w, 25);
-    expect(target.hp).toBe(5000); expect(w.units[1].totals.damageTaken).toBeCloseTo(415 + 490); expect(w.units[0].resource).toBe(260);
+    expect(target.hp).toBe(5000); expect(w.units[1].totals.damageTaken).toBeCloseTo(415 + 515); expect(w.units[0].resource).toBe(260);
   });
   it("E acquires invisible targets and records ordinary launch-time sight without granting true sight", () => {
     const w = worldFor(ez.spec, 500); state(w, "invisible"); cast(w, "E", { direction: 1, distance: 300 }); through(w, 8);
@@ -123,11 +123,11 @@ describe("Ezreal pinned numeric and contact contracts", () => {
   it("W passes ordinary summons instead of incorrectly attaching to them", () => {
     const w = worldFor(ez.spec, 600), target = pet(w, 200); cast(w, "W"); through(w, 35); expect(target.hp).toBe(5000); expect(target.statuses?.some((s) => s.key === "ezreal:flux") ?? false).toBe(false); expect(w.units[1].statuses.some((s) => s.key === "ezreal:flux")).toBe(true);
   });
-  it("R pierces the pet with its 300-base minion formula and the champion with its full 750-base formula", () => {
-    const w = worldFor(ez.spec, 600), target = pet(w, 200); cast(w, "R"); through(w, 50); expect(target.hp).toBeCloseTo(5000 - 510); expect(w.units[1].totals.damageTaken).toBeCloseTo(960); expect(w.units[0].memory["ezreal:force"]).toBe(2);
+  it("R pierces the pet with its 300-base minion formula and the champion with its full 850-base formula", () => {
+    const w = worldFor(ez.spec, 600), target = pet(w, 200); cast(w, "R"); through(w, 50); expect(target.hp).toBeCloseTo(5000 - 510); expect(w.units[1].totals.damageTaken).toBeCloseTo(1080); expect(w.units[0].memory["ezreal:force"]).toBe(2);
   });
   it("R keeps its start origin if Ezreal is displaced during the one-second cast", () => {
-    const w = worldFor(ez.spec, 700); cast(w, "R"); w.units[0].x = 2000; through(w, 30); expect(w.missiles.find((m) => m.source === "R")?.x).toBe(0); through(w, 50); expect(w.units[1].totals.damageTaken).toBeCloseTo(960);
+    const w = worldFor(ez.spec, 700); cast(w, "R"); w.units[0].x = 2000; through(w, 30); expect(w.missiles.find((m) => m.source === "R")?.x).toBe(0); through(w, 50); expect(w.units[1].totals.damageTaken).toBeCloseTo(1080);
   });
   it("the policy does not cast Flux at a rival beyond its actual reach", () => {
     const w = worldFor(ez.spec, 5000); w.modes[0] = "fight"; expect(ez.spec.behavior!(perceive(w, 0))).not.toEqual({ kind: "cast", ability: "W" });
@@ -144,7 +144,7 @@ describe("Ezreal pinned numeric and contact contracts", () => {
 describe("Lucian pinned shots and channels", () => {
   it("retains all five wiki revisions and independently attributed versioned level-19 evidence", () => {
     expect(lu.evidence.map((e) => e.revid)).toEqual(expect.arrayContaining([4064854, 4064855, 3594941, 4008455, 4007670]));
-    expect(lu.evidence.find((e) => e.text.includes('"mLevel":19'))).toMatchObject({ revid: 0, sourceSha256: "0d87cb65af12309b40ea7a52bd8ff2187d23db5fb62b013e492cbe490bd43c3d" });
+    expect(lu.evidence.find((e) => e.text.includes('"mLevel":19'))).toMatchObject({ revid: 0, sourceSha256: "87ef13efe85f897cf8221838ba5cfd5a255d740fa2f94b84ed0fa705d501e43c" });
   });
   it("Q deals 250 + 100% bonus AD and has the level-eighteen 0.25-second cast time", () => {
     const w = worldFor(lu.spec); hit(w, "Q"); expect(w.units[1].totals.damageTaken).toBe(350); expect(ability(lu.spec, "Q").castTime).toBe(.25);
@@ -268,7 +268,7 @@ describe("Lucian pinned shots and channels", () => {
     for (const [spec, key] of [[ez.spec, "Wpop"], [lu.spec, "Rbullet"]] as const) { const w = worldFor(spec); expect(canCast(w, w.units[0], ability(spec, key))).toBe(false); }
   });
   it.each([["Ezreal", ez.spec], ["Lucian", lu.spec]] as const)("%s spends the full real budget, preserves reflection and uses all four slots", (_name, spec) => {
-    const prices = (JSON.parse(readFileSync(new URL("../../data/16.21/rules.json", import.meta.url), "utf8")) as { statPrices: StatPrices }).statPrices;
+    const prices = (JSON.parse(readFileSync(new URL("../../data/16.23/rules.json", import.meta.url), "utf8")) as { statPrices: StatPrices }).statPrices;
     const darius = kit("Darius").spec, forward = simulateMatchup(spec, darius, 15000, prices, { settings: { log: true } }), reverse = simulateMatchup(darius, spec, 15000, prices);
     expect(forward.builds).toEqual([reverse.builds[1], reverse.builds[0]]); for (const build of forward.builds) expect(Object.values(build.spent).reduce((s, v) => s + v, 0)).toBeCloseTo(15000, 8);
     expect(Math.abs(forward.score + reverse.score)).toBeLessThan(1e-12); const reflected = [1, 0, 2, 3, 4, 5];

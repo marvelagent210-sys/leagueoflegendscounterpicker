@@ -1,0 +1,145 @@
+# Searches every champion's rune page (npm run build:pages) on GitHub's runners, split into
+# parts that run side by side, then merges the parts into data/<dataset>/rune-pages.json and
+# commits it to the branch it ran on. A new patch's pages are searched with an earlier dataset's
+# builds ("buildsFrom"), before the new patch's own build matrix exists.
+#
+# Start it by pushing a change to .github/rune-pages-request.json (any branch), or from the
+# Actions tab.
+name: Rune pages
+
+on:
+  push:
+    paths: [.github/rune-pages-request.json]
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: Dataset, such as 16.23 (default the request file's)
+        required: false
+        default: ""
+      builds_from:
+        description: Dataset whose build matrix gives the builds (default the request file's, else the dataset's own)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rune-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: 22.22.0
+  # A larger young generation: fights allocate many short-lived objects, and collecting them less
+  # often makes build searches about 7% faster. Worker threads take the flag too; results are unchanged.
+  NODE_OPTIONS: --max-semi-space-size=64
+  PARTS: 20
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      dataset: ${{ steps.plan.outputs.dataset }}
+      builds_from: ${{ steps.plan.outputs.builds_from }}
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: plan
+        name: Read the request
+        env:
+          INPUT_DATASET: ${{ inputs.dataset }}
+          INPUT_BUILDS_FROM: ${{ inputs.builds_from }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const request = fs.existsSync(".github/rune-pages-request.json") ? JSON.parse(fs.readFileSync(".github/rune-pages-request.json", "utf8")) : {};
+            const dataset = process.env.INPUT_DATASET || request.dataset;
+            if (!/^\d+\.\d+$/.test(dataset ?? "")) throw new Error("The request needs a dataset such as 16.23");
+            const buildsFrom = process.env.INPUT_BUILDS_FROM || request.buildsFrom || "";
+            if (buildsFrom && !/^\d+\.\d+$/.test(buildsFrom)) throw new Error("buildsFrom must be a dataset such as 16.21");
+            const parts = Array.from({ length: Number(process.env.PARTS) }, (_, i) => i + 1);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `dataset=${dataset}\nbuilds_from=${buildsFrom}\nparts=${JSON.stringify(parts)}\n`);
+          '
+
+  pages:
+    name: pages ${{ matrix.part }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      # Plain JavaScript computes the same results as tsx, faster (pipeline/cli/bundle.ts).
+      - run: npm run bundle
+      - name: Search this part's champions
+        env:
+          DATASET: ${{ needs.plan.outputs.dataset }}
+          BUILDS_FROM: ${{ needs.plan.outputs.builds_from }}
+          PART: ${{ matrix.part }}/${{ env.PARTS }}
+        run: |
+          args=(--dataset "$DATASET" --part "$PART" --out "pages-${{ matrix.part }}.json")
+          if [ -n "$BUILDS_FROM" ]; then args+=(--builds-from "$BUILDS_FROM"); fi
+          node .bundle/runePages.mjs "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pages-${{ matrix.part }}
+          path: pages-${{ matrix.part }}.json
+          if-no-files-found: error
+          retention-days: 7
+
+  merge:
+    needs: [plan, pages]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      DATASET: ${{ needs.plan.outputs.dataset }}
+      BRANCH: ${{ github.ref_name }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      # Plain JavaScript computes the same results as tsx, faster (pipeline/cli/bundle.ts).
+      - run: npm run bundle
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pages-*
+          path: parts
+          merge-multiple: true
+      - name: Merge the parts into the dataset's pages
+        run: |
+          files=$(ls parts/pages-*.json | paste -sd, -)
+          node .bundle/runePages.mjs --dataset "$DATASET" --merge "$files"
+      - name: Commit the pages to the branch
+        run: |
+          git add "data/$DATASET/rune-pages.json"
+          if git diff --cached --quiet; then
+            echo "The search reproduced the committed pages exactly; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Rune pages for $DATASET on GitHub Actions" -m "Parts: $RUN_URL"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$BRANCH"; then exit 0; fi
+            git fetch origin "$BRANCH"
+            git rebase "origin/$BRANCH" || { git rebase --abort; echo "::error::The branch changed the pages during the search"; exit 1; }
+          done
+          echo "::error::Could not push the pages"
+          exit 1

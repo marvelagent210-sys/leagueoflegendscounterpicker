@@ -32,11 +32,11 @@ const slow = (w: World, self = false) => w.units[self ? 0 : 1].statuses.find(s =
 describe("Xerath pinned source and ordinary setup", () => {
   it("retains all five full primary revisions, nine exact object-scoped sources and the pinned basic speed", () => {
     const b = compiled();
-    expect(new Set(b.evidence.filter(e => e.revid).map(e => e.revid))).toEqual(new Set([3881560, 3986753, 4057478, 4002918, 4008622]));
+    expect(new Set(b.evidence.filter(e => e.revid).map(e => e.revid))).toEqual(new Set([3881560, 3986753, 4098569, 4002918, 4008622]));
     expect(records("Xerath").every(a => a.sources?.some(s => s.page.revid === a.page.revid && s.text.some(t => t.includes("Ability data"))))).toBe(true);
     expect(records("Xerath").reduce((n, a) => n + (a.gameSources?.length ?? 0), 0)).toBe(9);
     expect(b.spec.attack.missileSpeed).toBe(2000);
-    expect(b.evidence.some(e => e.sourceSha256 === "7bf2c884ad79b8fa87b4e393dc6ff51e60a0c4fe3881ce6d7a6a1a55019867d4")).toBe(true);
+    expect(b.evidence.some(e => e.sourceSha256 === "882d1bea9be3ad322685816f9701a6e611ab57239209a4e997623cbec8bfe5ee")).toBe(true);
   });
   it("reads maximum-rank costs, cooldowns and channel restrictions", () => {
     const w = arena();

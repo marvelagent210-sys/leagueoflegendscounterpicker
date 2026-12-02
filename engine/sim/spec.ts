@@ -1108,6 +1108,8 @@ export interface KitHooks {
   onAttackResolved?(ctx: HookContext & { blocked: boolean; missed: boolean }): void;
   /** Resolution of an actual pet target, kept separate from champion-only callbacks. */
   onAttackPetResolved?(ctx: HookContext & { pet: Pet; blocked: boolean; missed: boolean }): void;
+  /** This champion's ability was blocked by the target's spell shield (Evelynn's marks still consumed by some). */
+  onOwnAbilitySpellShielded?(ctx: HookContext & { ability: AbilitySpec; scale: number }): void;
   /** A hostile packet actually consumed this champion's spell shield, after charge removal. */
   onSpellShieldBlock?(ctx: HookContext & { source: Unit; shield: Readonly<Status>; ability?: AbilitySpec; effects: readonly Effect[]; originX: number }): void;
   /** The stance negated a hit; immobilizing says Riposte itself prevented an immobilize. */
@@ -1372,6 +1374,14 @@ export interface FighterSpec {
   };
   base: BaseStats;
   bonus?: BonusStats;
+  /**
+   * What item passives add to adaptive force's AD-or-AP comparison at the start of a fight,
+   * beside the purchased bonus (runes/shards.ts): flat AD (Overlord's Bloodmail's Tyranny) and a
+   * share of AP (Rabadon's Deathcap's Magical Opus). It grants nothing itself.
+   */
+  adaptiveStart?: { ad: number; apShare: number };
+  /** The items the fighter holds (after Tear transformations), as runes that read the build see them. */
+  heldItems?: readonly { name: string; kind: string; stats: Readonly<Record<string, number>> }[];
   attack: AttackSpec;
   abilities: AbilitySpec[];
   /** Reviewed source classifications keyed by spell name, shared across this kit's forms. */

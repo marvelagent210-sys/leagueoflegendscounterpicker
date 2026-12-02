@@ -1,0 +1,102 @@
+# Patch preparation (docs/IMPROVEMENT_ROADMAP.md step 8): once a week, after patch monitoring,
+# or by hand from the Actions tab, checks whether Data Dragon has a newer patch than the newest
+# dataset. When it does, it fetches the patch, builds the dataset collecting everything that no
+# longer checks out (curated evidence, kits, items, rune sources) rather than stopping at the
+# first, and opens a pull request with the data and that list: what is left to review before
+# the rune pages and the refresh run. It changes nothing on the default branch.
+name: Patch preparation
+
+on:
+  schedule:
+    - cron: "47 8 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: patch-preparation
+
+env:
+  NODE_VERSION: 22.22.0
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - id: check
+        name: Is there a newer patch, not yet prepared?
+        run: |
+          mkdir -p out
+          npx tsx pipeline/cli/nextPatch.ts --check | tee out/check.json
+          dataset=$(node -e 'console.log(require("./out/check.json").dataset)')
+          previous=$(node -e 'console.log(require("./out/check.json").previous)')
+          fresh=$(node -e 'console.log(require("./out/check.json").new)')
+          echo "dataset=$dataset" >> "$GITHUB_OUTPUT"
+          echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          if [ "$fresh" != "true" ]; then echo "Dataset $previous is the newest patch."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if git ls-remote --exit-code --heads origin "patch-$dataset" > /dev/null; then echo "Branch patch-$dataset already exists."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+      - if: steps.check.outputs.go == 'true'
+        name: Fetch the patch's sources
+        run: |
+          npm run fetch
+          npm run fetch:runes -- --dataset "${{ steps.check.outputs.dataset }}"
+      - if: steps.check.outputs.go == 'true'
+        name: Build the dataset, collecting what no longer checks out
+        env:
+          DATASET: ${{ steps.check.outputs.dataset }}
+          PREVIOUS: ${{ steps.check.outputs.previous }}
+        run: |
+          # Each step's failure is recorded for the pull request rather than ending the run.
+          step() { name="$1"; shift; "$@" > "out/${name/:/-}.log" 2>&1 || cp "out/${name/:/-}.log" "out/${name/:/-}.failed.log"; tail -3 "out/${name/:/-}.log"; }
+          npx tsx pipeline/build.ts --dataset "$DATASET" --skip-duels --problems out/problems.md > out/build-data.log 2>&1 || true
+          tail -3 out/build-data.log
+          if [ ! -f out/problems.md ]; then cp out/build-data.log "out/build-data.failed.log"; echo "::error::build:data stopped before its review list"; exit 1; fi
+          step build:items npm run build:items -- --dataset "$DATASET"
+          step build:summoners npm run build:summoners -- --dataset "$DATASET"
+          step build:runes npm run build:runes -- --dataset "$DATASET"
+          step fetch:rune-sources npm run fetch:rune-sources -- --dataset "$DATASET" --from "$PREVIOUS" --report out/rune-sources.md
+          step diff:datasets npm run diff:datasets -- --from "$PREVIOUS" --to "$DATASET" --out out/diff.md
+          # The measurements carry over: the checker plays them against the new dataset.
+          node -e '
+            const fs = require("fs"), [, , from, to] = process.argv;
+            const file = JSON.parse(fs.readFileSync(`data/${from}/measurements.json`, "utf8"));
+            fs.writeFileSync(`data/${to}/measurements.json`, JSON.stringify({ ...file, dataset: to }, null, 1) + "\n");
+          ' "$PREVIOUS" "$DATASET"
+      - if: steps.check.outputs.go == 'true'
+        name: Open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATASET: ${{ steps.check.outputs.dataset }}
+          BASE: ${{ github.event.repository.default_branch }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          npx tsx pipeline/cli/nextPatch.ts --body out
+          git switch -c "patch-$DATASET"
+          git add "data/$DATASET"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Patch preparation: dataset $DATASET" -m "Fetched and built by $RUN_URL; the review list is in the pull request."
+          git push origin "patch-$DATASET"
+          # A repository that doesn't let Actions open pull requests still gets the branch.
+          if ! gh api "repos/${{ github.repository }}/pulls" -f title="Patch ${DATASET}: prepared dataset and review list" -f head="patch-$DATASET" -f base="$BASE" -F body=@out/body.md --jq .html_url; then
+            echo "::warning::Could not open the pull request (Settings → Actions → General → allow GitHub Actions to create pull requests). The branch patch-$DATASET is pushed."
+          fi
+          cat out/body.md >> "$GITHUB_STEP_SUMMARY"
+      - if: always() && steps.check.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: patch-preparation
+          path: out
+          retention-days: 30

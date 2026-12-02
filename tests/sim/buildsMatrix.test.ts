@@ -34,14 +34,14 @@ describe("build matrix checkpoints", () => {
     const directory = await mkdtemp(path.join(tmpdir(), "builds-"));
     directories.push(directory);
     const context = { directory, fingerprint: "f1", format: "sixItems" };
-    await writeBuildsCheckpoint(context, "16.21", ["Darius", "Garen"], result(0));
-    expect(await readBuildsCheckpoint(context, "16.21", ["Darius", "Garen"])).toEqual(result(0));
-    expect(await readBuildsCheckpoint({ ...context, fingerprint: "f2" }, "16.21", ["Darius", "Garen"])).toBeUndefined();
-    expect(await readBuildsCheckpoint({ ...context, format: "fiveItemsWithBoots" }, "16.21", ["Darius", "Garen"])).toBeUndefined();
-    expect(await readBuildsCheckpoint(context, "16.21", ["Garen", "Darius"])).toBeUndefined();
+    await writeBuildsCheckpoint(context, "16.23", ["Darius", "Garen"], result(0));
+    expect(await readBuildsCheckpoint(context, "16.23", ["Darius", "Garen"])).toEqual(result(0));
+    expect(await readBuildsCheckpoint({ ...context, fingerprint: "f2" }, "16.23", ["Darius", "Garen"])).toBeUndefined();
+    expect(await readBuildsCheckpoint({ ...context, format: "fiveItemsWithBoots" }, "16.23", ["Darius", "Garen"])).toBeUndefined();
+    expect(await readBuildsCheckpoint(context, "16.23", ["Garen", "Darius"])).toBeUndefined();
     const file = path.join(directory, `${["Darius", "Garen"].map((id) => Buffer.from(id).toString("base64url")).join(".")}.json`);
     await writeFile(file, (await readFile(file, "utf8")).slice(0, 40));
-    expect(await readBuildsCheckpoint(context, "16.21", ["Darius", "Garen"])).toBeUndefined();
+    expect(await readBuildsCheckpoint(context, "16.23", ["Darius", "Garen"])).toBeUndefined();
   });
 
   it("refuse results whose score isn't their scenarios' weighted mean, or whose builds or loadouts aren't whole", async () => {
@@ -52,7 +52,7 @@ describe("build matrix checkpoints", () => {
     expect(validBuildsResult({ ...result(0), loadouts: [ignite] })).toBe(false);
     expect(validBuildsResult({ ...result(0), loadouts: [{ spells: ["Flash", "Flash"] }, barrier] })).toBe(false);
     expect(validBuildsResult({ ...result(0), loadouts: [{ spells: ["Flash"] }, barrier] })).toBe(false);
-    await expect(writeBuildsCheckpoint({ directory: tmpdir(), fingerprint: "f1", format: "sixItems" }, "16.21", ["A", "B"], { ...result(0), score: 2 })).rejects.toThrow(TypeError);
+    await expect(writeBuildsCheckpoint({ directory: tmpdir(), fingerprint: "f1", format: "sixItems" }, "16.23", ["A", "B"], { ...result(0), score: 2 })).rejects.toThrow(TypeError);
   });
 });
 
@@ -61,10 +61,10 @@ describe("the build matrix file", () => {
   const pairs: Array<[string, string]> = [["Ahri", "Darius"], ["Ahri", "Garen"], ["Darius", "Garen"]];
   const results = [result(0, 0.5), { ...result(1, -0.25), variants: [{ side: 1 as const, options: { tripleTonic: 1 } }] }, result(2, 0)];
   const provenance = { schema: 1 as const, fingerprint: "abc" };
-  const file = JSON.parse(simulatedBuildsJson("16.21", "26.21", "sixItems", ids, pairs, results, provenance)) as PrecomputedBuilds;
+  const file = JSON.parse(simulatedBuildsJson("16.23", "26.23", "sixItems", ids, pairs, results, provenance)) as PrecomputedBuilds;
 
   it("holds every pairing both ways, each side's build and loadout by index, and passes its own check", () => {
-    expect(precomputedBuildsCurrent(file, "16.21", "26.21", "abc", "sixItems", ids)).toBe(true);
+    expect(precomputedBuildsCurrent(file, "16.23", "26.23", "abc", "sixItems", ids)).toBe(true);
     expect(file.matchups.Darius!.Ahri![0]).toBe(-0.5);
     expect(file.builds.Ahri!.Darius!.map((i) => file.items[i])).toEqual(["Infinity Edge", "Guardian Angel"]);
     expect(file.builds.Darius!.Ahri!.map((i) => file.items[i])).toEqual(["Sunfire Aegis", "Thornmail", "Frozen Heart"]);
@@ -76,23 +76,23 @@ describe("the build matrix file", () => {
   });
 
   it("fails the check for other inputs, another format, or a missing build", () => {
-    expect(precomputedBuildsCurrent(file, "16.21", "26.21", "other", "sixItems", ids)).toBe(false);
-    expect(precomputedBuildsCurrent(file, "16.21", "26.21", "abc", "fiveItemsWithBoots", ids)).toBe(false);
+    expect(precomputedBuildsCurrent(file, "16.23", "26.23", "other", "sixItems", ids)).toBe(false);
+    expect(precomputedBuildsCurrent(file, "16.23", "26.23", "abc", "fiveItemsWithBoots", ids)).toBe(false);
     const missing = structuredClone(file);
     delete missing.builds.Garen!.Ahri;
     expect(buildsComplete(missing as unknown as Record<string, unknown>, ids)).toBe(false);
-    expect(precomputedBuildsCurrent(missing, "16.21", "26.21", "abc", "sixItems", ids)).toBe(false);
+    expect(precomputedBuildsCurrent(missing, "16.23", "26.23", "abc", "sixItems", ids)).toBe(false);
     const short = structuredClone(file);
     short.loadouts!.Garen!.Ahri = short.loadouts!.Garen!.Ahri!.slice(1);
     expect(loadoutsComplete(short as unknown as Record<string, unknown>, ids)).toBe(false);
-    expect(precomputedBuildsCurrent(short, "16.21", "26.21", "abc", "sixItems", ids)).toBe(false);
+    expect(precomputedBuildsCurrent(short, "16.23", "26.23", "abc", "sixItems", ids)).toBe(false);
     const older = structuredClone(file);
     delete older.loadouts;
-    expect(precomputedBuildsCurrent(older, "16.21", "26.21", "abc", "sixItems", ids)).toBe(false);
+    expect(precomputedBuildsCurrent(older, "16.23", "26.23", "abc", "sixItems", ids)).toBe(false);
   });
 
   it("reports each champion's items and second summoner spells across its matchups", () => {
-    const report = buildsReport("26.21", "sixItems", ids, pairs, results, new Map([["Ahri", "Ahri"]]));
+    const report = buildsReport("26.23", "sixItems", ids, pairs, results, new Map([["Ahri", "Ahri"]]));
     expect(report).toContain("3 pairings");
     expect(report).toContain("| Ahri | Guardian Angel 100%, Infinity Edge 100% |");
     // Ahri is side one twice (Ignite); Garen is side two twice (Barrier).

@@ -42,8 +42,9 @@ const annie: KitModule = {
     const duration = r.quoted("for up to 45 seconds");
     const hp = pet.stat("hp");
     const hpAP = pet.quoted("(+ 50% AP)") / 100;
-    const hit: Formula = { base: pet.stat("damage"), ratios: { AP: pet.quoted("30 / 45 / 60 (+ 10% AP)", 3) / 100 } };
-    const auraPhrase = "Tibbers deals 2 / 3 / 4 (+ 1% AP) magic damage to all enemies within a 350 unit radius every 0.25 seconds";
+    const hpBonusHealth = pet.quoted("(+ 150% bonus health)") / 100;
+    const hit: Formula = { base: pet.stat("damage"), ratios: { AP: pet.quoted("30 / 50 / 70 (+ 10% AP)", 3) / 100 } };
+    const auraPhrase = "Tibbers deals 2.5 / 3.75 / 5 (+ 1% AP) magic damage to all enemies within a 350 unit radius every 0.25 seconds";
     const aura: Formula = { base: pet.quoted(auraPhrase, 2), ratios: { AP: pet.quoted(auraPhrase, 3) / 100 } };
     const auraInterval = pet.quoted(auraPhrase, 5);
     const attackRange = pet.stat("range");
@@ -83,7 +84,7 @@ const annie: KitModule = {
     const tibbersSpec = (ctx: HookContext): PetSpec => ({
       kind: TIBBERS,
       name: pet.name,
-      hp: hp + hpAP * derive(ctx.self).ap,
+      hp: hp + hpAP * derive(ctx.self).ap + hpBonusHealth * derive(ctx.self).bonusHp,
       armor: petArmor,
       mr: petMR,
       radius: petRadius,

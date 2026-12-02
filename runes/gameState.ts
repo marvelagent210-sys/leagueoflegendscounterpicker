@@ -37,6 +37,8 @@ export function runeState(rules: CombatRuneRules, selection: readonly number[], 
   const legend = has(9103) ? rules.legendBloodline : has(9104) ? rules.legendAlacrity : has(9105) ? rules.legendHaste : undefined;
   if (legend) options.legendPoints = share(legend.maxStacks, state.legendShare) * legend.pointsPerStack;
   if (has(8021)) options.energizedCharges = 100;
+  // Jack of All Trades and Magical Footwear read the build equipped after the page.
+  if (has(8316) || has(8304)) { options.heldItems = "build"; options.reviewedAdaptiveBuild = true; }
   if (has(8451)) options.overgrowthDeaths = share(rules.overgrowth.thresholdUnits, state.overgrowthShare);
   if (has(8236) || has(8429) || has(8345)) options.matchSeconds = state.matchSeconds;
   if (has(8226) && resourceType === "Mana") options.manaflowHistory = { stacks: share(rules.manaflowBand.maxMana / rules.manaflowBand.manaPerStack, state.manaflowShare), timerSeconds: 0 };

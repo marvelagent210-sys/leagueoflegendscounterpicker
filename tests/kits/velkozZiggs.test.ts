@@ -30,7 +30,7 @@ function hit(world: World, key: string) { const spec = ability(world.units[0].sp
 
 describe("Vel'Koz pinned mechanics", () => {
   it("reads all five revisions and the level-twenty passive value", () => {
-    expect(vel.evidence.map((row) => row.revid)).toEqual(expect.arrayContaining([4088378, 4088965, 4008545, 3952590, 4012050]));
+    expect(vel.evidence.map((row) => row.revid)).toEqual(expect.arrayContaining([4088378, 4088965, 4008545, 3952590, 4095266]));
     const world = worldFor(vel.spec); hit(world, "Q"); hit(world, "W"); hit(world, "E");
     expect(world.units[1].totals.damageTaken).toBeCloseTo(330 + 130 + 220 + 290);
     expect(world.units[0].memory["velkoz:deconstruction"]).toBe(0);
@@ -59,9 +59,9 @@ describe("Vel'Koz pinned mechanics", () => {
   it("one shield negates W ripple while collapse remains independent", () => { const world = worldFor(vel.spec); state(world, "spellShield"); cast(world, "W"); through(world, 30); expect(world.units[1].totals.damageTaken).toBeCloseTo(190); });
   it.each([[0, .25], [150, .25], [475, .40], [800, .55]])("E distance %i uses a sourced/interpolated %f-second flight after casting", (distance, seconds) => { const world = worldFor(vel.spec, Math.max(distance, 1)); cast(world, "E", { direction: 1, distance }); through(world, 8 + Math.ceil(seconds * 30 - 1e-6) - 1); expect(world.units[1].totals.damageTaken).toBe(0); through(world, 8 + Math.ceil(seconds * 30 - 1e-6) + 1); expect(world.units[1].totals.damageTaken).toBeCloseTo(220); });
   it("E displacement immunity retains damage and stacks while suppressing both controls", () => { const world = worldFor(vel.spec); state(world, "displacementImmune"); hit(world, "E"); expect(world.units[1].totals.damageTaken).toBeCloseTo(220); expect(world.units[1].statuses.some((status) => status.kind === "cc")).toBe(false); expect(world.units[0].memory["velkoz:deconstruction"]).toBe(1); });
-  it("R delivers thirteen pulses on a separate three-stack clock", () => { const world = worldFor(vel.spec); cast(world, "R"); through(world, 11); expect(world.units[1].totals.damageTaken).toBe(0); through(world, 84); expect(world.units[0].memory.rayPulses).toBe(13); expect(world.log.filter((entry) => entry.text.includes("Life Form Disintegration Ray deals"))).toHaveLength(13); expect(world.units[1].totals.damageTaken).toBeCloseTo(1050 + 290); expect(world.units[0].memory["velkoz:deconstruction"]).toBe(0); });
+  it("R delivers ten pulses on a separate three-stack clock", () => { const world = worldFor(vel.spec); cast(world, "R"); through(world, 7); expect(world.units[1].totals.damageTaken).toBe(0); through(world, 86); expect(world.units[0].memory.rayPulses).toBe(10); expect(world.log.filter((entry) => entry.text.includes("Life Form Disintegration Ray deals"))).toHaveLength(10); expect(world.units[1].totals.damageTaken).toBeCloseTo(1075 + 290); expect(world.units[0].memory["velkoz:deconstruction"]).toBe(0); });
   it("R changes future pulse type after independent research and never hits a rival wholly behind", () => { const world = worldFor(vel.spec); cast(world, "R"); through(world, 70); expect(world.log.some((entry) => entry.text.includes("Life Form Disintegration Ray deals") && entry.text.includes("magic damage"))).toBe(true); through(world, 84); expect(world.log.some((entry) => entry.text.includes("Life Form Disintegration Ray deals") && entry.text.includes("true damage"))).toBe(true); const other = worldFor(vel.spec); cast(other, "R"); other.units[1].x = -100; through(other, 84); expect(other.units[1].totals.damageTaken).toBe(0); });
-  it("R root does not interrupt, silence does, and recast has a one-second channel lock", () => { const world = worldFor(vel.spec); cast(world, "R"); expect(canCast(world, world.units[0], ability(vel.spec, "Rend"))).toBe(false); world.tick = 36; expect(canCast(world, world.units[0], ability(vel.spec, "Rend"))).toBe(true); applyEffect(world, world.units[1], world.units[0], { type: "cc", cc: "root", duration: 2 }, { scale: 1 }); expect(world.units[0].action?.kind).toBe("channel"); applyEffect(world, world.units[1], world.units[0], { type: "cc", cc: "silence", duration: 2 }, { scale: 1 }); expect(world.units[0].action).toBeUndefined(); });
+  it("R root does not interrupt, silence does, and recast has a one-second channel lock", () => { const world = worldFor(vel.spec); cast(world, "R"); expect(canCast(world, world.units[0], ability(vel.spec, "Rend"))).toBe(false); world.tick = 38; expect(canCast(world, world.units[0], ability(vel.spec, "Rend"))).toBe(true); applyEffect(world, world.units[1], world.units[0], { type: "cc", cc: "root", duration: 2 }, { scale: 1 }); expect(world.units[0].action?.kind).toBe("channel"); applyEffect(world, world.units[1], world.units[0], { type: "cc", cc: "silence", duration: 2 }, { scale: 1 }); expect(world.units[0].action).toBeUndefined(); });
   it("enemy pets gain their own deconstruction without researching their owner", () => { const world = worldFor(vel.spec, 1500); const pet = spawnPet(world, world.units[1], { kind: "dummy", name: "Dummy pet", hp: 10000, armor: 0, mr: 0, radius: 35, moveSpeed: 0, duration: 20 }, 200); cast(world, "W"); through(world, 30); expect(pet.memory["velkoz:deconstruction:0"]).toBe(2); expect(world.units[0].memory["velkoz:research:until"]).toBeUndefined(); });
   it("Q refunds its sourced thirty mana when the following passive proc is lethal", () => {
     const world = worldFor(vel.spec); hit(world, "W"); hit(world, "E"); world.units[1].hp = 500;
@@ -74,9 +74,9 @@ describe("Vel'Koz pinned mechanics", () => {
     expect(world.units[0].resource).toBeCloseTo(initial - 60 + 30); expect(world.units[0].memory["velkoz:research:until"]).toBeUndefined();
   });
   it("ray pulses announce real forward ground threats and vanish on interruption", () => {
-    const world = worldFor(vel.spec); cast(world, "R"); through(world, 8);
+    const world = worldFor(vel.spec); cast(world, "R"); through(world, 7);
     const threats = perceive(world, 1).threats.filter((threat) => threat.source === "rayMagic");
-    expect(threats).toHaveLength(13); expect(threats[0]!.damage).toBeCloseTo(1050 / 13);
+    expect(threats).toHaveLength(10); expect(threats[0]!.damage).toBeCloseTo(1075 / 10);
     applyEffect(world, world.units[1], world.units[0], { type: "cc", cc: "stun", duration: 1 }, { scale: 1 });
     through(world, 84); expect(world.units[1].totals.damageTaken).toBe(0); expect(world.zones.some((zone) => zone.memory?.rayPulse)).toBe(false);
   });
@@ -127,16 +127,16 @@ describe("Vel'Koz pinned mechanics", () => {
     expect(world.zones.find((zone) => zone.ability === "E")!.x).toBe(300);
     through(world, 40); expect(world.units[1].totals.damageTaken).toBeCloseTo(220);
   });
-  it("R lands on all thirteen absolute pulse ticks and begins cooldown at channel completion", () => {
-    const world = worldFor(vel.spec); cast(world, "R"); through(world, 83);
-    expect(world.units[0].cooldownReady.R).toBe(Infinity); through(world, 84);
-    expect(world.log.filter((entry) => entry.text.includes("Life Form Disintegration Ray deals")).map((entry) => entry.tick)).toEqual(Array.from({ length: 13 }, (_, index) => 12 + index * 6));
-    expect(world.units[0].cooldownReady.R).toBe(84 + 80 * 30);
+  it("R lands on all ten absolute pulse ticks and begins cooldown at channel completion", () => {
+    const world = worldFor(vel.spec); cast(world, "R"); through(world, 85);
+    expect(world.units[0].cooldownReady.R).toBe(Infinity); through(world, 86);
+    expect(world.log.filter((entry) => entry.text.includes("Life Form Disintegration Ray deals")).map((entry) => entry.tick)).toEqual([8, 18, 26, 33, 41, 48, 56, 63, 71, 78]);
+    expect(world.units[0].cooldownReady.R).toBe(86 + 80 * 30);
   });
   it("R's real pulse threats let ordinary defense AI shield a lethal next pulse", () => {
     const world = worldFor(vel.spec); world.units[1].hp = 50;
     world.units[1].spec = { ...world.units[1].spec, abilities: [{ key: "guard", name: "Guard", slot: "W", cooldown: 10, castTime: 0, delivery: { kind: "self" }, onSelf: [{ type: "state", state: "spellShield", duration: 1 }] }] };
-    cast(world, "R"); through(world, 8);
+    cast(world, "R"); through(world, 7);
     expect(react(perceive(world, 1))).toEqual({ kind: "cast", ability: "guard" });
   });
   it("R recast ends pending pulses after its lock and spends neither mana nor a second cooldown", () => {
@@ -145,13 +145,13 @@ describe("Vel'Koz pinned mechanics", () => {
     expect(world.units[0].cooldownReady.R).toBe(36 + 80 * 30);
   });
   it("one spell shield blocks only the next ray pulse", () => {
-    const world = worldFor(vel.spec); cast(world, "R"); through(world, 8); state(world, "spellShield"); through(world, 18);
-    expect(world.units[1].totals.damageTaken).toBeCloseTo(1050 / 13); expect(world.units[0].memory.rayPulses).toBe(2);
+    const world = worldFor(vel.spec); cast(world, "R"); through(world, 5); state(world, "spellShield"); through(world, 18);
+    expect(world.units[1].totals.damageTaken).toBeCloseTo(1075 / 10); expect(world.units[0].memory.rayPulses).toBe(2);
   });
 });
 
 describe("Ziggs pinned mechanics and finite ground objects", () => {
-  it("reads all five source revisions, level-twenty passive, and explicit geometry options", () => { expect(zig.evidence.map((entry) => entry.revid)).toEqual(expect.arrayContaining([4005222, 4008669, 4008672, 4008673, 4008677])); expect(zig.options).toEqual({ firstBounceShare: 325 / 550, innerMineRadius: 100 }); const world = worldFor(zig.spec); startAttack(world, world.units[0]); through(world, 20); expect(world.units[1].totals.damageTaken).toBeCloseTo(115.9615 + 234); });
+  it("reads all five source revisions, level-twenty passive, and explicit geometry options", () => { expect(zig.evidence.map((entry) => entry.revid)).toEqual(expect.arrayContaining([4096146, 4008669, 4008672, 4008673, 4008677])); expect(zig.options).toEqual({ firstBounceShare: 325 / 550, innerMineRadius: 100 }); const world = worldFor(zig.spec); startAttack(world, world.units[0]); through(world, 20); expect(world.units[1].totals.damageTaken).toBeCloseTo(115.9615 + 234); });
   it("Short Fuse eligibility survives flight and never crits", () => { const world = worldFor(zig.spec); world.units[0].spec = { ...world.units[0].spec, bonus: { ap: 100, critChance: 1 } }; startAttack(world, world.units[0]); through(world, 8); expect(world.units[0].memory.shortFuseReady).toBeGreaterThan(350); through(world, 20); expect(world.units[1].totals.damageTaken).toBeCloseTo(115.9615 * 2 + 234); });
   it("Short Fuse consumes on a blinded launch and does not deal damage", () => { const world = worldFor(zig.spec); applyEffect(world, world.units[1], world.units[0], { type: "cc", cc: "blind", duration: 5 }, { scale: 1 }); startAttack(world, world.units[0]); through(world, 20); expect(world.units[1].totals.damageTaken).toBe(0); expect(world.units[0].memory.shortFuseReady).toBeGreaterThan(350); });
   it("an interrupted windup retains Short Fuse and initial casts refund at declaration", () => { const world = worldFor(zig.spec); startAttack(world, world.units[0]); cast(world, "Q"); expect(world.units[0].memory.shortFuseReady).toBe(0); world.units[0].memory.shortFuseReady = 360; world.units[0].action = undefined; cast(world, "E"); expect(world.units[0].memory.shortFuseReady).toBe(180); });
@@ -243,7 +243,7 @@ describe("Ziggs pinned mechanics and finite ground objects", () => {
 });
 
 describe("Vel'Koz and Ziggs ordinary budgeted behavior", () => {
-  const prices = (JSON.parse(readFileSync(new URL("../../data/16.21/rules.json", import.meta.url), "utf8")) as { statPrices: StatPrices }).statPrices;
+  const prices = (JSON.parse(readFileSync(new URL("../../data/16.23/rules.json", import.meta.url), "utf8")) as { statPrices: StatPrices }).statPrices;
   it.each([["Velkoz", vel.spec], ["Ziggs", zig.spec]] as const)("%s stops extending a completed short trade and respects the ordinary clock", (_name, spec) => {
     const world = worldFor(spec); world.modes[0] = "trade"; world.units[0].memory.tradeDone = true;
     expect(spec.behavior!(perceive(world, 0))).toEqual({ kind: "move", direction: -1 });

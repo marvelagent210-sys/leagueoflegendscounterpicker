@@ -326,8 +326,8 @@ therefore remain blocked for manual combat-rune flags.
 See the [rune audit](README.md#press-the-attack-first-keystone-and-declared-event-policies)
 and [accuracy log](../../ACCURACY.md#press-the-attack-eleventh-partial-manual-effect-17-november-implementation)
 for source links, manual commands, remaining work and the completed checkpoint
-audit. Full pages, remaining keystones, browser effect controls, item/rune
-composition and rune-aware allocation/search remain unfinished.
+audit. Browser effect controls and rune-aware allocation remain unfinished
+(every champion's stored page and its search have existed since 29 November, with item builds, and every keystone is modeled or reviewed).
 
 ## Presence of Mind: resource phases and observer limits
 
@@ -406,8 +406,8 @@ existing skips. Pull-request checks run separately against the actual delivery
 head. No new checkpoints are claimed, and reused counts alone were not treated
 as numerical evidence. Earlier optimizer regressions and controlled in-game validation
 remain unresolved. See the [rune audit](README.md) and
-[accuracy log](../../ACCURACY.md); full pages, browser combat controls,
-item/rune composition and rune-aware search remain unfinished.
+[accuracy log](../../ACCURACY.md); browser combat controls
+and rune-aware allocation remain unfinished (every champion's stored page and its search have existed since 29 November).
 
 ## Triumph: bounded timer and unresolved live phase
 
@@ -485,9 +485,10 @@ and spending. Complete default result payloads are unchanged. All 22 jobs and
 freshness checks, the 24 formerly stale-file tests and production build passed.
 The offline catalog freshness check passed on 12 November. The
 [accuracy log](../../ACCURACY.md) retains the exact evidence. These results do
-not measure the unresolved live phases or establish live-game accuracy. Full
-pages, browser controls, item/rune composition and rune-aware allocation/search
-remain unfinished; roadmap step 1 remains in progress.
+not measure the unresolved live phases or establish live-game accuracy. Browser
+controls and rune-aware allocation remain unfinished (every champion's stored
+page and its search have existed since 29 November); roadmap step 1 remains in
+progress.
 
 ## Separate amplifier packets
 
@@ -959,8 +960,8 @@ sets in nine; variants and spending are unchanged. All 22 workflow jobs and
 [accuracy log](../../ACCURACY.md) for the complete comparison and validation
 receipts. Checkpoint correspondence establishes stored-result consistency; it
 does not resolve the live-game timing, policy or packet boundaries above or
-establish global build optimality. Full pages, browser combat-rune controls,
-item/rune integration and rune-aware allocation/search remain unfinished.
+establish global build optimality. Browser combat-rune controls
+and rune-aware allocation remain unfinished (every champion's stored page and its search have existed since 29 November, with item builds).
 
 The known **Garen attack-speed shard defect is corrected** in the follow-up to
 the Absorb Life batch:

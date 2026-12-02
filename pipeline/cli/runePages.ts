@@ -2,6 +2,9 @@
  * npm run build:pages -- --dataset 16.21 [--champions Darius,Garen] [--part 1/4] [--out file]
  * npm run build:pages -- --dataset 16.21 --merge part1.json,part2.json,...
  *
+ * --builds-from 16.21 takes the builds and summoner spells from another dataset's build matrix:
+ * a new patch's pages are searched before its own build matrix exists.
+ *
  * Searches each champion's rune page (pipeline/runes/pageSearch.ts) against a fixed sample of
  * opponents, with the builds and summoner spells of the committed build matrix, and writes the
  * pages; --merge joins parts into data/<dataset>/rune-pages.json.
@@ -19,6 +22,8 @@ import { loadCombatRuneRules } from "../runes/effects";
 import { reviewAdaptiveItemBuild, type AdaptiveItemEligibility } from "../runes/itemEligibility";
 import { type PageCatalogs, type PageFighter, type PagesFile, SAMPLE_SIZE, pageSample, searchPage } from "../runes/pageSearch";
 import { loadShardRules } from "../runes/shardRules";
+import { pageInputs, pageKey } from "../sim/pairKeys";
+import { storeDatasets } from "../sim/reuse";
 import { findChampion, loadSimData } from "../simData";
 
 interface BuildMatrix {
@@ -53,8 +58,9 @@ async function main(): Promise<void> {
     runes, combat: await loadCombatRuneRules(data.dataset, runes), shards: await loadShardRules(data.dataset, runes),
     items: await loadItemCatalog(data.dataset), spells: await loadSpellCatalog(data.dataset),
   };
-  const matrixFile = "simulated-builds-boots.json";
-  const matrix = JSON.parse(await readFile(path.join(dir, matrixFile), "utf8")) as BuildMatrix;
+  const buildsFrom = option(args, "--builds-from");
+  const matrixFile = buildsFrom ? `${buildsFrom}/simulated-builds-boots.json` : "simulated-builds-boots.json";
+  const matrix = JSON.parse(await readFile(path.join(buildsFrom ? datasetDir(buildsFrom) : dir, "simulated-builds-boots.json"), "utf8")) as BuildMatrix;
   const ids = Object.keys(KITS).sort();
   const wanted = option(args, "--champions")?.split(",").map((name) => findChampion(data.champions, name).id) ?? ids;
   const part = option(args, "--part");
@@ -78,17 +84,34 @@ async function main(): Promise<void> {
       build, spells: matrix.loadouts[id]![against]!.map((i) => matrix.loadoutNames[i]!), eligibility: await review(build),
     };
   };
+  // Pages searched before from the same inputs (this dataset's, or the previous one's) are kept.
+  const inputs = await pageInputs(data.dataset);
+  const stored: Array<PagesFile["pages"]> = [];
+  for (const name of await storeDatasets(data.dataset, "rune-pages.json")) {
+    const file = JSON.parse(await readFile(path.join(datasetDir(name), "rune-pages.json"), "utf8")) as PagesFile;
+    if (file.schema === 1 && file.method.sampleSize === SAMPLE_SIZE && JSON.stringify(file.method.state) === JSON.stringify(STORED_STATE_NOTES)) stored.push(file.pages);
+  }
   const pages: PagesFile["pages"] = {};
   const out = option(args, "--out") ?? target;
   // Written after each champion, so a long run keeps what it has found.
   const save = () => writeFile(out, `${JSON.stringify({ schema: 1, dataset: data.dataset, patch: data.patch,
     method: { sampleSize: SAMPLE_SIZE, buildMatrix: matrixFile, state: STORED_STATE_NOTES }, pages } satisfies PagesFile, null, 1)}\n`);
   let failed = 0;
+  let kept = 0;
   for (const id of mine) {
     try {
       const sample = await Promise.all(pageSample(ids, id).map(async (other) => [await side(id, other), await side(other, id)] as [PageFighter, PageFighter]));
+      const key = pageKey(inputs, id, sample.map(([mine, theirs], i) => ({ opponent: pageSample(ids, id)[i]!, mine: { build: mine.build, spells: mine.spells }, theirs: { build: theirs.build, spells: theirs.spells } })));
+      const before = stored.map((file) => file[id]).find((entry) => entry?.inputs === key);
+      if (before) {
+        pages[id] = before;
+        kept++;
+        console.log(`${id}: kept, searched before from the same inputs`);
+        await save();
+        continue;
+      }
       const found = searchPage(sample, catalogs);
-      pages[id] = { page: found.page, score: Number(found.score.toFixed(4)), screened: found.screens.length };
+      pages[id] = { page: found.page, score: Number(found.score.toFixed(4)), screened: found.screens.length, inputs: key };
       const names = [...found.page.primary, ...found.page.secondary, ...found.page.shards].map((rune) => runes.runes.find((r) => r.id === rune)?.name ?? runes.shards.find((s) => s.id === rune)?.name ?? rune);
       console.log(`${id}: ${names.join(", ")} (${found.score.toFixed(3)}; ${found.screens.length} pages, ${found.fights} fights, ${found.seconds.toFixed(0)} s)`);
       await save();
@@ -98,6 +121,7 @@ async function main(): Promise<void> {
     }
   }
   await save();
+  console.log(`${mine.length - failed} pages, ${kept} kept from the same inputs`);
   if (failed > 0) throw new Error(`${failed} champions have no page`);
 }
 

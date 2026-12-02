@@ -12,7 +12,6 @@
 import { access } from "node:fs/promises";
 import path from "node:path";
 import type { FighterSpec } from "../../engine/sim/spec";
-import { HELD_ITEM_RUNE_IDS } from "../../runes/buildReading";
 import type { RuneCatalog } from "../../runes/catalog";
 import type { CombatRuneRules } from "../../runes/effectRules";
 import { equipRuneEffects, runeMatchupSpecs, type EquippedRuneEffects } from "../../runes/effects";
@@ -76,9 +75,6 @@ export async function loadMatrixPages(dataset: string, items: ItemCatalog): Prom
   const runes = await loadRuneCatalog(path.join(dir, "rune-sources"));
   const file = await loadStoredPages(dataset, runes);
   const pages = Object.fromEntries(Object.entries(file.pages).map(([id, entry]) => [id, entry.page]));
-  for (const [id, page] of Object.entries(pages)) {
-    if (pageRunes(page).some((rune) => HELD_ITEM_RUNE_IDS.includes(rune))) throw new Error(`${id}'s stored page holds a rune that reads the build being searched`);
-  }
   return {
     runes, combat: await loadCombatRuneRules(dataset, runes), shards: await loadShardRules(dataset, runes), pages,
     reviewed: { pool: await reviewPool(items, ADAPTIVE_UNSUPPORTED_ITEMS), withoutSteraks: await reviewPool(items, [...ADAPTIVE_UNSUPPORTED_ITEMS, STERAKS]) },

@@ -45,7 +45,7 @@ describe("Master Yi source-backed kit", () => {
     const k = compile("MasterYi");
     expect(k.spec.abilities.filter((a) => a.key.length === 1).map((a) => a.key)).toEqual(["Q", "W", "E", "R"]);
     expect(k.spec.abilities[0]).toMatchObject({ cooldown: 18, cost: 70, delivery: { kind: "target", range: 600 }, channel: { manualStart: true, interruptible: false } });
-    expect(k.evidence.map((e) => e.revid)).toEqual(expect.arrayContaining([4057839, 4086259, 4039653, 3959670, 4060364]));
+    expect(k.evidence.map((e) => e.revid)).toEqual(expect.arrayContaining([4057839, 4095261, 4039653, 3959670, 4060364]));
     expect(k.assumptions.some((s) => s.includes("four times"))).toBe(true);
   });
 
@@ -139,7 +139,7 @@ describe("Master Yi source-backed kit", () => {
     expect(target.totals.damageTaken).toBe(0);
     applyEffect(w, self, self, { type: "stat", stat: "AD", amount: { base: 100 }, duration: 10 }, { scale: 1 });
     through(w, 28);
-    expect(target.totals.damageTaken).toBeCloseTo(2 * (100 + .7 * firstAd + 3 * (25 + .175 * (firstAd + 100))));
+    expect(target.totals.damageTaken).toBeCloseTo(2 * (100 + .6 * firstAd + 3 * (25 + .15 * (firstAd + 100))));
     expect(w.log.filter((e) => e.text.startsWith("Alpha Strike deals")).map((e) => e.tick)).toEqual([14, 21, 28, 28]);
     expect(Math.abs(self.x - target.x)).toBe(75);
     expect(hasState(self, "untargetable")).toBe(false);
@@ -158,7 +158,7 @@ describe("Master Yi source-backed kit", () => {
     expect(w.units[0].action?.kind).toBe("channel");
     through(w, 28);
     expect(w.log.filter((e) => e.text.startsWith("Wuju Style deals"))).toHaveLength(4);
-    expect(w.units[1].totals.damageTaken).toBeCloseTo(175 + 1.225 * derive(w.units[0]).ad + 1.3125 * 75);
+    expect(w.units[1].totals.damageTaken).toBeCloseTo(175 + 1.05 * derive(w.units[0]).ad + 1.3125 * 75);
     expect(w.units[0].memory.wujuUntil).toBe(178);
     expect(w.units[0].memory.highlanderUntil).toBe(238);
     expect(w.units[0].statuses.filter((s) => s.memoKey?.startsWith("R:") || s.ability === "R").every((s) => s.endTick === 238)).toBe(true);
@@ -169,7 +169,7 @@ describe("Master Yi source-backed kit", () => {
     applyEffect(w, w.units[1], w.units[1], { type: "state", state, duration: 10 }, { scale: 1 });
     cast(w, "E"); cast(w, "Q");
     through(w, 28);
-    expect(w.units[1].totals.damageTaken).toBeCloseTo(175 + 1.225 * derive(w.units[0]).ad);
+    expect(w.units[1].totals.damageTaken).toBeCloseTo(175 + 1.05 * derive(w.units[0]).ad);
     expect(w.log.some((e) => e.text.startsWith("Wuju Style deals"))).toBe(false);
   });
 
@@ -177,12 +177,12 @@ describe("Master Yi source-backed kit", () => {
     const shield = worldFor("MasterYi");
     applyEffect(shield, shield.units[1], shield.units[1], { type: "state", state: "spellShield", duration: 10 }, { scale: 1 });
     cast(shield, "Q"); through(shield, 28);
-    expect(shield.units[1].totals.damageTaken).toBeCloseTo(150 + 1.05 * derive(shield.units[0]).ad);
+    expect(shield.units[1].totals.damageTaken).toBeCloseTo(150 + .9 * derive(shield.units[0]).ad);
     const vanished = worldFor("MasterYi");
     cast(vanished, "Q"); through(vanished, 14);
     applyEffect(vanished, vanished.units[1], vanished.units[1], { type: "state", state: "untargetable", duration: 1 }, { scale: 1 });
     through(vanished, 28);
-    expect(vanished.units[1].totals.damageTaken).toBeCloseTo(25 + .175 * derive(vanished.units[0]).ad);
+    expect(vanished.units[1].totals.damageTaken).toBeCloseTo(25 + .15 * derive(vanished.units[0]).ad);
     expect(vanished.units[0].memory.alphaActive).toBe(false);
   });
 

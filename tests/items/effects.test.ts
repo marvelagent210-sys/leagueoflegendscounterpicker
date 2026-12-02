@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { abilityHit, applyEffect, attackHit, dealDamage, heal, hookContext } from "../../engine/sim/combat";
-import { costOf, startCast } from "../../engine/sim/actions";
+import { costOf, inAttackRange, startCast } from "../../engine/sim/actions";
 import { resolveAttackOnPet } from "../../engine/sim/attackPet";
 import { spawnPet } from "../../engine/sim/pets";
 import { createWorld, step } from "../../engine/sim/simulate";
@@ -273,7 +273,7 @@ describe("item stats", () => {
     expect(manaUser.spec.base.resource).toBe(1500);
     expect(manaUser.spec.base.resourceRegen).toBeCloseTo(20, 10);
     expect(manaUser.spec.base.hpRegen).toBeCloseTo(40, 10);
-    expect(mage.coverage.find((entry) => entry.item === "Manamune")?.unmodeled).toContain("Mana: no effect, Dummy doesn't use mana.");
+    expect(mage.coverage.find((entry) => entry.item === "Manamune")?.noDuelEffect).toContain("Mana: no effect, Dummy doesn't use mana.");
   });
 
   it("refuses a build holding an item twice, or a ranged-only item on a melee champion", () => {
@@ -453,8 +453,69 @@ describe("the item modules", () => {
       // Every effect is either modeled or left out with a reason.
       for (const effect of record.effects) {
         const name = effect.name ?? effect.slot;
-        expect(entry.modeled.includes(name) || entry.unmodeled.some((text) => text.startsWith(`${name}:`)), `${entry.item}: ${name}`).toBe(true);
+        const named = (text: string) => text.startsWith(`${name}:`);
+        expect(entry.modeled.includes(name) || entry.unmodeled.some(named) || entry.noDuelEffect.some(named), `${entry.item}: ${name}`).toBe(true);
       }
     }
+  });
+});
+
+describe("Heartsteel's Goliath", () => {
+  it("makes the holder 3% bigger per 1,000 maximum health, to 30%: its gameplay radius grows with it", () => {
+    const plain = fighter();
+    const held = equip(plain, "Heartsteel");
+    const health = plain.base.hp + 900;
+    expect(held.spec.base.radius).toBeCloseTo(plain.base.radius * (1 + 0.03 * health / 1000), 9);
+    // Capped at 30%, from 10,000 maximum health.
+    const huge = equip(fighter({ base: { hp: 20000 } }), "Heartsteel");
+    expect(huge.spec.base.radius).toBeCloseTo(plain.base.radius * 1.3, 9);
+    expect(held.coverage.find((entry) => entry.item === "Heartsteel")!.modeled).toContain("Goliath");
+    // Without Heartsteel the radius stays as it was.
+    expect(equip(plain, "Warmog's Armor").spec.base.radius).toBe(plain.base.radius);
+  });
+
+  it("lets the holder's attacks reach further, and the enemy's reach the holder from further", () => {
+    const plain = fighter({ base: { hp: 9100 } });
+    const held = matchupSpecs(equip(plain, "Heartsteel"), equip(fighter()))[0];
+    const grown = held.base.radius - plain.base.radius;
+    expect(grown).toBeGreaterThan(15);
+    // Centers just beyond the unequipped pair's reach, within the bigger holder's.
+    const centers = plain.base.radius + fighter().base.radius + plain.attack.range + grown / 2;
+    const placed = (a: FighterSpec, b: FighterSpec) => {
+      const w = createWorld({ fighters: [a, b], distance: 0, modes: ["idle", "idle"] });
+      w.units[0].x = 0; w.units[1].x = centers;
+      return w;
+    };
+    const without = placed(plain, fighter()), withIt = placed(held, fighter());
+    expect(inAttackRange(without.units[0], without.units[1])).toBe(false);
+    expect(inAttackRange(withIt.units[0], withIt.units[1])).toBe(true);
+    // And the enemy, with the same range, reaches the bigger holder from there.
+    expect(inAttackRange(without.units[1], without.units[0])).toBe(false);
+    expect(inAttackRange(withIt.units[1], withIt.units[0])).toBe(true);
+  });
+});
+
+describe("Hubris's Eminence", () => {
+  it("gives 15 (+ 3 per stack) bonus AD to a melee holder, 10 (+ 2) to a ranged one, from a takedown before the fight: 10 stacks by default", () => {
+    const melee = equip(fighter(), "Hubris");
+    expect(melee.spec.bonus?.ad).toBe(55 + 15 + 3 * 10);
+    const ranged = equip(fighter({ attack: RANGED }), "Hubris");
+    expect(ranged.spec.bonus?.ad).toBe(55 + 10 + 2 * 10);
+    expect(melee.coverage.find((entry) => entry.item === "Hubris")!.modeled).toContain("Eminence");
+  });
+
+  it("takes other stacks, or no recent takedown, as options", () => {
+    expect(equipBuild(fighter(), ["Hubris"], catalog, { options: { Hubris: { stacks: 0 } } }).spec.bonus?.ad).toBe(55 + 15);
+    expect(equipBuild(fighter(), ["Hubris"], catalog, { options: { Hubris: { active: 0 } } }).spec.bonus?.ad).toBe(55);
+  });
+});
+
+describe("item coverage in a 1v1", () => {
+  it("leaves out nothing that can act in a duel but Runaan's Hurricane's and Titanic Hydra's damage to pets", () => {
+    const covered = catalog.items.map((record) => equip(fighter({ attack: RANGED }), record.name).coverage[0]!);
+    expect(covered.filter((entry) => entry.unmodeled.length > 0).map((entry) => entry.item).sort()).toEqual(["Runaan's Hurricane", "Titanic Hydra"]);
+    // What can't act in a 1v1 is listed apart, as no effect: Death's Dance's Defy needs a kill.
+    expect(covered.find((entry) => entry.item === "Death's Dance")!.noDuelEffect).toEqual(["Defy: it needs a kill, which ends the duel."]);
+    expect(covered.find((entry) => entry.item === "Titanic Hydra")!.modeled).toContain("Cleave");
   });
 });

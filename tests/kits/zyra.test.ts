@@ -268,7 +268,7 @@ describe("Zyra ordinary policies and budget symmetry", () => {
     expect(w.units[0].spec.behavior!(perceive(w, 0))).not.toMatchObject({ kind: "cast", ability: "R" });
   });
   it("values AP-sensitive plants once and preserves a full-budget reflected Darius matchup", () => {
-    const prices = (JSON.parse(readFileSync(new URL("../../data/16.21/rules.json", import.meta.url), "utf8")) as { statPrices: StatPrices }).statPrices;
+    const prices = (JSON.parse(readFileSync(new URL("../../data/16.23/rules.json", import.meta.url), "utf8")) as { statPrices: StatPrices }).statPrices;
     const spec = compiled.spec, darius = kit("Darius").spec;
     const w = world({}, 0), before = spec.budget!.damage!(w.units[0], w.units[1]).magic!;
     w.units[0].spec = { ...w.units[0].spec, bonus: { ap: 100 } }; expect(spec.budget!.damage!(w.units[0], w.units[1]).magic!).toBeGreaterThan(before);

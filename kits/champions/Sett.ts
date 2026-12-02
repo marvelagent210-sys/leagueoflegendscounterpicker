@@ -18,6 +18,11 @@ const sett: KitModule = {
   build(kit, options) {
     const innate = kit.ability("Pit Grit");
     const q = kit.ability("Knuckle Down");
+    // Knuckle Down's value includes the attack's own 100% AD; the empowered attack adds the rest.
+    const qPerHit = q.formula("Physical Damage Per Hit");
+    if (qPerHit.ratios?.AD !== 1) throw new Error("Sett kit, Knuckle Down: expected the per-hit value to include 100% AD");
+    const { AD: _attack, ...qRatios } = qPerHit.ratios;
+    const qBonus = { ...qPerHit, ratios: qRatios };
     const w = kit.ability("Haymaker");
     const e = kit.ability("Facebreaker");
     const r = kit.ability("The Show Stopper");
@@ -190,7 +195,7 @@ const sett: KitModule = {
               window: q.quoted("empowers his next two basic attacks within 5 seconds", 0),
               bonusRange: q.quoted("to gain 50 bonus range", 0),
               resetAttack: true,
-              onHit: [{ type: "damage", damageType: "physical", amount: q.formula("Bonus Physical Damage") }],
+              onHit: [{ type: "damage", damageType: "physical", amount: qBonus }],
             },
             { type: "stat", stat: "moveSpeedPercent", amount: flat(q.quoted("gains 30% bonus movement speed", 0) / 100), duration: q.quoted("For 1.5 seconds", 0) },
           ],

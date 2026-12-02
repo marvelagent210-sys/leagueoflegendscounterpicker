@@ -78,8 +78,25 @@ export interface ItemDefinition {
   haste?: Array<{ slots: Array<"Q" | "W" | "E" | "R">; haste: number; immobilizing?: boolean }>;
   /** It puts its holder in stasis (Zhonya's Hourglass): no casting then, as the wiki's stasis forbids. */
   stasis?: boolean;
-  /** What the item does that the simulator leaves out, each with why. */
+  /** What the item does that the simulator leaves out, each with why: gaps in the model. */
   unmodeled?: string[];
+  /**
+   * Effects that can't act in a 1v1, each with why (allies, a takedown that ends the duel, gold,
+   * minions, wards, or mana the holder doesn't have): nothing is missing from the model.
+   */
+  noDuelEffect?: string[];
+  /**
+   * Its size modifier (Heartsteel's Goliath: 0.3 is 30% bigger) given the holder's maximum health
+   * at the fight's start. Size modifiers add up, and size scales the gameplay radius: the hitbox,
+   * and the reach of basic attacks and edge-to-edge spells, both the holder's and the enemy's
+   * against it (wiki "Unit size", revision 4046606).
+   */
+  size?: (maxHealth: number) => number;
+  /**
+   * What the item's passive adds, at the fight's start, to adaptive force's comparison of bonus
+   * AD with AP, given the holder's purchased bonus stats: stats its hooks grant during the fight.
+   */
+  adaptive?: (bonus: BonusStats) => { ad?: number; apShare?: number };
   /** What the build search's quick estimate counts of the hooks and actives, which it doesn't play. */
   budget?: ItemBudget;
 }
@@ -128,8 +145,10 @@ export interface ItemCoverage {
   item: string;
   /** Effects modeled from the wiki's text, by name. */
   modeled: string[];
-  /** Effects or stats left out, with why. */
+  /** Effects or stats left out, with why: gaps in the model. */
   unmodeled: string[];
+  /** Effects or stats that can't act in a 1v1, with why: nothing to model. */
+  noDuelEffect: string[];
 }
 
 export interface EquippedFighter {
@@ -394,11 +413,11 @@ interface ShopStats {
   hp5: number;
   mana: number;
   mp5: number;
-  unmodeled: string[];
+  noDuelEffect: string[];
 }
 
 function shopStats(record: ItemRecord, form: FighterSpec): ShopStats {
-  const stats: ShopStats = { bonus: {}, statuses: [], critDamage: 0, omnivamp: 0, hp5: 0, mana: 0, mp5: 0, unmodeled: [] };
+  const stats: ShopStats = { bonus: {}, statuses: [], critDamage: 0, omnivamp: 0, hp5: 0, mana: 0, mp5: 0, noDuelEffect: [] };
   const usesMana = form.resourceType === "Mana";
   for (const [key, value] of Object.entries(record.stats)) {
     const bought = BONUS_STATS[key];
@@ -410,7 +429,7 @@ function shopStats(record: ItemRecord, form: FighterSpec): ShopStats {
     else if (key === "omnivamp") stats.omnivamp += value / 100;
     else if (key === "hp5") stats.hp5 += value / 100;
     else if (key === "mana" || key === "mp5") {
-      if (!usesMana) stats.unmodeled.push(`${key === "mana" ? "Mana" : "Mana regeneration"}: no effect, ${form.name} doesn't use mana.`);
+      if (!usesMana) stats.noDuelEffect.push(`${key === "mana" ? "Mana" : "Mana regeneration"}: no effect, ${form.name} doesn't use mana.`);
       else if (key === "mana") stats.mana += value;
       else stats.mp5 += value / 100;
     } else if (!OTHER_STATS.has(key)) throw new ItemDataError(record.name, `the simulator doesn't know the stat "${key}"`);
@@ -471,10 +490,13 @@ function equipForm(form: FighterSpec, build: ItemRecord[], context: ItemContext,
   const regen = { hp5: 0, mp5: 0 };
   const built: Built[] = [];
   for (const [index, record] of build.entries()) {
-    const notes = coverage.get(record.name) ?? { item: record.name, modeled: [], unmodeled: [] };
+    const notes = coverage.get(record.name) ?? { item: record.name, modeled: [], unmodeled: [], noDuelEffect: [] };
     coverage.set(record.name, notes);
     const leaveOut = (text: string) => {
       if (!notes.unmodeled.includes(text)) notes.unmodeled.push(text);
+    };
+    const inert = (text: string) => {
+      if (!notes.noDuelEffect.includes(text)) notes.noDuelEffect.push(text);
     };
     const stats = shopStats(record, form);
     addBonus(bonus, stats.bonus);
@@ -484,7 +506,7 @@ function equipForm(form: FighterSpec, build: ItemRecord[], context: ItemContext,
     regen.hp5 += stats.hp5;
     base.resource += stats.mana;
     regen.mp5 += stats.mp5;
-    for (const text of stats.unmodeled) leaveOut(text);
+    for (const text of stats.noDuelEffect) inert(text);
     const module = equip.modules[record.name];
     if (!module) {
       for (const effect of record.effects) leaveOut(`${effect.name ?? effect.slot}: not modeled yet.`);
@@ -496,9 +518,11 @@ function equipForm(form: FighterSpec, build: ItemRecord[], context: ItemContext,
     const definition = module.build(items[index]!, fighter, chosen);
     built.push({ record, definition });
     for (const text of definition.unmodeled ?? []) leaveOut(text);
+    for (const text of definition.noDuelEffect ?? []) inert(text);
     for (const effect of record.effects) {
       const name = effect.name ?? effect.slot;
-      if (!notes.unmodeled.some((text) => text.startsWith(`${name}:`)) && !notes.modeled.includes(name)) notes.modeled.push(name);
+      const named = (text: string) => text.startsWith(`${name}:`);
+      if (!notes.unmodeled.some(named) && !notes.noDuelEffect.some(named) && !notes.modeled.includes(name)) notes.modeled.push(name);
     }
     addBonus(bonus, definition.bonus);
     if (definition.mana && fighter.mana) base.resource += definition.mana;
@@ -541,10 +565,26 @@ function equipForm(form: FighterSpec, build: ItemRecord[], context: ItemContext,
   const stasis = built.some(({ definition }) => definition.stasis);
   const others = [...actives, ...(extra?.abilities ?? [])];
   const abilities = [...form.abilities.map((ability) => withItemHaste(ability, haste.conditional)), ...others].map((ability) => (stasis ? lockedInStasis(ability) : ability));
+  let adaptiveAd = 0, adaptiveApShare = 0;
+  for (const { definition } of built) {
+    const start = definition.adaptive?.(bonus);
+    adaptiveAd += start?.ad ?? 0;
+    adaptiveApShare += start?.apShare ?? 0;
+  }
+  // Size, from maximum health at the fight's start: base and bought health, and the items' own.
+  const sizes = built.flatMap(({ definition }) => (definition.size ? [definition.size] : []));
+  if (sizes.length) {
+    const ownHealth = built.flatMap(({ definition }) => definition.permanent ?? []).reduce((sum, entry) => sum + ("stat" in entry && entry.stat === "health" ? entry.value : 0), 0);
+    const maxHealth = base.hp + (bonus.hp ?? 0) + ownHealth;
+    const modifier = sizes.reduce((sum, size) => sum + size(maxHealth), 0);
+    base.radius = form.base.radius * (1 + modifier);
+  }
   const spec: FighterSpec = {
     ...form,
     base,
     bonus,
+    ...(adaptiveAd || adaptiveApShare ? { adaptiveStart: { ad: adaptiveAd, apShare: adaptiveApShare } } : {}),
+    heldItems: build.map((record) => ({ name: record.name, kind: record.kind, stats: record.stats })),
     attack: { ...form.attack, ...(onHit.length ? { onHit: [...(form.attack.onHit ?? []), ...onHit] } : {}) },
     abilities,
   };

@@ -13,8 +13,13 @@ export interface ManaflowHistory {
 
 /** Each fighter supplies the starting history required by their selected runes. */
 export interface RuneEquipOptions {
-  /** The items the fighter holds (after Tear transformations); required by Jack of All Trades and Magical Footwear, [] without items. */
-  heldItems?: readonly HeldItem[];
+  /**
+   * The items the fighter holds (after Tear transformations); required by Jack of All Trades and
+   * Magical Footwear, [] without items. "build": read at the fight's start from the items equipped
+   * on the fighter after the runes (FighterSpec.heldItems), as the build matrices and the page
+   * search equip a page before the build they search.
+   */
+  heldItems?: readonly HeldItem[] | "build";
   /** The champion's adaptive type, for Jack of All Trades' adaptive force. */
   adaptiveType?: "Physical" | "Magic";
   /** The held build passed the adaptive shard's fixed-build review (pipeline/runes/itemEligibility.ts). */

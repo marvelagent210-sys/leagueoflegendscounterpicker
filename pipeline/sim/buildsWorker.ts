@@ -1,5 +1,5 @@
 /**
- * A worker thread of the build matrix (builds.ts): its share of the pairings, each with the
+ * A worker thread of the build matrix (builds.ts): pairings from the shared queue (queue.ts), each with the
  * build search (pipeline/items/search.ts) for both sides' default kits, and the loadout search
  * (pipeline/loadouts/search.ts) for their summoner spells, each side holding its champion's
  * stored rune page (pipeline/runes/matrixPages.ts). A side with kit
@@ -20,12 +20,14 @@ import { loadFighter, loadVariants } from "../kitData";
 import { type MatrixPages, loadMatrixPages, pagedPairing } from "../runes/matrixPages";
 import { findChampion, loadSimData } from "../simData";
 import { type BuildsCheckpointContext, type BuildsPairResult, writeBuildsCheckpoint } from "./buildsCheckpoint";
+import { takeFrom } from "./queue";
 
 export interface BuildsTask {
   dataset: string;
   format: BuildFormat;
-  /** [index, you, enemy] */
+  /** [index, you, enemy]: every pairing, taken one at a time through `queue` (queue.ts). */
   pairs: Array<[number, string, string]>;
+  queue: Int32Array;
   checkpoint?: BuildsCheckpointContext;
 }
 
@@ -52,7 +54,7 @@ async function fighter(id: string): Promise<{ spec: FighterSpec; variants: KitVa
 
 const results: BuildsPairResult[] = [];
 let completed = 0;
-for (const [index, you, enemy] of task.pairs) {
+for (const [index, you, enemy] of takeFrom(task.pairs, task.queue)) {
   const started = performance.now();
   try {
     const mine = await fighter(you);

@@ -40,6 +40,9 @@ concurrency:
 
 env:
   NODE_VERSION: 22.22.0
+  # A larger young generation: fights allocate many short-lived objects, and collecting them less
+  # often makes build searches about 7% faster. Worker threads take the flag too; results are unchanged.
+  NODE_OPTIONS: --max-semi-space-size=64
   # Minutes a shard computes before it stops and uploads, well inside the jobs' 350.
   SHARD_BUDGET: 320
 
@@ -93,6 +96,8 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
+      # Plain JavaScript computes the same results as tsx, faster (pipeline/cli/bundle.ts).
+      - run: npm run bundle
       - if: needs.plan.outputs.resume != ''
         name: Download the resumed run's checkpoints
         uses: actions/download-artifact@v4
@@ -114,7 +119,7 @@ jobs:
           if [ -n "$RECOMPUTE" ]; then args+=(--recompute "$RECOMPUTE"); fi
           # Out of time, the shard keeps what it checkpointed (each pairing's file is written whole).
           status=0
-          timeout --signal=INT "${SHARD_BUDGET}m" npx tsx pipeline/sim/refresh.ts "${args[@]}" || status=$?
+          timeout --signal=INT "${SHARD_BUDGET}m" node .bundle/refresh.mjs "${args[@]}" || status=$?
           if [ "$status" -eq 124 ]; then echo "::warning::Stopped after $SHARD_BUDGET minutes; the finished pairings are uploaded for a resumed run."; elif [ "$status" -ne 0 ]; then exit "$status"; fi
           tar -czf "sim-${{ matrix.shard }}.tgz" .cache/sim
       - uses: actions/upload-artifact@v4
@@ -141,6 +146,8 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
+      # Plain JavaScript computes the same results as tsx, faster (pipeline/cli/bundle.ts).
+      - run: npm run bundle
       - if: needs.plan.outputs.resume != ''
         name: Download the resumed run's checkpoints
         uses: actions/download-artifact@v4
@@ -162,7 +169,7 @@ jobs:
           if [ -n "$RECOMPUTE" ]; then args+=(--recompute "$RECOMPUTE"); fi
           # Out of time, the shard keeps what it checkpointed (each pairing's file is written whole).
           status=0
-          timeout --signal=INT "${SHARD_BUDGET}m" npx tsx pipeline/sim/builds.ts "${args[@]}" || status=$?
+          timeout --signal=INT "${SHARD_BUDGET}m" node .bundle/builds.mjs "${args[@]}" || status=$?
           if [ "$status" -eq 124 ]; then echo "::warning::Stopped after $SHARD_BUDGET minutes; the finished pairings are uploaded for a resumed run."; elif [ "$status" -ne 0 ]; then exit "$status"; fi
           tar -czf "builds-${{ matrix.shard }}.tgz" .cache/builds/*/sixItems
       - uses: actions/upload-artifact@v4
@@ -189,6 +196,8 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
+      # Plain JavaScript computes the same results as tsx, faster (pipeline/cli/bundle.ts).
+      - run: npm run bundle
       - if: needs.plan.outputs.resume != ''
         name: Download the resumed run's checkpoints
         uses: actions/download-artifact@v4
@@ -210,7 +219,7 @@ jobs:
           if [ -n "$RECOMPUTE" ]; then args+=(--recompute "$RECOMPUTE"); fi
           # Out of time, the shard keeps what it checkpointed (each pairing's file is written whole).
           status=0
-          timeout --signal=INT "${SHARD_BUDGET}m" npx tsx pipeline/sim/builds.ts "${args[@]}" || status=$?
+          timeout --signal=INT "${SHARD_BUDGET}m" node .bundle/builds.mjs "${args[@]}" || status=$?
           if [ "$status" -eq 124 ]; then echo "::warning::Stopped after $SHARD_BUDGET minutes; the finished pairings are uploaded for a resumed run."; elif [ "$status" -ne 0 ]; then exit "$status"; fi
           tar -czf "boots-${{ matrix.shard }}.tgz" .cache/builds/*/fiveItemsWithBoots
       - uses: actions/upload-artifact@v4
@@ -249,6 +258,8 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
+      # Plain JavaScript computes the same results as tsx, faster (pipeline/cli/bundle.ts).
+      - run: npm run bundle
       - if: needs.plan.outputs.resume != ''
         name: Download the resumed run's checkpoints
         uses: actions/download-artifact@v4
@@ -293,15 +304,15 @@ jobs:
           extra=()
           if [ -n "$RECOMPUTE" ]; then extra+=(--recompute "$RECOMPUTE"); fi
           if [[ ",$MATRICES," == *",sim,"* ]]; then
-            npx tsx pipeline/sim/refresh.ts --dataset "$DATASET" --threads 4 "${extra[@]}"
+            node .bundle/refresh.mjs --dataset "$DATASET" --threads 4 "${extra[@]}"
             npx tsx pipeline/sim/refresh.ts --dataset "$DATASET" --check
           fi
           if [[ ",$MATRICES," == *",builds,"* ]]; then
-            npx tsx pipeline/sim/builds.ts --dataset "$DATASET" --threads 4 "${extra[@]}"
+            node .bundle/builds.mjs --dataset "$DATASET" --threads 4 "${extra[@]}"
             npx tsx pipeline/sim/builds.ts --dataset "$DATASET" --check
           fi
           if [[ ",$MATRICES," == *",boots,"* ]]; then
-            npx tsx pipeline/sim/builds.ts --dataset "$DATASET" --format fiveItemsWithBoots --threads 4 "${extra[@]}"
+            node .bundle/builds.mjs --dataset "$DATASET" --format fiveItemsWithBoots --threads 4 "${extra[@]}"
             npx tsx pipeline/sim/builds.ts --dataset "$DATASET" --format fiveItemsWithBoots --check
           fi
       - name: Commit the outputs to the branch

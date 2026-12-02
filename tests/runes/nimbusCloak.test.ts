@@ -17,8 +17,8 @@ import { ability, fighter } from "../sim/kits";
 let catalog: Awaited<ReturnType<typeof loadRuneCatalog>>;
 let rules: Awaited<ReturnType<typeof loadCombatRuneRules>>;
 beforeAll(async () => {
-  catalog = await loadRuneCatalog(path.join(datasetDir("16.21"), "rune-sources"));
-  rules = await loadCombatRuneRules("16.21", catalog);
+  catalog = await loadRuneCatalog(path.join(datasetDir("16.23"), "rune-sources"));
+  rules = await loadCombatRuneRules("16.23", catalog);
 });
 const stock = () => fighter({ base: { moveSpeed: 350 } });
 const choose = (spec: FighterSpec, ids = [8275]) => equipRuneEffects(spec, ids, catalog, rules);
@@ -45,7 +45,7 @@ describe("Nimbus Cloak accepted summoner casts", () => {
   );
 
   it("observes activation after the real loadout equips Ghost", async () => {
-    const [items, spells] = await Promise.all([loadItemCatalog("16.21"), loadSpellCatalog("16.21")]);
+    const [items, spells] = await Promise.all([loadItemCatalog("16.23"), loadSpellCatalog("16.23")]);
     const selected = choose(stock()).spec;
     const world = arena(equipBuild(selected, [], items, { spells: { names: ["Ghost"], catalog: spells } }).spec);
     const self = world.units[0], ghost = self.spec.abilities.find(spell => spell.key === "summoner:Ghost")!;

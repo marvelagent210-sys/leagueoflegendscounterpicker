@@ -6,7 +6,10 @@
  *
  * Kinds:
  * - damage: the health a target dummy loses to one cast (or one basic attack) within a window;
- * - firstHit: the seconds from the cast's start to its first damage, read from 60 fps video.
+ * - firstHit: the seconds from the cast's start to its first damage, read from 60 fps video;
+ * - stat: one number of the champion's stat panel (attack damage, attack speed, ...), standing
+ *   still before any action;
+ * - cooldown: an ability's cooldown in seconds after ability haste, as its tooltip shows it.
  *
  * Both sides are level 20 with every ability at its maximum rank, as the model is. The dummy
  * stands still (zero movement speed), so every skillshot lands, and has the health, armor and
@@ -16,17 +19,23 @@
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { cooldownAfterHaste } from "../engine/rules/timing";
 import { startAttack, startCast } from "../engine/sim/actions";
+import { cooldownHasteFor } from "../engine/sim/cooldowns";
+import { derive } from "../engine/sim/derived";
 import { createWorld, step } from "../engine/sim/simulate";
-import { DEFAULT_ENVIRONMENT } from "../engine/sim/state";
+import { DEFAULT_ENVIRONMENT, type Unit } from "../engine/sim/state";
 import type { FighterSpec } from "../engine/sim/spec";
 import { matchupSpecs } from "../items/equip";
+import { equipRuneEffects, runeMatchupSpecs } from "../runes/effects";
 import { equipShards, type ShardSelection } from "../runes/shards";
 import { datasetDir } from "./config";
 import { equipBuild, loadItemCatalog } from "./itemData";
 import type { ItemCatalog } from "./items/records";
 import { loadFighter } from "./kitData";
 import { loadRuneCatalog } from "./runes/catalog";
+import type { CombatRuneRules } from "../runes/effectRules";
+import { loadCombatRuneRules } from "./runes/effects";
 import { loadShardRules } from "./runes/shardRules";
 import { findChampion, loadSimData } from "./simData";
 
@@ -48,8 +57,10 @@ export interface Observation {
 
 export interface MeasurementCase {
   id: string;
-  kind: "damage" | "firstHit";
+  kind: MeasurementKind;
   champion: string;
+  /** The stat panel's number a stat case reads. */
+  stat?: PanelStat;
   /**
    * The kit's ability key (Q, W, E, R, or a stage such as Q2), or "attack" for one basic attack;
    * several joined by "+" ("Q+attack") are done in turn, each once the one before has finished.
@@ -59,6 +70,8 @@ export interface MeasurementCase {
   steps: string;
   setup: {
     items?: string[];
+    /** Combat runes on the caster's page instead of the protocol's (docs/MEASUREMENTS.md), by id. */
+    runes?: number[];
     /** Three stat shard ids; the protocol's are 5007, 5010, 5011 (haste, movement, health). */
     shards?: number[];
     /** Gap between the caster's and the dummy's hitboxes, in units: 0 is touching. */
@@ -71,6 +84,13 @@ export interface MeasurementCase {
   tolerance: { absolute: number; relative?: number };
   observed?: Observation;
 }
+
+export const MEASUREMENT_KINDS = ["damage", "firstHit", "stat", "cooldown"] as const;
+export type MeasurementKind = (typeof MEASUREMENT_KINDS)[number];
+
+/** The stat panel's numbers a stat case can read, each as the panel shows it. */
+export const PANEL_STATS = ["attackDamage", "abilityPower", "armor", "magicResist", "attackSpeed", "critChance", "moveSpeed", "abilityHaste", "health"] as const;
+export type PanelStat = (typeof PANEL_STATS)[number];
 
 export interface MeasurementsFile {
   schema: 1;
@@ -101,7 +121,9 @@ export function validateMeasurements(file: MeasurementsFile, dataset: string): M
   for (const entry of file.cases) {
     if (!/^[a-z0-9-]+$/.test(entry.id) || ids.has(entry.id)) fail(`case id "${entry.id}" is malformed or repeated`);
     ids.add(entry.id);
-    if (entry.kind !== "damage" && entry.kind !== "firstHit") fail(`${entry.id}: unknown kind ${String(entry.kind)}`);
+    if (!MEASUREMENT_KINDS.includes(entry.kind)) fail(`${entry.id}: unknown kind ${String(entry.kind)}`);
+    if (entry.kind === "stat" && !PANEL_STATS.includes(entry.stat!)) fail(`${entry.id}: a stat case names one of ${PANEL_STATS.join(", ")}`);
+    if (entry.kind !== "stat" && entry.stat !== undefined) fail(`${entry.id}: only a stat case names a stat`);
     if (entry.kind === "damage" && !(entry.setup.windowSeconds! > 0)) fail(`${entry.id}: a damage case needs a window`);
     const t = entry.setup.target;
     if (!(t.hp > 0) || !(t.armor >= 0) || !(t.mr >= 0) || !(entry.setup.distance >= 0)) fail(`${entry.id}: the target or distance is invalid`);
@@ -131,12 +153,13 @@ export interface MeasurementContext {
   data: Awaited<ReturnType<typeof loadSimData>>;
   items: ItemCatalog;
   shards: { catalog: Awaited<ReturnType<typeof loadRuneCatalog>>; rules: Awaited<ReturnType<typeof loadShardRules>> };
+  combat: CombatRuneRules;
 }
 
 export async function measurementContext(dataset: string): Promise<MeasurementContext> {
   const data = await loadSimData(dataset);
   const catalog = await loadRuneCatalog(path.join(datasetDir(dataset), "rune-sources"));
-  return { data, items: await loadItemCatalog(dataset), shards: { catalog, rules: await loadShardRules(dataset, catalog) } };
+  return { data, items: await loadItemCatalog(dataset), shards: { catalog, rules: await loadShardRules(dataset, catalog) }, combat: await loadCombatRuneRules(dataset, catalog) };
 }
 
 /** What the engine predicts for a case: the damage in its window, or the seconds to its first hit. */
@@ -147,7 +170,11 @@ export async function predict(entry: MeasurementCase, context: MeasurementContex
   if (entry.setup.shards) {
     spec = equipShards(spec, entry.setup.shards as ShardSelection, context.shards.catalog, context.shards.rules, { adaptiveType: champion.adaptiveType, withItems: items.length > 0 }).spec;
   }
-  const [self, target] = matchupSpecs(equipBuild(spec, items, context.items), equipBuild(dummy(entry.setup.target), [], context.items));
+  // The case's combat runes, if any: the Practice Tool page with them in place of the protocol's.
+  const none = (fighter: FighterSpec) => ({ spec: fighter, selection: [], enemyHooks: [], evidence: [], assumptions: [] });
+  const runes = entry.setup.runes?.length ? equipRuneEffects(spec, entry.setup.runes, context.shards.catalog, context.combat, {}) : none(spec);
+  const [paged, dummySpec] = runeMatchupSpecs(runes, none(dummy(entry.setup.target)));
+  const [self, target] = matchupSpecs(equipBuild(paged, items, context.items), equipBuild(dummySpec, [], context.items));
   // A Practice Tool lane, as measured: no walls, minions, brush or set-up lane (Teemo's mushroom).
   const world = createWorld({
     fighters: [self, target], distance: entry.setup.distance, modes: ["idle", "idle"],
@@ -157,6 +184,12 @@ export async function predict(entry: MeasurementCase, context: MeasurementContex
   // Let start-of-fight effects settle before the action.
   step(world, [idle, idle]);
   const caster = world.units[0];
+  if (entry.kind === "stat") return panelStat(caster, entry.stat!);
+  if (entry.kind === "cooldown") {
+    const ability = caster.spec.abilities.find((candidate) => candidate.key === entry.action);
+    if (!ability) throw new Error(`${entry.id}: ${champion.name} has no ability ${entry.action} (has ${caster.spec.abilities.map((a) => a.key).join(", ")})`);
+    return cooldownAfterHaste(ability.cooldownFor?.(caster) ?? ability.cooldown, cooldownHasteFor(caster, ability));
+  }
   const before = world.units[1].totals.damageTaken;
   const start = world.tick;
   const actions = entry.action.split("+").map((part) => part.trim());
@@ -181,6 +214,22 @@ export async function predict(entry: MeasurementCase, context: MeasurementContex
   }
   if (entry.kind === "firstHit") throw new Error(`${entry.id}: no damage within ${entry.setup.windowSeconds ?? 5} seconds`);
   return world.units[1].totals.damageTaken - before;
+}
+
+/** A stat panel number, as the panel shows it: resistances and damage in total, rates as fractions. */
+function panelStat(unit: Unit, stat: PanelStat): number {
+  const d = derive(unit);
+  switch (stat) {
+    case "attackDamage": return d.ad;
+    case "abilityPower": return d.ap;
+    case "armor": return d.armor.base + d.armor.bonus;
+    case "magicResist": return d.mr.base + d.mr.bonus;
+    case "attackSpeed": return d.attackSpeed;
+    case "critChance": return d.critChance;
+    case "moveSpeed": return d.moveSpeed;
+    case "abilityHaste": return d.abilityHaste;
+    case "health": return d.maxHp;
+  }
 }
 
 /** Every case's prediction, and for the observed ones whether it is within tolerance. */

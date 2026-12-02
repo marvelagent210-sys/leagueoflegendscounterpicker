@@ -14,9 +14,9 @@ import { equipRuneEffects } from "../../runes/effects";
 import { kit } from "../kits/helpers";
 import { idle } from "../sim/helpers";
 
-const catalog = JSON.parse(readFileSync("data/16.21/rune-catalog.json", "utf8")) as RuneCatalog;
+const catalog = JSON.parse(readFileSync("data/16.23/rune-catalog.json", "utf8")) as RuneCatalog;
 let rules: CombatRuneRules;
-beforeAll(async () => { rules = await loadCombatRuneRules("16.21", catalog); });
+beforeAll(async () => { rules = await loadCombatRuneRules("16.23", catalog); });
 
 const champion = (id: string, bonus: BonusStats = {}): FighterSpec => mapForms(kit(id).spec, form => ({
   ...form, bonus, base: { ...form.base, hpRegen: 0, resourceRegen: 0 },

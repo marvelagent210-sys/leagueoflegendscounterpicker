@@ -45,7 +45,7 @@ describe("Annie source-backed duel mechanics", () => {
     expect(world.units[0].statuses.find((s) => s.kind === "shield")?.value).toBe(240);
     expect(world.units[0].statuses.find((s) => s.key === "moveSpeedPercent")?.value).toBeCloseTo(0.535294117647059, 12);
     const kit = compiled(annie);
-    expect(new Set(kit.evidence.map((e) => e.revid))).toEqual(new Set([3932255, 3992633, 3952555, 4064223, 4012758, 4033194]));
+    expect(new Set(kit.evidence.map((e) => e.revid))).toEqual(new Set([3932255, 3992633, 3952555, 4064223, 4012758, 4095251]));
   });
 
   it("starts with four stacks and consumes the next damaging cast even when spell-shielded", () => {
@@ -222,17 +222,17 @@ describe("Annie source-backed duel mechanics", () => {
     expect(dodge.units[1].totals.damageTaken).toBe(0);
   });
 
-  it("summons a real 4150-HP Tibbers, even when the 475-damage summon is shielded", () => {
+  it("summons a real 4050-HP Tibbers, even when the 475-damage summon is shielded", () => {
     const world = worldOf(annie, 100);
     protect(world, "spellShield");
     cast(world, "R");
     through(world, 0);
     expect(world.units[1].totals.damageTaken).toBe(0);
     expect(world.pets).toHaveLength(1);
-    expect(world.pets[0]).toMatchObject({ hp: 4150, endTick: 1350, spec: { armor: 100, mr: 100, radius: 80 } });
+    expect(world.pets[0]).toMatchObject({ hp: 4050, endTick: 1350, spec: { armor: 100, mr: 100, radius: 80 } });
     through(world, 8);
-    expect(world.log.some((e) => e.text === "Tibbers deals 70 magic damage")).toBe(true);
-    expect(world.log.some((e) => e.text === "Tibbers Flame Aura deals 5 magic damage")).toBe(true);
+    expect(world.log.some((e) => e.text === "Tibbers deals 80 magic damage")).toBe(true);
+    expect(world.log.some((e) => e.text === "Tibbers Flame Aura deals 6 magic damage")).toBe(true);
   });
 
   it("Tibbers attacks respect dodges, while his persistent aura continues and does not consume a shield", () => {
@@ -245,7 +245,7 @@ describe("Annie source-backed duel mechanics", () => {
     through(world, 30);
     expect(world.log.filter((e) => e.text.startsWith("Tibbers deals"))).toHaveLength(0);
     expect(world.log.filter((e) => e.text.startsWith("Tibbers Flame Aura deals"))).toHaveLength(4);
-    expect(world.units[1].totals.damageTaken).toBe(20);
+    expect(world.units[1].totals.damageTaken).toBe(24);
     expect(world.units[1].statuses.some((s) => s.key === "spellShield")).toBe(true);
   });
 
@@ -257,7 +257,7 @@ describe("Annie source-backed duel mechanics", () => {
     const enemyPet = spawnPet(world, world.units[1], { kind: "target", name: "Target pet", hp: 1000, armor: 0, mr: 100, radius: 20, moveSpeed: 0, duration: 10 }, world.pets[0]!.x);
     through(world, 30);
     expect(world.log.filter((e) => e.text.startsWith("Tibbers Flame Aura deals")).map((e) => e.tick)).toEqual([8, 15, 23, 30]);
-    expect(enemyPet.hp).toBeCloseTo(1000 - 4 * 5 / 1.8, 12); // Annie's passive R penetration also applies.
+    expect(enemyPet.hp).toBeCloseTo(1000 - 4 * 6 / 1.8, 12); // Annie's passive R penetration also applies.
   });
 
   it("Enrage slows down successive attack intervals and returns to the quoted ordinary speed", () => {

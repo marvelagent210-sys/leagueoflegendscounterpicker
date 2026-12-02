@@ -14,7 +14,7 @@ export const Muramana: ItemModule = {
     const ability = shock.meleeRanged("Dealing ability damage to champions with a champion ability deals 4% (melee) / 3% (ranged) maximum mana bonus physical damage");
     const once = shock.quoted("This can only be triggered on the same target once every 6.5 seconds from the same cast instance.");
     const share = (fighter.ranged ? ability.ranged : ability.melee) / 100;
-    if (!fighter.mana) return { unmodeled: ["Awe: the champion has no mana.", "Shock: its damage is a share of mana, which the champion doesn't have."] };
+    if (!fighter.mana) return { noDuelEffect: ["Awe: the champion has no mana.", "Shock: its damage is a share of mana, which the champion doesn't have."] };
     return {
       // Shock once for each damaging cast, at most once per cast every 6.5 seconds.
       budget: {
