@@ -57,15 +57,15 @@ describe("shards", () => {
   it("give each shard about forty minutes of computing, more of them than the runners, never more than the pairings", () => {
     expect(shardCount(0, SECONDS_PER_PAIRING.builds)).toBe(0);
     expect(shardCount(1, SECONDS_PER_PAIRING.builds)).toBe(1);
-    // A full build matrix with summoner spells: 14,878 pairings of about 22 s on four threads a shard, 33.8 shards of forty minutes.
-    expect((14878 * SECONDS_PER_PAIRING.builds) / (THREADS * TARGET_SECONDS)).toBeCloseTo(33.8, 1);
-    expect(shardCount(14878, SECONDS_PER_PAIRING.builds)).toBe(34);
+    // A full build matrix with rune pages and summoner spells: 14,878 pairings of about 55 s on four threads a shard, 85.7 shards of forty minutes.
+    expect((14878 * SECONDS_PER_PAIRING.builds) / (THREADS * TARGET_SECONDS)).toBeCloseTo(85.7, 1);
+    expect(shardCount(14878, SECONDS_PER_PAIRING.builds)).toBe(86);
     // More than the twenty runners: the rest queue, each taken by the first runner free.
     expect(shardCount(14878, SECONDS_PER_PAIRING.builds)).toBeGreaterThan(RUNNERS);
-    expect(shardCount(30000, SECONDS_PER_PAIRING.builds)).toBe(69);
+    expect(shardCount(30000, SECONDS_PER_PAIRING.builds)).toBe(173);
     expect(shardCount(1e6, SECONDS_PER_PAIRING.builds)).toBe(MAX_SHARDS);
-    // 26.21's plain-stats refresh: 9,522 pairings of about 6.7 s.
-    expect(shardCount(9522, SECONDS_PER_PAIRING.sim)).toBe(7);
+    // 26.21's plain-stats refresh: 9,522 pairings of about 5.3 s.
+    expect(shardCount(9522, SECONDS_PER_PAIRING.sim)).toBe(6);
     expect(shardCount(172, SECONDS_PER_PAIRING.sim)).toBe(1);
     // As requested, but no shard without a pairing.
     expect(shardCount(172, SECONDS_PER_PAIRING.sim, 3)).toBe(3);
@@ -75,26 +75,26 @@ describe("shards", () => {
   it("split the shards between the matrices, so that every shard is about as long", () => {
     const work = (sim: number, builds: number) => ({ sim: { pending: sim, secondsPerPairing: SECONDS_PER_PAIRING.sim }, builds: { pending: builds, secondsPerPairing: SECONDS_PER_PAIRING.builds } });
     const minutes = (pending: number, seconds: number, shards: number) => (pending * seconds) / shards / THREADS / 60;
-    // 10,222 plain-stats pairings (26.21's refresh) and the whole build matrix: 41 shards, each
-    // matrix's as long as whole shards allow, 41 and 40 minutes.
+    // 10,222 plain-stats pairings (26.21's refresh) and the whole build matrix: 92 shards, each
+    // matrix's as long as whole shards allow, 38 and 40 minutes.
     const counts = planShards(work(10222, 14878));
-    expect(counts).toEqual({ sim: 7, builds: 34, boots: 0 });
-    expect(minutes(10222, SECONDS_PER_PAIRING.sim, counts.sim)).toBeCloseTo(40.8, 0);
-    expect(minutes(14878, SECONDS_PER_PAIRING.builds, counts.builds)).toBeCloseTo(39.7, 0);
+    expect(counts).toEqual({ sim: 6, builds: 86, boots: 0 });
+    expect(minutes(10222, SECONDS_PER_PAIRING.sim, counts.sim)).toBeCloseTo(37.6, 0);
+    expect(minutes(14878, SECONDS_PER_PAIRING.builds, counts.builds)).toBeCloseTo(39.9, 0);
     // One matrix alone, as shardCount sizes it.
-    expect(planShards(work(0, 14878))).toEqual({ sim: 0, builds: 34, boots: 0 });
-    expect(planShards({ sim: { pending: 9522, secondsPerPairing: SECONDS_PER_PAIRING.sim } })).toEqual({ sim: 7, builds: 0, boots: 0 });
+    expect(planShards(work(0, 14878))).toEqual({ sim: 0, builds: 86, boots: 0 });
+    expect(planShards({ sim: { pending: 9522, secondsPerPairing: SECONDS_PER_PAIRING.sim } })).toEqual({ sim: 6, builds: 0, boots: 0 });
     // Little to compute: a shard each, and none for nothing.
     expect(planShards(work(172, 172))).toEqual({ sim: 1, builds: 1, boots: 0 });
     expect(planShards(work(0, 0))).toEqual({ sim: 0, builds: 0, boots: 0 });
-    // All three matrices in full: 80 shards, split so that each matrix's are about as long.
+    // All three matrices in full: 190 shards, split so that each matrix's are about as long.
     const all = planShards({ ...work(14878, 14878), boots: { pending: 14878, secondsPerPairing: SECONDS_PER_PAIRING.boots } });
-    expect(all).toEqual({ sim: 11, builds: 34, boots: 35 });
+    expect(all).toEqual({ sim: 9, builds: 86, boots: 95 });
     expect(all.sim + all.builds + all.boots).toBeLessThanOrEqual(MAX_SHARDS);
     // Requested counts stand, and the other matrix is sized on its own.
     expect(planShards(work(172, 172), { sim: 2, builds: 3 })).toEqual({ sim: 2, builds: 3, boots: 0 });
-    expect(planShards(work(9522, 14878), { builds: 3 })).toEqual({ sim: 7, builds: 3, boots: 0 });
+    expect(planShards(work(9522, 14878), { builds: 3 })).toEqual({ sim: 6, builds: 3, boots: 0 });
     // Never more shards than pairings.
-    expect(planShards(work(2, 30000))).toEqual({ sim: 1, builds: 68, boots: 0 });
+    expect(planShards(work(2, 30000))).toEqual({ sim: 1, builds: 172, boots: 0 });
   });
 });

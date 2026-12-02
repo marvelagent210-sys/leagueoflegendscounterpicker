@@ -24,12 +24,12 @@ export type Matrix = "sim" | "builds" | "boots";
 export const MATRICES: readonly Matrix[] = ["sim", "builds", "boots"];
 
 /**
- * Processor-seconds a pairing takes on average: the 26.20 refreshes took 6.9 and 19.4 hours on
- * four threads (6.7 and 18.8 seconds a pairing), and the summoner spell search (pipeline/
- * loadouts/search.ts) adds about 16% to a build pairing's, as measured on four pairings; five
- * items and boots take about 5% more than six items on the same four.
+ * Processor-seconds a pairing takes on average, as measured on the 16.23 refresh (2 December 2026,
+ * run 46794255733: the means over its finished shards, each shard's time on four threads over its
+ * pairings). The build matrices search rune pages and summoner spells with the builds since 26.20,
+ * which made their pairings 2.5 times dearer than 26.20's measurement (21.8 and 22.9 s).
  */
-export const SECONDS_PER_PAIRING: Readonly<Record<Matrix, number>> = { sim: 6.7, builds: 21.8, boots: 22.9 };
+export const SECONDS_PER_PAIRING: Readonly<Record<Matrix, number>> = { sim: 5.3, builds: 55.3, boots: 61.8 };
 /** Threads per shard: GitHub's standard Linux runner for a public repository has four cores. */
 export const THREADS = 4;
 /**

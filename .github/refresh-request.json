@@ -1,9 +1,10 @@
 {
-  "note": "Patch 26.23: refresh dataset 16.23 (all three matrices) with its rune pages, Heartsteel's Goliath, Hubris's Eminence and the faster refresh (bundles, queued forty-minute shards).",
+  "note": "Resume run 46794255733: three shards failed on Jhin vs Mordekaiser (Realm of Death divided by Jhin's attack speed ratio of 0, fixed); every other pairing is checkpointed. Mordekaiser's kit changed, so his pairings are computed again.",
   "dataset": "16.23",
   "matrices": [
     "sim",
     "builds",
     "boots"
-  ]
+  ],
+  "resume": "46794255733"
 }
