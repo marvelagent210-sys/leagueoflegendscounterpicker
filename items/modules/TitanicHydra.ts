@@ -12,7 +12,7 @@ export const TitanicHydra: ItemModule = {
     const cooldown = crescent.quoted("(10 second cooldown, starts after using the empowered attack)");
     crescent.quote("Titanic Crescent resets the user's basic attack timer.");
     const pick = (pair: { melee: number; ranged: number }) => (fighter.ranged ? pair.ranged : pair.melee) / 100;
-    item.assume("Cleave's and Titanic Crescent's damage to other enemies isn't modeled: in a duel they can only be pets.");
+
     return {
       onHit: [itemDamage(item.label, "physical", { base: 0, ratios: { maxHP: pick(share) } }, item.tagged("OnHitAppliesLifeSteal"))],
       actives: [{
@@ -24,6 +24,7 @@ export const TitanicHydra: ItemModule = {
         onSelf: [{ type: "empower", attacks: 1, window, resetAttack: true, onHit: [itemDamage(item.label, "physical", { base: 0, ratios: { maxHP: pick(empowered) - pick(share) } })] }],
         roles: ["buff"],
       }],
+      unmodeled: ["Cleave's cone: its damage to other enemies, in a duel only pets: the wiki gives the cone's size only for old versions."],
     };
   },
 };

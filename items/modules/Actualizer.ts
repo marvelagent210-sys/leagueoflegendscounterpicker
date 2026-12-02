@@ -28,7 +28,7 @@ export const Actualizer: ItemModule = {
     const empowered = (self: Parameters<typeof bonusMana>[0], tick: number) => window(self, tick) !== undefined;
     const increase = (self: Parameters<typeof bonusMana>[0]) => base + (perMana * bonusMana(self, fighter.baseMana)) / per;
     const power = memo(item.name, "power");
-    if (!fighter.mana) return { unmodeled: ["Mana Made Real: it changes only mana, and this champion has none."] };
+    if (!fighter.mana) return { noDuelEffect: ["Mana Made Real: it changes only mana, and this champion has none."] };
     // Used when ready from the start of the reference fight: the share of it Empowered.
     const cooldown = real.cooldown();
     const uses: number[] = [];

@@ -12,7 +12,7 @@ export const SeraphsEmbrace: ItemModule = {
     const words = "you first gain a shield for 3 seconds that absorbs damage equal to 18% maximum mana for 3 seconds.";
     const seconds = line.quoted(words);
     const share = line.quoted(words, 1) / 100;
-    if (!fighter.mana) return { unmodeled: ["Awe: the champion has no mana.", "Lifeline: its shield is a share of mana, which the champion doesn't have."] };
+    if (!fighter.mana) return { noDuelEffect: ["Awe: the champion has no mana.", "Lifeline: its shield is a share of mana, which the champion doesn't have."] };
     return {
       budget: {
         stats: (self) => [{ stat: "AP", value: awe * bonusMana(self, fighter.baseMana) }],

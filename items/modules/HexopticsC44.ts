@@ -31,7 +31,7 @@ export const HexopticsC44: ItemModule = {
           return ctx.raw * (1 + top * Math.min(1, gap / at));
         },
       },
-      unmodeled: ["Arcane Aim: a takedown ends the duel."],
+      noDuelEffect: ["Arcane Aim: a takedown ends the duel."],
     };
   },
 };

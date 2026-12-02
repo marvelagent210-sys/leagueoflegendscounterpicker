@@ -12,7 +12,7 @@ export const EndlessHunger: ItemModule = {
     return {
       hooks: follow(memo(item.name, "haste"), "abilityHaste", (self) => base + ratio * derive(self).bonusAd),
       budget: { stats: (self) => [{ stat: "abilityHaste", value: base + ratio * derive(self).bonusAd }] },
-      unmodeled: ["Feast: a takedown ends the duel."],
+      noDuelEffect: ["Feast: a takedown ends the duel."],
     };
   },
 };

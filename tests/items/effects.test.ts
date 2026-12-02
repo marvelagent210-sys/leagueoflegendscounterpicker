@@ -273,7 +273,7 @@ describe("item stats", () => {
     expect(manaUser.spec.base.resource).toBe(1500);
     expect(manaUser.spec.base.resourceRegen).toBeCloseTo(20, 10);
     expect(manaUser.spec.base.hpRegen).toBeCloseTo(40, 10);
-    expect(mage.coverage.find((entry) => entry.item === "Manamune")?.unmodeled).toContain("Mana: no effect, Dummy doesn't use mana.");
+    expect(mage.coverage.find((entry) => entry.item === "Manamune")?.noDuelEffect).toContain("Mana: no effect, Dummy doesn't use mana.");
   });
 
   it("refuses a build holding an item twice, or a ranged-only item on a melee champion", () => {
@@ -453,7 +453,8 @@ describe("the item modules", () => {
       // Every effect is either modeled or left out with a reason.
       for (const effect of record.effects) {
         const name = effect.name ?? effect.slot;
-        expect(entry.modeled.includes(name) || entry.unmodeled.some((text) => text.startsWith(`${name}:`)), `${entry.item}: ${name}`).toBe(true);
+        const named = (text: string) => text.startsWith(`${name}:`);
+        expect(entry.modeled.includes(name) || entry.unmodeled.some(named) || entry.noDuelEffect.some(named), `${entry.item}: ${name}`).toBe(true);
       }
     }
   });
@@ -506,5 +507,15 @@ describe("Hubris's Eminence", () => {
   it("takes other stacks, or no recent takedown, as options", () => {
     expect(equipBuild(fighter(), ["Hubris"], catalog, { options: { Hubris: { stacks: 0 } } }).spec.bonus?.ad).toBe(55 + 15);
     expect(equipBuild(fighter(), ["Hubris"], catalog, { options: { Hubris: { active: 0 } } }).spec.bonus?.ad).toBe(55);
+  });
+});
+
+describe("item coverage in a 1v1", () => {
+  it("leaves out nothing that can act in a duel but Runaan's Hurricane's and Titanic Hydra's damage to pets", () => {
+    const covered = catalog.items.map((record) => equip(fighter({ attack: RANGED }), record.name).coverage[0]!);
+    expect(covered.filter((entry) => entry.unmodeled.length > 0).map((entry) => entry.item).sort()).toEqual(["Runaan's Hurricane", "Titanic Hydra"]);
+    // What can't act in a 1v1 is listed apart, as no effect: Death's Dance's Defy needs a kill.
+    expect(covered.find((entry) => entry.item === "Death's Dance")!.noDuelEffect).toEqual(["Defy: it needs a kill, which ends the duel."]);
+    expect(covered.find((entry) => entry.item === "Titanic Hydra")!.modeled).toContain("Cleave");
   });
 });

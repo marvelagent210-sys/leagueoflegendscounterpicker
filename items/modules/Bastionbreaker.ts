@@ -24,7 +24,7 @@ export const Bastionbreaker: ItemModule = {
           applyFrom(ctx, item.label, { type: "damage", damageType: "true", amount: { base: pick(base), ratios: { lethality: pick(perLethality) } }, label: item.label });
         },
       },
-      unmodeled: ["Sabotage: a takedown ends the duel, and there are no turrets."],
+      noDuelEffect: ["Sabotage: a takedown ends the duel, and there are no turrets."],
     };
   },
 };

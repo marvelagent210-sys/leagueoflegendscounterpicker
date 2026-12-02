@@ -34,7 +34,7 @@ export const Hullbreaker: ItemModule = {
           applyFrom(ctx, item.label, { type: "damage", damageType: "physical", amount: { base: 0, ratios: { baseAD: pick(ad), maxHP: pick(health) } }, label: item.label, ...(lifeSteal ? { lifesteal: derive(ctx.self).lifeSteal } : {}) }, false, ctx.scale);
         },
       },
-      unmodeled: ["Boarding Party: there are no minions in a duel."],
+      noDuelEffect: ["Boarding Party: there are no minions in a duel."],
     };
   },
 };

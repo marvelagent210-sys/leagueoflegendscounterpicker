@@ -30,7 +30,7 @@ export const HorizonFocus: ItemModule = {
           setStat(ctx.self, memo(item.name, "mark"), "damageDealt", share, ctx.tick, ctx.tick + toTicks(seconds));
         },
       },
-      unmodeled: ["Focus: its sight and marks on other enemies don't matter in a duel."],
+      noDuelEffect: ["Focus: its sight and marks on other enemies don't matter in a duel."],
     };
   },
 };

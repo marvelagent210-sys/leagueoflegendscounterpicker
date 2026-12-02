@@ -2,7 +2,7 @@
 
 What the duel simulator makes of each item (items/, PLAN.md §13, M8): the effects it models from the item's wiki text, what it leaves out and why, and the simplifications it makes. Every number comes from the wiki's text: a quote that is no longer there fails the build.
 
-116 items (the 113 of the catalog and 3 transformed Tear items): 5 have stats only, 95 have every effect modeled, 8 have none that can act in a duel, and the rest leave part out.
+116 items (the 113 of the catalog and 3 transformed Tear items): 114 have everything that can act in a 1v1 modeled; Runaan's Hurricane and Titanic Hydra leave out damage to pets. 5 have stats only, and 15 have effects that can't act in a 1v1 (allies, a takedown that ends the duel, gold, minions, wards), listed below as having no effect.
 
 The rules the items follow beyond their own text come from pinned wiki pages: Combat status (revision 4097992), Critical strike (revision 4059009), Template:Critical damage (revision 4001015), Template:Tip data/Energized (revision 4013385), Vamp (revision 4089668), Heal and shield power (revision 4021804), Template:Healing modifiers (revision 4021803).
 
@@ -30,11 +30,11 @@ Modeled: Awe, Manaflow, the passive "Transforms into Seraph's Embrace at 360 bon
 
 ### Ardent Censer
 
-- Left out: Sanctify: it works through allied champions, which a duel doesn't have.
+- No effect in a 1v1: Sanctify: it works through allied champions, which a duel doesn't have.
 
 ### Axiom Arc
 
-- Left out: Flux: a takedown ends the duel.
+- No effect in a 1v1: Flux: a takedown ends the duel.
 
 ### Bandlepipes
 
@@ -48,7 +48,7 @@ Modeled: Annul.
 ### Bastionbreaker
 
 Modeled: Shaped Charge.
-- Left out: Sabotage: a takedown ends the duel, and there are no turrets.
+- No effect in a 1v1: Sabotage: a takedown ends the duel, and there are no turrets.
 
 ### Black Cleaver
 
@@ -82,7 +82,7 @@ Modeled: Spelldance.
 
 ### Cryptbloom
 
-- Left out: Life From Death: a takedown ends the duel.
+- No effect in a 1v1: Life From Death: a takedown ends the duel.
 
 ### Dawncore
 
@@ -97,7 +97,7 @@ Modeled: Shipwrecker, Unsinkable.
 ### Death's Dance
 
 Modeled: Ignore Pain.
-- Left out: Defy: it needs a kill, which ends the duel.
+- No effect in a 1v1: Defy: it needs a kill, which ends the duel.
 - Assumed: Ignore Pain takes its share of each hit after shields, and each hit's stored damage bleeds on its own, a third each second; the holder deals the bleed to itself.
 
 ### Dusk and Dawn
@@ -107,7 +107,7 @@ Modeled: Spellblade.
 
 ### Echoes of Helia
 
-- Left out: Soul Siphon: it works through allied champions, which a duel doesn't have.
+- No effect in a 1v1: Soul Siphon: it works through allied champions, which a duel doesn't have.
 
 ### Eclipse
 
@@ -122,7 +122,7 @@ Modeled: Annul.
 ### Endless Hunger
 
 Modeled: Famine.
-- Left out: Feast: a takedown ends the duel.
+- No effect in a 1v1: Feast: a takedown ends the duel.
 
 ### Essence Reaver
 
@@ -166,7 +166,7 @@ Modeled: Colossal Consumption, Goliath.
 ### Hexoptics C44
 
 Modeled: Magnification.
-- Left out: Arcane Aim: a takedown ends the duel.
+- No effect in a 1v1: Arcane Aim: a takedown ends the duel.
 - Assumed: Magnification grows evenly with distance, to 10% at 500 units edge to edge; it amplifies the basic attack's own damage, not its on-hit effects.
 
 ### Hextech Gunblade
@@ -189,7 +189,7 @@ Modeled: Immolate, Desolate.
 ### Horizon Focus
 
 Modeled: Hypershot.
-- Left out: Focus: its sight and marks on other enemies don't matter in a duel.
+- No effect in a 1v1: Focus: its sight and marks on other enemies don't matter in a duel.
 - Assumed: Hypershot measures 600 units from where the holder stands when the damage lands, center to center.
 - Assumed: The build search's estimate counts Hypershot's mark after each cast of a damaging ability that reaches 600 units or more, as if cast from its full range.
 
@@ -204,7 +204,7 @@ Modeled: Eminence.
 ### Hullbreaker
 
 Modeled: Skipper.
-- Left out: Boarding Party: there are no minions in a duel.
+- No effect in a 1v1: Boarding Party: there are no minions in a duel.
 - Assumed: Skipper: an attack made with 4 stacks or more spends them ("at maximum stacks, or 4 stacks"): every fifth attack.
 
 ### Iceborn Gauntlet
@@ -236,8 +236,8 @@ Modeled: Magebane.
 
 ### Knight's Vow
 
-- Left out: Sacrifice: it works through allied champions, which a duel doesn't have.
-- Left out: Pledge: it works through allied champions, which a duel doesn't have.
+- No effect in a 1v1: Sacrifice: it works through allied champions, which a duel doesn't have.
+- No effect in a 1v1: Pledge: it works through allied champions, which a duel doesn't have.
 
 ### Kraken Slayer
 
@@ -298,7 +298,7 @@ Modeled: Purify.
 
 ### Moonstone Renewer
 
-- Left out: Starlit Grace: it works through allied champions, which a duel doesn't have.
+- No effect in a 1v1: Starlit Grace: it works through allied champions, which a duel doesn't have.
 
 ### Morellonomicon
 
@@ -371,7 +371,7 @@ Modeled: Timeless, Eternity.
 
 ### Runaan's Hurricane
 
-- Left out: Wind's Fury: its bolts go to enemies other than the target, which in a duel can only be pets, and aren't modeled.
+- Left out: Wind's Fury: its bolts go to enemies other than the target, which in a duel can only be pets, and the wiki gives their reach only for old versions.
 
 ### Rylai's Crystal Scepter
 
@@ -408,7 +408,7 @@ Modeled: Boundless Vitality.
 
 ### Staff of Flowing Water
 
-- Left out: Rapids: it works through allied champions, which a duel doesn't have.
+- No effect in a 1v1: Rapids: it works through allied champions, which a duel doesn't have.
 
 ### Statikk Shiv
 
@@ -452,7 +452,7 @@ Modeled: Shadow, Juxtaposition.
 ### The Collector
 
 Modeled: Death.
-- Left out: Taxes: gold doesn't matter in a duel.
+- No effect in a 1v1: Taxes: gold doesn't matter in a duel.
 
 ### Thornmail
 
@@ -461,7 +461,7 @@ Modeled: Thorns.
 ### Titanic Hydra
 
 Modeled: Cleave, Titanic Crescent.
-- Assumed: Cleave's and Titanic Crescent's damage to other enemies isn't modeled: in a duel they can only be pets.
+- Left out: Cleave's cone: its damage to other enemies, in a duel only pets: the wiki gives the cone's size only for old versions.
 
 ### Trinity Force
 
@@ -470,7 +470,7 @@ Modeled: Spellblade, Quicken.
 ### Umbral Glaive
 
 Modeled: Nightstalker.
-- Left out: Blackout: there are no wards in a duel.
+- No effect in a 1v1: Blackout: there are no wards in a duel.
 
 ### Unending Despair
 

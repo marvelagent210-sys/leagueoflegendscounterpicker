@@ -7,12 +7,14 @@ import type { ItemModule } from "../equip";
 const ALLIES = "it works through allied champions, which a duel doesn't have.";
 const TAKEDOWN = "a takedown ends the duel.";
 
-function outside(item: string, reasons: Record<string, string>): ItemModule {
+/** `pets`: the effect would act in a duel, on the enemy's pets, and isn't modeled: a gap, not nothing. */
+function outside(item: string, reasons: Record<string, string>, pets = false): ItemModule {
   return {
     item,
     build(data) {
       for (const effect of data.record.effects) if (!((effect.name ?? effect.slot) in reasons)) throw new Error(`${item}: no reason given for ${effect.name ?? effect.slot}`);
-      return { unmodeled: Object.entries(reasons).map(([effect, why]) => `${effect}: ${why}`) };
+      const notes = Object.entries(reasons).map(([effect, why]) => `${effect}: ${why}`);
+      return pets ? { unmodeled: notes } : { noDuelEffect: notes };
     },
   };
 }
@@ -25,5 +27,5 @@ export const OUTSIDE_DUELS: ItemModule[] = [
   outside("Knight's Vow", { Sacrifice: ALLIES, Pledge: ALLIES }),
   outside("Axiom Arc", { Flux: TAKEDOWN }),
   outside("Cryptbloom", { "Life From Death": TAKEDOWN }),
-  outside("Runaan's Hurricane", { "Wind's Fury": "its bolts go to enemies other than the target, which in a duel can only be pets, and aren't modeled." }),
+  outside("Runaan's Hurricane", { "Wind's Fury": "its bolts go to enemies other than the target, which in a duel can only be pets, and the wiki gives their reach only for old versions." }, true),
 ];

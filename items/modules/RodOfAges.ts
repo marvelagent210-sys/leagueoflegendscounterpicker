@@ -37,7 +37,7 @@ export const RodOfAges: ItemModule = {
               },
             },
           }
-        : { unmodeled: ["Eternity: it restores mana and heals by mana spent, and the champion has no mana."] }),
+        : { noDuelEffect: ["Eternity: it restores mana and heals by mana spent, and the champion has no mana."] }),
     };
   },
 };

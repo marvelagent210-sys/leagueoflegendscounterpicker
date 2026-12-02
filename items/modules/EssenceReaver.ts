@@ -24,7 +24,7 @@ export const EssenceReaver: ItemModule = {
           if (fighter.mana) ctx.apply({ type: "resource", amount: { base: evaluate(amount, ctx.self, ctx.enemy) * mana * scale } }, true);
         },
       }),
-      ...(fighter.mana ? {} : { unmodeled: ["Spellblade: its mana restored does nothing for a champion without mana."] }),
+      ...(fighter.mana ? {} : { noDuelEffect: ["Spellblade: its mana restored does nothing for a champion without mana."] }),
     };
   },
 };

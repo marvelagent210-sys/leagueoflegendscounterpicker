@@ -78,8 +78,13 @@ export interface ItemDefinition {
   haste?: Array<{ slots: Array<"Q" | "W" | "E" | "R">; haste: number; immobilizing?: boolean }>;
   /** It puts its holder in stasis (Zhonya's Hourglass): no casting then, as the wiki's stasis forbids. */
   stasis?: boolean;
-  /** What the item does that the simulator leaves out, each with why. */
+  /** What the item does that the simulator leaves out, each with why: gaps in the model. */
   unmodeled?: string[];
+  /**
+   * Effects that can't act in a 1v1, each with why (allies, a takedown that ends the duel, gold,
+   * minions, wards, or mana the holder doesn't have): nothing is missing from the model.
+   */
+  noDuelEffect?: string[];
   /**
    * Its size modifier (Heartsteel's Goliath: 0.3 is 30% bigger) given the holder's maximum health
    * at the fight's start. Size modifiers add up, and size scales the gameplay radius: the hitbox,
@@ -140,8 +145,10 @@ export interface ItemCoverage {
   item: string;
   /** Effects modeled from the wiki's text, by name. */
   modeled: string[];
-  /** Effects or stats left out, with why. */
+  /** Effects or stats left out, with why: gaps in the model. */
   unmodeled: string[];
+  /** Effects or stats that can't act in a 1v1, with why: nothing to model. */
+  noDuelEffect: string[];
 }
 
 export interface EquippedFighter {
@@ -406,11 +413,11 @@ interface ShopStats {
   hp5: number;
   mana: number;
   mp5: number;
-  unmodeled: string[];
+  noDuelEffect: string[];
 }
 
 function shopStats(record: ItemRecord, form: FighterSpec): ShopStats {
-  const stats: ShopStats = { bonus: {}, statuses: [], critDamage: 0, omnivamp: 0, hp5: 0, mana: 0, mp5: 0, unmodeled: [] };
+  const stats: ShopStats = { bonus: {}, statuses: [], critDamage: 0, omnivamp: 0, hp5: 0, mana: 0, mp5: 0, noDuelEffect: [] };
   const usesMana = form.resourceType === "Mana";
   for (const [key, value] of Object.entries(record.stats)) {
     const bought = BONUS_STATS[key];
@@ -422,7 +429,7 @@ function shopStats(record: ItemRecord, form: FighterSpec): ShopStats {
     else if (key === "omnivamp") stats.omnivamp += value / 100;
     else if (key === "hp5") stats.hp5 += value / 100;
     else if (key === "mana" || key === "mp5") {
-      if (!usesMana) stats.unmodeled.push(`${key === "mana" ? "Mana" : "Mana regeneration"}: no effect, ${form.name} doesn't use mana.`);
+      if (!usesMana) stats.noDuelEffect.push(`${key === "mana" ? "Mana" : "Mana regeneration"}: no effect, ${form.name} doesn't use mana.`);
       else if (key === "mana") stats.mana += value;
       else stats.mp5 += value / 100;
     } else if (!OTHER_STATS.has(key)) throw new ItemDataError(record.name, `the simulator doesn't know the stat "${key}"`);
@@ -483,10 +490,13 @@ function equipForm(form: FighterSpec, build: ItemRecord[], context: ItemContext,
   const regen = { hp5: 0, mp5: 0 };
   const built: Built[] = [];
   for (const [index, record] of build.entries()) {
-    const notes = coverage.get(record.name) ?? { item: record.name, modeled: [], unmodeled: [] };
+    const notes = coverage.get(record.name) ?? { item: record.name, modeled: [], unmodeled: [], noDuelEffect: [] };
     coverage.set(record.name, notes);
     const leaveOut = (text: string) => {
       if (!notes.unmodeled.includes(text)) notes.unmodeled.push(text);
+    };
+    const inert = (text: string) => {
+      if (!notes.noDuelEffect.includes(text)) notes.noDuelEffect.push(text);
     };
     const stats = shopStats(record, form);
     addBonus(bonus, stats.bonus);
@@ -496,7 +506,7 @@ function equipForm(form: FighterSpec, build: ItemRecord[], context: ItemContext,
     regen.hp5 += stats.hp5;
     base.resource += stats.mana;
     regen.mp5 += stats.mp5;
-    for (const text of stats.unmodeled) leaveOut(text);
+    for (const text of stats.noDuelEffect) inert(text);
     const module = equip.modules[record.name];
     if (!module) {
       for (const effect of record.effects) leaveOut(`${effect.name ?? effect.slot}: not modeled yet.`);
@@ -508,9 +518,11 @@ function equipForm(form: FighterSpec, build: ItemRecord[], context: ItemContext,
     const definition = module.build(items[index]!, fighter, chosen);
     built.push({ record, definition });
     for (const text of definition.unmodeled ?? []) leaveOut(text);
+    for (const text of definition.noDuelEffect ?? []) inert(text);
     for (const effect of record.effects) {
       const name = effect.name ?? effect.slot;
-      if (!notes.unmodeled.some((text) => text.startsWith(`${name}:`)) && !notes.modeled.includes(name)) notes.modeled.push(name);
+      const named = (text: string) => text.startsWith(`${name}:`);
+      if (!notes.unmodeled.some(named) && !notes.noDuelEffect.some(named) && !notes.modeled.includes(name)) notes.modeled.push(name);
     }
     addBonus(bonus, definition.bonus);
     if (definition.mana && fighter.mana) base.resource += definition.mana;

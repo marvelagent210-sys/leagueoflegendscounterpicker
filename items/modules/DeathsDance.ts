@@ -30,7 +30,7 @@ export const DeathsDance: ItemModule = {
           return ctx.amount - stored;
         },
       },
-      unmodeled: ["Defy: it needs a kill, which ends the duel."],
+      noDuelEffect: ["Defy: it needs a kill, which ends the duel."],
     };
   },
 };
