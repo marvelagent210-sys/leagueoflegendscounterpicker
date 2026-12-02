@@ -159,12 +159,24 @@ export interface SearchedPage {
   screens: PageScreen[];
   fights: number;
   seconds: number;
+  /** With a previous page: whether it was kept, no other page beating it by more than the margin. */
+  kept?: boolean;
 }
 
 export interface PageSearchOptions {
   /** Keystones whose rows are searched after the first screen. */
   keepKeystones?: number;
+  /**
+   * The champion's page before (the previous search's): it is screened too, searched from like the
+   * best keystones, and kept unless another page beats it by more than `margin`.
+   */
+  previous?: RunePage;
+  /** How much better, in average screen score (-1 to 1), another page must be to replace `previous`. */
+  margin?: number;
 }
+
+/** The margin a new page must clear to replace the previous one: pages within it are as good, given the screen's noise. */
+export const PAGE_MARGIN = 0.02;
 
 /**
  * The champion's page: `sample` holds one pairing per sampled opponent, the champion first.
@@ -225,7 +237,10 @@ export function searchPage(sample: ReadonlyArray<[PageFighter, PageFighter]>, ca
   const ranked = starts.map((page) => ({ page, score: value(page) })).filter((entry) => Number.isFinite(entry.score)).sort((a, b) => b.score - a.score);
   if (ranked.length === 0) throw new Error("No rune page could be equipped for this champion");
   let overall: { page: RunePage; score: number } = ranked[0]!;
-  for (const start of ranked.slice(0, keep)) {
+  // The previous page, if it can still be equipped: a start of its own, refined like the others.
+  const before = options.previous && validateRunePage(catalogs.runes, options.previous).valid ? { page: options.previous, score: value(options.previous) } : undefined;
+  const refined = [...ranked.slice(0, keep), ...(before && Number.isFinite(before.score) ? [before] : [])];
+  for (const start of refined) {
     let current = start;
     const rows = layout.paths.get(current.page.primaryPathId)!;
     for (const row of [1, 2, 3] as const) {
@@ -242,5 +257,9 @@ export function searchPage(sample: ReadonlyArray<[PageFighter, PageFighter]>, ca
     }
     if (current.score > overall.score + 1e-12) overall = current;
   }
-  return { page: overall.page, score: overall.score, screens, fights, seconds: (performance.now() - started) / 1000 };
+  // Pages within the margin are as good as each other: the previous one stays, so a page changes
+  // only when another is clearly better, not when the screen's noise reorders near-equal pages.
+  const kept = before !== undefined && Number.isFinite(before.score) && overall.score <= before.score + (options.margin ?? PAGE_MARGIN);
+  const chosen = kept ? before : overall;
+  return { page: chosen.page, score: chosen.score, screens, fights, seconds: (performance.now() - started) / 1000, ...(before ? { kept } : {}) };
 }

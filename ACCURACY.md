@@ -4406,6 +4406,12 @@ Each champion's rune page is searched again for 16.23 on GitHub's runners
 since 16.23's own is computed with those pages; then the three matrices are
 refreshed.
 
+## Stable rune pages, and checkpoints that survive a kit fix (2 December 2026)
+
+The page search keeps a champion's previous page unless another beats it by more than 0.02 in average screen score (-1 to 1, `PAGE_MARGIN`, pipeline/runes/pageSearch.ts). The previous page is screened in the same fights and searched from like the best keystones, so a page changes only when another is clearly better. Moving from 16.21 to 16.23 without it, all 173 pages changed and 120 keystones, several to unlikely choices, and most of the 11-16% of pairings whose winner changed followed the pages rather than the patch. The 16.23 pages are searched again with 16.21's as the previous ones (`previousFrom`), with 16.23's own builds.
+
+Refresh checkpoints are keyed by each pairing's inputs (pipeline/sim/pairKeys.ts), as finished results already were for reuse: the directory by the shared key (code, prices, runes, catalogs), and each checkpoint holds both kits' keys and counts only while they are unchanged. A kit fixed during a refresh then recomputes that kit's pairings and resumes the rest; the 16.23 refresh's Mordekaiser fix, keyed by a fingerprint of every input, had cost a full second run.
+
 ## Patch 26.23: the 16.23 refresh (2 December 2026)
 
 Dataset 16.23 (patch 26.23) is refreshed in full on GitHub Actions ([run 46865356174](https://github.com/marvelagent210-sys/leagueoflegendscounterpicker/actions/runs/46865356174)): 14,878 pairings in each of the plain-stats, six-item and five-items-and-boots matrices, 190 shards on the free plan's 20 runners, 7 hours 4 minutes from start to commit. It is the first refresh with the bundles, the shared thread queue and the queued forty-minute shards, and with every champion's 26.23 rune page. An earlier run (46794255733) stopped on Jhin vs Mordekaiser: Realm of Death divided Jhin's stolen attack speed by his attack speed ratio of 0, fixed in the kit; its checkpoints couldn't be resumed, being keyed by every input (kits included), so the refresh ran again in full.

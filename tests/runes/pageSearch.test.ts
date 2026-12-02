@@ -110,6 +110,22 @@ describe("the per-champion page search", () => {
     expect(Math.max(...found.screens.map((screen) => screen.score))).toBeGreaterThanOrEqual(found.score);
     expect(found.fights).toBe(found.screens.length);
   }, 300_000);
+
+  it("keeps the previous page unless another beats it by more than the margin", async () => {
+    const darius = await fighterFor("Darius", ["Black Cleaver", "Sterak's Gage", "Plated Steelcaps"]);
+    const garen = await fighterFor("Garen", ["Trinity Force", "Plated Steelcaps"], ["Flash", "Ghost"]);
+    // Within any margin: the previous page stays, screened at its own score.
+    const kept = searchPage([[darius, garen]], catalogs, { keepKeystones: 1, previous: CONQUEROR, margin: 2 });
+    expect(kept.kept).toBe(true);
+    expect(kept.page).toEqual(CONQUEROR);
+    expect(kept.screens.find((screen) => JSON.stringify(screen.page) === JSON.stringify(CONQUEROR))!.score).toBe(kept.score);
+    // A page clearly better takes its place: here every margin is cleared.
+    const replaced = searchPage([[darius, garen]], catalogs, { keepKeystones: 1, previous: CONQUEROR, margin: -2 });
+    expect(replaced.kept).toBe(false);
+    expect(replaced.score).toBe(Math.max(...replaced.screens.map((screen) => screen.score)));
+    // Without one, nothing is said about keeping.
+    expect("kept" in searchPage([[darius, garen]], catalogs, { keepKeystones: 1 })).toBe(false);
+  }, 600_000);
 });
 
 describe("the stored pages", () => {

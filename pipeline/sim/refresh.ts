@@ -86,7 +86,9 @@ async function main(): Promise<void> {
   }
   log(`[sim] ${reuseSummary(pairs.length, reuse.from)}`);
   const mine = shardOf(toCompute, shard);
-  const checkpoint = { directory: path.join(REPO_ROOT, ".cache", "sim", data.dataset, provenance.fingerprint), fingerprint: provenance.fingerprint };
+  // Checkpoints by the pairings' inputs (pairKeys.ts): the shared key names the directory, and each
+  // holds both kits' keys, so a kit changed mid-refresh recomputes only that kit's pairings.
+  const checkpoint = { directory: path.join(REPO_ROOT, ".cache", "sim", data.dataset, inputs.shared), fingerprint: inputs.shared, kits: inputs.kits };
   const results: PairResult[] = [...reuse.results].map(([index, result]) => ({ ...result, index }));
   const pending: number[] = [];
   let resumed = 0;
