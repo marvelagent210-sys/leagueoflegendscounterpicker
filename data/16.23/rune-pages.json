@@ -41,7 +41,7 @@
    },
    "score": 0.5555,
    "screened": 92,
-   "inputs": "75d685142aba43b0327ecce4a7a2e850a05068bf3280cdf6bfd2874471ab8418"
+   "inputs": "0bbe173c4ae62b40940024bce9283906357deb6f47e6e16b35108769d1e33d65"
   },
   "Ahri": {
    "page": {
@@ -65,7 +65,7 @@
    },
    "score": 0.1729,
    "screened": 99,
-   "inputs": "573490c7d5d0f920047b3f7c747dbeb9ea374429fcac2eed56616aa381da0a89"
+   "inputs": "12e2a149887c235ba0e49beea897c34761b1f3c1a093c6c961995433d6de7846"
   },
   "Akali": {
    "page": {
@@ -89,7 +89,7 @@
    },
    "score": -0.0379,
    "screened": 99,
-   "inputs": "e001baed06ed61601b5a8c9c6d80ca5cb39fb5f5d800dedeaa89db36e0f60730"
+   "inputs": "529a3a02fde8d3e6b7bac4d517fb388e57dd54b0a13b8c6462fcfabb917c2cf6"
   },
   "Akshan": {
    "page": {
@@ -113,7 +113,7 @@
    },
    "score": 0.3473,
    "screened": 99,
-   "inputs": "4691686c2e01df80845262e516ed3b8ea4224b4bf10eddb1a7fc6ca1f6780481"
+   "inputs": "a56ba485efe6390845af99a418cd1c04fae7e5be04a66699d79c7168c3420ec8"
   },
   "Alistar": {
    "page": {
@@ -137,7 +137,7 @@
    },
    "score": 0.5794,
    "screened": 99,
-   "inputs": "4110485c08bed08618f8731c0df03a60c75a6bc5a1e5b7abd33923a563a164d9"
+   "inputs": "8bba3642ac23862c60c0c143dbecd02add105b36d8fe5b746523d1d55df722e1"
   },
   "Ambessa": {
    "page": {
@@ -161,7 +161,7 @@
    },
    "score": 0.2017,
    "screened": 99,
-   "inputs": "e5433c129d0593223cbb815bd4f3d13de39e137198b5c8b231b4b83b22d895f3"
+   "inputs": "53c063904dd988368237f42b545da44b3bbf3e583a4e40dabd912141d434e99a"
   },
   "Amumu": {
    "page": {
@@ -185,7 +185,7 @@
    },
    "score": 0.2455,
    "screened": 99,
-   "inputs": "63153d7e7e79092d205864e0abeda0e984783bef39ec708c1ac871029ed2457b"
+   "inputs": "cb312d191dbe74bf90cbdca60607abe380bfdd45e6e8203482d7047c3f6b9e1d"
   },
   "Anivia": {
    "page": {
@@ -209,7 +209,7 @@
    },
    "score": 0.3506,
    "screened": 99,
-   "inputs": "adfd1fdc96bdf225c94feb2ce3ac4f147581b9a86527aa0329ada9aaafd92d0b"
+   "inputs": "4be8e8a792180fea63950aa8fcf9883d2bd7513719e8c4097032fa1542a68beb"
   },
   "Annie": {
    "page": {
@@ -233,7 +233,7 @@
    },
    "score": 0.7605,
    "screened": 99,
-   "inputs": "a85bb5090450be134f6d155dc714b6ba6964d72638e3bbfbdc0813c3920366a2"
+   "inputs": "e6075638dcbbc2886e5bb4bac0afbf562babac0b2d0cdd491af30a254aacd11d"
   },
   "Aphelios": {
    "page": {
@@ -257,7 +257,7 @@
    },
    "score": 0.6524,
    "screened": 99,
-   "inputs": "1738d8d6987a841543dc819ac45e438278552ded583370b41fd01ae80063372a"
+   "inputs": "c89eebaf85126f7d32ba2a54c95a0d08998fedba58bcfb3acf000445f13c366f"
   },
   "Ashe": {
    "page": {
@@ -281,7 +281,7 @@
    },
    "score": 1.0822,
    "screened": 99,
-   "inputs": "45f4d6d0dc36f4d1e1f76936f51df46dcd55937141c7b272b18953e88f476912"
+   "inputs": "d16e38bea64808d3ff3fbfbe88daa146599866846298d37696da89b745e580a3"
   },
   "AurelionSol": {
    "page": {
@@ -305,7 +305,7 @@
    },
    "score": -0.5745,
    "screened": 99,
-   "inputs": "42323b4315c9cf557cf0b69821868adc14a87ab609cd7e3c1f3b4e97c0d72872"
+   "inputs": "209b044b949c1c88884b071abfaddb80ce98a8d34753d77d766b6d79b2f93fd7"
   },
   "Aurora": {
    "page": {
@@ -329,7 +329,7 @@
    },
    "score": 0.3906,
    "screened": 99,
-   "inputs": "dfc189925e3b14cbcffca3082e53d9b9a9bfdf6b5649e92de0c4a8a1719b1d85"
+   "inputs": "a31a51ff1251ecd3d0614963bd042d06676dc7ed98d9224ffdf0e706a20c30eb"
   },
   "Azir": {
    "page": {
@@ -353,7 +353,7 @@
    },
    "score": 0.2107,
    "screened": 99,
-   "inputs": "cb326a745368958338321ecc003034248f18cf4d1dca307116b3c233cc88e445"
+   "inputs": "a0ba8d838bb5037cee361c076ab988cfb8056b69783363e42621c986a31190db"
   },
   "Bard": {
    "page": {
@@ -377,7 +377,7 @@
    },
    "score": 0.5342,
    "screened": 99,
-   "inputs": "1d190661c1335c44b5d3dc712e34aa4760ead071c98457461c1ff2f77b966cba"
+   "inputs": "bfc730bf0911fd68d605b6ccf9442ce17d26d1d56043db39a06efdd0664b3e29"
   },
   "Belveth": {
    "page": {
@@ -401,7 +401,7 @@
    },
    "score": 1.0237,
    "screened": 97,
-   "inputs": "44077f36faa85825e7737a029b69a1ff1b56c3e0c696f4dd6da3ae307534875f"
+   "inputs": "a5850ab194024f7244ff77b1b91b170ebb9e67f57c2d857171157015a3c37489"
   },
   "Blitzcrank": {
    "page": {
@@ -425,7 +425,7 @@
    },
    "score": 0.0659,
    "screened": 99,
-   "inputs": "edbac1866f98a5d72f09e600a98a597b6913f34ce9ff05eb8a886f870d7d806c"
+   "inputs": "5d6b7c24d257eb15beb4a7cfd340eb0da7f20e2de6d3d98da2ce4b5287aa3ece"
   },
   "Brand": {
    "page": {
@@ -449,7 +449,7 @@
    },
    "score": 0.4381,
    "screened": 99,
-   "inputs": "39031888a13bec6892d736ae72cfab88793de0a0e50eb442c60851df903a5499"
+   "inputs": "fa6fbb75067dcd2a3580e46c7f7c1120f1a6e223372ce7b27d53576d9b80d37d"
   },
   "Braum": {
    "page": {
@@ -473,7 +473,7 @@
    },
    "score": 0.6096,
    "screened": 99,
-   "inputs": "2b3ce5ffc41b7d8c60be6da839a538370777ca7f393f8060075534155f645cdd"
+   "inputs": "9b86a0a6dbea3f967f309acbed89286f909a22fb561ab3f276cc378e149c5a90"
   },
   "Briar": {
    "page": {
@@ -497,7 +497,7 @@
    },
    "score": 0.4242,
    "screened": 92,
-   "inputs": "4d0a7232bba36f4cfbcb6f7d5736c72451e3d7119a68aac01bd57616b5cd7da8"
+   "inputs": "98b78f2f6fbe95c7ec46bd02073a27fba044598e4f500fde7b6ff44bdeb7f8ff"
   },
   "Caitlyn": {
    "page": {
@@ -521,7 +521,7 @@
    },
    "score": 0.4215,
    "screened": 88,
-   "inputs": "9cc35f038e72394b94da4cd496b96b86d0dd962158d9e5222ca07deffb312897"
+   "inputs": "82bf4f5ca49b559cedcec511179ebeea30893d642d62a3445a0402bee8039d20"
   },
   "Camille": {
    "page": {
@@ -545,7 +545,7 @@
    },
    "score": 0.6297,
    "screened": 99,
-   "inputs": "cd2c6c46eb65232e1f639c3422cdc44b370f45f6a51ce09e325e1bd00f5b3bae"
+   "inputs": "ef9375986c767bf8c5ce2222fc739399bee4ddf3d48354c28876b81b2c47cda4"
   },
   "Cassiopeia": {
    "page": {
@@ -569,7 +569,7 @@
    },
    "score": 0.2618,
    "screened": 99,
-   "inputs": "86788d12171725e36c495250d9bb80e212f36ef8cd3a5facd8cdd795bd4074fb"
+   "inputs": "d491975055375d088977417d6052960253305a022f0c80f4b01eb43ce557cdea"
   },
   "Chogath": {
    "page": {
@@ -593,7 +593,7 @@
    },
    "score": 0.5059,
    "screened": 99,
-   "inputs": "1567892ec2ba8a7b876fdd9b73a7502f0feb6b92c427041179784de944ad5fc2"
+   "inputs": "f8b7f4f15c6f52a279046fee11c074510285010b9ba698d0034f2363edcaf777"
   },
   "Corki": {
    "page": {
@@ -617,7 +617,7 @@
    },
    "score": 0.9428,
    "screened": 99,
-   "inputs": "c2231cf657dfd21213493fa42bd8744f6f70b54238672ab4d82dbf6be4542f97"
+   "inputs": "12fdfacaf98239a81028e8456724398ede1d2e72126e6607bba0a1608b9f11ad"
   },
   "Darius": {
    "page": {
@@ -641,7 +641,7 @@
    },
    "score": 1.2485,
    "screened": 99,
-   "inputs": "6d747e06f384568cd9d944f3c73aec2cfb6af7026698f059016d0e808d4ca4f5"
+   "inputs": "b0c8d0a35b0a00c06275c03daa794f7194c8a1795d7fff5c0afb8bc70cf1fec9"
   },
   "Diana": {
    "page": {
@@ -665,7 +665,7 @@
    },
    "score": 0.4611,
    "screened": 99,
-   "inputs": "8e54fedd2e1f64a819848747dbe6f0368f8462a7ea2a1940ec110d80c3f470b3"
+   "inputs": "f695b9f03cbdb1666503ccff2f7cb32a6c71532a7f84f596b74a3b2ca63c6f19"
   },
   "DrMundo": {
    "page": {
@@ -689,7 +689,7 @@
    },
    "score": 0.5998,
    "screened": 97,
-   "inputs": "697fcede8f16ab76f1d1b44be42fc32ad014dbd0dea30230619ff4cfe477f6a6"
+   "inputs": "5eb1bc014f7a79a813af44c2e9c6e1600d49a6628aa0655e57362afd14a24219"
   },
   "Draven": {
    "page": {
@@ -713,7 +713,7 @@
    },
    "score": 0.6359,
    "screened": 99,
-   "inputs": "6f4bb16ac7b40942f98fa2f28199cb73ba85e7d7a78780ab8d4cc52372a2de43"
+   "inputs": "55706ae1e26c09cc02f37ed7dfce0e354758f732e60cebaab3cfbf7ac0842839"
   },
   "Ekko": {
    "page": {
@@ -737,7 +737,7 @@
    },
    "score": 0.2772,
    "screened": 99,
-   "inputs": "f903b262d4cb3e427d3ac49ea6c666f06c1a9b99a19fd74c968880ff1ca895c0"
+   "inputs": "e54e24b8c9ba2924231225f2421753c7960d679a8096a47c7f88c104615f5fbb"
   },
   "Elise": {
    "page": {
@@ -761,7 +761,7 @@
    },
    "score": 0.5287,
    "screened": 99,
-   "inputs": "9e9e97317dd4d61f17306fed7e98e435b86b30b89a727d545a8dccfb01085117"
+   "inputs": "eb2d90f0daee9b8a2b20aa2f210e33694dd44521c38da0660f131333a1709a6d"
   },
   "Evelynn": {
    "page": {
@@ -785,7 +785,7 @@
    },
    "score": -0.874,
    "screened": 99,
-   "inputs": "4b6fb50deca63c3216fde420584b5da099295c1ebccb13e05d89052dbe17410c"
+   "inputs": "ba05b3933676ac74f9e044c674d91f10b1f6749410dd8fd8ccf175193cb21545"
   },
   "Ezreal": {
    "page": {
@@ -809,7 +809,7 @@
    },
    "score": 0.5566,
    "screened": 99,
-   "inputs": "7f9e5dcfca75e2f51480682e5962faa456054f8e008925dd792e70b738a3f52a"
+   "inputs": "7e15dcfdcfab12bfb00c1bef64e79e7d1e75e2fbaf2aed2359f8c370e6a8b3d9"
   },
   "Fiddlesticks": {
    "page": {
@@ -833,7 +833,7 @@
    },
    "score": -0.8232,
    "screened": 99,
-   "inputs": "31c4582f472384dc6e2e34656af72b7943e6fb97e2de040b51aa49b64d015c67"
+   "inputs": "3534c5687a2f5912253e22c767b1b2c182ec9562c1834ace4845c9f86f393185"
   },
   "Fiora": {
    "page": {
@@ -857,7 +857,7 @@
    },
    "score": 1.1944,
    "screened": 97,
-   "inputs": "ba083b512d279d4d1237357bb7a6f671e7e9a06b8abd1b5ea693a492e8250a18"
+   "inputs": "0f9f46921d52a8a0e5803fdcc82a2a6bb7098ce142c44d247dd9eceec91bf296"
   },
   "Fizz": {
    "page": {
@@ -881,7 +881,7 @@
    },
    "score": 0.5666,
    "screened": 99,
-   "inputs": "62a6b8d8c58630a511da2438484820c1fe896f4fef163f0ac688a6324ffcb29e"
+   "inputs": "c584012b771f8eb600ffaf8dae02ca1ff69cdbfae08223e4d777a2552bc6a3bf"
   },
   "Galio": {
    "page": {
@@ -905,7 +905,7 @@
    },
    "score": 0.0735,
    "screened": 99,
-   "inputs": "6cf2cd1ca4d1b8e3070fa3fba09059954aa193dfdb79e088d2bd9ba71d7d6bc9"
+   "inputs": "ece22af589117870657e2ed1214f0ed828babbfa55060f273ba31865bf6b4658"
   },
   "Gangplank": {
    "page": {
@@ -929,7 +929,7 @@
    },
    "score": 0.7839,
    "screened": 99,
-   "inputs": "06f867a645778a52c500e1b3cd5ac1a9a4dfa6a835072fab4a8c87421a282a87"
+   "inputs": "46a05f2a84f83c3d726dbe92c19d1735da35d5f4f765edd11544527971dc9c4b"
   },
   "Garen": {
    "page": {
@@ -953,7 +953,7 @@
    },
    "score": 0.468,
    "screened": 97,
-   "inputs": "d15288c46239898de7451f060d4ebeabfee8c3bc5381218253be45a00a2d064d"
+   "inputs": "de1aec8194088f7da09cdd9f5f0351d36db2a15c667181b0fa3dcb0b43bc1c41"
   },
   "Gnar": {
    "page": {
@@ -977,7 +977,7 @@
    },
    "score": 0.5056,
    "screened": 97,
-   "inputs": "3c2b9809776352011130d2a8e299c0c28556ed42c09a416472707cb4d8228de9"
+   "inputs": "0e6cf67c77191ece59e7c1a223adcbbe594c602feb053bac592224122a78c665"
   },
   "Gragas": {
    "page": {
@@ -1001,7 +1001,7 @@
    },
    "score": -0.0271,
    "screened": 99,
-   "inputs": "4c89350bb8ad843dc53bc890fb2e841cfaf097ea0f41592d0e566f61b90a429a"
+   "inputs": "ae48b49de808b95548631257e31fb30c927eee8ad0fe35c427febd499ea13d74"
   },
   "Graves": {
    "page": {
@@ -1025,7 +1025,7 @@
    },
    "score": 0.898,
    "screened": 99,
-   "inputs": "ae0ef5dc7471213bf9d84ba1c0b9c46896a6033bda79f51237ff2ccf35910bc5"
+   "inputs": "369b005b1b4b6b4693682f3bebdc78c45faac650855fe3e267e1c766e662eb8e"
   },
   "Gwen": {
    "page": {
@@ -1049,7 +1049,7 @@
    },
    "score": 0.3393,
    "screened": 99,
-   "inputs": "f7858aac1abb28132fe6240c85be5dac1b0ccb78b7ca0646efe8184b628da2df"
+   "inputs": "cac8aab290bf5325cb7eff75d37c21b204bb6de60dec15bd15019b9c41b9c933"
   },
   "Hecarim": {
    "page": {
@@ -1073,7 +1073,7 @@
    },
    "score": 0.0332,
    "screened": 99,
-   "inputs": "6b7a6ea14d01bb9fe8e6b4823b88ba73f01cb4581d49eb33a28e99ecb92b3b5d"
+   "inputs": "a1af2381eb38ac86a8c03662e9e15057f5ddd8b529d33408cc2893d3b7385714"
   },
   "Heimerdinger": {
    "page": {
@@ -1097,7 +1097,7 @@
    },
    "score": 0.884,
    "screened": 99,
-   "inputs": "44346f885f052671b27cb120005cecbe157e3dac4b6f4228b357eb6276c81457"
+   "inputs": "aa6a773cef34228c9d091e67b0e1d4851d3f7921b7352e8c1073bb1b8eb8ff23"
   },
   "Hwei": {
    "page": {
@@ -1121,7 +1121,7 @@
    },
    "score": 0.177,
    "screened": 99,
-   "inputs": "18c88451fdc679c1454d0d7a8a637db52dce1c03c78ee409181e27463e0811c6"
+   "inputs": "477a272e024964d39012a8b285902f32e2d64112ba907a5afd6c7568f32da684"
   },
   "Illaoi": {
    "page": {
@@ -1145,7 +1145,7 @@
    },
    "score": 0.5719,
    "screened": 99,
-   "inputs": "1cfce633eb14f781ba2eebc20b6ca87d697c41fc7bb7360867dedafc26453ff9"
+   "inputs": "8156434057bfa91ff6f957bc8c724a48573a088de9014a6c14508217af5a7d98"
   },
   "Irelia": {
    "page": {
@@ -1169,7 +1169,7 @@
    },
    "score": 0.4224,
    "screened": 99,
-   "inputs": "97f8acfc49ba62d3a25762fceae7f507ec4be63813c1d7a0e9aac453b7c69268"
+   "inputs": "9b72d8e182809aa35841e3ab890d600425b8d65ceceefe9aee0f6c02b1f5e080"
   },
   "Ivern": {
    "page": {
@@ -1193,7 +1193,7 @@
    },
    "score": 0.9936,
    "screened": 99,
-   "inputs": "6a33a10b34d00a3a5a45a1c3c3fe221c808b50244aafd20d01d3f95405fcfcba"
+   "inputs": "c2087cc8ea019c1c10152088d7f5f5246af141921f93e4751c2594fbd7d6bcb3"
   },
   "Janna": {
    "page": {
@@ -1217,7 +1217,7 @@
    },
    "score": -0.0723,
    "screened": 99,
-   "inputs": "61ac66f75daa80b6dac5f8bbbdd1381cee94119814bbb39b3578c7e2be03c9e9"
+   "inputs": "56160858ce4926d8eec39de0d5094cb8754de278f243a717bd69f8226b2aadb7"
   },
   "JarvanIV": {
    "page": {
@@ -1241,7 +1241,7 @@
    },
    "score": 0.404,
    "screened": 99,
-   "inputs": "a00ccbf95e62f54875c029421b1bf7449b6b8524dea789ec75ece5ed04ef8456"
+   "inputs": "4be81791630e08a2db288b0623147498b5f1649022c0800d00c06452b7fd62c3"
   },
   "Jax": {
    "page": {
@@ -1265,7 +1265,7 @@
    },
    "score": 1.21,
    "screened": 88,
-   "inputs": "3f00d7461eafda26639941259b5afc107a5a91f0f08ae162b53f941ef1c21cb7"
+   "inputs": "bd1a06c19c3184a09c872ca4766da85821959a656b52cf09104424f557237ce8"
   },
   "Jayce": {
    "page": {
@@ -1289,7 +1289,7 @@
    },
    "score": 0.752,
    "screened": 99,
-   "inputs": "26d206b29e13793dd641092a95db878ed19f1272deb22a2a9a1310e5d1fc3e7e"
+   "inputs": "c433f7ca30919d6e6b0aeabe0d6f37b604947ce08ba690ffc0a7412c610fab6e"
   },
   "Jhin": {
    "page": {
@@ -1313,7 +1313,7 @@
    },
    "score": 0.3807,
    "screened": 99,
-   "inputs": "126b0c2687850145d6b09a3fde074ae767c23dac0584b8bf77e21b4e3d40dd1a"
+   "inputs": "ab7fb5c3353da63e0e80dcbb29e19bfdb67af85a51e45cd93acd0b4223ea3bd5"
   },
   "Jinx": {
    "page": {
@@ -1337,7 +1337,7 @@
    },
    "score": 0.6759,
    "screened": 99,
-   "inputs": "d3606c8aeed7b183d57003dc445f3d40c93613412445e1560948ea58d3ab746e"
+   "inputs": "315b59145f28964594fa274e82a91739d31b84c589a5f9af16b6c38790b533f2"
   },
   "KSante": {
    "page": {
@@ -1361,7 +1361,7 @@
    },
    "score": 0.9462,
    "screened": 99,
-   "inputs": "6636185f88ce758b0433d6f9f069b3c96d909980def0e00b99078b3811a8df13"
+   "inputs": "18f6638cda8e9da0672f9a3229d6fe83dfdf1fbc2316ffec5808c1e9031b0f70"
   },
   "Kaisa": {
    "page": {
@@ -1385,7 +1385,7 @@
    },
    "score": 0.6627,
    "screened": 99,
-   "inputs": "1714f8c4c3e61129157c0902027cb7d8cb96b6c28f9426bf424620a190e67a86"
+   "inputs": "8a7ceef03c3dba55beb0d2788dbde381732e6e38493c4efd4cdd756e21e4e240"
   },
   "Kalista": {
    "page": {
@@ -1409,7 +1409,7 @@
    },
    "score": 0.7844,
    "screened": 99,
-   "inputs": "f3e09fb5dcb1c6dbaddb33f4309a9c1ba0ed545baf35f80a020e224b5f798ba6"
+   "inputs": "387d6371162c80855b2ebdc0c103b2d0f5f4a2b17569f2d920204a18912d3514"
   },
   "Karma": {
    "page": {
@@ -1433,7 +1433,7 @@
    },
    "score": 0.6041,
    "screened": 99,
-   "inputs": "c4c64d8054eec25fa7c5a483aed3de728f380c4e72c3d0c3608306485abdaa35"
+   "inputs": "e2e3af8c25afd421670bbbe1e1f6db41d005aa6fa0efb653d24560e893b46497"
   },
   "Karthus": {
    "page": {
@@ -1457,7 +1457,7 @@
    },
    "score": -0.6951,
    "screened": 99,
-   "inputs": "42bce0aee211fabe23db5f62451dbe9589367ab16cc128d96db6931d3e5f3816"
+   "inputs": "00dbee6ce3829216d5d35fcb1a9110d10596e47a848364853a355cb96f30225c"
   },
   "Kassadin": {
    "page": {
@@ -1481,7 +1481,7 @@
    },
    "score": 0.3358,
    "screened": 99,
-   "inputs": "fd740c354f383f562d8d3377310380fffa20fa04a331943f30f9ea090b737f34"
+   "inputs": "425a72d1c8a34b553a5cc4a9e91137beaf77db054f584b3a3605d9743146ee6c"
   },
   "Katarina": {
    "page": {
@@ -1505,7 +1505,7 @@
    },
    "score": 0.0694,
    "screened": 97,
-   "inputs": "8cee19401c51fce3426c203a78c61e5856067d0fbe5b5a595fc1f14e2ed22808"
+   "inputs": "60eb4e6c78ee3152f745af7c0fc644c77d6507730a6d7c4c043e0b8db3b2c924"
   },
   "Kayle": {
    "page": {
@@ -1529,7 +1529,7 @@
    },
    "score": 1.11,
    "screened": 99,
-   "inputs": "7dc2ca16cf6f1cff6cb48c356b0d69bcfec2aa9ee100d4585a07f426f9b00409"
+   "inputs": "3a6275716a7de143a8cc4d68d189723ab2da0f53ac557522916ba56a2bb06711"
   },
   "Kayn": {
    "page": {
@@ -1553,7 +1553,7 @@
    },
    "score": 0.7991,
    "screened": 99,
-   "inputs": "3419823de504b4979b318bc794114086ca900f7b9f30b9e686153bb869110f59"
+   "inputs": "a31faf83c97cc3eff28daf76c78a89f90c62d9726c1a409fb1c8ffbfdbe2f68b"
   },
   "Kennen": {
    "page": {
@@ -1577,7 +1577,7 @@
    },
    "score": 0.9503,
    "screened": 99,
-   "inputs": "d10fc7e99bab180813d1a909e31b58a56febc021371deafaf32da9b58e73e3a8"
+   "inputs": "8a2b235a91214bc0d01a07d028e79a3bd9ef63b43da5b389426c089d81d54fa5"
   },
   "Khazix": {
    "page": {
@@ -1601,7 +1601,7 @@
    },
    "score": -0.2822,
    "screened": 99,
-   "inputs": "42f6f2c29c5f80e7df4d0d40118d7be470f09b242daf72a536f31a92795dad27"
+   "inputs": "fca23a745bb5b99bceb55ef521c8f414244a7110cdb157a55d447cc4b734272a"
   },
   "Kindred": {
    "page": {
@@ -1625,7 +1625,7 @@
    },
    "score": 0.4102,
    "screened": 99,
-   "inputs": "5d107045479e975983fdec7409f170e081e509ff226f1f048a97ac129a3288d2"
+   "inputs": "096db4bd648e1de716b9e16187ec64b0e7abe2fa84261085f62109f7b659ad84"
   },
   "Kled": {
    "page": {
@@ -1649,7 +1649,7 @@
    },
    "score": 0.6197,
    "screened": 81,
-   "inputs": "82ee0b2d3e7245cdc7829928d592f3faed765678a19cd34d242e35d1e8b4b693"
+   "inputs": "8a13509da297056ee86f6ce27bd399d64ec18f3437caf3414c09191758c325ad"
   },
   "KogMaw": {
    "page": {
@@ -1673,7 +1673,7 @@
    },
    "score": 1.0203,
    "screened": 99,
-   "inputs": "829b4c8b71c00f4343e0f7b6683bc1e5d0303e852c44183d2dc116d70ba6669b"
+   "inputs": "6c5e8f9ece2295b1f372fb5ee8327241dff1790057583ebe1341fda6d1ae4eed"
   },
   "Leblanc": {
    "page": {
@@ -1697,7 +1697,7 @@
    },
    "score": -0.2037,
    "screened": 99,
-   "inputs": "eeca53c90f2ab54068c68ff3bc26d88008d304fe6354294af48ed39cf71a29c2"
+   "inputs": "f44635f352f5595fc2e37355a53a308ac84ecc15b9b36679f48d123ee3d626ab"
   },
   "LeeSin": {
    "page": {
@@ -1721,7 +1721,7 @@
    },
    "score": 0.1749,
    "screened": 88,
-   "inputs": "53d90d4072dd655f646b5bf262e8f31841169dae363ff55d8a66f4c2e9d69199"
+   "inputs": "76804b3e6848a692b3ed4e374965266042702175eec1952f9d26a87d353c7b9a"
   },
   "Leona": {
    "page": {
@@ -1745,7 +1745,7 @@
    },
    "score": 0.4679,
    "screened": 99,
-   "inputs": "544209e44abbebb7eb81f44077e635e35ad08a84e2ed29309d89de7c78d16812"
+   "inputs": "04017bfbbdea3459fb494759a8e817f69e91a801ace601d0f85dabf2f338f2bf"
   },
   "Lillia": {
    "page": {
@@ -1769,7 +1769,7 @@
    },
    "score": 0.2503,
    "screened": 99,
-   "inputs": "430517d3db35a16a41df1b32db4ab3d7dd628c00b92bf262c16b9ee3ec2a0344"
+   "inputs": "f42aaa074ac61416a667d2f900b3207f1213d712f1a93a3f8d2775116759ed30"
   },
   "Lissandra": {
    "page": {
@@ -1793,7 +1793,7 @@
    },
    "score": 0.2782,
    "screened": 99,
-   "inputs": "f886df06f3c2f81af23024c9d66b041a5d9129968d9d74f5806fa5ed617b5fbd"
+   "inputs": "754a7197c0a6519421231b04bbe3d0f6d2478c183952b8780b881601c4d31d75"
   },
   "Locke": {
    "page": {
@@ -1817,7 +1817,7 @@
    },
    "score": -0.5933,
    "screened": 99,
-   "inputs": "3eb71a4b031deb0bcadf0bf13fd9e633b7f9400cb763ae94e53889bf7c402574"
+   "inputs": "770cbfefeb29b2b84a9e4124dd6ce7f8b7e0176593aaca4aa9d747baf7828052"
   },
   "Lucian": {
    "page": {
@@ -1841,7 +1841,7 @@
    },
    "score": 0.3719,
    "screened": 99,
-   "inputs": "b3a6e03f415497f0d4ce5a630f8fd9305332b5249c7213d86cc194de560c43ff"
+   "inputs": "5ea986cea37724e71be75c2cdb428b58422f622ed5fe09d92d29da176c6928c7"
   },
   "Lulu": {
    "page": {
@@ -1865,7 +1865,7 @@
    },
    "score": 0.9873,
    "screened": 99,
-   "inputs": "1110edc31554db41827fbee15fe2568c957bdff9b3569baa5d44a248c5142cc6"
+   "inputs": "6630d602bc87e87aa9638cca1e0697be62ab663eb68b2e11b1457cd67f7d8c01"
   },
   "Lux": {
    "page": {
@@ -1889,7 +1889,7 @@
    },
    "score": 0.1197,
    "screened": 99,
-   "inputs": "17ba71f34f7304065c96e114b9239a5a469a017c46e392bceeffdd915d197837"
+   "inputs": "d97d7da641442778aa37e28663b75d91fbc68d5c904f826fc8c4cfb0a6c9e663"
   },
   "Malphite": {
    "page": {
@@ -1913,7 +1913,7 @@
    },
    "score": 0.5632,
    "screened": 99,
-   "inputs": "c82554c500ab6fc2b9d1fd845eee6668dcb01205554434005c48d1ddc499ce0b"
+   "inputs": "7b42fec90825f7d5c1abec75792276b18da8641c9a8e513e3db4f4f55a04c3c7"
   },
   "Malzahar": {
    "page": {
@@ -1937,7 +1937,7 @@
    },
    "score": 0.2478,
    "screened": 99,
-   "inputs": "3f906933fcf20149ba656597b4713eddcc27f232899d1425b558194ea745f7cd"
+   "inputs": "a9563278c2332646dfb1cecefff0d941f04c451c42ab901c625d6a330a52d0ec"
   },
   "Maokai": {
    "page": {
@@ -1961,7 +1961,7 @@
    },
    "score": 0.603,
    "screened": 99,
-   "inputs": "e670dff84a17e8c9285cf69548147bdd1239d8cb9916d3243f728cf2850ff99b"
+   "inputs": "d7d96eda5d28053428de07a881652e47d986f6fe8f9550b5d7bc2afac1671c23"
   },
   "MasterYi": {
    "page": {
@@ -1985,7 +1985,7 @@
    },
    "score": 0.7502,
    "screened": 99,
-   "inputs": "9c3bb7f3f4d622b93a46fdfb5c891628420bd6c6325e1004c6f5e324bcd403a5"
+   "inputs": "686dce92de518d39e53746cfd2ef0c34c85210d775729222fa9b8c1124235b40"
   },
   "Mel": {
    "page": {
@@ -2009,7 +2009,7 @@
    },
    "score": 0.6344,
    "screened": 88,
-   "inputs": "9e4f6334c509b019815a5e8f435b8de46ddcf7724700945037278c5d58078548"
+   "inputs": "a401d03a50087aaea56ed71a40ccbd3a92386c629e0a3ba7a68fc388a9d242c9"
   },
   "Milio": {
    "page": {
@@ -2033,7 +2033,7 @@
    },
    "score": 0.4565,
    "screened": 99,
-   "inputs": "5086ea79c78ad3a8021439a3086bd1b6c5e94e259a20107a825b906ac903c3e8"
+   "inputs": "21d711ecb55e7fc0f8103926323438a4cd18ed70d4209f38bd5abb1336b0d1de"
   },
   "MissFortune": {
    "page": {
@@ -2057,7 +2057,7 @@
    },
    "score": 0.615,
    "screened": 99,
-   "inputs": "f24500df206824dc810f36f221d8334ba4bc243f74a72e12d5d3ed75c668a394"
+   "inputs": "4a8dfc65aeb5d6db7ec54b65487674098a21b31914030aa547fd9632bd2071d0"
   },
   "MonkeyKing": {
    "page": {
@@ -2081,7 +2081,7 @@
    },
    "score": 0.8156,
    "screened": 99,
-   "inputs": "de6fe2f910df78c40e50ab90633abe67e585dd26b38e838cad7d14917887173f"
+   "inputs": "38be2781152d92a071cba23d04664d067640eb0a595c0da4da0a65426779b207"
   },
   "Mordekaiser": {
    "page": {
@@ -2105,7 +2105,7 @@
    },
    "score": 0.569,
    "screened": 92,
-   "inputs": "3481c14d97f1bcff6c39995a76893d7ce8f0b69b745ea0e9352790787ba6586b"
+   "inputs": "1365fff9c004f54308bc1e4e22e01ac5542a4e467a3d83e97e9de2125325c690"
   },
   "Morgana": {
    "page": {
@@ -2129,7 +2129,7 @@
    },
    "score": 0.4979,
    "screened": 99,
-   "inputs": "0a4fbf81bafc5b4971858e6363f7ba9196997deea71325c9d5ad37f55afe24d8"
+   "inputs": "5a74bca937ebb006af01089964e10d996c6035700b1742f21218c5c5544959b9"
   },
   "Naafiri": {
    "page": {
@@ -2153,7 +2153,7 @@
    },
    "score": -0.0504,
    "screened": 99,
-   "inputs": "d09a4ad4d2155daf44a94f018718967b320229bd61041abe39b5bfdcfbaba4f7"
+   "inputs": "0465a0afd07d003fc4b7d4a331cdb5f10212adbe310f323616a3d413eb04cd6d"
   },
   "Nami": {
    "page": {
@@ -2177,7 +2177,7 @@
    },
    "score": -0.134,
    "screened": 99,
-   "inputs": "51bc4e7779012294f2e20f6d260b027616bc82e74aa896d72a0c52aa83518a6b"
+   "inputs": "7dd02cbd23946c937be28d04c36dd1710a8468218498803282f24f87969dc2ca"
   },
   "Nasus": {
    "page": {
@@ -2201,7 +2201,7 @@
    },
    "score": 1.2876,
    "screened": 99,
-   "inputs": "b6e54057c8f8cbd99cbe1ef0bb315ce840e37bb9c4a3785cb1d6d61dd60e84ef"
+   "inputs": "b573d5e7cafab1e57fbe8b1d11d7233eda25a9728dc1d4e1ece4bd065f95aa16"
   },
   "Nautilus": {
    "page": {
@@ -2225,7 +2225,7 @@
    },
    "score": 0.0767,
    "screened": 99,
-   "inputs": "c8877efc3c08cbf71e0a8e380e5252a118011ccd3bf7d31577bdb8589feef7f3"
+   "inputs": "2b1b392e76ea50abc50518368cf764bd6cf5b62d3170cf1277660f801136cdb0"
   },
   "Neeko": {
    "page": {
@@ -2249,7 +2249,7 @@
    },
    "score": 0.7847,
    "screened": 99,
-   "inputs": "b8800f8abdcc52f5a7dc99d6b3a6f9c807e41a4f03f996fdddffafdfd20dd2af"
+   "inputs": "7d7089c7325a0288eee1ba82fa13407b713f331e1a7e03222ed3d33ffb38020f"
   },
   "Nidalee": {
    "page": {
@@ -2273,7 +2273,7 @@
    },
    "score": 0.3093,
    "screened": 99,
-   "inputs": "e99f528db48ff36ccf22117ce35c7ad9d5524d381c7b558fd66d851bcc753726"
+   "inputs": "76eae21e78eed5f3fc01a815a3ec80f099c7bfc7005002a451833bf9f1e1d686"
   },
   "Nilah": {
    "page": {
@@ -2297,7 +2297,7 @@
    },
    "score": 0.8596,
    "screened": 99,
-   "inputs": "2cdb279f1a0eb2459d58b5d1a4b684f35f904dd252baaa15f655373283bc4665"
+   "inputs": "1e5ba09f6a56d14053d7037b1f12354a889f49c34d78d0f82cc5331aa54dd1a0"
   },
   "Nocturne": {
    "page": {
@@ -2321,7 +2321,7 @@
    },
    "score": 0.6529,
    "screened": 99,
-   "inputs": "814900847b02c937399c2c29251ff564abc62f8f5ddd91b237aef6ab3a6b4862"
+   "inputs": "da0d5f4ac7e6c269a723e993577e4057cae9f69b0bc4089d641683b76a35a77c"
   },
   "Nunu": {
    "page": {
@@ -2345,7 +2345,7 @@
    },
    "score": -1.0028,
    "screened": 99,
-   "inputs": "70f5ea6c106f49d91f77c3be8c68fdcf130505684fb08a3098657ebc6d9242dc"
+   "inputs": "c74876ba763e172541bfd0835d322b985c851e2d2823420d2827c13ec106b2f0"
   },
   "Olaf": {
    "page": {
@@ -2369,7 +2369,7 @@
    },
    "score": 0.8782,
    "screened": 99,
-   "inputs": "60e45a6b9f8525654b073d1f4810622c73d87fa55052b8a82892848968708671"
+   "inputs": "6efcbe3b48856e9fd90c48e8aac2608cd2051c75195d4ad6e3f4b718d92d0319"
   },
   "Orianna": {
    "page": {
@@ -2393,7 +2393,7 @@
    },
    "score": 0.4428,
    "screened": 99,
-   "inputs": "27bc3b3f5882bc314947854fe059469355aeae39f6f530a87130dd2c271ba56e"
+   "inputs": "f5355c85588eb774b0338ad3d9285472a71b17578474aa1943fb7985f5365cc2"
   },
   "Ornn": {
    "page": {
@@ -2417,7 +2417,7 @@
    },
    "score": -0.3125,
    "screened": 99,
-   "inputs": "ec0072b2fc06ec38a2d357f0fa040d0ba59ab3921b2d9fbaefea5333358a5791"
+   "inputs": "c73443d2ae874d684edefd95b060860f60c7a3264be3310f983e5092d1cb41fa"
   },
   "Pantheon": {
    "page": {
@@ -2441,7 +2441,7 @@
    },
    "score": 0.5597,
    "screened": 99,
-   "inputs": "3f0b4545ba56bb611e182df9058cf46ff436cf472279c95e571847b862602813"
+   "inputs": "a11a56770697f497a44a6a429df0c3e7d9f757f9ece821ae7ec26f276fec54ee"
   },
   "Poppy": {
    "page": {
@@ -2465,7 +2465,7 @@
    },
    "score": 1.1153,
    "screened": 99,
-   "inputs": "f2e5b11931e17c36f505156114e5d293bbed509f55dc2225f2acf7157878d64e"
+   "inputs": "d6eac70d09f429589d7eb44d7fd23c635290fb5991aee1d2c12fc91cdf56e0a7"
   },
   "Pyke": {
    "page": {
@@ -2489,7 +2489,7 @@
    },
    "score": -0.9359,
    "screened": 88,
-   "inputs": "4758adc4b0ad057924ab4020399c364b123085c89c876c23f8c7a95932835ee5"
+   "inputs": "d12df03196e2a2ec5720b221a34fffd6fb44cd6e6e2402aee9c26ef342533d60"
   },
   "Qiyana": {
    "page": {
@@ -2513,7 +2513,7 @@
    },
    "score": -0.5073,
    "screened": 99,
-   "inputs": "0ddb82576598d66611bdc8ca7b899f978354b7e19a31a64bc9f16ccfffa73a51"
+   "inputs": "342f56b6c834fabcdb14a0447e1bb683ba1099618bf2346860512ebd87802415"
   },
   "Quinn": {
    "page": {
@@ -2537,7 +2537,7 @@
    },
    "score": 0.717,
    "screened": 99,
-   "inputs": "cc948d2d5dc9807675af8a50876479e9b653d45c2af5f135bb8eb3564edddce7"
+   "inputs": "6fb1bab2160598b546348ca906dfc7e1173a8c7eda60f15b3ed78caceeabe1b4"
   },
   "Rakan": {
    "page": {
@@ -2561,7 +2561,7 @@
    },
    "score": 0.7254,
    "screened": 99,
-   "inputs": "54f8ae043bc7e2973b5fdd4e48ea889c4b734a5b1bf67aa46e05c4c971fc3d1d"
+   "inputs": "3e7bfdf20a981916ddfd78b6dc7fc8ef37a575e45f3d97169480d9a0b8ff97ae"
   },
   "Rammus": {
    "page": {
@@ -2585,7 +2585,7 @@
    },
    "score": 0.2885,
    "screened": 99,
-   "inputs": "bded9fcf6f8f9564b3d8b0ea3ad46807333685001b3ad2241a28ab8f2f3c879d"
+   "inputs": "f7c85fa1158c4da83d2bf5895e228780daed8ce739c2a14d5a38a0e12826b26b"
   },
   "RekSai": {
    "page": {
@@ -2609,7 +2609,7 @@
    },
    "score": -0.1237,
    "screened": 97,
-   "inputs": "d547629ea9380d5c4ab0898c37014764972c7a1ec6cd0b5ea1d7ef3dc7afe78d"
+   "inputs": "62cd885e2bdb24b01144ecfb27eaf315ded3df85c649bde68cfd1218532b2ae0"
   },
   "Rell": {
    "page": {
@@ -2633,7 +2633,7 @@
    },
    "score": 0.4328,
    "screened": 99,
-   "inputs": "1e2417e3a196c1a3d3e7d47313b3bd8f7df1208f59b2e0c3126fc2a047e93a27"
+   "inputs": "b17b6f377ca420654cb22de4c30390cef0ea4ff1aaffa24163c0ccb187be9f75"
   },
   "Renata": {
    "page": {
@@ -2657,7 +2657,7 @@
    },
    "score": -0.2762,
    "screened": 99,
-   "inputs": "f5bce7738ff43f14c849cb8d85394097aa20dc5ceb79bcb479d1a718ff19150b"
+   "inputs": "6759c958b12c7b11abfc1b5dad34b9c7c6dd3260ce7258aee7e6cbac5d360a2d"
   },
   "Renekton": {
    "page": {
@@ -2681,7 +2681,7 @@
    },
    "score": 1.1005,
    "screened": 97,
-   "inputs": "13d5908b7f811a0130db366f9779134d2bfc1789ac7b3d26963748cffd5b0620"
+   "inputs": "30c33f9272e0e403236919d9b1168590797936550c113b159942f904a5ca94cb"
   },
   "Rengar": {
    "page": {
@@ -2705,7 +2705,7 @@
    },
    "score": 0.5736,
    "screened": 92,
-   "inputs": "dd9e260731bb2641b47a5b860f2634a132585554e43f3a14e4ff1a7ec8b274c2"
+   "inputs": "7c63ef3ca86091849f5113ef7089d0ffdb56f0f336685a847450853ac99cbf36"
   },
   "Riven": {
    "page": {
@@ -2729,7 +2729,7 @@
    },
    "score": 0.5638,
    "screened": 97,
-   "inputs": "c1d68569ade225f41d56673fc93e023934df6d27f63668284b086ad093df190d"
+   "inputs": "f8479d8076b2d77cdd8bab12466b92826eb4f228ebf9c483c0386567e9aa6b80"
   },
   "Rumble": {
    "page": {
@@ -2753,7 +2753,7 @@
    },
    "score": 0.4977,
    "screened": 97,
-   "inputs": "9a3589a097057847bfddf43bd7d0a217bf4e7af6ab7b76b20711075725cf30f0"
+   "inputs": "8688c09be847976b7b5ee82be12599f7fbb18c6de4d297a100cd63281ec17efd"
   },
   "Ryze": {
    "page": {
@@ -2777,7 +2777,7 @@
    },
    "score": 0.0893,
    "screened": 99,
-   "inputs": "1cc75db5e25a19587293e393a5bcfb15e08efb51e44196fae24fe5a37cbc9092"
+   "inputs": "e7af01db3e5ed4115ed9b6f5cbfa190fb6f778d5ed0f6a16f411d772e409c027"
   },
   "Samira": {
    "page": {
@@ -2801,7 +2801,7 @@
    },
    "score": 0.528,
    "screened": 99,
-   "inputs": "7823cdcd360749167910166ea727e07dc760584cf179cd613777261d6d9360de"
+   "inputs": "18f9c28415913614289acddb133b580a79280143e20a985d1519ebb4490a4309"
   },
   "Sejuani": {
    "page": {
@@ -2825,7 +2825,7 @@
    },
    "score": 0.0069,
    "screened": 99,
-   "inputs": "2cf57bb5e4520349459a2af84f62a733a00eb2ae7297d80ded480ddb9e6d63ee"
+   "inputs": "80d6b412b40b77e4e93ef118f6aaf9fc8d92bec7531ecc6e8ed769f64c04e36a"
   },
   "Senna": {
    "page": {
@@ -2849,7 +2849,7 @@
    },
    "score": -0.0612,
    "screened": 99,
-   "inputs": "6faaeaf678730210158948e101e6128da9afac459aaafa4574ac5e416c92f550"
+   "inputs": "32580b518ca3f9d7e8de7135b966c55059b0b4c2c59ecaf6b1d256fc65cf6b56"
   },
   "Seraphine": {
    "page": {
@@ -2873,7 +2873,7 @@
    },
    "score": -0.0508,
    "screened": 99,
-   "inputs": "6f80a7c43b0d6508e33ab45cc05c6f174b27718de2754e53734bc3f7d54a9dfe"
+   "inputs": "2f365fb1bad92a09faef697d5d4384589fcd4aa426ab8196ddc3319265b641dd"
   },
   "Sett": {
    "page": {
@@ -2897,7 +2897,7 @@
    },
    "score": 0.7712,
    "screened": 97,
-   "inputs": "79147c084d42e38cf0e430c81aad8251c14b0719d65d5e8dcbb8f82cbfbacf52"
+   "inputs": "8b27bc51859e1d8647e18f968a2a2e915048c6e891c6597a387fb57b6044f359"
   },
   "Shaco": {
    "page": {
@@ -2921,7 +2921,7 @@
    },
    "score": 0.6633,
    "screened": 99,
-   "inputs": "5e4b031bbe3100e142f8c5f866392355447dd253366f60656637f207a664a5ce"
+   "inputs": "ea2a8ffed1645e57d2c67f039cc81688374a453162726f698d33e9682439aa6b"
   },
   "Shen": {
    "page": {
@@ -2945,7 +2945,7 @@
    },
    "score": 0.5282,
    "screened": 99,
-   "inputs": "46f567180c6f25d506d0457e0855f6f95eb4056d78ad6d85e6857c5ec7a97598"
+   "inputs": "61db67b01206490348f09171958658a8eef2a86c82949c5f9a222023c23e5372"
   },
   "Shyvana": {
    "page": {
@@ -2969,7 +2969,7 @@
    },
    "score": 1.3582,
    "screened": 97,
-   "inputs": "f95117761677a3c46d68cd35699b83cdee67c0319eb2209ca968b2c639c13519"
+   "inputs": "312d3fd05a0be86d0e4e0558893ac1b5548187d43150b3afb99402e8bb15e572"
   },
   "Singed": {
    "page": {
@@ -2991,9 +2991,9 @@
      5011
     ]
    },
-   "score": 0.1158,
+   "score": 0.1029,
    "screened": 88,
-   "inputs": "694b4f82a57427f6d7e0dad65fabb56609edbace4db5ec0ac3e6b6ec3166e7e0"
+   "inputs": "d5b3d3c7c07a2e96c406b4db3252b09aac5ae5b49799224b7c0115eb1df54c74"
   },
   "Sion": {
    "page": {
@@ -3017,7 +3017,7 @@
    },
    "score": 0.1667,
    "screened": 99,
-   "inputs": "7a5f8366f45632936c8a3d12ebdc21726bc0594179c83206c91efb69d2e3c1f5"
+   "inputs": "80fceecc0959363fca262d0703bb0e203089a240eff2919cbcaf159497e92fc4"
   },
   "Sivir": {
    "page": {
@@ -3041,7 +3041,7 @@
    },
    "score": 0.3242,
    "screened": 99,
-   "inputs": "d927da70fc9a09d4810f101118c3174fb493c8ac3325c7b3705160f3114d9e8c"
+   "inputs": "7d3e4625370da0484342d02a1f7c103722c96f86a59e2b34d446bc2ffbf07fac"
   },
   "Skarner": {
    "page": {
@@ -3065,7 +3065,7 @@
    },
    "score": -0.0022,
    "screened": 99,
-   "inputs": "2da7dd821bb7b09fa9f7fb2a8e0d791bf89e7bbe6a828627b2c283bf2a1ed97c"
+   "inputs": "f94caddd101b544a983c1964d433f81f4ebdc096f0401b340ae83ec00fea1798"
   },
   "Smolder": {
    "page": {
@@ -3089,7 +3089,7 @@
    },
    "score": 0.8905,
    "screened": 99,
-   "inputs": "79276e54186e80d03e4c385858d8f1c2feabc9bb82e46cf4a61482da8c7edfeb"
+   "inputs": "f402649568d69791374c202e7c074817f928fe1e0375b90681cfb4dc2d324fba"
   },
   "Sona": {
    "page": {
@@ -3113,7 +3113,7 @@
    },
    "score": 0.1141,
    "screened": 99,
-   "inputs": "ab13141a5c2940a942f900077c1be08350544330271d77c174b01fcf47438c9a"
+   "inputs": "7a546ce5d6af94e968572ce2c546fc453bdcc5ebe6e9e15bf2c0be430ec776a9"
   },
   "Soraka": {
    "page": {
@@ -3137,7 +3137,7 @@
    },
    "score": -0.2295,
    "screened": 99,
-   "inputs": "aa9c1f496b778ff00491bd137c8f9e5f14ded2ef2f97217ede2c838f4cc68d53"
+   "inputs": "dd3fcc9bcc0bff195cf4599cceb481b417b4cd743e961fe4e6e5ababe0041801"
   },
   "Swain": {
    "page": {
@@ -3161,7 +3161,7 @@
    },
    "score": -0.2194,
    "screened": 88,
-   "inputs": "3057f8da518138f2366a077272b0087954bd0dc4f3b9990c3f535f76f69691d8"
+   "inputs": "7c02b1c5a9d8a5f35d561166551121edf16ba80c985662a0fde7d6aac18553e1"
   },
   "Sylas": {
    "page": {
@@ -3185,7 +3185,7 @@
    },
    "score": 0.7309,
    "screened": 99,
-   "inputs": "c996c1fa9670bb1adb88d0ba6356d374b0773c1ab64e22f184fcf3be77961606"
+   "inputs": "9532d902b5aa09de490e8b5511ddc3022d62b255a668f689208be068a22f2a61"
   },
   "Syndra": {
    "page": {
@@ -3209,7 +3209,7 @@
    },
    "score": 0.1588,
    "screened": 99,
-   "inputs": "63b8d24d2a168686029c3649dafa15fa8ba14ecf466b1bb129e4943993d1af93"
+   "inputs": "f2a15aead682825b0ce3e5988569c5cb403e7aa69cb2b6ea0b87b01589820dc6"
   },
   "TahmKench": {
    "page": {
@@ -3233,7 +3233,7 @@
    },
    "score": 0.3438,
    "screened": 99,
-   "inputs": "bbee3f16ae8eceab29136dbd1285df12a8777479891a54606b1b085775d132f9"
+   "inputs": "be4b201575d30d7191bdeba967d96f005be0d571af9513f0353406bc63068368"
   },
   "Taliyah": {
    "page": {
@@ -3257,7 +3257,7 @@
    },
    "score": -0.9028,
    "screened": 99,
-   "inputs": "64b9ef693f601ba79f4107fdc8d5873f9752e6ccb522a8f339a65342efedb1d6"
+   "inputs": "e25ad866425bb805ea669ec2c3c63cec82ae6a3c5b988476760dadb40c371f62"
   },
   "Talon": {
    "page": {
@@ -3281,7 +3281,7 @@
    },
    "score": 0.0155,
    "screened": 99,
-   "inputs": "dd02ec51df68520e5f87e46843311ebfc7f6fc832c32399c840723be748ba343"
+   "inputs": "18d2352b303361b5893dedc130c2b75315d939291cd53682ef3fcae633cfefe9"
   },
   "Taric": {
    "page": {
@@ -3305,7 +3305,7 @@
    },
    "score": 0.3868,
    "screened": 99,
-   "inputs": "0b42b9396d899621b28757f1bd955b016ce275212776eee3ea0aaad7685fb901"
+   "inputs": "fb8ec8a87eda21a68ba756784024b9bd357d8c0afba202b7c03fa12bd4c6dcbb"
   },
   "Teemo": {
    "page": {
@@ -3329,7 +3329,7 @@
    },
    "score": 0.9335,
    "screened": 99,
-   "inputs": "3ab79629254585eabb1d9a801ab424372a06f7b46844fb2bc76cb3b7f5013574"
+   "inputs": "66f4c133582f79b266c7873932367c5498f3f7a119200ec7107aba388d853aea"
   },
   "Thresh": {
    "page": {
@@ -3353,7 +3353,7 @@
    },
    "score": -0.7685,
    "screened": 99,
-   "inputs": "112472f17211b7bc9b95d5103d381548bee9c3655d3a1ced77ed18a54be4008f"
+   "inputs": "23bdd15089a66ff3ed6a0f5e306d314f5b5068582c1225c6498fa3d801ecf902"
   },
   "Tristana": {
    "page": {
@@ -3377,7 +3377,7 @@
    },
    "score": 0.9476,
    "screened": 99,
-   "inputs": "6488296cf880c445797bfb2027d3fc6dd6e70ac0468570750ad108c27c94f485"
+   "inputs": "0d5ad223af85dd5802840d82a3f80ffdeca6c547bdd76b86e551d5bbcb572c26"
   },
   "Trundle": {
    "page": {
@@ -3401,7 +3401,7 @@
    },
    "score": 1.0038,
    "screened": 99,
-   "inputs": "bd2a95b146f979aacf3837bcda1037d0b0a8da3791ca187cd32a99f07dae1d39"
+   "inputs": "fc8d71ba7464da138f3734045a6e0e94cd3f8920a8411c258d640c8d38747cf5"
   },
   "Tryndamere": {
    "page": {
@@ -3425,7 +3425,7 @@
    },
    "score": 0.4201,
    "screened": 92,
-   "inputs": "84d95529dce3518c6405596a65b218b363aa350ed363ad134d292811e4815f2f"
+   "inputs": "137276cbd93b2692ceda6ab89e78fdce01d366ee762d5dd847e1f3e888a61c89"
   },
   "TwistedFate": {
    "page": {
@@ -3449,7 +3449,7 @@
    },
    "score": 0.5281,
    "screened": 99,
-   "inputs": "759c7ca24702c0728425549f1436dc094e645c34534b80c4c2f9254006397a72"
+   "inputs": "565e77ae9a5edc3a90938939216c54edf87fe6f604ee403d77b236f6b79f8672"
   },
   "Twitch": {
    "page": {
@@ -3473,7 +3473,7 @@
    },
    "score": 0.6023,
    "screened": 99,
-   "inputs": "b262ef12fc4beab72cb1fa439202cd130e5bb76a3635c1675e025e6bc8282bb5"
+   "inputs": "71418b79ccad8a1964b38b4c9fbe0c3b403866c345ce008843041ae0ae989a97"
   },
   "Udyr": {
    "page": {
@@ -3497,7 +3497,7 @@
    },
    "score": 0.9795,
    "screened": 99,
-   "inputs": "88345098f91fbfbbbcb3d36015a073c194b0846badb72d548561c289c6eacb55"
+   "inputs": "88b1ab206d96792df6b53b22ce3a31320155c091c0786b307fdce5ea661b2c9a"
   },
   "Urgot": {
    "page": {
@@ -3521,7 +3521,7 @@
    },
    "score": 0.806,
    "screened": 99,
-   "inputs": "14925286483c6e371680d0486e4b4d090935820ee8b68d79708f0908471975fb"
+   "inputs": "2f97a5e01377f201a03011d5ccf7dd299ca7ce4c2032eb1e981a56ccc781c5e5"
   },
   "Varus": {
    "page": {
@@ -3545,7 +3545,7 @@
    },
    "score": 0.4549,
    "screened": 99,
-   "inputs": "003539966e014ebcf01cd4f19d5d7000418bc0c60525312bdde700d510f93b38"
+   "inputs": "506f04a3c35a968a658565936fba4dbb6f1d4f8db6c83f9aebb15ba0bd19f7b9"
   },
   "Vayne": {
    "page": {
@@ -3569,7 +3569,7 @@
    },
    "score": 1.1174,
    "screened": 99,
-   "inputs": "0cabf097098002e6a8ef65df350836fdd97b1b06ff417ea57c6863562dc486ae"
+   "inputs": "6a5f0f25fcbd2eaa6323af87a75cc457870db68096b43f626804f8adc650c9d5"
   },
   "Veigar": {
    "page": {
@@ -3593,7 +3593,7 @@
    },
    "score": 0.0565,
    "screened": 99,
-   "inputs": "be711e1a2f3ba59e6f5566cff1457c71a5c3cca37506d649d7c94b3acc0157e5"
+   "inputs": "d4d0bdd4a02dca423fb30b0b8352a540d1187a68331e0cb80c053279e80c839b"
   },
   "Velkoz": {
    "page": {
@@ -3617,7 +3617,7 @@
    },
    "score": 0.3678,
    "screened": 99,
-   "inputs": "86b37a81a4455f388f1b97913b112bd99ae11fab61a3546db9bfbbe0f11f4dad"
+   "inputs": "da8c3d8d0f0cc23445574259c325c5db5f2af333650f4f2f8738a5ba1559196d"
   },
   "Vex": {
    "page": {
@@ -3641,7 +3641,7 @@
    },
    "score": 0.6495,
    "screened": 99,
-   "inputs": "e9420429d5f023e0f6be1d335dc02717d20e224bed33fbeac01ff8a429263c36"
+   "inputs": "4b98ed130df4f6481b2cd90919313c29a44b99a844426cfea1b99c7fe8ff16e3"
   },
   "Vi": {
    "page": {
@@ -3665,7 +3665,7 @@
    },
    "score": 0.4212,
    "screened": 99,
-   "inputs": "89dc947cd81e9189f5ace678e46de6322b082d770d446c991bb0a75b308bc3dd"
+   "inputs": "82c09f5d53b86b139ba91a7830abdcec09ede3a8b30135b6ece1412cf75b10cb"
   },
   "Viego": {
    "page": {
@@ -3689,7 +3689,7 @@
    },
    "score": 0.3538,
    "screened": 97,
-   "inputs": "e0cce53ccc7a9cd18b7507b85b33c3b5310a8e1cbc24f13d74acd6fe2305e148"
+   "inputs": "55e719a40275aafcddfac8c0e0c7817f302225789efa5608fdcd341ba026f292"
   },
   "Viktor": {
    "page": {
@@ -3713,7 +3713,7 @@
    },
    "score": 0.4998,
    "screened": 99,
-   "inputs": "5e549e66a4200c40eab767c52fabdd69738e8e56737fbfd2b2d113c1455a666b"
+   "inputs": "3951f7574c19bbfc65b7dfd69a3306508cc9cb85ac477aac1efcf54dac7ad9c9"
   },
   "Vladimir": {
    "page": {
@@ -3737,7 +3737,7 @@
    },
    "score": -0.4829,
    "screened": 97,
-   "inputs": "333f5c5c4e8ef6b95cff6a80868f6adcf65304e6e71a453e772e7a8fbb575040"
+   "inputs": "acc4374f9414e7c3a617198db4a4709d8a2af740456814b64c8f597c1f87adec"
   },
   "Volibear": {
    "page": {
@@ -3761,7 +3761,7 @@
    },
    "score": 0.9825,
    "screened": 99,
-   "inputs": "c4717e977163db00754af24fe72c7c3af44423296100956fc8353ac78d553ade"
+   "inputs": "c49ec4aca43dadae3669974774562dd5adccb0052e6404b6497f69128a8966a0"
   },
   "Warwick": {
    "page": {
@@ -3785,7 +3785,7 @@
    },
    "score": 1.0297,
    "screened": 99,
-   "inputs": "48046fadc3b2f15cfc1bfc5da4a09125523c2fc7350e2cef5560dab5404913a1"
+   "inputs": "07d9fdbf9517beb96cc6a39f967f75f2e3d18379527ef755b33ddbb0efd3eded"
   },
   "Xayah": {
    "page": {
@@ -3809,7 +3809,7 @@
    },
    "score": 0.8001,
    "screened": 99,
-   "inputs": "7b51c7523b6cb6057c4da372a3c755a723725c4e918a5e2c590f492f3bf520e1"
+   "inputs": "0e94855512f045ec1ba31890fc02898d64b903df6af7a6559cffe2e4c17a0d6c"
   },
   "Xerath": {
    "page": {
@@ -3833,7 +3833,7 @@
    },
    "score": -0.3167,
    "screened": 99,
-   "inputs": "c57e3b79ba18349016a4dddb5c910dc5f1e6e5ed6f362dc5a683cbd0c149fe11"
+   "inputs": "859e561813246a082bef2b148155e0d5e5a95220c467bf4d55828fc44b0da7f5"
   },
   "XinZhao": {
    "page": {
@@ -3857,7 +3857,7 @@
    },
    "score": 0.9117,
    "screened": 99,
-   "inputs": "917e4acdf476f96ea429b92fa60cf911abf5ce1db21ca4f1c4dc1c539bc25d64"
+   "inputs": "b419461ba7f22d0445c6388f39270baf266a07fcb003836d5b310d68fbe58e9d"
   },
   "Yasuo": {
    "page": {
@@ -3881,7 +3881,7 @@
    },
    "score": 0.3312,
    "screened": 92,
-   "inputs": "a979c2c172ec4b5a53b894dcd577998faaf4f0dd92a2cc8ccead13b21f2a6af4"
+   "inputs": "4f673ba40b49470dbc93096dd4a0b8551847df2731a3d8dcde2c2b1c72301448"
   },
   "Yone": {
    "page": {
@@ -3905,7 +3905,7 @@
    },
    "score": 0.6264,
    "screened": 97,
-   "inputs": "d53a7aabeb71e55d8be13249991979540fe7b00eceece330aa60d89ea51486ff"
+   "inputs": "23542d58bed86c1efcf440f654a262a0abfbf928f45d00638b9d0dbb98758aa3"
   },
   "Yorick": {
    "page": {
@@ -3929,7 +3929,7 @@
    },
    "score": 1.2949,
    "screened": 98,
-   "inputs": "ec7f698b7bb3a838bdfd00d1b58094b94a6922db5bcac0c58fde4dc5b189184d"
+   "inputs": "5b884297a9263c300ef29d3352ffd39f695aa10ecb33151cd427aa2369a5b12a"
   },
   "Yunara": {
    "page": {
@@ -3953,7 +3953,7 @@
    },
    "score": 0.7746,
    "screened": 88,
-   "inputs": "78bacac945af5aa905bedb18db382308fd21ef3233af781113ebbc7ff7a518d5"
+   "inputs": "33ff7542b777c9f519aeee155f238cb74e8b87c3688f2e7d234ea90168e4bc7e"
   },
   "Yuumi": {
    "page": {
@@ -3977,7 +3977,7 @@
    },
    "score": -0.4955,
    "screened": 99,
-   "inputs": "1affbc049f2a4af60d9a67f5a45de25a5100b84117f03e9d60fb86154bc83783"
+   "inputs": "e0ed8cf7f7c74fbdb8c6cb68eea206fcd0f2862d5002a6319168e96edfcb93b2"
   },
   "Zaahen": {
    "page": {
@@ -4001,7 +4001,7 @@
    },
    "score": 1.2019,
    "screened": 99,
-   "inputs": "60cdda0af3c159c7d3188db07cd37f398a6d7b80e1023957bf7bda624dc2a746"
+   "inputs": "00aae21568232a781817d0ad256a7bcfceb7429638f5c0cab9b57eb01e0e283e"
   },
   "Zac": {
    "page": {
@@ -4025,7 +4025,7 @@
    },
    "score": 0.235,
    "screened": 98,
-   "inputs": "b5fc6d906c1d27cb0a1706492fb677bf0769a4f9325061ad73105974d45f6cc7"
+   "inputs": "5a8925d4def2a4dd06add24b999c30fefaf904ced04e1689036ea475b8dfc078"
   },
   "Zed": {
    "page": {
@@ -4049,7 +4049,7 @@
    },
    "score": 0.401,
    "screened": 99,
-   "inputs": "baef8003cfbab01f5f714f01d03e3171806e4994b5c3a96dbe6e4a06da74bafc"
+   "inputs": "c5149b387e0589893f4324b4b8e7f0541956af137b4d047f93814cbf89040be8"
   },
   "Zeri": {
    "page": {
@@ -4073,7 +4073,7 @@
    },
    "score": 0.617,
    "screened": 99,
-   "inputs": "97384654c2e1cd97bfcff4191f84b08e15c803faf04db7b54d1044142c9e3b22"
+   "inputs": "2b9842fd65fb17d898b0d3f12801f82190cc819df7b71642821f972669749533"
   },
   "Ziggs": {
    "page": {
@@ -4097,7 +4097,7 @@
    },
    "score": 0.5748,
    "screened": 99,
-   "inputs": "4036538eb2c9f0fbd76e2abe2272d90bfce9a4201bf8a81f71dc814718d9a845"
+   "inputs": "a5d982428e834a9e25a9f4bed15c672f58f2bce9832cdd3afcbba0776d06d52a"
   },
   "Zilean": {
    "page": {
@@ -4121,7 +4121,7 @@
    },
    "score": 0.2885,
    "screened": 99,
-   "inputs": "0f473ef7be3f0168ac105deda7650ca539f96583c536e94c8d21906be8e03d09"
+   "inputs": "12c3361b6aaacc34d7c72c6aaa623dc8bb85da804f9dd7dddc03a0b34a0e5649"
   },
   "Zoe": {
    "page": {
@@ -4145,7 +4145,7 @@
    },
    "score": 0.4921,
    "screened": 99,
-   "inputs": "45b7f4532ab9fe3b30d092649ec6f522a18dc7340ddd366d344daa45700f4a50"
+   "inputs": "e02568f3642fdb9afeac8ae9c293a5ba53f1fa57928b5c486bbb52d3b9b39353"
   },
   "Zyra": {
    "page": {
@@ -4169,7 +4169,7 @@
    },
    "score": 0.4521,
    "screened": 99,
-   "inputs": "678e4e1b286b83db8095775549748410a4a445b82cb5bf1adfc1d1dd2470423c"
+   "inputs": "9f288f9718c695caa7f81cdb0b62dbb0151bdc19c9a835ba182ff57985896537"
   }
  }
 }
