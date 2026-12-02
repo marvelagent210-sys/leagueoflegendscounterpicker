@@ -272,6 +272,7 @@ Every field is optional: the newest dataset, all three matrices (plain stats, si
 
 ```sh
 npm run watch:sources # report which pinned sources changed since the dataset, with wiki diffs (changes nothing)
+npm run check:measurements # play the in-game measurement cases in the engine (docs/MEASUREMENTS.md)
 npm run fetch        # download the current patch's sources into data/raw/ (not committed)
 npm run fetch -- --only glossary   # refetch just the wiki's glossary pages
 npm run fetch -- --only items      # refetch just the item catalog's sources

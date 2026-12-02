@@ -75,22 +75,22 @@ Each champion's average score against the others (−1 to +1).
 | 65 | Lee Sin | +0.17 |
 | 66 | Illaoi | +0.16 |
 | 67 | Jinx | +0.14 |
-| 68 | Nilah | +0.12 |
-| 69 | Xayah | +0.12 |
+| 68 | Xayah | +0.12 |
+| 69 | Nilah | +0.12 |
 | 70 | Neeko | +0.11 |
 | 71 | Rakan | +0.11 |
-| 72 | Vi | +0.10 |
-| 73 | Karma | +0.10 |
+| 72 | Karma | +0.10 |
+| 73 | Vi | +0.10 |
 | 74 | Miss Fortune | +0.10 |
-| 75 | Kai'Sa | +0.08 |
-| 76 | Viego | +0.08 |
+| 75 | Viego | +0.08 |
+| 76 | Kai'Sa | +0.08 |
 | 77 | Maokai | +0.07 |
 | 78 | Sivir | +0.06 |
 | 79 | Varus | +0.05 |
 | 80 | Tristana | +0.05 |
 | 81 | Pantheon | +0.04 |
-| 82 | Ezreal | +0.02 |
-| 83 | Aurora | +0.02 |
+| 82 | Aurora | +0.02 |
+| 83 | Ezreal | +0.02 |
 | 84 | Shen | +0.01 |
 | 85 | Yone | +0.01 |
 | 86 | Gragas | +0.01 |
