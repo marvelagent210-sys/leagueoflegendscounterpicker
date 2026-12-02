@@ -1,10 +1,15 @@
 {
-  "note": "Resume run 46794255733: three shards failed on Jhin vs Mordekaiser (Realm of Death divided by Jhin's attack speed ratio of 0, fixed); every other pairing is checkpointed. Mordekaiser's kit changed, so his pairings are computed again.",
+  "note": "Resume run 46794255733: three shards failed on Jhin vs Mordekaiser (Realm of Death divided by Jhin's attack speed ratio of 0, fixed); every other pairing is checkpointed. Mordekaiser's kit changed, so his pairings are computed again. About 172 pairings a matrix are left (Mordekaiser's), so a shard or two each.",
   "dataset": "16.23",
   "matrices": [
     "sim",
     "builds",
     "boots"
   ],
-  "resume": "46794255733"
+  "resume": "46794255733",
+  "shards": {
+    "sim": 1,
+    "builds": 2,
+    "boots": 2
+  }
 }
