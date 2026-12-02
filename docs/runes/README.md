@@ -20,10 +20,16 @@ tests with five existing skips. Pull-request checks run separately against the
 delivery head.
 Triumph's genuine full refresh and checkpoint audit completed on 11 November;
 complete default result payloads are unchanged. Bloodline's genuine full refresh
-and checkpoint audit completed on 10 November. Full rune pages and rune-page
-search remain unfinished. The existing Udyr-specific Triple Tonic behavior still
-reads its original `runes.json`; default matchups select none of these optional
-effects. Full rune combat is step 1 of the [ordered improvement
+and checkpoint audit completed on 10 November. Since 29 November every champion
+has a stored rune page, searched against a fixed sample of opponents
+(`npm run build:pages`), and the matrices play it. The existing Udyr-specific
+Triple Tonic behavior still reads its original `runes.json`. For every other
+champion Triple Tonic does nothing in a 1v1 at level 20 (reviewed with the project
+owner, 2 December 2026): Elixir of Skill's extra point is useless when every
+ability already has its ranks, Elixir of Avarice is gold and minion damage, and
+Elixir of Force waits for an empty slot a full build doesn't have. Only Udyr, with
+more ranks than points, uses it (a 21st point); the page search doesn't select it
+yet, so Udyr's page leaves it out. Full rune combat is step 1 of the [ordered improvement
 roadmap](../IMPROVEMENT_ROADMAP.md) and remains in progress.
 
 For dataset 16.23 (patch 26.23), the catalog contains **62 runes in five paths**,
