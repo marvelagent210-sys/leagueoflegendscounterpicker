@@ -1,5 +1,186 @@
 # Counters to Lulu (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Lulu: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Lulu wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Lulu --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Kayle | +0.84 | +1.00 | +1.00 | +1.00 | +0.35 | – | −0.00 |
+| 2 | K'Sante | +0.83 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.80 |
+| 3 | Nasus | +0.81 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.55 |
+| 4 | Jax | +0.80 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.44 |
+| 5 | Kog'Maw | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.10 |
+| 6 | Heimerdinger | +0.71 | +0.74 | +1.00 | +1.00 | +0.04 | – | −0.01 |
+| 7 | Fiora | +0.68 | +0.92 | +0.65 | +1.00 | −0.35 | +1.00 | +0.85 |
+| 8 | Maokai | +0.60 | +1.00 | +1.00 | +0.00 | −0.05 | +1.00 | +0.10 |
+| 9 | Yasuo | +0.49 | +0.67 | +0.69 | +0.26 | −0.05 | +1.00 | +0.03 |
+| 10 | Cassiopeia | +0.44 | +1.00 | +1.00 | −0.50 | −0.01 | – | −0.05 |
+| 11 | Annie | +0.42 | +0.40 | +0.74 | +0.40 | +0.01 | – | +0.20 |
+| 12 | Vayne | +0.38 | +1.00 | +1.00 | −1.00 | −0.03 | – | +1.00 |
+| 13 | Corki | +0.38 | +0.02 | +1.00 | +0.37 | +0.06 | – | +0.01 |
+| 14 | Dr. Mundo | +0.34 | +0.11 | +0.48 | +0.54 | −0.08 | +1.00 | −0.10 |
+| 15 | Yorick | +0.32 | −1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.34 |
+| 16 | Xayah | +0.29 | +0.23 | +0.71 | +0.00 | −0.02 | – | +0.54 |
+| 17 | Sylas | +0.17 | −1.00 | +1.00 | +1.00 | +0.37 | −1.00 | +0.25 |
+| 18 | Tristana | −0.08 | +0.51 | −0.41 | −1.00 | −0.04 | +1.00 | +0.07 |
+| 19 | Gwen | −0.09 | −1.00 | +0.94 | −0.96 | +0.13 | +1.00 | +0.00 |
+| 20 | Olaf | −0.13 | −0.45 | −0.52 | +1.00 | −0.23 | −0.52 | −0.15 |
+| 21 | Tahm Kench | −0.19 | −0.13 | −0.12 | −0.99 | −0.06 | +0.91 | −0.23 |
+| 22 | Gangplank | −0.21 | −0.05 | −0.22 | −1.00 | −0.22 | +1.00 | −0.23 |
+| 23 | Master Yi | −0.30 | +0.00 | −1.00 | −1.00 | −0.02 | +1.00 | +1.00 |
+| 24 | Tryndamere | −0.36 | −1.00 | +0.00 | −1.00 | −0.14 | +1.00 | +0.24 |
+| 25 | Teemo | −0.37 | −0.33 | −0.19 | −1.00 | −0.04 | – | +0.01 |
+| 26 | Poppy | −0.39 | −1.00 | −1.00 | +0.00 | +0.04 | +1.00 | +0.11 |
+| 27 | Anivia | −0.39 | +0.44 | −1.00 | −1.00 | −0.14 | – | +0.20 |
+| 28 | Sett | −0.41 | −1.00 | −1.00 | +0.00 | −0.07 | +1.00 | +0.04 |
+| 29 | Lee Sin | −0.43 | −1.00 | −0.30 | −1.00 | −0.07 | +1.00 | +0.13 |
+| 30 | Yunara | −0.50 | −0.78 | −0.21 | −1.00 | +0.01 | – | −0.11 |
+| 31 | Xin Zhao | −0.50 | −0.90 | −0.57 | −1.00 | −0.17 | +1.00 | −0.15 |
+| 32 | Twitch | −0.51 | +0.00 | −0.97 | −1.00 | −0.05 | – | −0.24 |
+| 33 | Jhin | −0.51 | +0.00 | −1.00 | −1.00 | −0.01 | – | −0.20 |
+| 34 | Ashe | −0.52 | −0.61 | −0.48 | −1.00 | −0.01 | – | +0.14 |
+| 35 | Urgot | −0.54 | −1.00 | −1.00 | +0.39 | −0.03 | −1.00 | −0.19 |
+| 36 | Miss Fortune | −0.56 | −0.21 | −1.00 | −1.00 | −0.01 | – | +0.05 |
+| 37 | Fizz | −0.57 | −1.00 | −1.00 | −1.00 | −0.00 | +1.00 | +0.52 |
+| 38 | Trundle | −0.58 | −1.00 | −1.00 | −1.00 | −0.18 | +1.00 | +0.99 |
+| 39 | Aphelios | −0.58 | −0.24 | −1.00 | −1.00 | −0.01 | – | −0.22 |
+| 40 | Caitlyn | −0.59 | −0.46 | −0.87 | −1.00 | −0.02 | −0.39 | −0.24 |
+| 41 | Galio | −0.59 | −1.00 | −1.00 | −1.00 | +0.02 | +1.00 | +0.18 |
+| 42 | Graves | −0.59 | −1.00 | −1.00 | −1.00 | +0.08 | +1.00 | −0.10 |
+| 43 | Nocturne | −0.59 | −1.00 | −1.00 | −1.00 | −0.14 | +1.00 | +0.54 |
+| 44 | Vi | −0.59 | −1.00 | −1.00 | −1.00 | +0.01 | +1.00 | +0.09 |
+| 45 | Irelia | −0.59 | −1.00 | −1.00 | −1.00 | −0.00 | +1.00 | +0.12 |
+| 46 | Braum | −0.60 | −1.00 | −1.00 | −1.00 | −0.05 | +1.00 | +0.12 |
+| 47 | Diana | −0.60 | −1.00 | −1.00 | −1.00 | −0.04 | +1.00 | +0.11 |
+| 48 | Sejuani | −0.60 | −1.00 | −1.00 | −1.00 | −0.11 | +0.94 | +0.40 |
+| 49 | Udyr | −0.60 | −1.00 | −1.00 | −1.00 | −0.11 | +1.00 | +0.25 |
+| 50 | Rammus | −0.60 | −1.00 | −1.00 | −1.00 | −0.11 | +1.00 | +0.23 |
+| 51 | Viego | −0.61 | −1.00 | −1.00 | −1.00 | −0.10 | +1.00 | +0.18 |
+| 52 | Leona | −0.61 | −1.00 | −1.00 | −1.00 | −0.04 | +1.00 | +0.01 |
+| 53 | Kassadin | −0.61 | −1.00 | −1.00 | −1.00 | −0.16 | +1.00 | +0.33 |
+| 54 | Camille | −0.61 | −1.00 | −1.00 | −1.00 | −0.14 | +1.00 | +0.21 |
+| 55 | Sion | −0.61 | −1.00 | −1.00 | −1.00 | −0.08 | +1.00 | +0.00 |
+| 56 | Malphite | −0.61 | −1.00 | −1.00 | −1.00 | −0.11 | +1.00 | +0.07 |
+| 57 | Pantheon | −0.62 | −1.00 | −1.00 | −1.00 | −0.11 | +1.00 | −0.06 |
+| 58 | Volibear | −0.62 | −1.00 | −1.00 | −1.00 | −0.17 | +1.00 | +0.10 |
+| 59 | Renekton | −0.63 | −1.00 | −1.00 | −1.00 | −0.17 | +1.00 | −0.08 |
+| 60 | Alistar | −0.63 | −1.00 | −1.00 | −1.00 | −0.14 | +1.00 | −0.18 |
+| 61 | Shaco | −0.63 | −1.00 | −1.00 | −1.00 | −0.16 | +1.00 | −0.14 |
+| 62 | Shyvana | −0.63 | −1.00 | −1.00 | −1.00 | −0.18 | +1.00 | −0.09 |
+| 63 | Zaahen | −0.64 | −1.00 | −1.00 | −1.00 | −0.28 | +1.00 | +0.14 |
+| 64 | Warwick | −0.64 | −1.00 | −1.00 | −1.00 | −0.29 | +1.00 | +0.05 |
+| 65 | Kai'Sa | −0.64 | −0.82 | −0.64 | −1.00 | −0.09 | – | −0.06 |
+| 66 | Bel'Veth | −0.64 | −1.00 | −1.00 | −1.00 | −0.05 | +0.71 | −0.15 |
+| 67 | Amumu | −0.65 | −1.00 | −1.00 | −1.00 | −0.08 | +0.55 | +0.14 |
+| 68 | Zac | −0.66 | −0.97 | −1.00 | −0.97 | −0.04 | +0.54 | −0.35 |
+| 69 | Mordekaiser | −0.66 | −1.00 | −1.00 | −1.00 | −0.17 | +0.53 | +0.21 |
+| 70 | Ivern | −0.68 | −0.55 | −1.00 | −0.99 | −0.19 | – | −0.04 |
+| 71 | Kayn | −0.70 | −1.00 | −1.00 | −1.00 | −0.06 | +0.01 | +0.12 |
+| 72 | Rengar | −0.71 | −1.00 | −1.00 | −1.00 | +0.44 | −1.00 | +0.49 |
+| 73 | Zilean | −0.71 | −1.00 | −0.73 | −1.00 | −0.05 | – | −0.00 |
+| 74 | Aurelion Sol | −0.72 | −1.00 | −1.00 | −1.00 | +0.38 | – | −0.05 |
+| 75 | Garen | −0.72 | −1.00 | −1.00 | −1.00 | −0.09 | −0.20 | +0.30 |
+| 76 | Zeri | −0.72 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.81 |
+| 77 | Rumble | −0.73 | −1.00 | −1.00 | −1.00 | −0.11 | −0.44 | +0.59 |
+| 78 | Orianna | −0.75 | −0.98 | −0.96 | −1.00 | −0.04 | – | +0.36 |
+| 79 | Vel'Koz | −0.75 | −1.00 | −1.00 | −1.00 | +0.23 | – | −0.22 |
+| 80 | Milio | −0.76 | −1.00 | −1.00 | −1.00 | +0.13 | – | +0.00 |
+| 81 | Jarvan IV | −0.76 | −1.00 | −1.00 | −1.00 | +0.04 | −0.99 | +0.65 |
+| 82 | Ziggs | −0.76 | −1.00 | −1.00 | −1.00 | +0.11 | – | −0.01 |
+| 83 | Sona | −0.76 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.31 |
+| 84 | Xerath | −0.77 | −1.00 | −1.00 | −1.00 | +0.00 | – | +0.18 |
+| 85 | Samira | −0.77 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.19 |
+| 86 | Taliyah | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.03 |
+| 87 | Nunu & Willump | −0.77 | −1.00 | −1.00 | −1.00 | +0.20 | −1.00 | −0.07 |
+| 88 | Aurora | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.12 |
+| 89 | Varus | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.12 |
+| 90 | Smolder | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.01 |
+| 91 | Mel | −0.78 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.06 |
+| 92 | Skarner | −0.78 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −0.02 |
+| 93 | Karma | −0.78 | −1.00 | −1.00 | −1.00 | +0.00 | – | +0.01 |
+| 94 | Nilah | −0.78 | −0.94 | −1.00 | −1.00 | −0.08 | −1.00 | +0.36 |
+| 95 | Gragas | −0.78 | −1.00 | −1.00 | −1.00 | −0.01 | −0.87 | +0.22 |
+| 96 | Lissandra | −0.78 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.23 |
+| 97 | Syndra | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.08 |
+| 98 | Cho'Gath | −0.78 | −1.00 | −1.00 | −0.88 | −0.07 | −0.82 | −0.21 |
+| 99 | Ezreal | −0.78 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.00 |
+| 100 | Vex | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.03 |
+| 101 | Malzahar | −0.78 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.00 |
+| 102 | Lucian | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.03 |
+| 103 | Azir | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.02 |
+| 104 | Janna | −0.78 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.03 |
+| 105 | Jinx | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.12 |
+| 106 | Zyra | −0.78 | −1.00 | −1.00 | −1.00 | +0.00 | – | −0.12 |
+| 107 | Jayce | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.44 |
+| 108 | Zoe | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.03 |
+| 109 | Nautilus | −0.78 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.15 |
+| 110 | LeBlanc | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.07 |
+| 111 | Sivir | −0.79 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.00 |
+| 112 | Ahri | −0.79 | −1.00 | −1.00 | −1.00 | −0.11 | – | +0.18 |
+| 113 | Ryze | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.08 |
+| 114 | Viktor | −0.79 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.06 |
+| 115 | Twisted Fate | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.09 |
+| 116 | Draven | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.10 |
+| 117 | Neeko | −0.79 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.04 |
+| 118 | Veigar | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.14 |
+| 119 | Kalista | −0.79 | −0.98 | −1.00 | −1.00 | −0.06 | – | −0.14 |
+| 120 | Lux | −0.79 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.20 |
+| 121 | Nami | −0.79 | −1.00 | −1.00 | −1.00 | −0.00 | – | −0.22 |
+| 122 | Quinn | −0.79 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.16 |
+| 123 | Lillia | −0.79 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | +0.37 |
+| 124 | Akshan | −0.79 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.14 |
+| 125 | Senna | −0.79 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.26 |
+| 126 | Hwei | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.22 |
+| 127 | Swain | −0.79 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.15 |
+| 128 | Hecarim | −0.80 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | +0.09 |
+| 129 | Brand | −0.80 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.09 |
+| 130 | Kennen | −0.80 | −1.00 | −1.00 | −1.00 | −0.16 | – | +0.13 |
+| 131 | Elise | −0.80 | −1.00 | −1.00 | −1.00 | −0.10 | – | −0.07 |
+| 132 | Kha'Zix | −0.80 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.33 |
+| 133 | Naafiri | −0.80 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.01 |
+| 134 | Wukong | −0.80 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | +0.61 |
+| 135 | Kindred | −0.80 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.13 |
+| 136 | Bard | −0.80 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.14 |
+| 137 | Nidalee | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.29 |
+| 138 | Karthus | −0.80 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.01 |
+| 139 | Morgana | −0.80 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.14 |
+| 140 | Rek'Sai | −0.80 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.03 |
+| 141 | Soraka | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.36 |
+| 142 | Taric | −0.80 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.02 |
+| 143 | Renata Glasc | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.32 |
+| 144 | Ambessa | −0.80 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | +0.43 |
+| 145 | Gnar | −0.80 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.00 |
+| 146 | Evelynn | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.09 |
+| 147 | Locke | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.20 |
+| 148 | Blitzcrank | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.08 |
+| 149 | Rakan | −0.81 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.03 |
+| 150 | Shen | −0.81 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.02 |
+| 151 | Zed | −0.81 | −1.00 | −1.00 | −1.00 | −0.18 | −1.00 | +0.41 |
+| 152 | Akali | −0.81 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.06 |
+| 153 | Singed | −0.81 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | +0.01 |
+| 154 | Seraphine | −0.81 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.31 |
+| 155 | Rell | −0.81 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.05 |
+| 156 | Fiddlesticks | −0.81 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.38 |
+| 157 | Kled | −0.81 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.07 |
+| 158 | Yuumi | −0.82 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | −0.05 |
+| 159 | Riven | −0.82 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | +0.20 |
+| 160 | Darius | −0.82 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | +0.02 |
+| 161 | Aatrox | −0.82 | −1.00 | −1.00 | −1.00 | −0.26 | −0.60 | −0.37 |
+| 162 | Ornn | −0.82 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | −0.12 |
+| 163 | Thresh | −0.82 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.11 |
+| 164 | Yone | −0.82 | −1.00 | −1.00 | −1.00 | −0.23 | −0.75 | −0.26 |
+| 165 | Katarina | −0.83 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | −0.09 |
+| 166 | Ekko | −0.83 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.16 |
+| 167 | Qiyana | −0.83 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | +0.04 |
+| 168 | Talon | −0.83 | −1.00 | −1.00 | −1.00 | −0.18 | −1.00 | −0.02 |
+| 169 | Briar | −0.83 | −1.00 | −1.00 | −1.00 | −0.33 | −1.00 | +0.41 |
+| 170 | Vladimir | −0.83 | −1.00 | −1.00 | −1.00 | −0.18 | −1.00 | −0.02 |
+| 171 | Illaoi | −0.83 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | −0.15 |
+| 172 | Pyke | −0.85 | −1.00 | −1.00 | −1.00 | −0.31 | −1.00 | +0.01 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Lulu's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,30 +189,30 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Lulu` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Lissandra (net +0.76)
+#### 1. Lissandra (net +0.76)
 
 - **0.80** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Lulu's Wild Growth. Untargetable for 2.5 s, long enough to use ahead of Wild Growth. (Lissandra R Frozen Tomb → Lulu R Wild Growth)
 - **0.24** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Lulu's Whimsy. Untargetable for 2.5 s, long enough to use ahead of Whimsy. (Lissandra R Frozen Tomb → Lulu W Whimsy)
 - **0.21** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Lulu's Help, Pix!. Untargetable for 2.5 s, long enough to use ahead of Help, Pix!. (Lissandra R Frozen Tomb → Lulu E Help, Pix!)
 - Watch out: Whimsy disarms Lissandra for 2 s: no basic attacks.
 
-### 2. Vladimir (net +0.64)
+#### 2. Vladimir (net +0.64)
 
 - **0.80** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Lulu's Wild Growth. Untargetable for 2 s, long enough to use ahead of Wild Growth. (Vladimir W Sanguine Pool → Lulu R Wild Growth)
 - **0.45** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Lulu's Whimsy. Untargetable for 2 s, long enough to use ahead of Whimsy. (Vladimir W Sanguine Pool → Lulu W Whimsy)
 - **0.32** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Lulu's Help, Pix!. Untargetable for 2 s, long enough to use ahead of Help, Pix!. (Vladimir W Sanguine Pool → Lulu E Help, Pix!)
 - Watch out: Whimsy disarms Vladimir for 2 s: no basic attacks.
 
-### 3. Bard (net +0.61)
+#### 3. Bard (net +0.61)
 
 - **0.80** untargetable: Tempered Fate makes Bard untargetable, dodging Lulu's Wild Growth. Untargetable for 2.5 s, long enough to use ahead of Wild Growth. (Bard R Tempered Fate → Lulu R Wild Growth)
 - **0.24** untargetable: Tempered Fate makes Bard untargetable, dodging Lulu's Whimsy. Untargetable for 2.5 s, long enough to use ahead of Whimsy. (Bard R Tempered Fate → Lulu W Whimsy)
 - **0.21** untargetable: Tempered Fate makes Bard untargetable, dodging Lulu's Help, Pix!. Untargetable for 2.5 s, long enough to use ahead of Help, Pix!. (Bard R Tempered Fate → Lulu E Help, Pix!)
 - Watch out: Whimsy disarms Bard for 2 s: no basic attacks.
 
-### 4. Sivir (net +0.59)
+#### 4. Sivir (net +0.59)
 
 - **0.80** spell shield: Spell Shield's spell shield blocks Lulu's Wild Growth. Spell shield for 1.5 s, long enough to use ahead of Wild Growth. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Lulu R Wild Growth)
 - **0.45** spell shield: Spell Shield's spell shield blocks Lulu's Whimsy. Spell shield for 1.5 s, long enough to use ahead of Whimsy. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Lulu W Whimsy)
@@ -74,28 +255,28 @@ Run `npm run matchup -- <champion> Lulu` for the full ledger of a matchup, with 
 }}. (Sivir E Spell Shield → Lulu E Help, Pix!)
 - Watch out: Whimsy disarms Sivir for 2 s: no basic attacks.
 
-### 5. Morgana (net +0.55)
+#### 5. Morgana (net +0.55)
 
 - **0.80** cc immunity: Black Shield makes Morgana immune to Lulu's Wild Growth (airborne, slow). Immune for 5 s, long enough to use ahead of Wild Growth. (Morgana E Black Shield → Lulu R Wild Growth)
 - **0.27** cc immunity: Black Shield makes Morgana immune to Lulu's Whimsy (disarm, polymorph, slow). Immune for 5 s, long enough to use ahead of Whimsy. (Morgana E Black Shield → Lulu W Whimsy)
 - **0.07** cc immunity: Black Shield makes Morgana immune to Lulu's Glitterlance (slow). Immune for 5 s, long enough to use ahead of Glitterlance. (Morgana E Black Shield → Lulu Q Glitterlance)
 - Watch out: Whimsy disarms Morgana for 2 s: no basic attacks.
 
-### 6. Xayah (net +0.51)
+#### 6. Xayah (net +0.51)
 
 - **0.70** untargetable: Featherstorm makes Xayah untargetable, dodging Lulu's Wild Growth. Untargetable for 1.5 s, long enough to use ahead of Wild Growth. (Xayah R Featherstorm → Lulu R Wild Growth)
 - **0.23** untargetable: Featherstorm makes Xayah untargetable, dodging Lulu's Whimsy. Untargetable for 1.5 s, long enough to use ahead of Whimsy. (Xayah R Featherstorm → Lulu W Whimsy)
 - **0.20** untargetable: Featherstorm makes Xayah untargetable, dodging Lulu's Help, Pix!. Untargetable for 1.5 s, long enough to use ahead of Help, Pix!. (Xayah R Featherstorm → Lulu E Help, Pix!)
 - Watch out: Whimsy disarms Xayah for 2 s: no basic attacks.
 
-### 7. Rek'Sai (net +0.48)
+#### 7. Rek'Sai (net +0.48)
 
 - **0.80** untargetable: Void Rush makes Rek'Sai untargetable, dodging Lulu's Wild Growth. Untargetable for 1.5 s, long enough to use ahead of Wild Growth. (Rek'Sai R Void Rush → Lulu R Wild Growth)
 - **0.24** untargetable: Void Rush makes Rek'Sai untargetable, dodging Lulu's Whimsy. Untargetable for 1.5 s, long enough to use ahead of Whimsy. (Rek'Sai R Void Rush → Lulu W Whimsy)
 - **0.21** untargetable: Void Rush makes Rek'Sai untargetable, dodging Lulu's Help, Pix!. Untargetable for 1.5 s, long enough to use ahead of Help, Pix!. (Rek'Sai R Void Rush → Lulu E Help, Pix!)
 - Watch out: Whimsy disarms Rek'Sai for 2 s: no basic attacks.
 
-### 8. Nocturne (net +0.43)
+#### 8. Nocturne (net +0.43)
 
 - **0.80** spell shield: Shroud of Darkness's spell shield blocks Lulu's Wild Growth. Spell shield for 1.5 s, long enough to use ahead of Wild Growth. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Lulu R Wild Growth)
 - **0.45** spell shield: Shroud of Darkness's spell shield blocks Lulu's Whimsy. Spell shield for 1.5 s, long enough to use ahead of Whimsy. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Lulu W Whimsy)
@@ -138,21 +319,21 @@ Run `npm run matchup -- <champion> Lulu` for the full ledger of a matchup, with 
 }}. (Nocturne W Shroud of Darkness → Lulu E Help, Pix!)
 - Watch out: Whimsy disarms Nocturne for 2 s: no basic attacks.
 
-### 9. Fizz (net +0.35)
+#### 9. Fizz (net +0.35)
 
 - **0.48** untargetable: Playful makes Fizz untargetable, dodging Lulu's Wild Growth. Untargetable for 0.75 s; Wild Growth lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fizz E Playful → Lulu R Wild Growth)
 - **0.45** untargetable: Playful makes Fizz untargetable, dodging Lulu's Whimsy. Untargetable for 0.75 s; Whimsy takes 0.53 s to land, enough to react. (Fizz E Playful → Lulu W Whimsy)
 - **0.27** untargetable: Playful makes Fizz untargetable, dodging Lulu's Help, Pix!. Untargetable for 0.75 s; Help, Pix! lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fizz E Playful → Lulu E Help, Pix!)
 - Watch out: Whimsy disarms Fizz for 2 s: no basic attacks.
 
-### 10. Mel (net +0.34)
+#### 10. Mel (net +0.34)
 
 - **0.38** projectile block: Rebuttal blocks Lulu's Whimsy, a projectile. Rebuttal for ?; Whimsy takes 0.53 s to land, enough to react. (Mel W Rebuttal → Lulu W Whimsy)
 - **0.29** projectile block: Rebuttal blocks Lulu's basic attacks, which are projectiles. Rebuttal lasts ? on a 24 s cooldown. (Mel W Rebuttal → Lulu basic attacks)
 - **0.26** projectile block: Rebuttal blocks Lulu's Glitterlance, a projectile. Rebuttal for ?; Glitterlance takes 0.91 s to land, enough to react. (Mel W Rebuttal → Lulu Q Glitterlance)
 - Watch out: Whimsy disarms Mel for 2 s: no basic attacks.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

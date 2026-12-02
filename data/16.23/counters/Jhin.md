@@ -1,5 +1,186 @@
 # Counters to Jhin (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Jhin: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Jhin wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Jhin --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.85 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.86 |
+| 2 | Yorick | +0.85 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.88 |
+| 3 | Malphite | +0.85 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | +0.32 |
+| 4 | Trundle | +0.84 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.92 |
+| 5 | Poppy | +0.83 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.42 |
+| 6 | Warwick | +0.83 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.27 |
+| 7 | Pantheon | +0.83 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.13 |
+| 8 | Gangplank | +0.83 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.52 |
+| 9 | Master Yi | +0.83 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.97 |
+| 10 | K'Sante | +0.83 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.96 |
+| 11 | Camille | +0.83 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.29 |
+| 12 | Udyr | +0.83 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.86 |
+| 13 | Jax | +0.83 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.47 |
+| 14 | Diana | +0.82 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.12 |
+| 15 | Dr. Mundo | +0.82 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.55 |
+| 16 | Tahm Kench | +0.82 | +0.99 | +0.99 | +0.99 | +0.18 | +0.98 | +0.05 |
+| 17 | Volibear | +0.82 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.49 |
+| 18 | Vayne | +0.82 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.97 |
+| 19 | Xin Zhao | +0.82 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.12 |
+| 20 | Briar | +0.82 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +0.40 |
+| 21 | Yasuo | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.13 |
+| 22 | Wukong | +0.82 | +1.00 | +0.97 | +1.00 | +0.00 | +1.00 | +0.53 |
+| 23 | Nocturne | +0.82 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.50 |
+| 24 | Shyvana | +0.81 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.53 |
+| 25 | Nasus | +0.81 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.57 |
+| 26 | Lee Sin | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | +0.94 | +0.36 |
+| 27 | Tryndamere | +0.81 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.39 |
+| 28 | Braum | +0.81 | +1.00 | +0.99 | +1.00 | −0.02 | +0.99 | +0.23 |
+| 29 | Zaahen | +0.80 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.34 |
+| 30 | Renekton | +0.80 | +1.00 | +0.99 | +1.00 | −0.06 | +1.00 | +0.29 |
+| 31 | Kayle | +0.80 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.20 |
+| 32 | Darius | +0.80 | +1.00 | +1.00 | +1.00 | −0.10 | +0.98 | +0.41 |
+| 33 | Riven | +0.80 | +1.00 | +0.94 | +1.00 | −0.02 | +1.00 | +0.41 |
+| 34 | Olaf | +0.80 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.24 |
+| 35 | Fizz | +0.79 | +0.96 | +1.00 | +1.00 | −0.06 | +1.00 | +0.27 |
+| 36 | Kindred | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.29 |
+| 37 | Kog'Maw | +0.79 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.34 |
+| 38 | Viego | +0.79 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.15 |
+| 39 | Taric | +0.79 | +1.00 | +0.98 | +1.00 | −0.00 | +0.90 | +0.07 |
+| 40 | Rammus | +0.78 | +1.00 | +1.00 | +0.94 | −0.16 | +1.00 | +0.39 |
+| 41 | Kai'Sa | +0.78 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.10 |
+| 42 | Vi | +0.77 | +1.00 | +1.00 | +1.00 | −0.11 | +0.94 | −0.06 |
+| 43 | Kassadin | +0.77 | +1.00 | +1.00 | +0.94 | −0.07 | +0.76 | +0.41 |
+| 44 | Rumble | +0.76 | +1.00 | +1.00 | +0.95 | −0.12 | +0.73 | +0.36 |
+| 45 | Aphelios | +0.75 | +0.92 | +0.92 | +1.00 | +0.08 | – | +0.02 |
+| 46 | Sett | +0.75 | +0.89 | +0.95 | +0.95 | −0.07 | +0.95 | +0.24 |
+| 47 | Irelia | +0.74 | +1.00 | +1.00 | +0.97 | +0.04 | +0.25 | +0.20 |
+| 48 | Maokai | +0.68 | +0.88 | +0.88 | +0.98 | −0.10 | +0.49 | +0.20 |
+| 49 | Mordekaiser | +0.68 | +0.92 | +0.71 | +1.00 | −0.17 | +0.71 | +0.47 |
+| 50 | Sejuani | +0.67 | +1.00 | +1.00 | +0.76 | −0.03 | +0.00 | +0.39 |
+| 51 | Annie | +0.66 | +1.00 | +0.99 | +0.46 | −0.03 | – | +0.16 |
+| 52 | Ashe | +0.59 | +0.92 | +0.92 | +0.24 | +0.00 | – | +0.33 |
+| 53 | Zac | +0.55 | +1.00 | +1.00 | +0.05 | +0.04 | +0.30 | +0.07 |
+| 54 | Alistar | +0.52 | +0.87 | +0.87 | +0.87 | −0.03 | −0.88 | +0.15 |
+| 55 | Leona | +0.52 | +0.86 | +0.86 | +0.87 | +0.01 | −1.00 | +0.19 |
+| 56 | Lulu | +0.51 | +1.00 | +0.00 | +1.00 | +0.01 | – | +0.20 |
+| 57 | Jayce | +0.50 | +0.50 | +1.00 | +1.00 | +0.01 | −1.00 | +0.53 |
+| 58 | Skarner | +0.49 | +0.94 | +0.94 | +0.16 | +0.07 | −0.29 | +0.22 |
+| 59 | Lillia | +0.49 | +0.79 | +0.79 | +0.50 | −0.01 | −0.29 | +0.48 |
+| 60 | Sion | +0.44 | +0.03 | +0.97 | +0.92 | −0.06 | +0.00 | +0.31 |
+| 61 | Cho'Gath | +0.40 | −0.22 | +0.87 | +0.91 | −0.12 | +0.73 | +0.01 |
+| 62 | Azir | +0.38 | +1.00 | +1.00 | −1.00 | +0.03 | – | +0.66 |
+| 63 | Anivia | +0.33 | +0.21 | +0.21 | +1.00 | −0.13 | – | +0.23 |
+| 64 | Kled | +0.33 | +1.00 | +1.00 | −1.00 | +0.06 | +0.00 | +0.34 |
+| 65 | Garen | +0.31 | +1.00 | −1.00 | +1.00 | −0.05 | +1.00 | +0.41 |
+| 66 | Graves | +0.29 | +1.00 | −1.00 | +0.94 | −0.01 | +1.00 | +0.10 |
+| 67 | Yone | +0.28 | +0.94 | +1.00 | −1.00 | −0.09 | +0.00 | +0.20 |
+| 68 | Jinx | +0.28 | +0.92 | +0.92 | −1.00 | −0.05 | – | −0.09 |
+| 69 | Teemo | +0.25 | +1.00 | −0.91 | +1.00 | −0.08 | – | +0.32 |
+| 70 | Ambessa | +0.25 | +0.94 | +0.94 | −1.00 | −0.26 | +0.00 | +0.35 |
+| 71 | Ekko | +0.24 | +1.00 | −1.00 | +1.00 | −0.06 | +0.33 | +0.24 |
+| 72 | Yunara | +0.23 | +1.00 | −1.00 | +1.00 | −0.01 | – | +0.21 |
+| 73 | Zed | +0.22 | +0.94 | +1.00 | −1.00 | +0.03 | −1.00 | +0.60 |
+| 74 | Shen | +0.20 | +0.91 | −0.11 | +0.45 | +0.03 | −1.00 | +0.19 |
+| 75 | Heimerdinger | +0.20 | +0.88 | −1.00 | +1.00 | +0.04 | – | +0.04 |
+| 76 | Illaoi | +0.20 | −0.03 | +0.95 | +0.36 | −0.05 | −1.00 | +0.04 |
+| 77 | Cassiopeia | +0.17 | −0.95 | +0.94 | +0.81 | −0.07 | – | +0.16 |
+| 78 | Ivern | +0.15 | +0.53 | +0.90 | −1.00 | −0.21 | – | +0.15 |
+| 79 | Aurelion Sol | +0.12 | +0.12 | +0.13 | −0.06 | +0.38 | – | +0.02 |
+| 80 | Ornn | +0.09 | +0.49 | +0.88 | −1.00 | −0.21 | −0.31 | +0.21 |
+| 81 | Lucian | +0.07 | +0.00 | +1.00 | −1.00 | −0.05 | – | +0.38 |
+| 82 | Bel'Veth | +0.01 | −1.00 | +0.64 | +1.00 | −0.02 | −1.00 | +0.01 |
+| 83 | Urgot | −0.08 | −0.40 | −0.40 | +1.00 | −0.01 | −0.89 | +0.24 |
+| 84 | Singed | −0.09 | +1.00 | −1.00 | +0.00 | −0.04 | −1.00 | +0.28 |
+| 85 | Gnar | −0.12 | +0.87 | −0.95 | −0.41 | −0.05 | −0.30 | +0.40 |
+| 86 | Kayn | −0.14 | −1.00 | +0.99 | −1.00 | −0.22 | +0.83 | +0.33 |
+| 87 | Gwen | −0.15 | −1.00 | −1.00 | +1.00 | +0.12 | +1.00 | +0.72 |
+| 88 | Rell | −0.18 | −1.00 | +1.00 | −1.00 | +0.12 | −0.03 | +0.07 |
+| 89 | Kennen | −0.18 | +0.78 | −0.74 | −1.00 | +0.01 | – | +0.51 |
+| 90 | Xayah | −0.22 | +1.00 | −1.00 | −1.00 | −0.05 | – | +0.15 |
+| 91 | Draven | −0.24 | +0.92 | −1.00 | −1.00 | −0.02 | – | +0.07 |
+| 92 | Twitch | −0.26 | +0.90 | −1.00 | −1.00 | −0.09 | – | +0.21 |
+| 93 | Akali | −0.27 | +0.70 | −0.97 | −1.00 | −0.07 | −0.06 | +0.19 |
+| 94 | Orianna | −0.28 | +0.72 | −1.00 | −1.00 | +0.05 | – | +0.26 |
+| 95 | Aatrox | −0.28 | −1.00 | −1.00 | +0.94 | −0.24 | +0.68 | +0.01 |
+| 96 | Ziggs | −0.31 | −1.00 | −1.00 | +1.00 | +0.12 | – | +0.02 |
+| 97 | Rek'Sai | −0.32 | −1.00 | +0.94 | −1.00 | −0.15 | −1.00 | +0.29 |
+| 98 | Samira | −0.34 | −1.00 | −1.00 | +0.98 | −0.07 | – | +0.08 |
+| 99 | Jarvan IV | −0.44 | −1.00 | −1.00 | +0.59 | +0.16 | −1.00 | +0.44 |
+| 100 | Rengar | −0.50 | −1.00 | −0.91 | −1.00 | +0.39 | +1.00 | +0.40 |
+| 101 | Swain | −0.51 | −0.02 | −1.00 | −0.99 | −0.08 | – | +0.02 |
+| 102 | Milio | −0.52 | −1.00 | −0.04 | −1.00 | −0.08 | – | +0.06 |
+| 103 | Elise | −0.55 | −1.00 | −1.00 | +0.04 | −0.05 | – | +0.03 |
+| 104 | Corki | −0.56 | −1.00 | −1.00 | −0.04 | −0.00 | – | +0.05 |
+| 105 | Caitlyn | −0.57 | −0.89 | −0.98 | −1.00 | −0.04 | +1.00 | −0.00 |
+| 106 | Nilah | −0.58 | −1.00 | −1.00 | −1.00 | +0.02 | +0.97 | +0.46 |
+| 107 | Tristana | −0.60 | −1.00 | −1.00 | −1.00 | −0.10 | +1.00 | +0.38 |
+| 108 | Shaco | −0.60 | −1.00 | −1.00 | −1.00 | −0.06 | +1.00 | +0.21 |
+| 109 | Gragas | −0.60 | −0.76 | −0.76 | −1.00 | −0.11 | −0.06 | +0.11 |
+| 110 | Aurora | −0.62 | −1.00 | −1.00 | −0.35 | +0.04 | – | +0.06 |
+| 111 | Galio | −0.64 | −1.00 | −1.00 | −1.00 | −0.10 | +0.63 | +0.21 |
+| 112 | Nautilus | −0.72 | −1.00 | −0.65 | −1.00 | −0.03 | −0.97 | −0.08 |
+| 113 | Hwei | −0.73 | −1.00 | −1.00 | −0.81 | −0.00 | – | +0.01 |
+| 114 | Zeri | −0.75 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.63 |
+| 115 | Lissandra | −0.76 | −1.00 | −1.00 | −1.00 | +0.08 | – | +0.16 |
+| 116 | Xerath | −0.76 | −1.00 | −1.00 | −1.00 | +0.00 | – | +0.28 |
+| 117 | Ahri | −0.76 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.19 |
+| 118 | Miss Fortune | −0.76 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.23 |
+| 119 | Mel | −0.76 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.10 |
+| 120 | Syndra | −0.77 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.11 |
+| 121 | Fiddlesticks | −0.77 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.27 |
+| 122 | Janna | −0.77 | −1.00 | −1.00 | −1.00 | +0.00 | – | +0.14 |
+| 123 | Karma | −0.77 | −1.00 | −1.00 | −1.00 | −0.00 | – | +0.15 |
+| 124 | Taliyah | −0.77 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.16 |
+| 125 | Sivir | −0.77 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.31 |
+| 126 | Sona | −0.77 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.14 |
+| 127 | Varus | −0.77 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.25 |
+| 128 | Smolder | −0.77 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.28 |
+| 129 | Akshan | −0.77 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.23 |
+| 130 | Nami | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.07 |
+| 131 | Zilean | −0.77 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.21 |
+| 132 | Nunu & Willump | −0.77 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | +0.29 |
+| 133 | Vel'Koz | −0.77 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.15 |
+| 134 | Kalista | −0.77 | −1.00 | −1.00 | −1.00 | −0.12 | – | +0.41 |
+| 135 | Vex | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.15 |
+| 136 | Zoe | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.05 |
+| 137 | Neeko | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.08 |
+| 138 | Soraka | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.07 |
+| 139 | LeBlanc | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.04 |
+| 140 | Viktor | −0.78 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.25 |
+| 141 | Lux | −0.78 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.13 |
+| 142 | Veigar | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.02 |
+| 143 | Malzahar | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.00 |
+| 144 | Kha'Zix | −0.78 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.48 |
+| 145 | Zyra | −0.78 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.14 |
+| 146 | Evelynn | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | +0.27 |
+| 147 | Senna | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.04 |
+| 148 | Ezreal | −0.79 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.04 |
+| 149 | Nidalee | −0.79 | −0.98 | −0.98 | −1.00 | −0.12 | – | −0.03 |
+| 150 | Brand | −0.79 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.01 |
+| 151 | Ryze | −0.79 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.03 |
+| 152 | Rakan | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.28 |
+| 153 | Twisted Fate | −0.79 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.03 |
+| 154 | Morgana | −0.79 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | +0.18 |
+| 155 | Sylas | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | +0.02 |
+| 156 | Hecarim | −0.79 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.27 |
+| 157 | Katarina | −0.79 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | +0.39 |
+| 158 | Karthus | −0.80 | −1.00 | −0.98 | −1.00 | −0.02 | −1.00 | +0.06 |
+| 159 | Naafiri | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.19 |
+| 160 | Talon | −0.80 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.23 |
+| 161 | Quinn | −0.80 | −1.00 | −1.00 | −1.00 | −0.12 | – | −0.04 |
+| 162 | Blitzcrank | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.10 |
+| 163 | Amumu | −0.80 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | +0.33 |
+| 164 | Renata Glasc | −0.80 | −1.00 | −1.00 | −1.00 | −0.10 | – | −0.18 |
+| 165 | Qiyana | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.17 |
+| 166 | Yuumi | −0.81 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | +0.11 |
+| 167 | Seraphine | −0.81 | −1.00 | −1.00 | −1.00 | −0.23 | – | +0.12 |
+| 168 | Bard | −0.81 | −1.00 | −1.00 | −1.00 | −0.20 | – | +0.04 |
+| 169 | Locke | −0.81 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | +0.13 |
+| 170 | Vladimir | −0.82 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | +0.13 |
+| 171 | Thresh | −0.83 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | +0.01 |
+| 172 | Pyke | −0.85 | −1.00 | −1.00 | −1.00 | −0.31 | −1.00 | −0.01 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Jhin's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,77 +189,77 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Jhin` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Braum (net +1.41)
+#### 1. Braum (net +1.41)
 
 - **0.70** projectile block: Unbreakable blocks Jhin's Deadly Flourish, a projectile. Unbreakable for 4 s, long enough to use ahead of Deadly Flourish. (Braum E Unbreakable → Jhin W Deadly Flourish)
 - **0.55** projectile block: Unbreakable blocks Jhin's Curtain Call, a projectile. Unbreakable for 4 s, long enough to use ahead of Curtain Call. (Braum E Unbreakable → Jhin R Curtain Call)
 - **0.37** projectile block: Unbreakable blocks Jhin's basic attacks, which are projectiles. Unbreakable lasts 4 s on a 8 s cooldown. (Braum E Unbreakable → Jhin basic attacks)
 - Watch out: Jhin's basic attacks reach 425 units farther than Braum's (550 vs 125 attack range).
 
-### 2. Yasuo (net +1.37)
+#### 2. Yasuo (net +1.37)
 
 - **0.58** projectile block: Wind Wall blocks Jhin's Deadly Flourish, a projectile. Wind Wall for 4 s, long enough to use ahead of Deadly Flourish. (Yasuo W Wind Wall → Jhin W Deadly Flourish)
 - **0.55** projectile block: Wind Wall blocks Jhin's Curtain Call, a projectile. Wind Wall for 4 s, long enough to use ahead of Curtain Call. (Yasuo W Wind Wall → Jhin R Curtain Call)
 - **0.29** projectile block: Wind Wall blocks Jhin's basic attacks, which are projectiles. Wind Wall lasts 4 s on a 17 s cooldown. (Yasuo W Wind Wall → Jhin basic attacks)
 - Watch out: Jhin's basic attacks reach 375 units farther than Yasuo's (550 vs 175 attack range).
 
-### 3. Fizz (net +1.25)
+#### 3. Fizz (net +1.25)
 
 - **0.70** untargetable: Playful makes Fizz untargetable, dodging Jhin's Deadly Flourish. Untargetable for 0.75 s; Deadly Flourish takes 0.75 s to land, enough to react. (Fizz E Playful → Jhin W Deadly Flourish)
 - **0.55** untargetable: Playful makes Fizz untargetable, dodging Jhin's Curtain Call. Untargetable for 0.75 s; Curtain Call takes 1.7 s to land, enough to react. (Fizz E Playful → Jhin R Curtain Call)
 - **0.35** untargetable: Playful makes Fizz untargetable, dodging Jhin's Dancing Grenade. Untargetable for 0.75 s; Dancing Grenade takes 0.56 s to land, enough to react. (Fizz E Playful → Jhin Q Dancing Grenade)
 - Watch out: Jhin's basic attacks reach 375 units farther than Fizz's (550 vs 175 attack range).
 
-### 4. Rell (net +1.23)
+#### 4. Rell (net +1.23)
 
 - **0.28** interrupt: Ferromancy: Crash Down's airborne interrupts Jhin's Curtain Call (normal channel). Ferromancy: Crash Down must land during the channel. (Rell W Ferromancy: Crash Down → Jhin R Curtain Call)
 - **0.28** interrupt: Ferromancy: Mount Up's airborne interrupts Jhin's Curtain Call (normal channel). Ferromancy: Mount Up must land during the channel. (Rell W Ferromancy: Mount Up → Jhin R Curtain Call)
 - **0.28** interrupt: Full Tilt's stun interrupts Jhin's Curtain Call (normal channel). Full Tilt must land during the channel. (Rell E Full Tilt → Jhin R Curtain Call)
 - Watch out: Jhin's basic attacks reach 375 units farther than Rell's (550 vs 175 attack range).
 
-### 5. Maokai (net +1.10)
+#### 5. Maokai (net +1.10)
 
 - **0.70** untargetable: Twisted Advance makes Maokai untargetable, dodging Jhin's Deadly Flourish. Untargetable for 1.4 s; Deadly Flourish takes 0.75 s to land, enough to react. (Maokai W Twisted Advance → Jhin W Deadly Flourish)
 - **0.55** untargetable: Twisted Advance makes Maokai untargetable, dodging Jhin's Curtain Call. Untargetable for 1.4 s; Curtain Call takes 1.7 s to land, enough to react. (Maokai W Twisted Advance → Jhin R Curtain Call)
 - **0.32** untargetable: Twisted Advance makes Maokai untargetable, dodging Jhin's Dancing Grenade. Untargetable for 1.4 s; Dancing Grenade takes 0.56 s to land, enough to react. (Maokai W Twisted Advance → Jhin Q Dancing Grenade)
 - Watch out: Jhin's basic attacks reach 425 units farther than Maokai's (550 vs 125 attack range).
 
-### 6. Yuumi (net +1.05)
+#### 6. Yuumi (net +1.05)
 
 - **0.70** untargetable: You and Me! makes Yuumi untargetable, dodging Jhin's Deadly Flourish. Untargetable for ?; Deadly Flourish takes 0.75 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Jhin W Deadly Flourish)
 - **0.55** untargetable: You and Me! makes Yuumi untargetable, dodging Jhin's Curtain Call. Untargetable for ?; Curtain Call takes 1.7 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Jhin R Curtain Call)
 - **0.45** untargetable: You and Me! makes Yuumi untargetable, dodging Jhin's Dancing Grenade. Untargetable for ?; Dancing Grenade takes 0.56 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Jhin Q Dancing Grenade)
 - Watch out: Jhin's basic attacks reach 125 units farther than Yuumi's (550 vs 425 attack range).
 
-### 7. Nocturne (net +1.02)
+#### 7. Nocturne (net +1.02)
 
 - **0.70** spell shield: Shroud of Darkness's spell shield blocks Jhin's Deadly Flourish. Spell shield for 1.5 s, long enough to use ahead of Deadly Flourish. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Jhin W Deadly Flourish)
 - **0.55** spell shield: Shroud of Darkness's spell shield blocks Jhin's Curtain Call. Spell shield for 1.5 s, long enough to use ahead of Curtain Call. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Jhin R Curtain Call)
 - **0.28** interrupt: Unspeakable Horror's fear interrupts Jhin's Curtain Call (normal channel). Unspeakable Horror must land during the channel. (Nocturne E Unspeakable Horror → Jhin R Curtain Call)
 - Watch out: Jhin's basic attacks reach 425 units farther than Nocturne's (550 vs 125 attack range).
 
-### 8. Camille (net +0.97)
+#### 8. Camille (net +0.97)
 
 - **0.55** untargetable: The Hextech Ultimatum makes Camille untargetable, dodging Jhin's Curtain Call. Untargetable for 0.5 s; Curtain Call takes 1.7 s to land, enough to react. (Camille R The Hextech Ultimatum → Jhin R Curtain Call)
 - **0.34** untargetable: The Hextech Ultimatum makes Camille untargetable, dodging Jhin's Deadly Flourish. Untargetable for 0.5 s; Deadly Flourish takes 0.75 s to land, enough to react. (Camille R The Hextech Ultimatum → Jhin W Deadly Flourish)
 - **0.28** interrupt: The Hextech Ultimatum's airborne interrupts Jhin's Curtain Call (normal channel). The Hextech Ultimatum must land during the channel. (Camille R The Hextech Ultimatum → Jhin R Curtain Call)
 - Watch out: Jhin's basic attacks reach 425 units farther than Camille's (550 vs 125 attack range).
 
-### 9. Malzahar (net +0.96)
+#### 9. Malzahar (net +0.96)
 
 - **0.35** cc immunity: Void Shift makes Malzahar immune to Jhin's Deadly Flourish (root). Void Shift is up on its own and ends on the first damage or crowd control it takes. (Malzahar I Void Shift → Jhin W Deadly Flourish)
 - **0.28** interrupt: Call of the Void's silence interrupts Jhin's Curtain Call (normal channel). Call of the Void must land during the channel. (Malzahar Q Call of the Void → Jhin R Curtain Call)
 - **0.28** interrupt: Nether Grasp's suppression interrupts Jhin's Curtain Call (normal channel). Nether Grasp must land during the channel. (Malzahar R Nether Grasp → Jhin R Curtain Call)
 
-### 10. Samira (net +0.91)
+#### 10. Samira (net +0.91)
 
 - **0.55** projectile block: Blade Whirl blocks Jhin's Curtain Call, a projectile. Blade Whirl for 0.75 s; Curtain Call takes 1.7 s to land, enough to react. (Samira W Blade Whirl → Jhin R Curtain Call)
 - **0.51** projectile block: Blade Whirl blocks Jhin's Deadly Flourish, a projectile. Blade Whirl for 0.75 s; Deadly Flourish takes 0.75 s to land, enough to react. (Samira W Blade Whirl → Jhin W Deadly Flourish)
 - **0.24** projectile block: Blade Whirl blocks Jhin's Dancing Grenade, a projectile. Blade Whirl for 0.75 s; Dancing Grenade takes 0.56 s to land, enough to react. (Samira W Blade Whirl → Jhin Q Dancing Grenade)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

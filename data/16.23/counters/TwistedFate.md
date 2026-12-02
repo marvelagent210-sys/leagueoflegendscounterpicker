@@ -1,5 +1,186 @@
 # Counters to Twisted Fate (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Twisted Fate: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Twisted Fate wins every time) to +1 (the champion does). Run `npm run duel -- <champion> TwistedFate --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.88 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | +0.97 |
+| 2 | Poppy | +0.86 | +1.00 | +1.00 | +1.00 | +0.26 | +1.00 | +0.36 |
+| 3 | Nilah | +0.85 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.75 |
+| 4 | Ashe | +0.85 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.86 |
+| 5 | Kayle | +0.84 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | +0.28 |
+| 6 | Tristana | +0.84 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.47 |
+| 7 | Nocturne | +0.84 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.87 |
+| 8 | Camille | +0.83 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.97 |
+| 9 | Jax | +0.83 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.34 |
+| 10 | Shyvana | +0.82 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.80 |
+| 11 | Annie | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.18 |
+| 12 | Gangplank | +0.82 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.21 |
+| 13 | Heimerdinger | +0.82 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.59 |
+| 14 | Olaf | +0.81 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.46 |
+| 15 | Kassadin | +0.81 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.55 |
+| 16 | Nasus | +0.81 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.40 |
+| 17 | Aphelios | +0.80 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.17 |
+| 18 | Yorick | +0.80 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.26 |
+| 19 | Dr. Mundo | +0.80 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.32 |
+| 20 | Cassiopeia | +0.80 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.10 |
+| 21 | Pantheon | +0.80 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.11 |
+| 22 | Trundle | +0.79 | +1.00 | +1.00 | +1.00 | −0.22 | +1.00 | +0.56 |
+| 23 | Kog'Maw | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.22 |
+| 24 | Teemo | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.14 |
+| 25 | Jhin | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.03 |
+| 26 | Corki | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.07 |
+| 27 | Lulu | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.09 |
+| 28 | Anivia | +0.78 | +1.00 | +1.00 | +1.00 | −0.12 | – | +0.37 |
+| 29 | Ivern | +0.77 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.27 |
+| 30 | Yasuo | +0.76 | +0.95 | +1.00 | +0.87 | −0.06 | +0.95 | +0.23 |
+| 31 | Vayne | +0.54 | +1.00 | +0.00 | +1.00 | +0.03 | – | +0.56 |
+| 32 | Rammus | +0.40 | +1.00 | +1.00 | −1.00 | −0.13 | +1.00 | +0.30 |
+| 33 | Vel'Koz | +0.38 | +0.96 | +0.96 | −1.00 | +0.31 | – | +0.29 |
+| 34 | Ziggs | +0.37 | +1.00 | +1.00 | −1.00 | +0.17 | – | +0.10 |
+| 35 | Orianna | +0.36 | +1.00 | +1.00 | −1.00 | +0.07 | – | +0.32 |
+| 36 | Jinx | +0.36 | +1.00 | +1.00 | −1.00 | +0.08 | – | +0.28 |
+| 37 | Miss Fortune | +0.36 | +1.00 | +1.00 | −1.00 | +0.08 | – | +0.20 |
+| 38 | Twitch | +0.35 | +1.00 | +1.00 | −1.00 | +0.09 | – | +0.09 |
+| 39 | Draven | +0.35 | +1.00 | +1.00 | −1.00 | +0.03 | – | +0.25 |
+| 40 | Milio | +0.35 | +1.00 | +1.00 | −1.00 | −0.02 | – | +0.28 |
+| 41 | Jayce | +0.35 | +1.00 | −0.84 | +0.88 | +0.07 | +1.00 | +0.38 |
+| 42 | Gwen | +0.34 | +0.13 | +0.18 | +1.00 | −0.29 | +1.00 | +0.24 |
+| 43 | Graves | +0.32 | +1.00 | +1.00 | −1.00 | +0.11 | +0.00 | +0.11 |
+| 44 | Sylas | +0.31 | −1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.26 |
+| 45 | Tryndamere | +0.29 | −1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.18 |
+| 46 | Xayah | +0.22 | +1.00 | +0.50 | −1.00 | +0.06 | – | +0.28 |
+| 47 | Sion | +0.19 | +0.30 | +0.75 | −1.00 | +0.06 | +1.00 | +0.38 |
+| 48 | Galio | +0.16 | +0.00 | +1.00 | +0.00 | −0.02 | −1.00 | +0.23 |
+| 49 | K'Sante | +0.13 | −1.00 | +1.00 | +1.00 | −0.14 | −1.00 | +0.95 |
+| 50 | Alistar | +0.11 | −1.00 | +1.00 | +1.00 | +0.00 | −1.00 | +0.24 |
+| 51 | Riven | +0.10 | +1.00 | −1.00 | +1.00 | −0.14 | −1.00 | +0.47 |
+| 52 | Zaahen | +0.09 | +0.12 | +0.02 | +0.27 | −0.16 | +0.16 | +0.23 |
+| 53 | Caitlyn | +0.06 | +0.18 | +0.19 | −0.71 | +0.06 | +1.00 | +0.09 |
+| 54 | Volibear | +0.06 | +0.85 | −1.00 | +0.85 | +0.03 | −1.00 | +0.43 |
+| 55 | Yone | +0.03 | +0.07 | +0.07 | +0.07 | −0.14 | +0.07 | +0.04 |
+| 56 | Tahm Kench | +0.02 | +0.05 | +0.05 | +0.00 | −0.05 | +0.01 | +0.10 |
+| 57 | Braum | +0.01 | −0.25 | −0.17 | +0.52 | −0.03 | +0.13 | +0.14 |
+| 58 | Taric | −0.01 | −0.06 | −0.05 | +0.03 | +0.04 | −0.03 | +0.16 |
+| 59 | Samira | −0.04 | −1.00 | +0.00 | +0.99 | +0.09 | – | +0.07 |
+| 60 | Zac | −0.08 | −0.06 | −0.06 | +0.34 | −0.16 | −0.91 | +0.04 |
+| 61 | Shaco | −0.15 | +0.00 | −1.00 | +0.00 | −0.06 | +1.00 | +0.15 |
+| 62 | Azir | −0.18 | −1.00 | +1.00 | −1.00 | +0.05 | – | +0.71 |
+| 63 | Kalista | −0.21 | −0.93 | +1.00 | −1.00 | −0.08 | – | +0.14 |
+| 64 | Zilean | −0.21 | −1.00 | +1.00 | −1.00 | −0.01 | – | +0.28 |
+| 65 | Kindred | −0.21 | −1.00 | +1.00 | −1.00 | +0.01 | – | +0.12 |
+| 66 | Sejuani | −0.23 | −1.00 | −1.00 | +0.88 | −0.04 | +0.92 | +0.20 |
+| 67 | Warwick | −0.24 | −1.00 | +1.00 | −1.00 | +0.32 | −1.00 | +0.30 |
+| 68 | Quinn | −0.24 | −0.59 | −0.18 | −0.15 | +0.02 | – | +0.09 |
+| 69 | Brand | −0.28 | −0.92 | −0.92 | +1.00 | +0.01 | – | +0.14 |
+| 70 | Rumble | −0.30 | −0.77 | −0.77 | +0.92 | −0.06 | −1.00 | +0.25 |
+| 71 | Ekko | −0.31 | +1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.08 |
+| 72 | Rengar | −0.34 | −1.00 | −1.00 | +1.00 | +0.37 | −1.00 | +0.05 |
+| 73 | Kai'Sa | −0.35 | −1.00 | −1.00 | +1.00 | −0.15 | – | +0.10 |
+| 74 | Renekton | −0.39 | −1.00 | −1.00 | +1.00 | −0.07 | −1.00 | +0.35 |
+| 75 | Lee Sin | −0.40 | −1.00 | −1.00 | +1.00 | −0.08 | −1.00 | +0.28 |
+| 76 | Bel'Veth | −0.40 | −1.00 | −1.00 | +1.00 | −0.09 | −1.00 | +0.26 |
+| 77 | Viego | −0.41 | −1.00 | −1.00 | +1.00 | −0.19 | −1.00 | +0.44 |
+| 78 | Fizz | −0.46 | +0.00 | −1.00 | −1.00 | −0.10 | +0.00 | +0.20 |
+| 79 | Mel | −0.47 | −1.00 | +0.00 | −1.00 | +0.08 | – | +0.34 |
+| 80 | Mordekaiser | −0.51 | −1.00 | −1.00 | +0.13 | −0.09 | −0.41 | +0.39 |
+| 81 | Amumu | −0.53 | −1.00 | +0.04 | −1.00 | −0.06 | −1.00 | +0.27 |
+| 82 | Hwei | −0.55 | −1.00 | −1.00 | −0.05 | +0.04 | – | +0.16 |
+| 83 | Swain | −0.56 | −0.56 | −0.69 | −1.00 | +0.04 | – | +0.01 |
+| 84 | Udyr | −0.59 | −1.00 | −1.00 | −1.00 | −0.13 | +1.00 | +0.53 |
+| 85 | Gragas | −0.59 | −1.00 | −1.00 | +0.00 | −0.02 | −1.00 | +0.20 |
+| 86 | Kled | −0.59 | −1.00 | −1.00 | −1.00 | −0.04 | +1.00 | +0.23 |
+| 87 | Wukong | −0.61 | −1.00 | −1.00 | +0.00 | −0.21 | −1.00 | +0.39 |
+| 88 | Briar | −0.64 | −1.00 | −1.00 | +0.01 | −0.41 | −1.00 | +0.40 |
+| 89 | Zoe | −0.65 | −0.58 | −1.00 | −1.00 | +0.03 | – | +0.15 |
+| 90 | Aurelion Sol | −0.69 | −1.00 | −1.00 | −1.00 | +0.51 | – | +0.10 |
+| 91 | Zeri | −0.73 | −1.00 | −1.00 | −1.00 | +0.15 | – | +0.43 |
+| 92 | Irelia | −0.73 | −1.00 | −1.00 | −0.84 | −0.08 | −0.67 | +0.28 |
+| 93 | Taliyah | −0.74 | −1.00 | −1.00 | −1.00 | +0.12 | – | +0.25 |
+| 94 | Zyra | −0.75 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.30 |
+| 95 | Xerath | −0.75 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.35 |
+| 96 | Kayn | −0.75 | −0.83 | −1.00 | −1.00 | −0.04 | −1.00 | +0.22 |
+| 97 | Syndra | −0.75 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.23 |
+| 98 | Lux | −0.75 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.38 |
+| 99 | Smolder | −0.75 | −1.00 | −1.00 | −1.00 | +0.10 | – | +0.14 |
+| 100 | Yunara | −0.75 | −1.00 | −1.00 | −1.00 | +0.06 | – | +0.23 |
+| 101 | Viktor | −0.75 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.30 |
+| 102 | Malzahar | −0.75 | −1.00 | −1.00 | −1.00 | −0.00 | – | +0.42 |
+| 103 | Elise | −0.76 | −1.00 | −1.00 | −1.00 | +0.09 | – | +0.13 |
+| 104 | Neeko | −0.76 | −1.00 | −1.00 | −1.00 | +0.09 | – | +0.12 |
+| 105 | Varus | −0.76 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.26 |
+| 106 | Janna | −0.76 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.18 |
+| 107 | Ryze | −0.76 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.15 |
+| 108 | Renata Glasc | −0.76 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.13 |
+| 109 | Aurora | −0.76 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.19 |
+| 110 | Nunu & Willump | −0.76 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | +0.27 |
+| 111 | Senna | −0.76 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.11 |
+| 112 | Nami | −0.76 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.15 |
+| 113 | Sivir | −0.76 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.19 |
+| 114 | Ahri | −0.76 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.21 |
+| 115 | Sona | −0.76 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.14 |
+| 116 | Ezreal | −0.77 | −1.00 | −1.00 | −1.00 | +0.00 | – | +0.21 |
+| 117 | Karma | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.09 |
+| 118 | LeBlanc | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.14 |
+| 119 | Kennen | −0.77 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.41 |
+| 120 | Veigar | −0.77 | −1.00 | −1.00 | −1.00 | +0.00 | – | +0.11 |
+| 121 | Nidalee | −0.77 | −1.00 | −1.00 | −1.00 | +0.00 | – | +0.12 |
+| 122 | Vex | −0.77 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.16 |
+| 123 | Lucian | −0.78 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.24 |
+| 124 | Diana | −0.78 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | +0.05 |
+| 125 | Jarvan IV | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.49 |
+| 126 | Akshan | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.04 |
+| 127 | Karthus | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.04 |
+| 128 | Evelynn | −0.78 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | +0.00 |
+| 129 | Lissandra | −0.78 | −1.00 | −1.00 | −1.00 | −0.11 | – | +0.22 |
+| 130 | Fiddlesticks | −0.78 | −1.00 | −1.00 | −1.00 | −0.15 | – | +0.31 |
+| 131 | Naafiri | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | +0.09 |
+| 132 | Soraka | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.21 |
+| 133 | Rell | −0.79 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | +0.17 |
+| 134 | Morgana | −0.79 | −1.00 | −1.00 | −1.00 | −0.12 | – | +0.18 |
+| 135 | Singed | −0.79 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | +0.40 |
+| 136 | Vladimir | −0.79 | −1.00 | −1.00 | −1.00 | −0.12 | – | +0.14 |
+| 137 | Rakan | −0.79 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.31 |
+| 138 | Malphite | −0.79 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.33 |
+| 139 | Gnar | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.13 |
+| 140 | Maokai | −0.79 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.29 |
+| 141 | Ambessa | −0.79 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.35 |
+| 142 | Katarina | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.24 |
+| 143 | Darius | −0.79 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | +0.66 |
+| 144 | Akali | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.23 |
+| 145 | Thresh | −0.79 | −1.00 | −1.00 | −1.00 | −0.14 | – | +0.13 |
+| 146 | Master Yi | −0.79 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.34 |
+| 147 | Blitzcrank | −0.79 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | +0.05 |
+| 148 | Seraphine | −0.80 | −1.00 | −1.00 | −1.00 | −0.14 | – | +0.11 |
+| 149 | Cho'Gath | −0.80 | −0.98 | −0.98 | −0.95 | −0.11 | −0.98 | +0.02 |
+| 150 | Talon | −0.80 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.39 |
+| 151 | Nautilus | −0.80 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | +0.13 |
+| 152 | Shen | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.17 |
+| 153 | Urgot | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.16 |
+| 154 | Kha'Zix | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.18 |
+| 155 | Bard | −0.80 | −1.00 | −1.00 | −1.00 | −0.13 | – | +0.02 |
+| 156 | Yuumi | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.07 |
+| 157 | Garen | −0.80 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.22 |
+| 158 | Xin Zhao | −0.80 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | +0.18 |
+| 159 | Lillia | −0.80 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.15 |
+| 160 | Zed | −0.80 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | +0.32 |
+| 161 | Hecarim | −0.81 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | +0.47 |
+| 162 | Illaoi | −0.81 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | +0.04 |
+| 163 | Aatrox | −0.81 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | +0.07 |
+| 164 | Ornn | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.10 |
+| 165 | Rek'Sai | −0.81 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | +0.32 |
+| 166 | Sett | −0.81 | −1.00 | −1.00 | −1.00 | −0.18 | −1.00 | +0.33 |
+| 167 | Leona | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.03 |
+| 168 | Qiyana | −0.81 | −1.00 | −1.00 | −1.00 | −0.16 | −1.00 | +0.19 |
+| 169 | Skarner | −0.82 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | +0.15 |
+| 170 | Locke | −0.82 | −1.00 | −1.00 | −1.00 | −0.18 | −1.00 | +0.12 |
+| 171 | Vi | −0.82 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | −0.09 |
+| 172 | Pyke | −0.83 | −1.00 | −1.00 | −1.00 | −0.25 | −1.00 | +0.23 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Twisted Fate's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,71 +189,71 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> TwistedFate` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Rell (net +1.50)
+#### 1. Rell (net +1.50)
 
 - **0.35** interrupt: Ferromancy: Crash Down's airborne interrupts Twisted Fate's Destiny (movement channel). Ferromancy: Crash Down must land during the channel. (Rell W Ferromancy: Crash Down → Twisted Fate R Destiny)
 - **0.35** interrupt: Ferromancy: Mount Up's airborne interrupts Twisted Fate's Destiny (movement channel). Ferromancy: Mount Up must land during the channel. (Rell W Ferromancy: Mount Up → Twisted Fate R Destiny)
 - **0.35** interrupt: Full Tilt's stun interrupts Twisted Fate's Destiny (movement channel). Full Tilt must land during the channel. (Rell E Full Tilt → Twisted Fate R Destiny)
 - Watch out: Twisted Fate's basic attacks reach 350 units farther than Rell's (525 vs 175 attack range).
 
-### 2. Braum (net +1.26)
+#### 2. Braum (net +1.26)
 
 - **0.60** projectile block: Unbreakable blocks Twisted Fate's basic attacks, which are projectiles. Unbreakable lasts 4 s on a 8 s cooldown. (Braum E Unbreakable → Twisted Fate basic attacks)
 - **0.60** projectile block: Unbreakable blocks Twisted Fate's Pick a Card, a projectile. Unbreakable for 4 s, long enough to use ahead of Pick a Card. (Braum E Unbreakable → Twisted Fate W Pick a Card)
 - **0.35** interrupt: Concussive Blows's stun interrupts Twisted Fate's Destiny (movement channel). Concussive Blows must land during the channel. (Braum I Concussive Blows → Twisted Fate R Destiny)
 - Watch out: Twisted Fate's basic attacks reach 400 units farther than Braum's (525 vs 125 attack range).
 
-### 3. Yasuo (net +1.20)
+#### 3. Yasuo (net +1.20)
 
 - **0.47** projectile block: Wind Wall blocks Twisted Fate's basic attacks, which are projectiles. Wind Wall lasts 4 s on a 17 s cooldown. (Yasuo W Wind Wall → Twisted Fate basic attacks)
 - **0.43** projectile block: Wind Wall blocks Twisted Fate's Pick a Card, a projectile. Wind Wall for 4 s, long enough to use ahead of Pick a Card. (Yasuo W Wind Wall → Twisted Fate W Pick a Card)
 - **0.35** interrupt: Last Breath's airborne interrupts Twisted Fate's Destiny (movement channel). Last Breath must land during the channel. (Yasuo R Last Breath → Twisted Fate R Destiny)
 - Watch out: Twisted Fate's basic attacks reach 350 units farther than Yasuo's (525 vs 175 attack range).
 
-### 4. Lulu (net +0.93)
+#### 4. Lulu (net +0.93)
 
 - **0.40** disarm: Whimsy disarms Twisted Fate for 2 s: no basic attacks. Disarm for 2 s on a 18 s cooldown. (Lulu W Whimsy → Twisted Fate basic attacks)
 - **0.35** interrupt: Whimsy's polymorph interrupts Twisted Fate's Destiny (movement channel). Whimsy must land during the channel. (Lulu W Whimsy → Twisted Fate R Destiny)
 - **0.35** interrupt: Wild Growth's airborne interrupts Twisted Fate's Destiny (movement channel). Wild Growth must land during the channel. (Lulu R Wild Growth → Twisted Fate R Destiny)
 
-### 5. K'Sante (net +0.85)
+#### 5. K'Sante (net +0.85)
 
 - **0.35** interrupt: All Out's airborne interrupts Twisted Fate's Destiny (movement channel). All Out must land during the channel. (K'Sante R All Out → Twisted Fate R Destiny)
 - **0.35** interrupt: Ntofo Strikes's airborne interrupts Twisted Fate's Destiny (movement channel). Ntofo Strikes must land during the channel. (K'Sante Q Ntofo Strikes → Twisted Fate R Destiny)
 - **0.35** interrupt: Path Maker's airborne interrupts Twisted Fate's Destiny (movement channel). Path Maker must land during the channel. (K'Sante W Path Maker → Twisted Fate R Destiny)
 - Watch out: Twisted Fate's basic attacks reach 375 units farther than K'Sante's (525 vs 150 attack range).
 
-### 6. Heimerdinger (net +0.77)
+#### 6. Heimerdinger (net +0.77)
 
 - **0.35** interrupt: CH-2 Electron Storm Grenade's stun interrupts Twisted Fate's Destiny (movement channel). CH-2 Electron Storm Grenade must land during the channel. (Heimerdinger E CH-2 Electron Storm Grenade → Twisted Fate R Destiny)
 - **0.35** interrupt: CH-3X Lightning Grenade's stun interrupts Twisted Fate's Destiny (movement channel). CH-3X Lightning Grenade must land during the channel. (Heimerdinger E CH-3X Lightning Grenade → Twisted Fate R Destiny)
 - **0.07** cc immunity: H-28G Evolution Turret makes Heimerdinger immune to Twisted Fate's Pick a Card (slow). H-28G Evolution Turret lasts ? on a 20 s cooldown. (Heimerdinger Q H-28G Evolution Turret → Twisted Fate W Pick a Card)
 
-### 7. Anivia (net +0.74)
+#### 7. Anivia (net +0.74)
 
 - **0.35** interrupt: Crystallize's airborne interrupts Twisted Fate's Destiny (movement channel). Crystallize must land during the channel. (Anivia W Crystallize → Twisted Fate R Destiny)
 - **0.35** interrupt: Flash Frost's stun interrupts Twisted Fate's Destiny (movement channel). Flash Frost must land during the channel. (Anivia Q Flash Frost → Twisted Fate R Destiny)
 - **0.04** range: Anivia's basic attacks reach 75 units farther than Twisted Fate's (600 vs 525 attack range). Twisted Fate closes the gap with Destiny. (Anivia basic attacks → Twisted Fate basic attacks)
 
-### 8. Teemo (net +0.72)
+#### 8. Teemo (net +0.72)
 
 - **0.57** blind: Blinding Dart's blind makes Twisted Fate's basic attacks miss for 3 s. Blind for 3 s on a 7 s cooldown. (Teemo Q Blinding Dart → Twisted Fate basic attacks)
 - **0.46** blind: Blinding Dart's blind makes Twisted Fate's Pick a Card, an empowered attack, miss. Blind for 3 s. (Teemo Q Blinding Dart → Twisted Fate W Pick a Card)
 - Watch out: Destiny reveals Teemo through Guerrilla Warfare's stealth.
 
-### 9. Gnar (net +0.70)
+#### 9. Gnar (net +0.70)
 
 - **0.35** interrupt: GNAR!'s airborne interrupts Twisted Fate's Destiny (movement channel). GNAR! must land during the channel. (Gnar R GNAR! → Twisted Fate R Destiny)
 - **0.35** interrupt: Wallop's stun interrupts Twisted Fate's Destiny (movement channel). Wallop must land during the channel. (Gnar W Wallop → Twisted Fate R Destiny)
 
-### 10. Nami (net +0.70)
+#### 10. Nami (net +0.70)
 
 - **0.35** interrupt: Aqua Prison's suspension interrupts Twisted Fate's Destiny (movement channel). Aqua Prison must land during the channel. (Nami Q Aqua Prison → Twisted Fate R Destiny)
 - **0.35** interrupt: Tidal Wave's airborne interrupts Twisted Fate's Destiny (movement channel). Tidal Wave must land during the channel. (Nami R Tidal Wave → Twisted Fate R Destiny)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

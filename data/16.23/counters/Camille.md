@@ -1,5 +1,186 @@
 # Counters to Camille (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Camille: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Camille wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Camille --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.92 | +1.00 | +1.00 | +1.00 | +0.53 | – | +1.00 |
+| 2 | Vayne | +0.88 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | +1.00 |
+| 3 | Poppy | +0.87 | +1.00 | +1.00 | +1.00 | +0.37 | – | +0.57 |
+| 4 | Yorick | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.48 |
+| 5 | Jarvan IV | +0.82 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.40 |
+| 6 | Warwick | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.36 |
+| 7 | Teemo | +0.81 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.16 |
+| 8 | Trundle | +0.81 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.80 |
+| 9 | Olaf | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.50 |
+| 10 | Malphite | +0.80 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.04 |
+| 11 | Nasus | +0.79 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.39 |
+| 12 | Illaoi | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.25 |
+| 13 | Taric | +0.79 | +1.00 | +1.00 | +1.00 | +0.10 | – | −0.15 |
+| 14 | Kalista | +0.78 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | −0.89 |
+| 15 | Aphelios | +0.78 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | −0.33 |
+| 16 | Ivern | +0.77 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.70 |
+| 17 | Jax | +0.77 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.02 |
+| 18 | Dr. Mundo | +0.77 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.06 |
+| 19 | Wukong | +0.76 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.42 |
+| 20 | Tryndamere | +0.76 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.15 |
+| 21 | Xin Zhao | +0.76 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.18 |
+| 22 | Shyvana | +0.76 | +1.00 | +1.00 | +0.95 | +0.06 | – | −0.32 |
+| 23 | Diana | +0.76 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.49 |
+| 24 | Darius | +0.76 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.30 |
+| 25 | Cho'Gath | +0.75 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.64 |
+| 26 | Braum | +0.75 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.35 |
+| 27 | Tahm Kench | +0.75 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.43 |
+| 28 | Renekton | +0.74 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.72 |
+| 29 | Aatrox | +0.73 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.80 |
+| 30 | Lulu | +0.61 | +1.00 | +1.00 | +1.00 | +0.14 | −1.00 | −0.21 |
+| 31 | Kog'Maw | +0.57 | +0.00 | +1.00 | +1.00 | +0.28 | +1.00 | −0.50 |
+| 32 | Karma | +0.54 | +0.69 | +0.55 | +0.66 | −0.11 | +1.00 | +0.36 |
+| 33 | Pantheon | +0.35 | +1.00 | +1.00 | −1.00 | +0.26 | – | −0.46 |
+| 34 | Gwen | +0.35 | +1.00 | +1.00 | −1.00 | +0.24 | – | −0.45 |
+| 35 | Yone | +0.31 | +1.00 | +1.00 | −1.00 | −0.02 | – | −0.28 |
+| 36 | Ashe | +0.29 | −1.00 | +1.00 | +1.00 | +0.21 | +1.00 | −0.91 |
+| 37 | Kled | +0.28 | +0.00 | +0.00 | +1.00 | +0.19 | – | +0.41 |
+| 38 | Sion | +0.24 | +0.48 | +0.25 | +0.00 | +0.02 | – | +0.61 |
+| 39 | Yasuo | +0.23 | +1.00 | −1.00 | +1.00 | −0.04 | – | +0.32 |
+| 40 | Vi | +0.18 | +1.00 | −1.00 | +1.00 | −0.15 | – | −0.21 |
+| 41 | Volibear | +0.18 | +1.00 | −1.00 | +1.00 | −0.22 | – | −0.07 |
+| 42 | Malzahar | +0.12 | +0.82 | +1.00 | −1.00 | −0.01 | −1.00 | −0.62 |
+| 43 | Kayle | +0.09 | +0.76 | +0.00 | +0.00 | +0.25 | −1.00 | −0.74 |
+| 44 | Quinn | +0.07 | +0.00 | +0.00 | +1.00 | +0.15 | −1.00 | −1.00 |
+| 45 | Ambessa | +0.07 | +1.00 | +0.00 | −1.00 | +0.25 | – | −0.49 |
+| 46 | Zaahen | +0.06 | −0.51 | +0.00 | +1.00 | +0.09 | – | −0.73 |
+| 47 | Mordekaiser | +0.03 | +0.54 | +0.54 | −1.00 | −0.10 | – | −0.53 |
+| 48 | Irelia | +0.02 | +1.00 | +0.03 | −1.00 | −0.10 | – | −0.49 |
+| 49 | Anivia | −0.00 | +0.28 | +0.39 | −1.00 | −0.06 | +0.24 | +0.27 |
+| 50 | Lux | −0.02 | +0.00 | +0.85 | −1.00 | +0.15 | −0.12 | −0.78 |
+| 51 | Lee Sin | −0.03 | +1.00 | −1.00 | +0.00 | −0.05 | – | −0.47 |
+| 52 | Alistar | −0.05 | −1.00 | +0.00 | +1.00 | +0.12 | – | −0.23 |
+| 53 | Xayah | −0.09 | −1.00 | +1.00 | −1.00 | +0.12 | +1.00 | −0.17 |
+| 54 | Elise | −0.11 | +0.37 | +0.36 | −1.00 | +0.17 | −1.00 | −0.45 |
+| 55 | Cassiopeia | −0.18 | −1.00 | −0.56 | +1.00 | +0.06 | −0.09 | +0.28 |
+| 56 | K'Sante | −0.19 | +1.00 | −1.00 | −1.00 | +0.18 | – | +0.00 |
+| 57 | Gangplank | −0.20 | +1.00 | −1.00 | −1.00 | +0.12 | – | +0.04 |
+| 58 | Maokai | −0.23 | −1.00 | +1.00 | −1.00 | +0.16 | – | −0.56 |
+| 59 | Nocturne | −0.24 | +0.00 | +0.00 | −1.00 | −0.08 | – | +0.00 |
+| 60 | Sett | −0.24 | −1.00 | +1.00 | −1.00 | +0.04 | – | −0.39 |
+| 61 | Garen | −0.24 | +1.00 | −1.00 | −1.00 | +0.08 | – | −0.52 |
+| 62 | Bel'Veth | −0.25 | +1.00 | −1.00 | −1.00 | −0.17 | – | +0.03 |
+| 63 | Kayn | −0.26 | −1.00 | +0.80 | −1.00 | +0.05 | – | +0.19 |
+| 64 | Zed | −0.26 | +0.00 | −1.00 | +0.00 | −0.04 | – | +0.44 |
+| 65 | Nilah | −0.27 | +1.00 | −1.00 | −1.00 | +0.37 | −1.00 | −0.49 |
+| 66 | Corki | −0.32 | −1.00 | +1.00 | −1.00 | +0.15 | −1.00 | −0.94 |
+| 67 | Ekko | −0.38 | −1.00 | −1.00 | +1.00 | −0.04 | – | −0.73 |
+| 68 | Heimerdinger | −0.40 | −1.00 | −1.00 | +1.00 | +0.16 | −1.00 | −0.39 |
+| 69 | Jinx | −0.44 | −1.00 | −1.00 | +0.63 | +0.18 | −1.00 | +0.17 |
+| 70 | Udyr | −0.51 | −1.00 | −1.00 | +0.00 | −0.04 | – | +0.98 |
+| 71 | Kennen | −0.55 | −1.00 | −1.00 | −1.00 | +0.16 | +0.96 | +0.60 |
+| 72 | Riven | −0.56 | −1.00 | −1.00 | +0.00 | +0.07 | – | −0.37 |
+| 73 | Lissandra | −0.60 | −1.00 | −1.00 | −0.03 | +0.23 | −1.00 | −0.58 |
+| 74 | Lucian | −0.62 | −1.00 | −1.00 | −1.00 | +0.06 | +1.00 | −0.53 |
+| 75 | Rell | −0.62 | −1.00 | −1.00 | −1.00 | +0.12 | +1.00 | −0.70 |
+| 76 | Rengar | −0.70 | −1.00 | −1.00 | −1.00 | +0.51 | – | −0.18 |
+| 77 | Milio | −0.73 | −1.00 | −1.00 | −1.00 | +0.02 | −0.12 | −0.46 |
+| 78 | Rakan | −0.74 | −1.00 | −1.00 | −1.00 | +0.22 | −1.00 | +0.61 |
+| 79 | Evelynn | −0.75 | −1.00 | −1.00 | −1.00 | +0.16 | – | +0.07 |
+| 80 | Master Yi | −0.75 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | +0.59 |
+| 81 | Kha'Zix | −0.76 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.40 |
+| 82 | Leona | −0.76 | −1.00 | −1.00 | −1.00 | +0.00 | – | +0.33 |
+| 83 | Lillia | −0.76 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | +0.46 |
+| 84 | Ziggs | −0.77 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | +0.21 |
+| 85 | Taliyah | −0.77 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | +0.34 |
+| 86 | Nunu & Willump | −0.77 | −1.00 | −1.00 | −1.00 | +0.15 | – | −0.28 |
+| 87 | Kassadin | −0.77 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.33 |
+| 88 | Morgana | −0.78 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.00 |
+| 89 | Sylas | −0.78 | −1.00 | −1.00 | −1.00 | +0.17 | – | −0.60 |
+| 90 | Rammus | −0.78 | −1.00 | −1.00 | −1.00 | −0.11 | – | +0.23 |
+| 91 | Zeri | −0.78 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | +0.00 |
+| 92 | Urgot | −0.78 | −1.00 | −1.00 | −1.00 | +0.19 | −1.00 | −0.26 |
+| 93 | Gragas | −0.79 | −1.00 | −1.00 | −1.00 | +0.15 | – | −0.60 |
+| 94 | Vel'Koz | −0.79 | −1.00 | −1.00 | −1.00 | +0.25 | −1.00 | −0.47 |
+| 95 | Singed | −0.79 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.09 |
+| 96 | Sivir | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.24 |
+| 97 | Rek'Sai | −0.79 | −1.00 | −1.00 | −1.00 | −0.09 | – | +0.09 |
+| 98 | Jayce | −0.79 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.13 |
+| 99 | Aurora | −0.79 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.02 |
+| 100 | Shen | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.41 |
+| 101 | Tristana | −0.79 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −0.34 |
+| 102 | Naafiri | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.33 |
+| 103 | Ornn | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.41 |
+| 104 | Amumu | −0.80 | −1.00 | −1.00 | −1.00 | +0.00 | – | −0.35 |
+| 105 | Hwei | −0.80 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.01 |
+| 106 | Senna | −0.80 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.01 |
+| 107 | Viego | −0.80 | −1.00 | −1.00 | −1.00 | +0.09 | – | −0.68 |
+| 108 | Sejuani | −0.80 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.45 |
+| 109 | Nautilus | −0.80 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | −0.52 |
+| 110 | Locke | −0.80 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.38 |
+| 111 | Galio | −0.80 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.65 |
+| 112 | Blitzcrank | −0.80 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.20 |
+| 113 | Akali | −0.80 | −1.00 | −1.00 | −1.00 | +0.08 | – | −0.68 |
+| 114 | Fizz | −0.80 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.49 |
+| 115 | Aurelion Sol | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.07 |
+| 116 | Annie | −0.80 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.32 |
+| 117 | Rumble | −0.81 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.45 |
+| 118 | Ahri | −0.81 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.47 |
+| 119 | Veigar | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.26 |
+| 120 | Skarner | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.50 |
+| 121 | Hecarim | −0.81 | −1.00 | −1.00 | −1.00 | −0.00 | – | −0.53 |
+| 122 | Zilean | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.35 |
+| 123 | Vex | −0.81 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.10 |
+| 124 | Zac | −0.81 | −1.00 | −1.00 | −1.00 | −0.17 | – | −0.06 |
+| 125 | Draven | −0.81 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.57 |
+| 126 | Ezreal | −0.81 | −0.89 | −1.00 | −1.00 | +0.06 | −1.00 | −0.93 |
+| 127 | Nami | −0.81 | −1.00 | −1.00 | −0.89 | −0.02 | −1.00 | −0.60 |
+| 128 | Orianna | −0.82 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.57 |
+| 129 | Katarina | −0.82 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.59 |
+| 130 | Shaco | −0.82 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.76 |
+| 131 | Gnar | −0.82 | −1.00 | −1.00 | −1.00 | +0.21 | −1.00 | −0.98 |
+| 132 | Janna | −0.82 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | −0.85 |
+| 133 | Yunara | −0.82 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | −0.80 |
+| 134 | Caitlyn | −0.82 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.67 |
+| 135 | Mel | −0.82 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.74 |
+| 136 | Akshan | −0.82 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.79 |
+| 137 | Talon | −0.82 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.53 |
+| 138 | Syndra | −0.82 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.60 |
+| 139 | Azir | −0.82 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.23 |
+| 140 | Neeko | −0.82 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.74 |
+| 141 | Qiyana | −0.82 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.75 |
+| 142 | LeBlanc | −0.82 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.51 |
+| 143 | Fiddlesticks | −0.82 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | −0.24 |
+| 144 | Vladimir | −0.82 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | +0.00 |
+| 145 | Varus | −0.82 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | −0.30 |
+| 146 | Miss Fortune | −0.82 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.58 |
+| 147 | Karthus | −0.83 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.64 |
+| 148 | Jhin | −0.83 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.29 |
+| 149 | Soraka | −0.83 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.48 |
+| 150 | Smolder | −0.83 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.80 |
+| 151 | Twitch | −0.83 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.62 |
+| 152 | Viktor | −0.83 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.64 |
+| 153 | Zyra | −0.83 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.63 |
+| 154 | Zoe | −0.83 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.76 |
+| 155 | Xerath | −0.83 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.54 |
+| 156 | Twisted Fate | −0.83 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.97 |
+| 157 | Kai'Sa | −0.84 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.86 |
+| 158 | Graves | −0.84 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.91 |
+| 159 | Samira | −0.84 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.81 |
+| 160 | Renata Glasc | −0.84 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.72 |
+| 161 | Sona | −0.84 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.83 |
+| 162 | Kindred | −0.84 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.65 |
+| 163 | Ryze | −0.84 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.89 |
+| 164 | Seraphine | −0.84 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.79 |
+| 165 | Swain | −0.84 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.74 |
+| 166 | Brand | −0.85 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.79 |
+| 167 | Bard | −0.85 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.98 |
+| 168 | Yuumi | −0.85 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.79 |
+| 169 | Thresh | −0.85 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.91 |
+| 170 | Nidalee | −0.85 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.95 |
+| 171 | Pyke | −0.85 | −1.00 | −1.00 | −1.00 | −0.11 | – | −1.00 |
+| 172 | Briar | −0.92 | −1.00 | −1.00 | −1.00 | −0.56 | – | −0.86 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Camille's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,78 +189,78 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Camille` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Sivir (net +1.60)
+#### 1. Sivir (net +1.60)
 
 - **1.00** spell shield: Spell Shield's spell shield blocks Camille's The Hextech Ultimatum. Spell shield for 1.5 s, long enough to use ahead of The Hextech Ultimatum. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Camille R The Hextech Ultimatum)
 - **0.73** spell shield: Spell Shield's spell shield blocks Camille's Wall Dive. Spell shield for 1.5 s, long enough to use ahead of Wall Dive. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Camille E Wall Dive)
 - **0.23** range: Sivir's basic attacks reach 375 units farther than Camille's (500 vs 125 attack range). Camille closes the gap with Hookshot, The Hextech Ultimatum, Wall Dive. (Sivir basic attacks → Camille basic attacks)
 
-### 2. Udyr (net +1.19)
+#### 2. Udyr (net +1.19)
 
 - **1.00** cc immunity: Blazing Stampede makes Udyr immune to Camille's The Hextech Ultimatum (airborne, disrupt). Immune for 1.5 s, long enough to use ahead of The Hextech Ultimatum. (Udyr E Blazing Stampede → Camille R The Hextech Ultimatum)
 - **1.00** cc immunity: Blazing Stampede makes Udyr immune to Camille's Wall Dive (airborne, stun). Immune for 1.5 s, long enough to use ahead of Wall Dive. (Udyr E Blazing Stampede → Camille E Wall Dive)
 - **0.11** cc immunity: Blazing Stampede makes Udyr immune to Camille's Tactical Sweep (slow). Immune for 1.5 s, long enough to use ahead of Tactical Sweep. (Udyr E Blazing Stampede → Camille W Tactical Sweep)
 - Watch out: The Hextech Ultimatum makes Camille untargetable, dodging Udyr's Blazing Stampede.
 
-### 3. Olaf (net +1.05)
+#### 3. Olaf (net +1.05)
 
 - **1.00** cc immunity: Ragnarok makes Olaf immune to Camille's The Hextech Ultimatum (airborne, disrupt). Immune for 3 s, long enough to use ahead of The Hextech Ultimatum. (Olaf R Ragnarok → Camille R The Hextech Ultimatum)
 - **0.48** cc immunity: Ragnarok makes Olaf immune to Camille's Wall Dive (airborne, stun). Immune for 3 s, long enough to use ahead of Wall Dive. (Olaf R Ragnarok → Camille E Wall Dive)
 - **0.05** cc immunity: Ragnarok makes Olaf immune to Camille's Tactical Sweep (slow). Immune for 3 s, long enough to use ahead of Tactical Sweep. (Olaf R Ragnarok → Camille W Tactical Sweep)
 - Watch out: The Hextech Ultimatum makes Camille untargetable, dodging Olaf's Reckless Swing.
 
-### 4. Vladimir (net +0.99)
+#### 4. Vladimir (net +0.99)
 
 - **1.00** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Camille's The Hextech Ultimatum. Untargetable for 2 s, long enough to use ahead of The Hextech Ultimatum. (Vladimir W Sanguine Pool → Camille R The Hextech Ultimatum)
 - **0.78** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Camille's Wall Dive. Untargetable for 2 s, long enough to use ahead of Wall Dive. (Vladimir W Sanguine Pool → Camille E Wall Dive)
 - **0.13** untargetable: Sanguine Pool can deny the initial targeting of Camille's Precision Protocol, but untargetability does not stop its committed effect. Must be used before the enemy commits the attack, dash or mark. The enhanced attack will still complete and hit the target even if they become untargetable during the attack's windup. (Vladimir W Sanguine Pool → Camille Q Precision Protocol)
 - Watch out: The Hextech Ultimatum makes Camille untargetable, dodging Vladimir's Hemoplague.
 
-### 5. Fiora (net +0.99)
+#### 5. Fiora (net +0.99)
 
 - **0.88** parry: Riposte parries Camille's Wall Dive and stuns back. Parry for 0.75 s; Wall Dive takes 0.38 s to land, enough to react. Negating Wall Dive's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Camille E Wall Dive)
 - **0.70** parry: Riposte parries Camille's The Hextech Ultimatum and stuns back. Parry for 0.75 s; The Hextech Ultimatum lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Negating The Hextech Ultimatum's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Camille R The Hextech Ultimatum)
 - **0.16** parry: Riposte parries Camille's Precision Protocol. Parry for 0.75 s; Precision Protocol lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fiora W Riposte → Camille Q Precision Protocol)
 - Watch out: The Hextech Ultimatum makes Camille untargetable, dodging Fiora's Riposte.
 
-### 6. Xayah (net +0.95)
+#### 6. Xayah (net +0.95)
 
 - **0.94** untargetable: Featherstorm makes Xayah untargetable, dodging Camille's The Hextech Ultimatum. Untargetable for 1.5 s, long enough to use ahead of The Hextech Ultimatum. (Xayah R Featherstorm → Camille R The Hextech Ultimatum)
 - **0.46** untargetable: Featherstorm makes Xayah untargetable, dodging Camille's Wall Dive. Untargetable for 1.5 s, long enough to use ahead of Wall Dive. (Xayah R Featherstorm → Camille E Wall Dive)
 - **0.19** range: Xayah's basic attacks reach 400 units farther than Camille's (525 vs 125 attack range). Camille closes the gap with Hookshot, The Hextech Ultimatum, Wall Dive. (Xayah basic attacks → Camille basic attacks)
 - Watch out: The Hextech Ultimatum makes Camille untargetable, dodging Xayah's Featherstorm.
 
-### 7. Morgana (net +0.79)
+#### 7. Morgana (net +0.79)
 
 - **1.00** cc immunity: Black Shield makes Morgana immune to Camille's The Hextech Ultimatum (airborne, disrupt). Immune for 5 s, long enough to use ahead of The Hextech Ultimatum. (Morgana E Black Shield → Camille R The Hextech Ultimatum)
 - **0.78** cc immunity: Black Shield makes Morgana immune to Camille's Wall Dive (airborne, stun). Immune for 5 s, long enough to use ahead of Wall Dive. (Morgana E Black Shield → Camille E Wall Dive)
 - **0.10** range: Morgana's basic attacks reach 325 units farther than Camille's (450 vs 125 attack range). Camille closes the gap with Hookshot, The Hextech Ultimatum, Wall Dive. (Morgana basic attacks → Camille basic attacks)
 - Watch out: The Hextech Ultimatum makes Camille untargetable, dodging Morgana's Soul Shackles.
 
-### 8. Rengar (net +0.73)
+#### 8. Rengar (net +0.73)
 
 - **0.80** cleanse: Battle Roar cleanses Camille's The Hextech Ultimatum (airborne) after it lands. 10 s cooldown; usable while crowd controlled. Doesn't remove disrupt. (Rengar W Battle Roar → Camille R The Hextech Ultimatum)
 - **0.80** cleanse: Battle Roar cleanses Camille's Wall Dive (airborne, stun) after it lands. 10 s cooldown; usable while crowd controlled. (Rengar W Battle Roar → Camille E Wall Dive)
 - **0.09** cleanse: Battle Roar cleanses Camille's Tactical Sweep (slow) after it lands. 10 s cooldown; usable while crowd controlled. (Rengar W Battle Roar → Camille W Tactical Sweep)
 - Watch out: The Hextech Ultimatum makes Camille untargetable, dodging Rengar's Bola Strike.
 
-### 9. Kayle (net +0.73)
+#### 9. Kayle (net +0.73)
 
 - **0.50** invulnerable: Divine Judgment makes Kayle invulnerable to Camille's The Hextech Ultimatum (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of The Hextech Ultimatum. (Kayle R Divine Judgment → Camille R The Hextech Ultimatum)
 - **0.24** invulnerable: Divine Judgment makes Kayle invulnerable to Camille's Wall Dive (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Wall Dive. (Kayle R Divine Judgment → Camille E Wall Dive)
 - **0.20** invulnerable: Divine Judgment makes Kayle invulnerable to Camille's Precision Protocol. Invulnerable for 2.5 s, long enough to use ahead of Precision Protocol. (Kayle R Divine Judgment → Camille Q Precision Protocol)
 - Watch out: The Hextech Ultimatum makes Camille untargetable, dodging Kayle's Starfire Spellblade.
 
-### 10. Sion (net +0.63)
+#### 10. Sion (net +0.63)
 
 - **1.00** cc immunity: Unstoppable Onslaught makes Sion immune to Camille's The Hextech Ultimatum (airborne, disrupt). Immune for 8 s, long enough to use ahead of The Hextech Ultimatum. (Sion R Unstoppable Onslaught → Camille R The Hextech Ultimatum)
 - **0.50** cc immunity: Unstoppable Onslaught makes Sion immune to Camille's Wall Dive (airborne, stun). Immune for 8 s, long enough to use ahead of Wall Dive. (Sion R Unstoppable Onslaught → Camille E Wall Dive)
 - **0.06** cc immunity: Unstoppable Onslaught makes Sion immune to Camille's Tactical Sweep (slow). Immune for 8 s, long enough to use ahead of Tactical Sweep. (Sion R Unstoppable Onslaught → Camille W Tactical Sweep)
 - Watch out: The Hextech Ultimatum makes Camille untargetable, dodging Sion's Unstoppable Onslaught.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

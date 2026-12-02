@@ -1,5 +1,186 @@
 # Counters to Galio (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Galio: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Galio wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Galio --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.90 | +1.00 | +1.00 | +1.00 | +0.46 | – | +0.73 |
+| 2 | Rengar | +0.89 | +1.00 | +1.00 | +1.00 | +0.47 | – | +0.60 |
+| 3 | Vayne | +0.88 | +1.00 | +1.00 | +1.00 | +0.26 | +1.00 | +0.72 |
+| 4 | Darius | +0.87 | +1.00 | +1.00 | +1.00 | +0.51 | – | +0.20 |
+| 5 | Gangplank | +0.87 | +1.00 | +1.00 | +1.00 | +0.39 | – | +0.56 |
+| 6 | Master Yi | +0.86 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.75 |
+| 7 | K'Sante | +0.85 | +1.00 | +1.00 | +1.00 | +0.30 | – | +0.35 |
+| 8 | Ashe | +0.84 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.40 |
+| 9 | Xayah | +0.84 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.37 |
+| 10 | Trundle | +0.84 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.86 |
+| 11 | Rakan | +0.83 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.51 |
+| 12 | Poppy | +0.82 | +1.00 | +1.00 | +1.00 | +0.21 | – | +0.23 |
+| 13 | Udyr | +0.82 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.64 |
+| 14 | Nilah | +0.82 | +1.00 | +1.00 | +1.00 | +0.16 | – | +0.33 |
+| 15 | Jarvan IV | +0.82 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.63 |
+| 16 | Urgot | +0.82 | +1.00 | +1.00 | +1.00 | +0.24 | +1.00 | −0.31 |
+| 17 | Yorick | +0.82 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.78 |
+| 18 | Ambessa | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.31 |
+| 19 | Corki | +0.82 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.00 |
+| 20 | Pantheon | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.25 |
+| 21 | Aphelios | +0.82 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | −0.39 |
+| 22 | Akshan | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | −0.13 |
+| 23 | Zaahen | +0.81 | +1.00 | +1.00 | +1.00 | +0.17 | – | +0.15 |
+| 24 | Yasuo | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.53 |
+| 25 | Teemo | +0.81 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.11 |
+| 26 | Smolder | +0.81 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | −0.23 |
+| 27 | Sivir | +0.81 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.19 |
+| 28 | Gnar | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.07 |
+| 29 | Zilean | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.05 |
+| 30 | Lucian | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.22 |
+| 31 | Nasus | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.63 |
+| 32 | Kalista | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.11 |
+| 33 | Tryndamere | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.48 |
+| 34 | Sett | +0.81 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.17 |
+| 35 | Hecarim | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.26 |
+| 36 | Illaoi | +0.81 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.10 |
+| 37 | Jayce | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.34 |
+| 38 | Tristana | +0.80 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | −0.16 |
+| 39 | Jax | +0.80 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.24 |
+| 40 | Xin Zhao | +0.80 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.23 |
+| 41 | Rell | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.09 |
+| 42 | Viego | +0.80 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.12 |
+| 43 | Sion | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.56 |
+| 44 | Camille | +0.80 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.65 |
+| 45 | Quinn | +0.80 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.30 |
+| 46 | Morgana | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.04 |
+| 47 | Ivern | +0.80 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.24 |
+| 48 | Rek'Sai | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.23 |
+| 49 | Garen | +0.80 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.11 |
+| 50 | Olaf | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.38 |
+| 51 | Riven | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.17 |
+| 52 | Kayle | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.24 |
+| 53 | Graves | +0.80 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | −0.49 |
+| 54 | Kled | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.17 |
+| 55 | Kog'Maw | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.21 |
+| 56 | Yunara | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.26 |
+| 57 | Shyvana | +0.79 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.29 |
+| 58 | Zed | +0.79 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.45 |
+| 59 | Nocturne | +0.79 | +1.00 | +1.00 | +1.00 | −0.17 | – | +0.72 |
+| 60 | Alistar | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.00 |
+| 61 | Taric | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.05 |
+| 62 | Kayn | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.24 |
+| 63 | Volibear | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.14 |
+| 64 | Yone | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.18 |
+| 65 | Neeko | +0.78 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | −0.21 |
+| 66 | Lee Sin | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.17 |
+| 67 | Ezreal | +0.78 | +0.95 | +0.99 | +1.00 | +0.02 | +0.97 | −0.07 |
+| 68 | Diana | +0.78 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.07 |
+| 69 | Irelia | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.15 |
+| 70 | Wukong | +0.78 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.20 |
+| 71 | Shen | +0.78 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.02 |
+| 72 | Mordekaiser | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.08 |
+| 73 | Rammus | +0.78 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.29 |
+| 74 | Vi | +0.78 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.19 |
+| 75 | Gwen | +0.77 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.06 |
+| 76 | Bel'Veth | +0.77 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.20 |
+| 77 | Shaco | +0.77 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.02 |
+| 78 | Renekton | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.09 |
+| 79 | Malphite | +0.77 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.04 |
+| 80 | Warwick | +0.77 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.16 |
+| 81 | Braum | +0.77 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.08 |
+| 82 | Kai'Sa | +0.77 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | −0.35 |
+| 83 | Cho'Gath | +0.76 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.19 |
+| 84 | Dr. Mundo | +0.76 | +1.00 | +1.00 | +1.00 | −0.13 | – | +0.05 |
+| 85 | Maokai | +0.76 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.23 |
+| 86 | Aatrox | +0.75 | +1.00 | +1.00 | +1.00 | −0.08 | – | −0.18 |
+| 87 | Rumble | +0.75 | +1.00 | +1.00 | +1.00 | −0.14 | – | −0.10 |
+| 88 | Milio | +0.73 | +1.00 | +1.00 | +1.00 | +0.10 | +0.19 | +0.00 |
+| 89 | Ornn | +0.70 | +0.84 | +0.85 | +1.00 | +0.03 | – | −0.01 |
+| 90 | Jinx | +0.67 | +0.87 | +0.85 | +0.85 | +0.01 | +0.91 | −0.41 |
+| 91 | Jhin | +0.64 | +1.00 | +1.00 | +1.00 | +0.10 | −0.63 | −0.21 |
+| 92 | Elise | +0.60 | +1.00 | +1.00 | +1.00 | −0.03 | −1.00 | +0.01 |
+| 93 | Samira | +0.59 | +1.00 | +1.00 | +1.00 | −0.03 | −1.00 | −0.10 |
+| 94 | Lulu | +0.59 | +1.00 | +1.00 | +1.00 | −0.02 | −1.00 | −0.18 |
+| 95 | Miss Fortune | +0.54 | +1.00 | +1.00 | +0.00 | +0.14 | +0.00 | +0.29 |
+| 96 | Briar | +0.38 | +0.29 | +0.29 | +1.00 | −0.10 | – | +0.19 |
+| 97 | Zac | +0.24 | +0.26 | +0.45 | +0.30 | −0.16 | – | +0.06 |
+| 98 | Skarner | +0.23 | −1.00 | +1.00 | +1.00 | +0.09 | – | −0.07 |
+| 99 | Amumu | +0.21 | −1.00 | +1.00 | +1.00 | −0.04 | – | −0.00 |
+| 100 | Talon | +0.21 | +1.00 | −1.00 | +1.00 | −0.06 | – | −0.10 |
+| 101 | Ekko | +0.20 | +1.00 | −1.00 | +1.00 | −0.11 | – | −0.03 |
+| 102 | Leona | +0.19 | +1.00 | −0.30 | +0.00 | −0.09 | – | +0.25 |
+| 103 | Zeri | +0.17 | +0.00 | +1.00 | −1.00 | −0.01 | +1.00 | +0.42 |
+| 104 | Kindred | +0.11 | +0.00 | +0.00 | +1.00 | +0.10 | −1.00 | −0.07 |
+| 105 | Tahm Kench | +0.09 | +0.13 | +0.15 | +0.08 | −0.01 | – | −0.11 |
+| 106 | Anivia | +0.06 | +0.15 | +0.17 | +0.07 | −0.14 | −0.25 | +0.10 |
+| 107 | Bard | +0.01 | +0.20 | +0.28 | −1.00 | −0.06 | +1.00 | +0.00 |
+| 108 | Singed | −0.10 | −0.12 | −0.12 | −0.14 | −0.01 | – | +0.00 |
+| 109 | Orianna | −0.16 | +0.00 | −1.00 | +0.00 | +0.00 | +1.00 | −0.13 |
+| 110 | Twisted Fate | −0.16 | −1.00 | +0.00 | +0.00 | +0.02 | +1.00 | −0.23 |
+| 111 | Karma | −0.17 | −0.13 | −0.11 | −0.48 | +0.00 | −0.01 | −0.17 |
+| 112 | Gragas | −0.18 | +0.11 | +0.11 | −1.00 | −0.11 | – | +0.04 |
+| 113 | Lillia | −0.20 | −0.29 | −0.03 | −1.00 | −0.12 | +0.99 | +0.06 |
+| 114 | Heimerdinger | −0.24 | −0.30 | −0.29 | −0.24 | −0.06 | −0.27 | −0.10 |
+| 115 | Karthus | −0.29 | −0.34 | −0.32 | −0.36 | −0.10 | −0.33 | −0.13 |
+| 116 | Brand | −0.31 | −0.08 | −0.07 | −1.00 | −0.03 | −0.55 | −0.21 |
+| 117 | Hwei | −0.32 | −1.00 | +1.00 | −1.00 | −0.10 | −1.00 | +0.00 |
+| 118 | Akali | −0.34 | −1.00 | +0.77 | −1.00 | −0.28 | – | −0.11 |
+| 119 | Sejuani | −0.38 | −1.00 | +0.00 | −0.50 | +0.03 | – | +0.06 |
+| 120 | Mel | −0.39 | −1.00 | +0.35 | −1.00 | +0.02 | −0.18 | −0.26 |
+| 121 | Nami | −0.56 | −1.00 | −0.01 | −1.00 | +0.00 | −0.94 | −0.26 |
+| 122 | Aurora | −0.61 | −1.00 | −1.00 | −1.00 | −0.04 | +1.00 | −0.05 |
+| 123 | Veigar | −0.70 | −0.76 | −1.00 | −1.00 | +0.05 | −0.58 | −0.19 |
+| 124 | Caitlyn | −0.73 | −0.90 | −0.89 | −1.00 | +0.08 | −0.85 | −0.28 |
+| 125 | Aurelion Sol | −0.75 | −1.00 | −1.00 | −1.00 | −0.10 | −0.34 | +0.00 |
+| 126 | Kha'Zix | −0.77 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.31 |
+| 127 | Qiyana | −0.78 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.21 |
+| 128 | Vel'Koz | −0.78 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.01 |
+| 129 | Naafiri | −0.78 | −1.00 | −1.00 | −1.00 | −0.17 | – | +0.37 |
+| 130 | Kassadin | −0.79 | −1.00 | −1.00 | −1.00 | −0.12 | – | +0.18 |
+| 131 | Sona | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | +0.09 |
+| 132 | Nautilus | −0.79 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.03 |
+| 133 | Swain | −0.79 | −0.95 | −0.99 | −0.97 | −0.03 | −0.95 | −0.14 |
+| 134 | Fizz | −0.79 | −1.00 | −1.00 | −1.00 | −0.09 | – | +0.06 |
+| 135 | Draven | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.01 |
+| 136 | Senna | −0.80 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.32 |
+| 137 | Evelynn | −0.80 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.15 |
+| 138 | Katarina | −0.80 | −1.00 | −1.00 | −1.00 | −0.12 | – | −0.05 |
+| 139 | Nunu & Willump | −0.80 | −1.00 | −1.00 | −1.00 | −0.11 | – | −0.09 |
+| 140 | Ahri | −0.80 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.07 |
+| 141 | Lissandra | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.08 |
+| 142 | Pyke | −0.80 | −1.00 | −1.00 | −1.00 | −0.15 | – | +0.02 |
+| 143 | Locke | −0.80 | −1.00 | −1.00 | −1.00 | −0.17 | – | +0.06 |
+| 144 | Soraka | −0.80 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.02 |
+| 145 | Janna | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.29 |
+| 146 | Varus | −0.81 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.12 |
+| 147 | Viktor | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.10 |
+| 148 | Vex | −0.81 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.02 |
+| 149 | Taliyah | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.12 |
+| 150 | Annie | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.16 |
+| 151 | Zyra | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.25 |
+| 152 | Seraphine | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.25 |
+| 153 | Twitch | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.27 |
+| 154 | LeBlanc | −0.81 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.10 |
+| 155 | Malzahar | −0.81 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.24 |
+| 156 | Thresh | −0.81 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | −0.21 |
+| 157 | Kennen | −0.81 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.10 |
+| 158 | Zoe | −0.81 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.13 |
+| 159 | Sylas | −0.81 | −1.00 | −1.00 | −1.00 | −0.12 | – | −0.24 |
+| 160 | Blitzcrank | −0.81 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | −0.09 |
+| 161 | Yuumi | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.23 |
+| 162 | Azir | −0.81 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.18 |
+| 163 | Lux | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.25 |
+| 164 | Renata Glasc | −0.82 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.41 |
+| 165 | Cassiopeia | −0.82 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.24 |
+| 166 | Ziggs | −0.82 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | +0.00 |
+| 167 | Xerath | −0.82 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.26 |
+| 168 | Ryze | −0.82 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.36 |
+| 169 | Syndra | −0.83 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.42 |
+| 170 | Nidalee | −0.84 | −1.00 | −1.00 | −1.00 | −0.16 | −1.00 | −0.27 |
+| 171 | Vladimir | −0.84 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | −0.15 |
+| 172 | Fiddlesticks | −0.84 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | −0.24 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Galio's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,69 +189,69 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Galio` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Rell (net +2.91)
+#### 1. Rell (net +2.91)
 
 - **0.50** interrupt: Ferromancy: Crash Down's airborne interrupts Galio's Hero's Entrance (movement channel). Ferromancy: Crash Down must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (Rell W Ferromancy: Crash Down → Galio R Hero's Entrance)
 - **0.50** interrupt: Ferromancy: Mount Up's airborne interrupts Galio's Hero's Entrance (movement channel). Ferromancy: Mount Up must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (Rell W Ferromancy: Mount Up → Galio R Hero's Entrance)
 - **0.50** interrupt: Full Tilt's stun interrupts Galio's Hero's Entrance (movement channel). Full Tilt must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (Rell E Full Tilt → Galio R Hero's Entrance)
 
-### 2. Nocturne (net +2.24)
+#### 2. Nocturne (net +2.24)
 
 - **1.00** spell shield: Shroud of Darkness's spell shield blocks Galio's Hero's Entrance. Spell shield for 1.5 s, long enough to use ahead of Hero's Entrance. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Galio R Hero's Entrance)
 - **0.70** spell shield: Shroud of Darkness's spell shield blocks Galio's Shield of Durand. Spell shield for 1.5 s, long enough to use ahead of Shield of Durand. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Galio W Shield of Durand)
 - **0.50** interrupt: Unspeakable Horror's fear interrupts Galio's Hero's Entrance (movement channel). Unspeakable Horror must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (Nocturne E Unspeakable Horror → Galio R Hero's Entrance)
 
-### 3. Alistar (net +2.23)
+#### 3. Alistar (net +2.23)
 
 - **0.80** cleanse: Unbreakable Will cleanses Galio's Hero's Entrance (airborne) after it lands. 80 s cooldown; usable while crowd controlled. (Alistar R Unbreakable Will → Galio R Hero's Entrance)
 - **0.50** interrupt: Pulverize's airborne interrupts Galio's Hero's Entrance (movement channel). Pulverize must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (Alistar Q Pulverize → Galio R Hero's Entrance)
 - **0.50** interrupt: Trample's stun interrupts Galio's Hero's Entrance (movement channel). Trample must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (Alistar E Trample → Galio R Hero's Entrance)
 
-### 4. Zaahen (net +2.06)
+#### 4. Zaahen (net +2.06)
 
 - **0.60** cc immunity: Grim Deliverance makes Zaahen immune to Galio's Hero's Entrance (airborne). Immune for ?; Hero's Entrance lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Zaahen R Grim Deliverance → Galio R Hero's Entrance)
 - **0.50** interrupt: Dreaded Return's airborne interrupts Galio's Hero's Entrance (movement channel). Dreaded Return must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (Zaahen W Dreaded Return → Galio R Hero's Entrance)
 - **0.50** interrupt: The Darkin Glaive's airborne interrupts Galio's Hero's Entrance (movement channel). The Darkin Glaive must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (Zaahen Q The Darkin Glaive → Galio R Hero's Entrance)
 
-### 5. Rek'Sai (net +1.94)
+#### 5. Rek'Sai (net +1.94)
 
 - **1.00** untargetable: Void Rush makes Rek'Sai untargetable, dodging Galio's Hero's Entrance. Untargetable for 1.5 s, long enough to use ahead of Hero's Entrance. (Rek'Sai R Void Rush → Galio R Hero's Entrance)
 - **0.50** interrupt: Unburrow's airborne interrupts Galio's Hero's Entrance (movement channel). Unburrow must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (Rek'Sai W Unburrow → Galio R Hero's Entrance)
 - **0.45** untargetable: Void Rush makes Rek'Sai untargetable, dodging Galio's Justice Punch. Untargetable for 1.5 s, long enough to use ahead of Justice Punch. (Rek'Sai R Void Rush → Galio E Justice Punch)
 
-### 6. K'Sante (net +1.92)
+#### 6. K'Sante (net +1.92)
 
 - **0.50** interrupt: All Out's airborne interrupts Galio's Hero's Entrance (movement channel). All Out must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (K'Sante R All Out → Galio R Hero's Entrance)
 - **0.50** interrupt: Ntofo Strikes's airborne interrupts Galio's Hero's Entrance (movement channel). Ntofo Strikes must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (K'Sante Q Ntofo Strikes → Galio R Hero's Entrance)
 - **0.50** interrupt: Path Maker's airborne interrupts Galio's Hero's Entrance (movement channel). Path Maker must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (K'Sante W Path Maker → Galio R Hero's Entrance)
 
-### 7. Fizz (net +1.88)
+#### 7. Fizz (net +1.88)
 
 - **0.93** untargetable: Playful makes Fizz untargetable, dodging Galio's Justice Punch. Untargetable for 0.75 s; Justice Punch takes 0.51 s to land, enough to react. (Fizz E Playful → Galio E Justice Punch)
 - **0.60** untargetable: Playful makes Fizz untargetable, dodging Galio's Hero's Entrance. Untargetable for 0.75 s; Hero's Entrance lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fizz E Playful → Galio R Hero's Entrance)
 - **0.50** interrupt: Chum the Waters's airborne interrupts Galio's Hero's Entrance (movement channel). Chum the Waters must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (Fizz R Chum the Waters → Galio R Hero's Entrance)
 
-### 8. Maokai (net +1.82)
+#### 8. Maokai (net +1.82)
 
 - **0.82** untargetable: Twisted Advance makes Maokai untargetable, dodging Galio's Justice Punch. Untargetable for 1.4 s; Justice Punch takes 0.51 s to land, enough to react. (Maokai W Twisted Advance → Galio E Justice Punch)
 - **0.60** untargetable: Twisted Advance makes Maokai untargetable, dodging Galio's Hero's Entrance. Untargetable for 1.4 s; Hero's Entrance lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Maokai W Twisted Advance → Galio R Hero's Entrance)
 - **0.50** interrupt: Bramble Smash's airborne interrupts Galio's Hero's Entrance (movement channel). Bramble Smash must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (Maokai Q Bramble Smash → Galio R Hero's Entrance)
 
-### 9. Udyr (net +1.75)
+#### 9. Udyr (net +1.75)
 
 - **1.00** cc immunity: Blazing Stampede makes Udyr immune to Galio's Hero's Entrance (airborne). Immune for 1.5 s, long enough to use ahead of Hero's Entrance. (Udyr E Blazing Stampede → Galio R Hero's Entrance)
 - **1.00** cc immunity: Blazing Stampede makes Udyr immune to Galio's Justice Punch (airborne). Immune for 1.5 s, long enough to use ahead of Justice Punch. (Udyr E Blazing Stampede → Galio E Justice Punch)
 - **0.70** cc immunity: Blazing Stampede makes Udyr immune to Galio's Shield of Durand (taunt, slow). Immune for 1.5 s, long enough to use ahead of Shield of Durand. (Udyr E Blazing Stampede → Galio W Shield of Durand)
 
-### 10. Blitzcrank (net +1.74)
+#### 10. Blitzcrank (net +1.74)
 
 - **0.50** interrupt: Power Fist's airborne interrupts Galio's Hero's Entrance (movement channel). Power Fist must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (Blitzcrank E Power Fist → Galio R Hero's Entrance)
 - **0.50** interrupt: Rocket Grab's airborne interrupts Galio's Hero's Entrance (movement channel). Rocket Grab must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (Blitzcrank Q Rocket Grab → Galio R Hero's Entrance)
 - **0.50** interrupt: Static Field's silence interrupts Galio's Hero's Entrance (movement channel). Static Field must land during the channel. Experimental Hexplate Overdrive, Fiendhunter Bolts Opening Barrage, and Zeke's Convergence Frostfire Tempest will activate at the end of Hero's Entrance's channel. The following table refers for interactions while Galio is channeling:. (Blitzcrank R Static Field → Galio R Hero's Entrance)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

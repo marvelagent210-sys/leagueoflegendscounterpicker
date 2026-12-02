@@ -1,5 +1,186 @@
 # Counters to Gangplank (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Gangplank: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Gangplank wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Gangplank --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Yorick | +0.82 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.90 |
+| 2 | K'Sante | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.07 |
+| 3 | Nasus | +0.79 | +1.00 | +1.00 | +1.00 | −0.13 | – | +0.69 |
+| 4 | Trundle | +0.79 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.38 |
+| 5 | Tryndamere | +0.79 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.40 |
+| 6 | Fiora | +0.78 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.00 |
+| 7 | Dr. Mundo | +0.77 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.01 |
+| 8 | Jax | +0.76 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.27 |
+| 9 | Xin Zhao | +0.75 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.61 |
+| 10 | Zac | +0.75 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.34 |
+| 11 | Garen | +0.74 | +1.00 | +1.00 | +1.00 | −0.08 | – | −0.37 |
+| 12 | Taric | +0.74 | +1.00 | +1.00 | +1.00 | −0.06 | – | −0.44 |
+| 13 | Braum | +0.74 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.43 |
+| 14 | Diana | +0.74 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.55 |
+| 15 | Olaf | +0.74 | +1.00 | +1.00 | +1.00 | −0.10 | – | −0.44 |
+| 16 | Tahm Kench | +0.72 | +1.00 | +1.00 | +0.99 | −0.12 | – | −0.59 |
+| 17 | Darius | +0.71 | +1.00 | +1.00 | +1.00 | −0.16 | – | −0.67 |
+| 18 | Sett | +0.71 | +1.00 | +1.00 | +1.00 | −0.12 | – | −0.86 |
+| 19 | Gwen | +0.68 | +0.88 | +0.95 | +0.62 | +0.12 | – | +0.27 |
+| 20 | Teemo | +0.62 | +1.00 | +1.00 | +1.00 | +0.16 | −1.00 | −0.18 |
+| 21 | Yasuo | +0.54 | +0.67 | +0.79 | +0.44 | +0.05 | – | +0.48 |
+| 22 | Volibear | +0.41 | +1.00 | −0.15 | +1.00 | −0.10 | – | −0.47 |
+| 23 | Gnar | +0.41 | +1.00 | +1.00 | −1.00 | +0.03 | +1.00 | +0.15 |
+| 24 | Zeri | +0.40 | +1.00 | +1.00 | −1.00 | +0.01 | +1.00 | −0.09 |
+| 25 | Ambessa | +0.38 | +1.00 | +1.00 | −1.00 | +0.10 | – | +0.46 |
+| 26 | Kalista | +0.37 | +1.00 | +1.00 | −1.00 | +0.01 | +1.00 | −0.59 |
+| 27 | Ivern | +0.36 | −0.26 | +0.72 | +1.00 | −0.07 | +1.00 | −0.88 |
+| 28 | Vayne | +0.36 | +1.00 | −1.00 | +1.00 | +0.32 | +1.00 | +0.20 |
+| 29 | Malphite | +0.35 | +1.00 | +1.00 | −1.00 | +0.12 | – | +0.02 |
+| 30 | Aphelios | +0.35 | +1.00 | +1.00 | +0.00 | +0.00 | −1.00 | −0.98 |
+| 31 | Yunara | +0.33 | −0.18 | +0.78 | +1.00 | −0.02 | +0.27 | −0.82 |
+| 32 | Rammus | +0.32 | +1.00 | +1.00 | −1.00 | −0.11 | – | +0.10 |
+| 33 | Shyvana | +0.32 | +1.00 | +1.00 | −0.81 | −0.24 | – | −0.32 |
+| 34 | Pantheon | +0.32 | +1.00 | +1.00 | −1.00 | −0.05 | – | −0.16 |
+| 35 | Kled | +0.31 | +1.00 | +1.00 | −1.00 | −0.04 | – | −0.25 |
+| 36 | Aurora | +0.31 | +1.00 | −1.00 | +1.00 | −0.02 | +1.00 | +0.25 |
+| 37 | Sion | +0.29 | +0.00 | +0.97 | +0.00 | −0.00 | – | +0.39 |
+| 38 | Udyr | +0.26 | −1.00 | +1.00 | +1.00 | −0.04 | – | +0.82 |
+| 39 | Sivir | +0.26 | −1.00 | +1.00 | +1.00 | −0.11 | +1.00 | −0.48 |
+| 40 | Wukong | +0.23 | −1.00 | +1.00 | +1.00 | −0.04 | – | +0.32 |
+| 41 | Lulu | +0.21 | +0.22 | +0.05 | +1.00 | +0.22 | −1.00 | +0.23 |
+| 42 | Camille | +0.20 | +1.00 | −1.00 | +1.00 | −0.12 | – | −0.04 |
+| 43 | Lee Sin | +0.17 | −1.00 | +1.00 | +1.00 | −0.09 | – | −0.66 |
+| 44 | Warwick | +0.17 | −1.00 | +1.00 | +1.00 | −0.04 | – | −0.83 |
+| 45 | Kog'Maw | +0.09 | +0.00 | +0.00 | +0.00 | +0.05 | +1.00 | −0.40 |
+| 46 | Bel'Veth | +0.08 | −1.00 | +0.95 | +0.74 | −0.10 | – | −0.92 |
+| 47 | Viego | +0.08 | −1.00 | +0.51 | +1.00 | +0.09 | – | −0.41 |
+| 48 | Neeko | +0.07 | −1.00 | +0.33 | +0.96 | +0.07 | +0.72 | −0.75 |
+| 49 | Yone | +0.04 | +1.00 | −0.12 | −0.78 | +0.02 | – | −0.59 |
+| 50 | Mordekaiser | +0.02 | +0.25 | +0.20 | −0.39 | +0.01 | – | −0.28 |
+| 51 | Aatrox | −0.01 | −0.73 | +0.12 | +1.00 | −0.08 | – | −0.93 |
+| 52 | Kayle | −0.06 | +0.59 | +0.10 | −1.00 | +0.08 | +0.00 | −0.90 |
+| 53 | Anivia | −0.10 | +0.07 | −0.00 | −0.46 | −0.25 | +0.07 | +0.12 |
+| 54 | Twitch | −0.10 | −1.00 | +1.00 | −1.00 | +0.03 | +1.00 | −0.13 |
+| 55 | Ashe | −0.15 | +0.12 | +0.12 | −1.00 | +0.11 | +0.13 | −0.69 |
+| 56 | Rakan | −0.17 | −1.00 | −1.00 | +1.00 | +0.07 | +1.00 | +0.47 |
+| 57 | Zaahen | −0.22 | −1.00 | +1.00 | −1.00 | −0.03 | – | +0.07 |
+| 58 | Poppy | −0.22 | −1.00 | +1.00 | −1.00 | +0.10 | – | −0.34 |
+| 59 | Ornn | −0.23 | −1.00 | +1.00 | −1.00 | +0.05 | – | −0.37 |
+| 60 | Hecarim | −0.24 | +1.00 | −1.00 | −1.00 | −0.09 | – | +0.04 |
+| 61 | Kennen | −0.24 | −1.00 | −0.92 | +0.70 | −0.01 | +1.00 | +0.04 |
+| 62 | Renekton | −0.24 | −1.00 | +1.00 | −1.00 | −0.08 | – | −0.14 |
+| 63 | Shen | −0.25 | −1.00 | +1.00 | −1.00 | −0.05 | – | −0.34 |
+| 64 | Irelia | −0.27 | −1.00 | +1.00 | −1.00 | −0.09 | – | −0.61 |
+| 65 | Orianna | −0.28 | −1.00 | +1.00 | −1.00 | +0.10 | −1.00 | +0.17 |
+| 66 | Alistar | −0.28 | +1.00 | −1.00 | −1.00 | −0.09 | – | −0.75 |
+| 67 | Jayce | −0.31 | −1.00 | −1.00 | +1.00 | +0.08 | – | +0.26 |
+| 68 | Quinn | −0.32 | −1.00 | −1.00 | +1.00 | +0.04 | +0.24 | −0.98 |
+| 69 | Kayn | −0.33 | −0.04 | −0.17 | −1.00 | −0.08 | – | −0.60 |
+| 70 | Vel'Koz | −0.34 | +0.00 | +0.00 | −1.00 | −0.03 | −1.00 | −0.74 |
+| 71 | Corki | −0.38 | −1.00 | −1.00 | +1.00 | +0.13 | −1.00 | −0.08 |
+| 72 | Heimerdinger | −0.40 | −1.00 | −1.00 | +1.00 | +0.02 | −1.00 | −0.07 |
+| 73 | Cho'Gath | −0.44 | −1.00 | −1.00 | +0.74 | −0.05 | – | −0.68 |
+| 74 | Zyra | −0.46 | −0.24 | −0.24 | −1.00 | −0.04 | −1.00 | −0.62 |
+| 75 | Hwei | −0.50 | −1.00 | −1.00 | −0.16 | +0.05 | +0.56 | −0.63 |
+| 76 | Cassiopeia | −0.50 | −0.28 | −1.00 | −1.00 | −0.01 | +0.53 | −0.69 |
+| 77 | Elise | −0.52 | +0.28 | −1.00 | −1.00 | −0.01 | −1.00 | −0.76 |
+| 78 | Zoe | −0.54 | −0.15 | −1.00 | −1.00 | −0.06 | −0.15 | −0.53 |
+| 79 | Zilean | −0.54 | +0.00 | −1.00 | −1.00 | −0.01 | −1.00 | +0.12 |
+| 80 | Lillia | −0.59 | −1.00 | −1.00 | −1.00 | −0.04 | +1.00 | +0.25 |
+| 81 | Janna | −0.60 | −1.00 | +0.03 | −1.00 | −0.07 | −1.00 | −0.93 |
+| 82 | Ezreal | −0.61 | −0.98 | −0.98 | −0.14 | −0.07 | −0.73 | −0.12 |
+| 83 | Annie | −0.63 | −1.00 | −1.00 | +0.00 | −0.10 | −1.00 | −0.39 |
+| 84 | Akshan | −0.64 | −1.00 | −1.00 | +0.00 | −0.05 | −1.00 | −0.69 |
+| 85 | Kai'Sa | −0.66 | −1.00 | −1.00 | −1.00 | −0.10 | +1.00 | −0.98 |
+| 86 | Swain | −0.67 | −1.00 | −0.35 | −1.00 | +0.03 | −1.00 | −0.82 |
+| 87 | Bard | −0.68 | −1.00 | −1.00 | −1.00 | −0.17 | +0.66 | −0.33 |
+| 88 | Rengar | −0.71 | −1.00 | −1.00 | −1.00 | +0.29 | – | +0.42 |
+| 89 | Aurelion Sol | −0.73 | −1.00 | −1.00 | −1.00 | +0.48 | −1.00 | −0.04 |
+| 90 | Amumu | −0.74 | −1.00 | −0.61 | −1.00 | −0.20 | – | −0.56 |
+| 91 | Rell | −0.75 | −1.00 | −1.00 | −1.00 | −0.07 | +0.00 | −0.76 |
+| 92 | Master Yi | −0.75 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.50 |
+| 93 | Kassadin | −0.75 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.50 |
+| 94 | Zed | −0.76 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.42 |
+| 95 | Sejuani | −0.76 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.16 |
+| 96 | Jinx | −0.76 | −1.00 | −1.00 | −1.00 | −0.10 | −0.02 | −0.97 |
+| 97 | Jarvan IV | −0.78 | −1.00 | −1.00 | −1.00 | −0.18 | – | +0.58 |
+| 98 | Varus | −0.78 | −1.00 | −1.00 | −1.00 | +0.06 | −0.62 | −0.47 |
+| 99 | Brand | −0.78 | −1.00 | −1.00 | −1.00 | −0.17 | −0.18 | −0.71 |
+| 100 | Miss Fortune | −0.78 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.16 |
+| 101 | Rumble | −0.78 | −1.00 | −1.00 | −1.00 | −0.12 | – | +0.25 |
+| 102 | Leona | −0.79 | −1.00 | −1.00 | −1.00 | −0.12 | – | +0.24 |
+| 103 | Rek'Sai | −0.79 | −1.00 | −1.00 | −1.00 | −0.14 | – | +0.22 |
+| 104 | Ahri | −0.79 | −1.00 | −1.00 | −1.00 | −0.18 | −0.71 | +0.13 |
+| 105 | Azir | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.12 |
+| 106 | Nilah | −0.79 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | +0.01 |
+| 107 | Ziggs | −0.79 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.00 |
+| 108 | Taliyah | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.04 |
+| 109 | Skarner | −0.80 | −1.00 | −1.00 | −1.00 | −0.11 | – | +0.01 |
+| 110 | Lucian | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.21 |
+| 111 | Karma | −0.80 | −1.00 | −1.00 | −1.00 | −0.09 | −0.42 | −0.87 |
+| 112 | Singed | −0.80 | −1.00 | −1.00 | −1.00 | −0.15 | – | +0.02 |
+| 113 | Sona | −0.80 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.10 |
+| 114 | Karthus | −0.80 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | +0.00 |
+| 115 | Kha'Zix | −0.80 | −1.00 | −1.00 | −1.00 | −0.28 | – | +0.38 |
+| 116 | Sylas | −0.80 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.49 |
+| 117 | Shaco | −0.80 | −1.00 | −1.00 | −1.00 | −0.15 | – | −0.01 |
+| 118 | Nocturne | −0.81 | −1.00 | −1.00 | −1.00 | −0.13 | – | −0.16 |
+| 119 | Naafiri | −0.81 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.50 |
+| 120 | Nunu & Willump | −0.81 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.41 |
+| 121 | Seraphine | −0.81 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.15 |
+| 122 | Xayah | −0.81 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.40 |
+| 123 | Illaoi | −0.81 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.47 |
+| 124 | Syndra | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.24 |
+| 125 | Fizz | −0.81 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.45 |
+| 126 | Morgana | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.34 |
+| 127 | Ryze | −0.81 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.10 |
+| 128 | Lissandra | −0.81 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | +0.11 |
+| 129 | Riven | −0.81 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.45 |
+| 130 | Tristana | −0.82 | −1.00 | −1.00 | −1.00 | +0.18 | −1.00 | −0.84 |
+| 131 | Urgot | −0.82 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.51 |
+| 132 | Yuumi | −0.82 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | −0.00 |
+| 133 | Twisted Fate | −0.82 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | −0.21 |
+| 134 | Nautilus | −0.82 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | −0.39 |
+| 135 | Smolder | −0.83 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.76 |
+| 136 | Milio | −0.83 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.70 |
+| 137 | Nami | −0.83 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.34 |
+| 138 | Xerath | −0.83 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | −0.35 |
+| 139 | Vi | −0.83 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.64 |
+| 140 | Soraka | −0.83 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.58 |
+| 141 | Akali | −0.83 | −1.00 | −1.00 | −1.00 | −0.21 | – | −0.33 |
+| 142 | Locke | −0.83 | −1.00 | −1.00 | −1.00 | −0.14 | – | −0.54 |
+| 143 | Gragas | −0.83 | −1.00 | −1.00 | −1.00 | −0.23 | −1.00 | +0.04 |
+| 144 | Jhin | −0.83 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.52 |
+| 145 | Kindred | −0.83 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.62 |
+| 146 | Talon | −0.83 | −1.00 | −1.00 | −1.00 | −0.18 | – | −0.44 |
+| 147 | Samira | −0.83 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | −0.66 |
+| 148 | Viktor | −0.84 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | −0.60 |
+| 149 | Mel | −0.84 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | −0.60 |
+| 150 | LeBlanc | −0.84 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.63 |
+| 151 | Evelynn | −0.84 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.97 |
+| 152 | Maokai | −0.84 | −1.00 | −1.00 | −1.00 | −0.14 | – | −0.74 |
+| 153 | Vladimir | −0.84 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | −0.49 |
+| 154 | Malzahar | −0.85 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.94 |
+| 155 | Katarina | −0.85 | −1.00 | −1.00 | −1.00 | −0.23 | – | −0.54 |
+| 156 | Graves | −0.85 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.89 |
+| 157 | Ekko | −0.85 | −1.00 | −1.00 | −1.00 | −0.13 | – | −0.86 |
+| 158 | Caitlyn | −0.85 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.87 |
+| 159 | Pyke | −0.85 | −1.00 | −1.00 | −1.00 | −0.26 | −1.00 | −0.23 |
+| 160 | Nidalee | −0.85 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.89 |
+| 161 | Blitzcrank | −0.85 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.66 |
+| 162 | Briar | −0.85 | −1.00 | −1.00 | −1.00 | −0.22 | – | −0.67 |
+| 163 | Fiddlesticks | −0.85 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.81 |
+| 164 | Veigar | −0.85 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.71 |
+| 165 | Draven | −0.86 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | −0.92 |
+| 166 | Thresh | −0.86 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.97 |
+| 167 | Renata Glasc | −0.86 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.85 |
+| 168 | Vex | −0.86 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | −0.82 |
+| 169 | Lux | −0.87 | −1.00 | −1.00 | −1.00 | −0.16 | −1.00 | −0.91 |
+| 170 | Qiyana | −0.87 | −1.00 | −1.00 | −1.00 | −0.32 | – | −0.73 |
+| 171 | Senna | −0.87 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | −0.88 |
+| 172 | Galio | −0.87 | −1.00 | −1.00 | −1.00 | −0.39 | – | −0.56 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Gangplank's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,72 +189,72 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Gangplank` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Sivir (net +1.62)
+#### 1. Sivir (net +1.62)
 
 - **0.94** range: Sivir's basic attacks reach 375 units farther than Gangplank's (500 vs 125 attack range). Gangplank has no dash or blink to close the gap. (Sivir basic attacks → Gangplank basic attacks)
 - **0.55** spell shield: Spell Shield's spell shield blocks Gangplank's Cannon Barrage. Spell shield for 1.5 s, long enough to use ahead of Cannon Barrage. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Gangplank R Cannon Barrage)
 - **0.25** spell shield: Spell Shield's spell shield blocks Gangplank's Parrrley. Spell shield for 1.5 s, long enough to use ahead of Parrrley. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Gangplank Q Parrrley)
 
-### 2. Yuumi (net +1.28)
+#### 2. Yuumi (net +1.28)
 
 - **0.64** range: Yuumi's basic attacks reach 300 units farther than Gangplank's (425 vs 125 attack range). Gangplank has no dash or blink to close the gap. (Yuumi basic attacks → Gangplank basic attacks)
 - **0.55** untargetable: You and Me! makes Yuumi untargetable, dodging Gangplank's Cannon Barrage. Untargetable for ?; Cannon Barrage takes 0.25 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Gangplank R Cannon Barrage)
 - **0.45** untargetable: You and Me! makes Yuumi untargetable, dodging Gangplank's Parrrley. Untargetable for ?; Parrrley takes 0.49 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Gangplank Q Parrrley)
 - Watch out: Remove Scurvy cleanses Yuumi's Final Chapter (slow) after it lands.
 
-### 3. Aurora (net +1.03)
+#### 3. Aurora (net +1.03)
 
 - **0.58** range: Aurora's basic attacks reach 425 units farther than Gangplank's (550 vs 125 attack range). Gangplank has no dash or blink to close the gap. (Aurora basic attacks → Gangplank basic attacks)
 - **0.55** untargetable: Between Worlds makes Aurora untargetable, dodging Gangplank's Cannon Barrage. Untargetable for 0.4 s; Cannon Barrage takes 0.25 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Gangplank R Cannon Barrage)
 - **0.19** untargetable: Between Worlds makes Aurora untargetable, dodging Gangplank's Parrrley. Untargetable for 0.4 s; Parrrley takes 0.49 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Gangplank Q Parrrley)
 - Watch out: Remove Scurvy cleanses Aurora's Between Worlds (slow) after it lands.
 
-### 4. Kayle (net +1.03)
+#### 4. Kayle (net +1.03)
 
 - **0.72** range: Kayle's basic attacks reach 500 units farther than Gangplank's (625 vs 125 attack range). Gangplank has no dash or blink to close the gap. (Kayle basic attacks → Gangplank basic attacks)
 - **0.28** invulnerable: Divine Judgment makes Kayle invulnerable to Gangplank's Cannon Barrage (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Cannon Barrage. (Kayle R Divine Judgment → Gangplank R Cannon Barrage)
 - **0.20** invulnerable: Divine Judgment makes Kayle invulnerable to Gangplank's Parrrley. Invulnerable for 2.5 s, long enough to use ahead of Parrrley. (Kayle R Divine Judgment → Gangplank Q Parrrley)
 - Watch out: Remove Scurvy cleanses Kayle's Radiant Blast (slow) after it lands.
 
-### 5. Xayah (net +1.00)
+#### 5. Xayah (net +1.00)
 
 - **0.77** range: Xayah's basic attacks reach 400 units farther than Gangplank's (525 vs 125 attack range). Gangplank has no dash or blink to close the gap. (Xayah basic attacks → Gangplank basic attacks)
 - **0.55** untargetable: Featherstorm makes Xayah untargetable, dodging Gangplank's Cannon Barrage. Untargetable for 1.5 s, long enough to use ahead of Cannon Barrage. (Xayah R Featherstorm → Gangplank R Cannon Barrage)
 - **0.19** untargetable: Featherstorm makes Xayah untargetable, dodging Gangplank's Parrrley. Untargetable for 1.5 s, long enough to use ahead of Parrrley. (Xayah R Featherstorm → Gangplank Q Parrrley)
 - Watch out: Remove Scurvy cleanses Xayah's Bladecaller (root) after it lands.
 
-### 6. Vladimir (net +0.92)
+#### 6. Vladimir (net +0.92)
 
 - **0.55** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Gangplank's Cannon Barrage. Untargetable for 2 s, long enough to use ahead of Cannon Barrage. (Vladimir W Sanguine Pool → Gangplank R Cannon Barrage)
 - **0.36** range: Vladimir's basic attacks reach 325 units farther than Gangplank's (450 vs 125 attack range). Gangplank has no dash or blink to close the gap. (Vladimir basic attacks → Gangplank basic attacks)
 - **0.26** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Gangplank's Parrrley. Untargetable for 2 s, long enough to use ahead of Parrrley. (Vladimir W Sanguine Pool → Gangplank Q Parrrley)
 - Watch out: Remove Scurvy cleanses Vladimir's Sanguine Pool (slow) after it lands.
 
-### 7. Kindred (net +0.87)
+#### 7. Kindred (net +0.87)
 
 - **0.94** range: Kindred's basic attacks reach 375 units farther than Gangplank's (500 vs 125 attack range). Gangplank has no dash or blink to close the gap. (Kindred basic attacks → Gangplank basic attacks)
 - Watch out: Remove Scurvy cleanses Kindred's Mounting Dread (slow) after it lands.
 
-### 8. Teemo (net +0.85)
+#### 8. Teemo (net +0.85)
 
 - **0.68** range: Teemo's basic attacks reach 375 units farther than Gangplank's (500 vs 125 attack range). Gangplank has no dash or blink to close the gap. (Teemo basic attacks → Gangplank basic attacks)
 - **0.38** blind: Blinding Dart's blind makes Gangplank's basic attacks miss for 3 s. Blind for 3 s on a 7 s cooldown. (Teemo Q Blinding Dart → Gangplank basic attacks)
 - Watch out: Remove Scurvy cleanses Teemo's Blinding Dart (blind) after it lands.
 
-### 9. Master Yi (net +0.83)
+#### 9. Master Yi (net +0.83)
 
 - **0.55** untargetable: Alpha Strike makes Master Yi untargetable, dodging Gangplank's Cannon Barrage. Untargetable for ?; Cannon Barrage takes 0.25 s to land, enough to react. (Master Yi Q Alpha Strike → Gangplank R Cannon Barrage)
 - **0.25** untargetable: Alpha Strike makes Master Yi untargetable, dodging Gangplank's Parrrley. Untargetable for ?; Parrrley takes 0.49 s to land, enough to react. (Master Yi Q Alpha Strike → Gangplank Q Parrrley)
 - **0.11** cleanse: Highlander cleanses Gangplank's Cannon Barrage (slow) after it lands. 85 s cooldown; usable while crowd controlled. (Master Yi R Highlander → Gangplank R Cannon Barrage)
 
-### 10. Zeri (net +0.81)
+#### 10. Zeri (net +0.81)
 
 - **0.88** range: Zeri's basic attacks reach 425 units farther than Gangplank's (550 vs 125 attack range). Gangplank has no dash or blink to close the gap. (Zeri basic attacks → Gangplank basic attacks)
 - Watch out: Remove Scurvy cleanses Zeri's Ultrashock Laser (slow) after it lands.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

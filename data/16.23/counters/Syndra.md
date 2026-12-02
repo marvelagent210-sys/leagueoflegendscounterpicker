@@ -1,5 +1,186 @@
 # Counters to Syndra (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Syndra: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Syndra wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Syndra --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Warwick | +0.85 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | +0.33 |
+| 2 | Sion | +0.85 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | +0.43 |
+| 3 | Master Yi | +0.84 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.95 |
+| 4 | Kled | +0.84 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.33 |
+| 5 | Kassadin | +0.84 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.60 |
+| 6 | K'Sante | +0.83 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.80 |
+| 7 | Ambessa | +0.83 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.85 |
+| 8 | Dr. Mundo | +0.83 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.61 |
+| 9 | Galio | +0.83 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.42 |
+| 10 | Fiora | +0.83 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.73 |
+| 11 | Zeri | +0.83 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.70 |
+| 12 | Diana | +0.82 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.28 |
+| 13 | Shyvana | +0.82 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.71 |
+| 14 | Vel'Koz | +0.82 | +1.00 | +1.00 | +1.00 | +0.17 | – | +0.28 |
+| 15 | Camille | +0.82 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.60 |
+| 16 | Udyr | +0.82 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.64 |
+| 17 | Yorick | +0.82 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.67 |
+| 18 | Fizz | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.32 |
+| 19 | Nasus | +0.82 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.66 |
+| 20 | Xayah | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.48 |
+| 21 | Sylas | +0.82 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.28 |
+| 22 | Trundle | +0.82 | +1.00 | +1.00 | +1.00 | −0.17 | +1.00 | +0.84 |
+| 23 | Lee Sin | +0.81 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.57 |
+| 24 | Gangplank | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.24 |
+| 25 | Rumble | +0.81 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.55 |
+| 26 | Irelia | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.32 |
+| 27 | Nocturne | +0.81 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.55 |
+| 28 | Rengar | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.28 |
+| 29 | Sejuani | +0.81 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.41 |
+| 30 | Aurora | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.50 |
+| 31 | Volibear | +0.81 | +1.00 | +1.00 | +1.00 | −0.12 | +0.95 | +0.59 |
+| 32 | Rammus | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.16 |
+| 33 | Jayce | +0.80 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.28 |
+| 34 | Jax | +0.80 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.26 |
+| 35 | Vi | +0.80 | +1.00 | +1.00 | +1.00 | −0.16 | +1.00 | +0.53 |
+| 36 | Samira | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.49 |
+| 37 | Tryndamere | +0.80 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.30 |
+| 38 | Yasuo | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.06 |
+| 39 | Vayne | +0.80 | +1.00 | +1.00 | +1.00 | −0.00 | – | +0.40 |
+| 40 | Orianna | +0.80 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.50 |
+| 41 | Zaahen | +0.80 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | +0.36 |
+| 42 | Sona | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.29 |
+| 43 | Twitch | +0.79 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.04 |
+| 44 | Mel | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.11 |
+| 45 | Kayle | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.23 |
+| 46 | Maokai | +0.79 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.18 |
+| 47 | Riven | +0.79 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.20 |
+| 48 | Ziggs | +0.79 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.04 |
+| 49 | Zilean | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.27 |
+| 50 | Tristana | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | −0.21 |
+| 51 | Graves | +0.78 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.24 |
+| 52 | Darius | +0.78 | +1.00 | +1.00 | +1.00 | −0.15 | +1.00 | +0.06 |
+| 53 | Lulu | +0.78 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.08 |
+| 54 | Jinx | +0.78 | +1.00 | +1.00 | +1.00 | +0.02 | – | −0.05 |
+| 55 | Olaf | +0.78 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | −0.02 |
+| 56 | Cassiopeia | +0.78 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.03 |
+| 57 | Lucian | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.09 |
+| 58 | Aphelios | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.09 |
+| 59 | Annie | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.06 |
+| 60 | Swain | +0.78 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.17 |
+| 61 | Neeko | +0.77 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.08 |
+| 62 | Milio | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.05 |
+| 63 | Corki | +0.77 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.21 |
+| 64 | Draven | +0.77 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.07 |
+| 65 | Kayn | +0.77 | +0.99 | +1.00 | +1.00 | −0.10 | +0.86 | +0.03 |
+| 66 | Caitlyn | +0.77 | +1.00 | +1.00 | +1.00 | +0.02 | +0.86 | −0.40 |
+| 67 | Kog'Maw | +0.77 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.00 |
+| 68 | Varus | +0.77 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.03 |
+| 69 | Kindred | +0.77 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.04 |
+| 70 | Jhin | +0.77 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.11 |
+| 71 | Heimerdinger | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.16 |
+| 72 | Yunara | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.12 |
+| 73 | Aurelion Sol | +0.77 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.23 |
+| 74 | Akshan | +0.77 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.07 |
+| 75 | Lillia | +0.76 | +0.86 | +1.00 | +1.00 | −0.04 | +0.95 | +0.20 |
+| 76 | Teemo | +0.76 | +1.00 | +1.00 | +1.00 | −0.08 | – | −0.05 |
+| 77 | Miss Fortune | +0.76 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.10 |
+| 78 | Mordekaiser | +0.76 | +0.98 | +1.00 | +0.83 | −0.08 | +0.97 | +0.27 |
+| 79 | Smolder | +0.76 | +1.00 | +1.00 | +1.00 | −0.10 | – | −0.06 |
+| 80 | Hwei | +0.75 | +1.00 | +1.00 | +0.96 | −0.04 | – | −0.14 |
+| 81 | Quinn | +0.75 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.36 |
+| 82 | Ashe | +0.75 | +1.00 | +1.00 | +1.00 | −0.08 | – | −0.19 |
+| 83 | Twisted Fate | +0.75 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.23 |
+| 84 | Kalista | +0.75 | +1.00 | +1.00 | +1.00 | −0.08 | – | −0.23 |
+| 85 | Viego | +0.74 | +0.69 | +1.00 | +1.00 | −0.07 | +1.00 | +0.63 |
+| 86 | Kai'Sa | +0.74 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.46 |
+| 87 | Kennen | +0.74 | +1.00 | +1.00 | +1.00 | −0.13 | – | −0.27 |
+| 88 | Xerath | +0.72 | +1.00 | +0.78 | +0.99 | +0.01 | – | +0.09 |
+| 89 | Ryze | +0.66 | +0.83 | +0.83 | +0.99 | −0.04 | – | −0.28 |
+| 90 | Xin Zhao | +0.66 | +0.57 | +0.87 | +1.00 | +0.05 | +1.00 | −0.19 |
+| 91 | Zed | +0.62 | +1.00 | +1.00 | +1.00 | −0.13 | −1.00 | +0.87 |
+| 92 | Jarvan IV | +0.61 | +1.00 | +1.00 | +1.00 | −0.14 | −1.00 | +0.71 |
+| 93 | Zoe | +0.61 | +0.39 | +1.00 | +1.00 | −0.01 | – | +0.03 |
+| 94 | Karma | +0.60 | +0.78 | +0.61 | +0.98 | −0.00 | – | −0.06 |
+| 95 | Pantheon | +0.60 | +1.00 | +1.00 | +1.00 | −0.10 | −1.00 | +0.26 |
+| 96 | Anivia | +0.60 | +1.00 | +0.37 | +1.00 | −0.09 | – | +0.18 |
+| 97 | Wukong | +0.57 | +0.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.77 |
+| 98 | Azir | +0.56 | +1.00 | +1.00 | +0.00 | −0.02 | – | +0.06 |
+| 99 | Leona | +0.53 | +0.67 | +1.00 | +0.96 | −0.05 | −0.77 | +0.17 |
+| 100 | Nilah | +0.52 | +0.00 | +1.00 | +1.00 | −0.14 | +1.00 | −0.20 |
+| 101 | Rakan | +0.49 | +0.53 | +1.00 | +1.00 | −0.06 | −1.00 | +0.26 |
+| 102 | Braum | +0.44 | +0.02 | +0.91 | +0.68 | −0.05 | +0.77 | +0.10 |
+| 103 | Poppy | +0.44 | +1.00 | +1.00 | −0.87 | −0.08 | +1.00 | +0.51 |
+| 104 | Gwen | +0.43 | +0.16 | +0.13 | +1.00 | +0.17 | +1.00 | +0.63 |
+| 105 | Skarner | +0.37 | +1.00 | +1.00 | −1.00 | −0.12 | +1.00 | −0.22 |
+| 106 | Sett | +0.33 | +1.00 | −0.11 | +1.00 | −0.14 | −1.00 | +0.59 |
+| 107 | Malzahar | +0.32 | +1.00 | +1.00 | −1.00 | −0.07 | – | −0.07 |
+| 108 | Naafiri | +0.31 | +1.00 | −1.00 | +1.00 | +0.09 | +1.00 | −0.06 |
+| 109 | Gragas | +0.31 | +0.09 | +0.08 | +1.00 | +0.00 | +0.56 | +0.22 |
+| 110 | Nidalee | +0.26 | +1.00 | +0.85 | −1.00 | −0.08 | – | −0.30 |
+| 111 | Gnar | +0.26 | +0.49 | +0.47 | +0.70 | −0.05 | −0.98 | −0.30 |
+| 112 | Alistar | +0.26 | −0.04 | −0.05 | +1.00 | −0.10 | +1.00 | −0.02 |
+| 113 | Yone | +0.19 | +1.00 | +1.00 | −1.00 | −0.07 | −1.00 | +0.06 |
+| 114 | Tahm Kench | +0.18 | +0.18 | +0.20 | +0.17 | +0.26 | +0.09 | +0.15 |
+| 115 | Renekton | +0.17 | −0.09 | −0.04 | +1.00 | −0.12 | −0.09 | +0.52 |
+| 116 | Janna | +0.15 | −0.13 | −0.12 | +1.00 | −0.06 | – | +0.11 |
+| 117 | Shen | +0.14 | −0.15 | −0.08 | +1.00 | −0.02 | −0.14 | +0.26 |
+| 118 | Illaoi | +0.13 | −0.27 | −0.07 | +0.96 | −0.08 | +0.41 | −0.15 |
+| 119 | Zac | +0.12 | +0.01 | +1.00 | −0.29 | −0.18 | −0.22 | −0.54 |
+| 120 | Kha'Zix | +0.11 | +1.00 | −1.00 | +1.00 | −0.12 | −1.00 | +0.64 |
+| 121 | Lux | +0.11 | +0.13 | +0.74 | −0.59 | +0.03 | – | −0.05 |
+| 122 | Amumu | +0.10 | −0.09 | −0.10 | +0.35 | −0.02 | +0.64 | +0.25 |
+| 123 | Bel'Veth | +0.08 | −1.00 | +1.00 | +1.00 | −0.01 | −1.00 | −0.35 |
+| 124 | Shaco | +0.08 | −1.00 | +1.00 | +1.00 | −0.10 | −1.00 | −0.18 |
+| 125 | Ezreal | +0.07 | −0.24 | +0.73 | −0.21 | −0.05 | – | −0.30 |
+| 126 | Urgot | +0.00 | −0.16 | −0.16 | +1.00 | −0.04 | −1.00 | −0.22 |
+| 127 | Brand | −0.02 | −0.24 | −0.60 | +1.00 | −0.04 | – | −0.06 |
+| 128 | Nunu & Willump | −0.02 | −0.01 | −0.09 | −0.01 | +0.01 | −0.01 | +0.09 |
+| 129 | Singed | −0.04 | +0.02 | −0.05 | −0.04 | −0.15 | −0.04 | +0.03 |
+| 130 | Ornn | −0.08 | −0.10 | −0.00 | −0.21 | −0.05 | +0.06 | −0.15 |
+| 131 | Karthus | −0.08 | −0.11 | −0.10 | −0.15 | −0.00 | −0.02 | +0.01 |
+| 132 | Nami | −0.11 | +0.51 | −0.06 | −0.99 | −0.03 | – | −0.23 |
+| 133 | Nautilus | −0.12 | −0.05 | −0.05 | −0.06 | +0.00 | −0.86 | +0.11 |
+| 134 | Aatrox | −0.13 | +0.92 | −1.00 | −1.00 | −0.09 | +0.97 | +0.15 |
+| 135 | Rell | −0.18 | +0.00 | −0.21 | +0.00 | −0.06 | −1.00 | −0.37 |
+| 136 | Taric | −0.20 | −0.18 | −0.29 | −0.18 | −0.05 | −0.35 | −0.06 |
+| 137 | Cho'Gath | −0.21 | +0.66 | −0.55 | −0.68 | −0.10 | −0.78 | −0.22 |
+| 138 | Briar | −0.22 | −1.00 | −1.00 | +1.00 | −0.16 | +1.00 | +0.05 |
+| 139 | Zyra | −0.23 | −1.00 | +1.00 | −1.00 | −0.01 | – | −0.16 |
+| 140 | Garen | −0.31 | +1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.10 |
+| 141 | Akali | −0.32 | −0.60 | −0.01 | −0.62 | −0.03 | −0.23 | −0.26 |
+| 142 | Renata Glasc | −0.33 | −0.50 | +0.12 | −1.00 | −0.01 | – | −0.04 |
+| 143 | LeBlanc | −0.35 | −0.53 | −1.00 | +0.33 | −0.02 | – | +0.04 |
+| 144 | Seraphine | −0.36 | −1.00 | −0.44 | +0.33 | −0.11 | – | −0.15 |
+| 145 | Ahri | −0.54 | −1.00 | −1.00 | +0.09 | −0.04 | – | +0.12 |
+| 146 | Vex | −0.57 | −1.00 | −1.00 | +0.00 | −0.09 | – | +0.06 |
+| 147 | Locke | −0.58 | −1.00 | −0.08 | −0.99 | −0.10 | −1.00 | +0.11 |
+| 148 | Katarina | −0.61 | −1.00 | −1.00 | −1.00 | −0.10 | +1.00 | +0.04 |
+| 149 | Hecarim | −0.62 | −1.00 | −1.00 | −1.00 | −0.28 | +1.00 | +0.38 |
+| 150 | Morgana | −0.68 | −1.00 | −0.92 | −0.45 | −0.07 | −1.00 | +0.00 |
+| 151 | Bard | −0.70 | −1.00 | −1.00 | −0.52 | −0.15 | – | −0.02 |
+| 152 | Malphite | −0.74 | −1.00 | −1.00 | −1.00 | +0.24 | −1.00 | +0.45 |
+| 153 | Taliyah | −0.76 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.18 |
+| 154 | Ekko | −0.77 | −0.88 | −0.95 | −1.00 | −0.01 | −1.00 | −0.15 |
+| 155 | Soraka | −0.77 | −1.00 | −0.98 | −0.97 | +0.00 | – | −0.11 |
+| 156 | Senna | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.07 |
+| 157 | Lissandra | −0.78 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.04 |
+| 158 | Sivir | −0.79 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.10 |
+| 159 | Elise | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.18 |
+| 160 | Viktor | −0.80 | −1.00 | −1.00 | −1.00 | −0.11 | – | −0.03 |
+| 161 | Evelynn | −0.80 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | +0.00 |
+| 162 | Blitzcrank | −0.80 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.10 |
+| 163 | Veigar | −0.80 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.24 |
+| 164 | Qiyana | −0.80 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | +0.35 |
+| 165 | Fiddlesticks | −0.81 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.40 |
+| 166 | Ivern | −0.81 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.32 |
+| 167 | Talon | −0.82 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | +0.07 |
+| 168 | Vladimir | −0.82 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.01 |
+| 169 | Rek'Sai | −0.82 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | +0.01 |
+| 170 | Pyke | −0.82 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | +0.23 |
+| 171 | Yuumi | −0.82 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | −0.14 |
+| 172 | Thresh | −0.82 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.17 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Syndra's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,29 +189,29 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Syndra` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Kayle (net +0.97)
+#### 1. Kayle (net +0.97)
 
 - **0.55** invulnerable: Divine Judgment makes Kayle invulnerable to Syndra's Unleashed Power. Invulnerable for 2.5 s, long enough to use ahead of Unleashed Power. (Kayle R Divine Judgment → Syndra R Unleashed Power)
 - **0.44** death prevention: Syndra's Unleashed Power can't execute Kayle during Divine Judgment (invulnerable). Divine Judgment lasts 2.5 s on a 80 s cooldown. (Kayle R Divine Judgment → Syndra R Unleashed Power)
 - **0.18** invulnerable: Divine Judgment makes Kayle invulnerable to Syndra's Scatter the Weak (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Scatter the Weak. (Kayle R Divine Judgment → Syndra E Scatter the Weak)
 
-### 2. Fizz (net +0.94)
+#### 2. Fizz (net +0.94)
 
 - **0.70** untargetable: Playful makes Fizz untargetable, dodging Syndra's Scatter the Weak. Untargetable for 0.75 s; Scatter the Weak takes 0.53 s to land, enough to react. (Fizz E Playful → Syndra E Scatter the Weak)
 - **0.55** untargetable: Playful makes Fizz untargetable, dodging Syndra's Unleashed Power. Untargetable for 0.75 s; Unleashed Power takes 0.25 s to land, enough to react. (Fizz E Playful → Syndra R Unleashed Power)
 - **0.27** untargetable: Playful makes Fizz untargetable, dodging Syndra's Force of Will. Untargetable for 0.75 s; Force of Will lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fizz E Playful → Syndra W Force of Will)
 - Watch out: Syndra's basic attacks reach 375 units farther than Fizz's (550 vs 175 attack range).
 
-### 3. Fiora (net +0.88)
+#### 3. Fiora (net +0.88)
 
 - **0.77** parry: Riposte parries Syndra's Scatter the Weak and stuns back. Parry for 0.75 s; Scatter the Weak takes 0.53 s to land, enough to react. Negating Scatter the Weak's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Syndra E Scatter the Weak)
 - **0.55** parry: Riposte parries Syndra's Unleashed Power. Parry for 0.75 s; Unleashed Power takes 0.25 s to land, enough to react. (Fiora W Riposte → Syndra R Unleashed Power)
 - **0.20** parry: Riposte parries Syndra's Force of Will. Parry for 0.75 s; Force of Will lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fiora W Riposte → Syndra W Force of Will)
 - Watch out: Syndra's basic attacks reach 400 units farther than Fiora's (550 vs 150 attack range).
 
-### 4. Sivir (net +0.86)
+#### 4. Sivir (net +0.86)
 
 - **0.63** spell shield: Spell Shield's spell shield blocks Syndra's Scatter the Weak. Spell shield for 1.5 s, long enough to use ahead of Scatter the Weak. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Syndra E Scatter the Weak)
 - **0.32** spell shield: Spell Shield's spell shield blocks Syndra's Force of Will. Spell shield for 1.5 s, long enough to use ahead of Force of Will. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Syndra W Force of Will)
@@ -77,21 +258,21 @@ Run `npm run matchup -- <champion> Syndra` for the full ledger of a matchup, wit
 * {{tip|Spell shield}} will only block the damage of a single ''sphere''.
 }}. (Sivir E Spell Shield → Syndra R Unleashed Power)
 
-### 5. Vladimir (net +0.85)
+#### 5. Vladimir (net +0.85)
 
 - **0.67** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Syndra's Scatter the Weak. Untargetable for 2 s, long enough to use ahead of Scatter the Weak. (Vladimir W Sanguine Pool → Syndra E Scatter the Weak)
 - **0.55** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Syndra's Unleashed Power. Untargetable for 2 s, long enough to use ahead of Unleashed Power. (Vladimir W Sanguine Pool → Syndra R Unleashed Power)
 - **0.33** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Syndra's Force of Will. Untargetable for 2 s, long enough to use ahead of Force of Will. (Vladimir W Sanguine Pool → Syndra W Force of Will)
 - Watch out: Syndra's basic attacks reach 100 units farther than Vladimir's (550 vs 450 attack range).
 
-### 6. Maokai (net +0.82)
+#### 6. Maokai (net +0.82)
 
 - **0.70** untargetable: Twisted Advance makes Maokai untargetable, dodging Syndra's Scatter the Weak. Untargetable for 1.4 s; Scatter the Weak takes 0.53 s to land, enough to react. (Maokai W Twisted Advance → Syndra E Scatter the Weak)
 - **0.55** untargetable: Twisted Advance makes Maokai untargetable, dodging Syndra's Unleashed Power. Untargetable for 1.4 s; Unleashed Power takes 0.25 s to land, enough to react. (Maokai W Twisted Advance → Syndra R Unleashed Power)
 - **0.25** untargetable: Twisted Advance makes Maokai untargetable, dodging Syndra's Force of Will. Untargetable for 1.4 s; Force of Will lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Maokai W Twisted Advance → Syndra W Force of Will)
 - Watch out: Syndra's basic attacks reach 425 units farther than Maokai's (550 vs 125 attack range).
 
-### 7. Nocturne (net +0.81)
+#### 7. Nocturne (net +0.81)
 
 - **0.70** spell shield: Shroud of Darkness's spell shield blocks Syndra's Scatter the Weak. Spell shield for 1.5 s, long enough to use ahead of Scatter the Weak. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Syndra E Scatter the Weak)
 - **0.38** spell shield: Shroud of Darkness's spell shield blocks Syndra's Force of Will. Spell shield for 1.5 s, long enough to use ahead of Force of Will. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Syndra W Force of Will)
@@ -139,19 +320,19 @@ Run `npm run matchup -- <champion> Syndra` for the full ledger of a matchup, wit
 }}. (Nocturne W Shroud of Darkness → Syndra R Unleashed Power)
 - Watch out: Syndra's basic attacks reach 425 units farther than Nocturne's (550 vs 125 attack range).
 
-### 8. Bard (net +0.78)
+#### 8. Bard (net +0.78)
 
 - **0.55** untargetable: Tempered Fate makes Bard untargetable, dodging Syndra's Unleashed Power. Untargetable for 2.5 s, long enough to use ahead of Unleashed Power. (Bard R Tempered Fate → Syndra R Unleashed Power)
 - **0.36** untargetable: Tempered Fate makes Bard untargetable, dodging Syndra's Scatter the Weak. Untargetable for 2.5 s, long enough to use ahead of Scatter the Weak. (Bard R Tempered Fate → Syndra E Scatter the Weak)
 - **0.21** untargetable: Tempered Fate makes Bard untargetable, dodging Syndra's Force of Will. Untargetable for 2.5 s, long enough to use ahead of Force of Will. (Bard R Tempered Fate → Syndra W Force of Will)
 
-### 9. Lissandra (net +0.78)
+#### 9. Lissandra (net +0.78)
 
 - **0.55** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Syndra's Unleashed Power. Untargetable for 2.5 s, long enough to use ahead of Unleashed Power. (Lissandra R Frozen Tomb → Syndra R Unleashed Power)
 - **0.36** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Syndra's Scatter the Weak. Untargetable for 2.5 s, long enough to use ahead of Scatter the Weak. (Lissandra R Frozen Tomb → Syndra E Scatter the Weak)
 - **0.21** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Syndra's Force of Will. Untargetable for 2.5 s, long enough to use ahead of Force of Will. (Lissandra R Frozen Tomb → Syndra W Force of Will)
 
-### 10. Samira (net +0.74)
+#### 10. Samira (net +0.74)
 
 - **0.55** projectile block: Blade Whirl blocks Syndra's Unleashed Power, a projectile. Blade Whirl for 0.75 s; Unleashed Power takes 0.25 s to land, enough to react. (Samira W Blade Whirl → Syndra R Unleashed Power)
 - **0.28** projectile block: Blade Whirl blocks part of Syndra's Scatter the Weak, a projectile. Blade Whirl for 0.75 s; Scatter the Weak takes 0.53 s to land, enough to react. Only part of the ability is a projectile. Scatter the Weak is blocked by the portion of Wind Wall it collides with. Spheres thrown will stop upon colliding with the wall. {{{{{1<noinclude>|Ability data</noinclude>}}}|Scatter the Weak|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}
@@ -193,7 +374,7 @@ Run `npm run matchup -- <champion> Syndra` for the full ledger of a matchup, wit
 }}. (Samira W Blade Whirl → Syndra E Scatter the Weak)
 - **0.19** projectile block: Blade Whirl blocks Syndra's basic attacks, which are projectiles. Blade Whirl lasts 0.75 s on a 22 s cooldown. (Samira W Blade Whirl → Syndra basic attacks)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

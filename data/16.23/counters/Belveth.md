@@ -1,5 +1,186 @@
 # Counters to Bel'Veth (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Bel'Veth: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Bel'Veth wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Belveth --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.90 | +1.00 | +1.00 | +1.00 | +0.73 | – | +0.02 |
+| 2 | Vayne | +0.87 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.97 |
+| 3 | K'Sante | +0.84 | +1.00 | +1.00 | +1.00 | +0.36 | – | +0.04 |
+| 4 | Nasus | +0.84 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.91 |
+| 5 | Aurora | +0.83 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.47 |
+| 6 | Trundle | +0.83 | +1.00 | +1.00 | +1.00 | −0.00 | – | +0.94 |
+| 7 | Yorick | +0.83 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.96 |
+| 8 | Yasuo | +0.82 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.42 |
+| 9 | Shyvana | +0.82 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.91 |
+| 10 | Gnar | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.06 |
+| 11 | Dr. Mundo | +0.80 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.66 |
+| 12 | Tryndamere | +0.79 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.52 |
+| 13 | Heimerdinger | +0.79 | +1.00 | +0.82 | +1.00 | +0.30 | +0.82 | +0.07 |
+| 14 | Illaoi | +0.76 | +1.00 | +0.97 | +1.00 | +0.09 | – | −0.38 |
+| 15 | Darius | +0.75 | +1.00 | +1.00 | +1.00 | −0.13 | – | −0.04 |
+| 16 | Wukong | +0.74 | +1.00 | +1.00 | +1.00 | −0.41 | – | +0.51 |
+| 17 | Lulu | +0.64 | +1.00 | +1.00 | +1.00 | +0.05 | −0.71 | +0.15 |
+| 18 | Kog'Maw | +0.64 | +1.00 | +1.00 | +0.00 | +0.13 | +1.00 | +0.38 |
+| 19 | Annie | +0.63 | +1.00 | +1.00 | −0.02 | +0.15 | +1.00 | +0.21 |
+| 20 | Elise | +0.58 | +0.88 | +1.00 | +1.00 | +0.03 | −1.00 | +0.06 |
+| 21 | Karma | +0.58 | +0.97 | +0.52 | +0.91 | +0.04 | +0.09 | +0.14 |
+| 22 | Jax | +0.57 | +1.00 | +1.00 | +0.02 | −0.08 | – | +0.45 |
+| 23 | Yone | +0.55 | +1.00 | +1.00 | +0.04 | +0.04 | – | −0.47 |
+| 24 | Kayle | +0.51 | +1.00 | +1.00 | −0.65 | +0.27 | +1.00 | +0.05 |
+| 25 | Ashe | +0.51 | −0.33 | +1.00 | +1.00 | +0.21 | +1.00 | +0.14 |
+| 26 | Orianna | +0.45 | +1.00 | +1.00 | −0.85 | +0.11 | +1.00 | +0.02 |
+| 27 | Zeri | +0.44 | +1.00 | +1.00 | −1.00 | −0.04 | +1.00 | +0.88 |
+| 28 | Aphelios | +0.43 | +1.00 | +1.00 | −1.00 | +0.20 | +1.00 | +0.01 |
+| 29 | Teemo | +0.42 | +1.00 | +1.00 | −1.00 | +0.11 | +1.00 | +0.14 |
+| 30 | Miss Fortune | +0.42 | +1.00 | +1.00 | −1.00 | +0.10 | +1.00 | +0.02 |
+| 31 | Ivern | +0.41 | +1.00 | +1.00 | −1.00 | −0.04 | +1.00 | +0.38 |
+| 32 | Warwick | +0.41 | +1.00 | +1.00 | −1.00 | +0.25 | – | +0.57 |
+| 33 | Twisted Fate | +0.40 | +1.00 | +1.00 | −1.00 | +0.09 | +1.00 | −0.26 |
+| 34 | Corki | +0.40 | +1.00 | +1.00 | −1.00 | −0.01 | +1.00 | +0.03 |
+| 35 | Gwen | +0.39 | +1.00 | +1.00 | −1.00 | +0.22 | – | +0.44 |
+| 36 | Zaahen | +0.39 | +1.00 | +1.00 | −0.96 | +0.07 | – | +0.59 |
+| 37 | Kai'Sa | +0.37 | +1.00 | +0.94 | −1.00 | −0.14 | +1.00 | +0.07 |
+| 38 | Graves | +0.37 | +1.00 | +1.00 | −1.00 | +0.07 | +1.00 | −0.89 |
+| 39 | Ambessa | +0.35 | +1.00 | +1.00 | −1.00 | −0.10 | – | +0.53 |
+| 40 | Cho'Gath | +0.34 | +1.00 | +1.00 | −0.83 | +0.04 | – | −0.71 |
+| 41 | Aatrox | +0.31 | +1.00 | +1.00 | −1.00 | −0.16 | – | +0.13 |
+| 42 | Mordekaiser | +0.29 | +0.76 | +1.00 | −0.99 | +0.03 | – | +0.23 |
+| 43 | Taric | +0.28 | +0.00 | +1.00 | +0.00 | −0.03 | – | +0.13 |
+| 44 | Xin Zhao | +0.28 | +1.00 | +0.98 | −0.97 | −0.25 | – | −0.25 |
+| 45 | Malphite | +0.27 | +1.00 | −1.00 | +1.00 | +0.10 | – | +0.54 |
+| 46 | Camille | +0.25 | +1.00 | −1.00 | +1.00 | +0.17 | – | −0.03 |
+| 47 | Sett | +0.17 | −1.00 | +0.80 | +1.00 | +0.05 | – | −0.03 |
+| 48 | Olaf | +0.17 | +1.00 | −0.48 | +0.00 | −0.17 | – | +0.88 |
+| 49 | Caitlyn | +0.10 | +0.30 | +1.00 | −1.00 | +0.03 | −0.27 | −0.06 |
+| 50 | Sivir | +0.10 | −0.65 | +1.00 | −0.65 | +0.10 | +1.00 | +0.54 |
+| 51 | Cassiopeia | +0.10 | −0.56 | +1.00 | −0.82 | +0.21 | +1.00 | +0.41 |
+| 52 | Quinn | +0.04 | −0.52 | +1.00 | −0.52 | −0.22 | +1.00 | −0.96 |
+| 53 | Yunara | +0.03 | −0.55 | +1.00 | −1.00 | +0.06 | +1.00 | +0.09 |
+| 54 | Xayah | +0.01 | −0.81 | +1.00 | −1.00 | +0.17 | +1.00 | +0.75 |
+| 55 | Jhin | −0.01 | −0.64 | +1.00 | −1.00 | +0.02 | +1.00 | −0.01 |
+| 56 | Jinx | −0.06 | +0.00 | +0.92 | −1.00 | +0.06 | −1.00 | +0.00 |
+| 57 | Milio | −0.06 | −0.91 | +1.00 | −1.00 | +0.20 | +0.85 | −0.01 |
+| 58 | Syndra | −0.08 | −1.00 | +1.00 | −1.00 | +0.01 | +1.00 | +0.35 |
+| 59 | Gangplank | −0.08 | −0.95 | +1.00 | −0.74 | +0.10 | – | +0.92 |
+| 60 | Viktor | −0.08 | −1.00 | +1.00 | −1.00 | +0.03 | +1.00 | +0.24 |
+| 61 | Ezreal | −0.10 | −0.55 | +0.15 | −0.07 | −0.02 | +0.14 | +0.04 |
+| 62 | Vi | −0.13 | −1.00 | +1.00 | −0.50 | −0.13 | – | +0.03 |
+| 63 | Nocturne | −0.17 | +1.00 | −0.95 | −1.00 | −0.08 | – | +0.93 |
+| 64 | Hwei | −0.18 | −1.00 | +0.21 | +0.50 | +0.06 | −1.00 | +0.24 |
+| 65 | Bard | −0.18 | −1.00 | +1.00 | −1.00 | −0.02 | +0.10 | +0.24 |
+| 66 | Nilah | −0.18 | +1.00 | −1.00 | −1.00 | +0.05 | – | +0.54 |
+| 67 | Viego | −0.22 | −0.25 | +0.36 | −1.00 | −0.09 | – | −0.28 |
+| 68 | Rammus | −0.22 | +1.00 | −1.00 | −1.00 | −0.18 | – | +0.54 |
+| 69 | Sion | −0.22 | +0.00 | +0.00 | −1.00 | −0.14 | – | +0.40 |
+| 70 | Neeko | −0.23 | −0.71 | +0.49 | −1.00 | −0.00 | +0.44 | −0.38 |
+| 71 | Pantheon | −0.25 | +1.00 | −1.00 | −1.00 | +0.06 | – | −0.58 |
+| 72 | Poppy | −0.26 | −1.00 | −1.00 | +1.00 | +0.24 | – | +0.60 |
+| 73 | Morgana | −0.28 | −1.00 | −0.69 | +1.00 | +0.08 | −1.00 | +0.72 |
+| 74 | Braum | −0.34 | −1.00 | −1.00 | +1.00 | −0.15 | – | +0.38 |
+| 75 | Brand | −0.34 | −1.00 | +0.00 | −1.00 | +0.06 | +0.95 | +0.05 |
+| 76 | Garen | −0.34 | −1.00 | −1.00 | +1.00 | −0.11 | – | +0.13 |
+| 77 | Jayce | −0.35 | −1.00 | −1.00 | +1.00 | −0.26 | – | +0.50 |
+| 78 | Tristana | −0.52 | −0.89 | −0.95 | −1.00 | +0.18 | +1.00 | +0.21 |
+| 79 | Zilean | −0.54 | −1.00 | −0.29 | −1.00 | −0.01 | −0.29 | +0.18 |
+| 80 | Tahm Kench | −0.56 | −1.00 | −0.09 | −1.00 | −0.11 | – | −0.30 |
+| 81 | Kled | −0.56 | −0.54 | −1.00 | −0.68 | +0.01 | – | +0.26 |
+| 82 | Samira | −0.57 | −0.94 | −0.91 | −1.00 | +0.02 | +0.91 | +0.03 |
+| 83 | Kalista | −0.63 | −1.00 | −1.00 | −1.00 | −0.17 | +1.00 | +0.01 |
+| 84 | Udyr | −0.66 | −1.00 | −1.00 | −0.85 | +0.17 | – | +0.95 |
+| 85 | Rengar | −0.72 | −1.00 | −1.00 | −1.00 | +0.13 | – | +0.75 |
+| 86 | Kennen | −0.72 | −1.00 | −1.00 | −1.00 | −0.00 | −0.21 | +0.00 |
+| 87 | Aurelion Sol | −0.72 | −1.00 | −1.00 | −1.00 | +0.52 | −1.00 | −0.02 |
+| 88 | Rumble | −0.73 | −1.00 | −0.78 | −1.00 | −0.21 | – | +0.44 |
+| 89 | Master Yi | −0.73 | −0.77 | −1.00 | −1.00 | +0.01 | −1.00 | +0.21 |
+| 90 | Ornn | −0.73 | −1.00 | −1.00 | −1.00 | +0.28 | – | +0.01 |
+| 91 | Anivia | −0.73 | −0.76 | −1.00 | −1.00 | −0.04 | −1.00 | +0.23 |
+| 92 | Kassadin | −0.74 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.52 |
+| 93 | Volibear | −0.75 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.41 |
+| 94 | Leona | −0.75 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.54 |
+| 95 | Gragas | −0.75 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.51 |
+| 96 | Briar | −0.75 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.41 |
+| 97 | Alistar | −0.75 | −1.00 | −1.00 | −1.00 | +0.08 | – | +0.22 |
+| 98 | Irelia | −0.75 | −1.00 | −0.98 | −1.00 | −0.09 | – | +0.64 |
+| 99 | Mel | −0.76 | −1.00 | −0.89 | −1.00 | +0.01 | −0.90 | +0.14 |
+| 100 | Amumu | −0.76 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.52 |
+| 101 | Kayn | −0.76 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.42 |
+| 102 | Lucian | −0.76 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | +0.50 |
+| 103 | Zed | −0.76 | −1.00 | −1.00 | −1.00 | −0.12 | – | +0.65 |
+| 104 | Karthus | −0.76 | −1.00 | −1.00 | −1.00 | +0.20 | −1.00 | +0.16 |
+| 105 | Lissandra | −0.76 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | +0.25 |
+| 106 | Sejuani | −0.76 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.36 |
+| 107 | Maokai | −0.76 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.26 |
+| 108 | Sona | −0.76 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.52 |
+| 109 | Nunu & Willump | −0.77 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.17 |
+| 110 | Janna | −0.77 | −1.00 | −1.00 | −1.00 | +0.04 | −0.75 | +0.07 |
+| 111 | Zac | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.02 |
+| 112 | Ziggs | −0.77 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | +0.10 |
+| 113 | Varus | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | −0.89 | +0.34 |
+| 114 | Vex | −0.77 | −0.97 | −1.00 | −0.97 | +0.01 | −1.00 | +0.25 |
+| 115 | Twitch | −0.77 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | +0.24 |
+| 116 | Evelynn | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.01 |
+| 117 | Shen | −0.77 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.29 |
+| 118 | Singed | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.04 |
+| 119 | Galio | −0.77 | −1.00 | −1.00 | −1.00 | −0.05 | – | +0.20 |
+| 120 | Lee Sin | −0.77 | −0.96 | −1.00 | −1.00 | −0.18 | – | +0.38 |
+| 121 | Nami | −0.78 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | +0.21 |
+| 122 | Fizz | −0.78 | −1.00 | −1.00 | −1.00 | −0.17 | – | +0.56 |
+| 123 | Renekton | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.09 |
+| 124 | Rakan | −0.78 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.26 |
+| 125 | Xerath | −0.78 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.37 |
+| 126 | Veigar | −0.78 | −0.99 | −0.94 | −0.99 | +0.02 | −1.00 | −0.02 |
+| 127 | Taliyah | −0.78 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.23 |
+| 128 | Lillia | −0.78 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.55 |
+| 129 | Seraphine | −0.78 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | +0.19 |
+| 130 | Kindred | −0.78 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | +0.07 |
+| 131 | Riven | −0.78 | −1.00 | −1.00 | −1.00 | −0.22 | – | +0.57 |
+| 132 | Azir | −0.78 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | +0.03 |
+| 133 | Hecarim | −0.78 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.19 |
+| 134 | Smolder | −0.78 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | +0.03 |
+| 135 | Senna | −0.78 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | +0.08 |
+| 136 | Ryze | −0.79 | −1.00 | −0.97 | −1.00 | +0.08 | −1.00 | −0.09 |
+| 137 | Skarner | −0.79 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.07 |
+| 138 | Fiddlesticks | −0.79 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | +0.03 |
+| 139 | Zoe | −0.79 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.06 |
+| 140 | Ahri | −0.79 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.35 |
+| 141 | Akshan | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.17 |
+| 142 | Soraka | −0.79 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.02 |
+| 143 | Nautilus | −0.79 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.18 |
+| 144 | Naafiri | −0.79 | −1.00 | −1.00 | −1.00 | −0.14 | – | +0.15 |
+| 145 | Draven | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.09 |
+| 146 | Sylas | −0.80 | −1.00 | −1.00 | −1.00 | −0.23 | – | +0.36 |
+| 147 | Vel'Koz | −0.80 | −1.00 | −1.00 | −1.00 | +0.20 | −1.00 | −0.53 |
+| 148 | LeBlanc | −0.80 | −1.00 | −0.98 | −1.00 | −0.07 | −1.00 | +0.18 |
+| 149 | Jarvan IV | −0.80 | −1.00 | −1.00 | −1.00 | −0.39 | – | +0.81 |
+| 150 | Zyra | −0.80 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.09 |
+| 151 | Locke | −0.80 | −1.00 | −1.00 | −1.00 | −0.00 | – | −0.40 |
+| 152 | Yuumi | −0.80 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.04 |
+| 153 | Akali | −0.80 | −1.00 | −1.00 | −1.00 | −0.23 | – | +0.21 |
+| 154 | Nidalee | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.08 |
+| 155 | Malzahar | −0.81 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.19 |
+| 156 | Urgot | −0.81 | −1.00 | −1.00 | −1.00 | +0.25 | −1.00 | −0.94 |
+| 157 | Blitzcrank | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.32 |
+| 158 | Kha'Zix | −0.81 | −1.00 | −1.00 | −1.00 | −0.36 | – | +0.45 |
+| 159 | Ekko | −0.81 | −1.00 | −1.00 | −1.00 | −0.20 | – | −0.07 |
+| 160 | Talon | −0.82 | −1.00 | −1.00 | −1.00 | −0.36 | – | +0.33 |
+| 161 | Katarina | −0.83 | −1.00 | −1.00 | −1.00 | −0.35 | – | +0.20 |
+| 162 | Shaco | −0.83 | −1.00 | −1.00 | −1.00 | −0.31 | – | +0.06 |
+| 163 | Diana | −0.83 | −1.00 | −1.00 | −1.00 | −0.20 | – | −0.29 |
+| 164 | Thresh | −0.83 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | −0.40 |
+| 165 | Swain | −0.83 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.92 |
+| 166 | Lux | −0.83 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.75 |
+| 167 | Vladimir | −0.84 | −1.00 | −1.00 | −1.00 | −0.30 | −1.00 | +0.18 |
+| 168 | Renata Glasc | −0.84 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.73 |
+| 169 | Rek'Sai | −0.84 | −1.00 | −1.00 | −1.00 | −0.39 | – | +0.04 |
+| 170 | Qiyana | −0.85 | −1.00 | −1.00 | −1.00 | −0.54 | – | +0.27 |
+| 171 | Rell | −0.85 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | −0.52 |
+| 172 | Pyke | −0.88 | −1.00 | −1.00 | −1.00 | −0.58 | – | −0.03 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Bel'Veth's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,68 +189,68 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Belveth` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Singed (net +1.65)
+#### 1. Singed (net +1.65)
 
 - **0.49** grounding: Mega Adhesive grounds Bel'Veth, who then can't cast Endless Banquet. Grounded while in the area; 13 s cooldown. (Singed W Mega Adhesive → Bel'Veth R Endless Banquet)
 - **0.44** grounding: Mega Adhesive grounds Bel'Veth, who then can't cast Void Surge. Grounded while in the area; 13 s cooldown. (Singed W Mega Adhesive → Bel'Veth Q Void Surge)
 - **0.40** anti-heal: Insanity Potion's Grievous Wounds cuts Bel'Veth's healing from Endless Banquet by 40%. (Singed R Insanity Potion → Bel'Veth R Endless Banquet)
 
-### 2. Yuumi (net +1.13)
+#### 2. Yuumi (net +1.13)
 
 - **1.00** untargetable: You and Me! makes Yuumi untargetable, dodging Bel'Veth's Endless Banquet. Untargetable for ?; Endless Banquet takes 1 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Bel'Veth R Endless Banquet)
 - **0.70** untargetable: You and Me! makes Yuumi untargetable, dodging Bel'Veth's Above and Below. Untargetable for ?; Above and Below takes 0.5 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Bel'Veth W Above and Below)
 - **0.20** range: Yuumi's basic attacks reach 275 units farther than Bel'Veth's (425 vs 150 attack range). Bel'Veth closes the gap with Endless Banquet, Void Surge. (Yuumi basic attacks → Bel'Veth basic attacks)
 - Watch out: Above and Below's airborne interrupts Yuumi's Final Chapter (normal channel).
 
-### 3. Sivir (net +0.97)
+#### 3. Sivir (net +0.97)
 
 - **0.47** spell shield: Spell Shield's spell shield blocks Bel'Veth's Above and Below. Spell shield for 1.5 s, long enough to use ahead of Above and Below. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Bel'Veth W Above and Below)
 - **0.43** spell shield: Spell Shield's spell shield blocks Bel'Veth's Endless Banquet. Spell shield for 1.5 s, long enough to use ahead of Endless Banquet. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Bel'Veth R Endless Banquet)
 - **0.29** range: Sivir's basic attacks reach 350 units farther than Bel'Veth's (500 vs 150 attack range). Bel'Veth closes the gap with Endless Banquet, Void Surge. (Sivir basic attacks → Bel'Veth basic attacks)
 
-### 4. Fizz (net +0.94)
+#### 4. Fizz (net +0.94)
 
 - **0.70** untargetable: Playful makes Fizz untargetable, dodging Bel'Veth's Above and Below. Untargetable for 0.75 s; Above and Below takes 0.5 s to land, enough to react. (Fizz E Playful → Bel'Veth W Above and Below)
 - **0.48** untargetable: Playful makes Fizz untargetable, dodging Bel'Veth's Endless Banquet. Untargetable for 0.75 s; Endless Banquet takes 1 s to land, enough to react. (Fizz E Playful → Bel'Veth R Endless Banquet)
 
-### 5. Nocturne (net +0.86)
+#### 5. Nocturne (net +0.86)
 
 - **0.56** spell shield: Shroud of Darkness's spell shield blocks Bel'Veth's Above and Below. Spell shield for 1.5 s, long enough to use ahead of Above and Below. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Bel'Veth W Above and Below)
 - **0.45** spell shield: Shroud of Darkness's spell shield blocks Bel'Veth's Endless Banquet. Spell shield for 1.5 s, long enough to use ahead of Endless Banquet. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Bel'Veth R Endless Banquet)
 - **0.07** cc immunity: Paranoia is displacement immune, ignoring Bel'Veth's Above and Below (airborne) during it. Only during Paranoia. (Nocturne R Paranoia → Bel'Veth W Above and Below)
 
-### 6. Cassiopeia (net +0.85)
+#### 6. Cassiopeia (net +0.85)
 
 - **0.48** grounding: Miasma grounds Bel'Veth, who then can't cast Endless Banquet. Grounded while in the area; 16 s cooldown. (Cassiopeia W Miasma → Bel'Veth R Endless Banquet)
 - **0.43** grounding: Miasma grounds Bel'Veth, who then can't cast Void Surge. Grounded while in the area; 16 s cooldown. (Cassiopeia W Miasma → Bel'Veth Q Void Surge)
 - **0.15** range: Cassiopeia's basic attacks reach 400 units farther than Bel'Veth's (550 vs 150 attack range). Bel'Veth closes the gap with Endless Banquet, Void Surge. (Cassiopeia basic attacks → Bel'Veth basic attacks)
 
-### 7. Maokai (net +0.85)
+#### 7. Maokai (net +0.85)
 
 - **0.62** untargetable: Twisted Advance makes Maokai untargetable, dodging Bel'Veth's Above and Below. Untargetable for 1.4 s; Above and Below takes 0.5 s to land, enough to react. (Maokai W Twisted Advance → Bel'Veth W Above and Below)
 - **0.46** untargetable: Twisted Advance makes Maokai untargetable, dodging Bel'Veth's Endless Banquet. Untargetable for 1.4 s; Endless Banquet takes 1 s to land, enough to react. (Maokai W Twisted Advance → Bel'Veth R Endless Banquet)
 
-### 8. Fiora (net +0.83)
+#### 8. Fiora (net +0.83)
 
 - **0.59** parry: Riposte parries Bel'Veth's Above and Below and stuns back. Parry for 0.75 s; Above and Below takes 0.5 s to land, enough to react. Negating Above and Below's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Bel'Veth W Above and Below)
 - **0.44** parry: Riposte parries Bel'Veth's Endless Banquet. Parry for 0.75 s; Endless Banquet takes 1 s to land, enough to react. (Fiora W Riposte → Bel'Veth R Endless Banquet)
 - **0.09** attack speed slow: Riposte cuts Bel'Veth's attack speed by 25% for 2 s. 2 s on a 16 s cooldown. (Fiora W Riposte → Bel'Veth basic attacks)
 
-### 9. Xayah (net +0.81)
+#### 9. Xayah (net +0.81)
 
 - **0.41** untargetable: Featherstorm makes Xayah untargetable, dodging Bel'Veth's Endless Banquet. Untargetable for 1.5 s, long enough to use ahead of Endless Banquet. (Xayah R Featherstorm → Bel'Veth R Endless Banquet)
 - **0.31** untargetable: Featherstorm makes Xayah untargetable, dodging Bel'Veth's Above and Below. Untargetable for 1.5 s, long enough to use ahead of Above and Below. (Xayah R Featherstorm → Bel'Veth W Above and Below)
 - **0.24** range: Xayah's basic attacks reach 375 units farther than Bel'Veth's (525 vs 150 attack range). Bel'Veth closes the gap with Endless Banquet, Void Surge. (Xayah basic attacks → Bel'Veth basic attacks)
 
-### 10. Bard (net +0.79)
+#### 10. Bard (net +0.79)
 
 - **0.41** untargetable: Tempered Fate makes Bard untargetable, dodging Bel'Veth's Endless Banquet. Untargetable for 2.5 s, long enough to use ahead of Endless Banquet. (Bard R Tempered Fate → Bel'Veth R Endless Banquet)
 - **0.32** untargetable: Tempered Fate makes Bard untargetable, dodging Bel'Veth's Above and Below. Untargetable for 2.5 s, long enough to use ahead of Above and Below. (Bard R Tempered Fate → Bel'Veth W Above and Below)
 - **0.22** range: Bard's basic attacks reach 350 units farther than Bel'Veth's (500 vs 150 attack range). Bel'Veth closes the gap with Endless Banquet, Void Surge. (Bard basic attacks → Bel'Veth basic attacks)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

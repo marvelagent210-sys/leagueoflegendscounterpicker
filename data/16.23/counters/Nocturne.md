@@ -1,5 +1,186 @@
 # Counters to Nocturne (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Nocturne: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Nocturne wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Nocturne --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Teemo | +0.84 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | +0.08 |
+| 2 | Yorick | +0.83 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.67 |
+| 3 | Poppy | +0.83 | +1.00 | +1.00 | +1.00 | +0.24 | – | +0.12 |
+| 4 | Malphite | +0.82 | +1.00 | +1.00 | +1.00 | +0.22 | – | +0.14 |
+| 5 | Vayne | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | −0.01 |
+| 6 | Gangplank | +0.81 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.16 |
+| 7 | Kog'Maw | +0.81 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | −0.36 |
+| 8 | Fiora | +0.80 | +1.00 | +1.00 | +1.00 | +0.15 | – | +0.02 |
+| 9 | Ornn | +0.80 | +1.00 | +1.00 | +1.00 | +0.18 | – | −0.22 |
+| 10 | Aphelios | +0.79 | +1.00 | +1.00 | +1.00 | +0.26 | +1.00 | −0.95 |
+| 11 | Ivern | +0.79 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | −0.64 |
+| 12 | Darius | +0.79 | +1.00 | +1.00 | +1.00 | +0.21 | – | −0.44 |
+| 13 | Warwick | +0.79 | +1.00 | +1.00 | +1.00 | +0.17 | – | −0.36 |
+| 14 | Shyvana | +0.79 | +1.00 | +1.00 | +1.00 | +0.15 | – | −0.33 |
+| 15 | Cho'Gath | +0.78 | +1.00 | +1.00 | +1.00 | +0.24 | – | −0.61 |
+| 16 | Olaf | +0.78 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.01 |
+| 17 | Shen | +0.78 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.02 |
+| 18 | Diana | +0.78 | +1.00 | +1.00 | +1.00 | +0.12 | – | −0.35 |
+| 19 | Kalista | +0.78 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.77 |
+| 20 | Udyr | +0.78 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.15 |
+| 21 | Lee Sin | +0.77 | +1.00 | +1.00 | +1.00 | +0.02 | – | −0.15 |
+| 22 | Jax | +0.77 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.27 |
+| 23 | Alistar | +0.77 | +1.00 | +1.00 | +1.00 | +0.09 | – | −0.42 |
+| 24 | Aatrox | +0.77 | +1.00 | +1.00 | +1.00 | +0.25 | – | −0.90 |
+| 25 | K'Sante | +0.77 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.67 |
+| 26 | Nasus | +0.77 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.14 |
+| 27 | Kled | +0.76 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.47 |
+| 28 | Taric | +0.76 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.31 |
+| 29 | Trundle | +0.76 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.39 |
+| 30 | Renekton | +0.76 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.43 |
+| 31 | Tryndamere | +0.76 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.43 |
+| 32 | Wukong | +0.75 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.64 |
+| 33 | Kayn | +0.75 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.57 |
+| 34 | Illaoi | +0.75 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.40 |
+| 35 | Rammus | +0.75 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.27 |
+| 36 | Dr. Mundo | +0.75 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.34 |
+| 37 | Braum | +0.75 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.53 |
+| 38 | Yasuo | +0.64 | +0.77 | +0.79 | +0.79 | +0.15 | – | +0.17 |
+| 39 | Lulu | +0.59 | +1.00 | +1.00 | +1.00 | +0.14 | −1.00 | −0.54 |
+| 40 | Gwen | +0.58 | +0.95 | +0.48 | +0.86 | +0.12 | – | −0.61 |
+| 41 | Maokai | +0.51 | +0.00 | +1.00 | +1.00 | +0.19 | – | −0.45 |
+| 42 | Kennen | +0.45 | +0.82 | −0.09 | +1.00 | +0.15 | +0.49 | −0.06 |
+| 43 | Quinn | +0.35 | +1.00 | +1.00 | −0.09 | +0.11 | −1.00 | −0.97 |
+| 44 | Xin Zhao | +0.34 | −0.44 | +1.00 | +1.00 | +0.01 | – | −0.76 |
+| 45 | Neeko | +0.32 | +0.88 | +0.87 | −1.00 | +0.17 | +0.87 | −0.65 |
+| 46 | Volibear | +0.27 | +1.00 | −0.86 | +1.00 | +0.11 | – | −0.20 |
+| 47 | Jayce | +0.25 | +1.00 | −1.00 | +1.00 | +0.15 | – | +0.04 |
+| 48 | Camille | +0.24 | +0.00 | +0.00 | +1.00 | +0.08 | – | +0.00 |
+| 49 | Pantheon | +0.19 | +0.00 | +0.00 | +1.00 | −0.03 | – | −0.57 |
+| 50 | Rek'Sai | +0.18 | +1.00 | −1.00 | +1.00 | −0.03 | – | −0.70 |
+| 51 | Bel'Veth | +0.17 | +0.95 | −1.00 | +1.00 | +0.08 | – | −0.93 |
+| 52 | Tristana | +0.17 | +1.00 | +1.00 | −1.00 | +0.07 | −1.00 | −0.84 |
+| 53 | Sion | +0.15 | +0.50 | +0.00 | +0.00 | −0.02 | – | +0.29 |
+| 54 | Anivia | +0.13 | +0.14 | +0.21 | +0.16 | −0.08 | +0.24 | −0.06 |
+| 55 | Kayle | +0.12 | +0.00 | +1.00 | −1.00 | +0.71 | +0.00 | −0.68 |
+| 56 | Skarner | +0.05 | +0.00 | +1.00 | −1.00 | +0.02 | – | −0.19 |
+| 57 | Irelia | +0.00 | −0.93 | +1.00 | +0.00 | +0.07 | – | −0.51 |
+| 58 | Karma | +0.00 | −0.71 | +0.23 | +1.00 | +0.08 | −0.69 | −0.36 |
+| 59 | Brand | +0.00 | +0.01 | −0.03 | +0.04 | +0.07 | +0.09 | −0.47 |
+| 60 | Xayah | −0.09 | +1.00 | −1.00 | −1.00 | +0.30 | +1.00 | −0.74 |
+| 61 | Ezreal | −0.10 | +0.66 | −0.02 | −0.87 | +0.04 | −0.50 | −0.86 |
+| 62 | Zaahen | −0.12 | −0.59 | +1.00 | −1.00 | +0.17 | – | −0.73 |
+| 63 | Mordekaiser | −0.16 | +0.28 | −1.00 | +0.14 | +0.05 | – | +0.01 |
+| 64 | Orianna | −0.19 | −1.00 | −1.00 | +1.00 | +0.17 | +1.00 | −0.35 |
+| 65 | Master Yi | −0.20 | −1.00 | +1.00 | −1.00 | +0.05 | – | +0.21 |
+| 66 | Garen | −0.23 | +0.00 | +0.00 | −1.00 | +0.12 | – | −0.51 |
+| 67 | Elise | −0.31 | +1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.71 |
+| 68 | Akali | −0.37 | +0.44 | −1.00 | −1.00 | +0.09 | – | −0.20 |
+| 69 | Heimerdinger | −0.40 | −1.00 | −1.00 | +1.00 | +0.16 | −1.00 | −0.53 |
+| 70 | Ambessa | −0.47 | +0.00 | −1.00 | −1.00 | +0.41 | – | −0.76 |
+| 71 | Riven | −0.50 | +0.00 | −1.00 | −1.00 | +0.23 | – | −0.64 |
+| 72 | Rakan | −0.53 | +0.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.18 |
+| 73 | Lissandra | −0.55 | −1.00 | −0.06 | −1.00 | +0.07 | −1.00 | +0.07 |
+| 74 | Zeri | −0.58 | −1.00 | −1.00 | −1.00 | +0.12 | +1.00 | −0.01 |
+| 75 | Jinx | −0.69 | −0.45 | −1.00 | −1.00 | +0.13 | −1.00 | −0.96 |
+| 76 | Zac | −0.72 | −0.80 | −0.99 | −0.93 | −0.00 | – | −0.21 |
+| 77 | Aurelion Sol | −0.72 | −1.00 | −1.00 | −1.00 | +0.56 | −1.00 | −0.14 |
+| 78 | Rengar | −0.73 | −1.00 | −1.00 | −1.00 | +0.50 | – | −0.65 |
+| 79 | Gnar | −0.73 | −1.00 | −1.00 | −1.00 | +0.33 | −0.63 | −0.43 |
+| 80 | Kassadin | −0.76 | −1.00 | −1.00 | −1.00 | +0.09 | – | +0.01 |
+| 81 | Jarvan IV | −0.77 | −1.00 | −1.00 | −1.00 | +0.17 | – | −0.30 |
+| 82 | Sylas | −0.77 | −1.00 | −1.00 | −1.00 | +0.11 | – | −0.11 |
+| 83 | Singed | −0.78 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.01 |
+| 84 | Zilean | −0.78 | −1.00 | −1.00 | −1.00 | +0.32 | −1.00 | −0.56 |
+| 85 | Ryze | −0.78 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | −0.13 |
+| 86 | Vel'Koz | −0.78 | −1.00 | −1.00 | −1.00 | +0.27 | −1.00 | −0.44 |
+| 87 | Sejuani | −0.78 | −1.00 | −1.00 | −1.00 | +0.06 | – | −0.26 |
+| 88 | Sett | −0.78 | −1.00 | −1.00 | −1.00 | +0.09 | – | −0.39 |
+| 89 | Annie | −0.79 | −1.00 | −1.00 | −1.00 | +0.18 | −1.00 | −0.25 |
+| 90 | Kha'Zix | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.08 |
+| 91 | Ziggs | −0.79 | −1.00 | −1.00 | −1.00 | +0.25 | −1.00 | −0.47 |
+| 92 | Ahri | −0.79 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.08 |
+| 93 | Hecarim | −0.79 | −1.00 | −1.00 | −1.00 | +0.17 | – | −0.69 |
+| 94 | Galio | −0.79 | −1.00 | −1.00 | −1.00 | +0.17 | – | −0.72 |
+| 95 | Lucian | −0.79 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −0.28 |
+| 96 | Lillia | −0.79 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.01 |
+| 97 | Tahm Kench | −0.79 | −1.00 | −1.00 | −1.00 | +0.00 | – | −0.25 |
+| 98 | Caitlyn | −0.79 | −1.00 | −1.00 | −1.00 | +0.32 | −1.00 | −0.80 |
+| 99 | Locke | −0.79 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.25 |
+| 100 | Amumu | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.20 |
+| 101 | Fizz | −0.79 | −1.00 | −1.00 | −1.00 | +0.10 | – | −0.59 |
+| 102 | Evelynn | −0.79 | −1.00 | −1.00 | −1.00 | +0.15 | – | −0.74 |
+| 103 | Miss Fortune | −0.80 | −1.00 | −1.00 | −1.00 | +0.20 | −1.00 | −0.53 |
+| 104 | Mel | −0.80 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | −0.47 |
+| 105 | Renata Glasc | −0.80 | −1.00 | −1.00 | −1.00 | +0.30 | −1.00 | −0.87 |
+| 106 | Akshan | −0.80 | −1.00 | −1.00 | −1.00 | +0.18 | −1.00 | −0.52 |
+| 107 | Taliyah | −0.80 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.20 |
+| 108 | Aurora | −0.80 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.33 |
+| 109 | Sivir | −0.80 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.41 |
+| 110 | Morgana | −0.80 | −1.00 | −1.00 | −1.00 | +0.18 | −1.00 | −0.53 |
+| 111 | Zed | −0.80 | −1.00 | −1.00 | −1.00 | −0.00 | – | −0.40 |
+| 112 | Vi | −0.80 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.61 |
+| 113 | Rumble | −0.80 | −1.00 | −1.00 | −1.00 | −0.00 | – | −0.43 |
+| 114 | Leona | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.52 |
+| 115 | Twitch | −0.80 | −1.00 | −1.00 | −1.00 | +0.21 | −1.00 | −0.67 |
+| 116 | Smolder | −0.80 | −1.00 | −1.00 | −1.00 | +0.23 | −1.00 | −0.76 |
+| 117 | Katarina | −0.80 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.40 |
+| 118 | Nautilus | −0.81 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.30 |
+| 119 | Cassiopeia | −0.81 | −1.00 | −1.00 | −1.00 | +0.21 | −1.00 | −0.74 |
+| 120 | Viego | −0.81 | −1.00 | −1.00 | −1.00 | +0.08 | – | −0.74 |
+| 121 | Veigar | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.34 |
+| 122 | Yone | −0.81 | −1.00 | −1.00 | −1.00 | +0.16 | – | −1.00 |
+| 123 | Karthus | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.34 |
+| 124 | Kindred | −0.81 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.58 |
+| 125 | Senna | −0.81 | −1.00 | −1.00 | −1.00 | +0.25 | −1.00 | −0.93 |
+| 126 | Syndra | −0.81 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.55 |
+| 127 | Shaco | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.67 |
+| 128 | Ashe | −0.81 | −1.00 | −1.00 | −1.00 | +0.27 | −1.00 | −1.00 |
+| 129 | Rell | −0.81 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.59 |
+| 130 | Milio | −0.81 | −1.00 | −1.00 | −0.96 | +0.20 | −1.00 | −1.00 |
+| 131 | Swain | −0.81 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.61 |
+| 132 | Zyra | −0.81 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.45 |
+| 133 | Yunara | −0.81 | −1.00 | −1.00 | −1.00 | +0.24 | −1.00 | −0.94 |
+| 134 | Sona | −0.81 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.68 |
+| 135 | Hwei | −0.81 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.54 |
+| 136 | Nunu & Willump | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.61 |
+| 137 | Nami | −0.81 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.62 |
+| 138 | Viktor | −0.81 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.56 |
+| 139 | Xerath | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.41 |
+| 140 | Talon | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.63 |
+| 141 | Ekko | −0.81 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.58 |
+| 142 | Urgot | −0.82 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.52 |
+| 143 | Azir | −0.82 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.61 |
+| 144 | Jhin | −0.82 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.50 |
+| 145 | Vex | −0.82 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.38 |
+| 146 | Zoe | −0.82 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.48 |
+| 147 | Varus | −0.82 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.77 |
+| 148 | Gragas | −0.82 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.40 |
+| 149 | Bard | −0.82 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.79 |
+| 150 | Janna | −0.82 | −1.00 | −1.00 | −1.00 | +0.19 | −1.00 | −0.97 |
+| 151 | Naafiri | −0.82 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.74 |
+| 152 | Vladimir | −0.82 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.41 |
+| 153 | Malzahar | −0.82 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.51 |
+| 154 | Seraphine | −0.82 | −1.00 | −1.00 | −1.00 | +0.18 | −1.00 | −0.96 |
+| 155 | Qiyana | −0.82 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.84 |
+| 156 | Corki | −0.82 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | −0.89 |
+| 157 | Soraka | −0.82 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.63 |
+| 158 | Fiddlesticks | −0.82 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.69 |
+| 159 | LeBlanc | −0.82 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.53 |
+| 160 | Samira | −0.82 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.71 |
+| 161 | Graves | −0.83 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | −1.00 |
+| 162 | Blitzcrank | −0.83 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.54 |
+| 163 | Thresh | −0.83 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.70 |
+| 164 | Draven | −0.83 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.85 |
+| 165 | Yuumi | −0.83 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.78 |
+| 166 | Nidalee | −0.83 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.72 |
+| 167 | Lux | −0.83 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.84 |
+| 168 | Kai'Sa | −0.84 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.98 |
+| 169 | Twisted Fate | −0.84 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.87 |
+| 170 | Pyke | −0.85 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | −0.96 |
+| 171 | Nilah | −0.86 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.86 |
+| 172 | Briar | −0.87 | −1.00 | −1.00 | −1.00 | −0.26 | – | −0.95 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Nocturne's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,9 +189,9 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Nocturne` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Sivir (net +1.51)
+#### 1. Sivir (net +1.51)
 
 - **0.90** spell shield: Spell Shield's spell shield blocks Nocturne's Paranoia. Spell shield for 1.5 s, long enough to use ahead of Paranoia. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Nocturne R Paranoia)
 - **0.47** range: Sivir's basic attacks reach 375 units farther than Nocturne's (500 vs 125 attack range). Nocturne closes the gap with Paranoia. (Sivir basic attacks → Nocturne basic attacks)
@@ -48,68 +229,68 @@ Run `npm run matchup -- <champion> Nocturne` for the full ledger of a matchup, w
 * {{tip|Spell shield}} will block the tether's application but not the damage and aftereffects of one already applied.
 }}. (Sivir E Spell Shield → Nocturne E Unspeakable Horror)
 
-### 2. Vladimir (net +0.87)
+#### 2. Vladimir (net +0.87)
 
 - **0.90** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Nocturne's Paranoia. Untargetable for 2 s, long enough to use ahead of Paranoia. (Vladimir W Sanguine Pool → Nocturne R Paranoia)
 - **0.57** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Nocturne's Unspeakable Horror. Untargetable for 2 s, long enough to use ahead of Unspeakable Horror. (Vladimir W Sanguine Pool → Nocturne E Unspeakable Horror)
 - **0.18** range: Vladimir's basic attacks reach 325 units farther than Nocturne's (450 vs 125 attack range). Nocturne closes the gap with Paranoia. (Vladimir basic attacks → Nocturne basic attacks)
 - Watch out: Shroud of Darkness's spell shield blocks part of Vladimir's Hemoplague.
 
-### 3. Gwen (net +0.78)
+#### 3. Gwen (net +0.78)
 
 - **0.90** untargetable: Hallowed Mist makes Gwen untargetable, dodging Nocturne's Paranoia. Untargetable for ?; Paranoia takes 2.22 s to land, enough to react. Does not destroy inbound projectiles for non-champion missiles but does so for champion missiles that attempt to pass through the mist, special cased to be targetable to turrets and monsters as well as enemies inside the mist. (Gwen W Hallowed Mist → Nocturne R Paranoia)
 - **0.32** untargetable: Hallowed Mist makes Gwen untargetable, dodging Nocturne's Unspeakable Horror. Untargetable for ?; Unspeakable Horror lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles for non-champion missiles but does so for champion missiles that attempt to pass through the mist, special cased to be targetable to turrets and monsters as well as enemies inside the mist. (Gwen W Hallowed Mist → Nocturne E Unspeakable Horror)
 - Watch out: Shroud of Darkness's spell shield blocks part of Gwen's Needlework.
 
-### 4. Xayah (net +0.75)
+#### 4. Xayah (net +0.75)
 
 - **0.90** untargetable: Featherstorm makes Xayah untargetable, dodging Nocturne's Paranoia. Untargetable for 1.5 s, long enough to use ahead of Paranoia. (Xayah R Featherstorm → Nocturne R Paranoia)
 - **0.38** range: Xayah's basic attacks reach 400 units farther than Nocturne's (525 vs 125 attack range). Nocturne closes the gap with Paranoia. (Xayah basic attacks → Nocturne basic attacks)
 - **0.33** untargetable: Featherstorm makes Xayah untargetable, dodging Nocturne's Unspeakable Horror. Untargetable for 1.5 s, long enough to use ahead of Unspeakable Horror. (Xayah R Featherstorm → Nocturne E Unspeakable Horror)
 - Watch out: Shroud of Darkness's spell shield blocks Xayah's Featherstorm.
 
-### 5. Yuumi (net +0.75)
+#### 5. Yuumi (net +0.75)
 
 - **0.90** untargetable: You and Me! makes Yuumi untargetable, dodging Nocturne's Paranoia. Untargetable for ?; Paranoia takes 2.22 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Nocturne R Paranoia)
 - **0.42** untargetable: You and Me! makes Yuumi untargetable, dodging Nocturne's Unspeakable Horror. Untargetable for ?; Unspeakable Horror lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Nocturne E Unspeakable Horror)
 - **0.32** range: Yuumi's basic attacks reach 300 units farther than Nocturne's (425 vs 125 attack range). Nocturne closes the gap with Paranoia. (Yuumi basic attacks → Nocturne basic attacks)
 - Watch out: Unspeakable Horror's fear interrupts Yuumi's Final Chapter (normal channel).
 
-### 6. Fiora (net +0.60)
+#### 6. Fiora (net +0.60)
 
 - **0.90** parry: Riposte parries Nocturne's Paranoia. Parry for 0.75 s; Paranoia takes 2.22 s to land, enough to react. (Fiora W Riposte → Nocturne R Paranoia)
 - **0.44** parry: Riposte parries Nocturne's Unspeakable Horror and stuns back. Parry for 0.75 s; Unspeakable Horror lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Negating Unspeakable Horror's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Nocturne E Unspeakable Horror)
 - **0.09** attack speed slow: Riposte cuts Nocturne's attack speed by 25% for 2 s. 2 s on a 16 s cooldown. (Fiora W Riposte → Nocturne basic attacks)
 - Watch out: Shroud of Darkness's spell shield blocks Fiora's Riposte.
 
-### 7. Aurora (net +0.59)
+#### 7. Aurora (net +0.59)
 
 - **0.90** untargetable: Between Worlds makes Aurora untargetable, dodging Nocturne's Paranoia. Untargetable for 0.4 s; Paranoia takes 2.22 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Nocturne R Paranoia)
 - **0.29** range: Aurora's basic attacks reach 425 units farther than Nocturne's (550 vs 125 attack range). Nocturne closes the gap with Paranoia. (Aurora basic attacks → Nocturne basic attacks)
 - **0.20** untargetable: Between Worlds makes Aurora untargetable, dodging Nocturne's Unspeakable Horror. Untargetable for 0.4 s; Unspeakable Horror lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles. (Aurora R Between Worlds → Nocturne E Unspeakable Horror)
 - Watch out: Shroud of Darkness's spell shield blocks Aurora's Between Worlds.
 
-### 8. Kayle (net +0.58)
+#### 8. Kayle (net +0.58)
 
 - **0.45** invulnerable: Divine Judgment makes Kayle invulnerable to Nocturne's Paranoia (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Paranoia. (Kayle R Divine Judgment → Nocturne R Paranoia)
 - **0.36** range: Kayle's basic attacks reach 500 units farther than Nocturne's (625 vs 125 attack range). Nocturne closes the gap with Paranoia. (Kayle basic attacks → Nocturne basic attacks)
 - **0.17** invulnerable: Divine Judgment makes Kayle invulnerable to Nocturne's Unspeakable Horror (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Unspeakable Horror. (Kayle R Divine Judgment → Nocturne E Unspeakable Horror)
 - Watch out: Shroud of Darkness's spell shield blocks Kayle's Starfire Spellblade.
 
-### 9. Master Yi (net +0.57)
+#### 9. Master Yi (net +0.57)
 
 - **0.90** untargetable: Alpha Strike makes Master Yi untargetable, dodging Nocturne's Paranoia. Untargetable for ?; Paranoia takes 2.22 s to land, enough to react. (Master Yi Q Alpha Strike → Nocturne R Paranoia)
 - **0.32** untargetable: Alpha Strike makes Master Yi untargetable, dodging Nocturne's Unspeakable Horror. Untargetable for ?; Unspeakable Horror lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Master Yi Q Alpha Strike → Nocturne E Unspeakable Horror)
 - **0.08** cc immunity: Highlander makes Master Yi immune to Nocturne's Unspeakable Horror (slow). Highlander lasts 7 s on a 85 s cooldown. (Master Yi R Highlander → Nocturne E Unspeakable Horror)
 - Watch out: Shroud of Darkness's spell shield blocks part of Master Yi's Alpha Strike.
 
-### 10. Zed (net +0.55)
+#### 10. Zed (net +0.55)
 
 - **0.90** untargetable: Death Mark makes Zed untargetable, dodging Nocturne's Paranoia. Untargetable for 0.6 s; Paranoia takes 2.22 s to land, enough to react. (Zed R Death Mark → Nocturne R Paranoia)
 - **0.20** untargetable: Death Mark makes Zed untargetable, dodging Nocturne's Unspeakable Horror. Untargetable for 0.6 s; Unspeakable Horror lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Zed R Death Mark → Nocturne E Unspeakable Horror)
 - Watch out: Shroud of Darkness's spell shield blocks part of Zed's Death Mark.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

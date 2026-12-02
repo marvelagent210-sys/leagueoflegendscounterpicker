@@ -1,5 +1,186 @@
 # Counters to Zed (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Zed: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Zed wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Zed --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Udyr | +0.85 | +1.00 | +1.00 | +1.00 | +0.19 | – | +0.63 |
+| 2 | Master Yi | +0.84 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.84 |
+| 3 | Gwen | +0.82 | +1.00 | +1.00 | +1.00 | +0.21 | – | +0.20 |
+| 4 | Malphite | +0.82 | +1.00 | +1.00 | +1.00 | +0.19 | – | +0.26 |
+| 5 | Kog'Maw | +0.82 | +1.00 | +1.00 | +1.00 | +0.31 | +1.00 | −0.57 |
+| 6 | Neeko | +0.81 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | −0.29 |
+| 7 | Nasus | +0.81 | +1.00 | +1.00 | +1.00 | +0.15 | – | +0.19 |
+| 8 | Trundle | +0.81 | +1.00 | +1.00 | +1.00 | −0.00 | – | +0.61 |
+| 9 | Maokai | +0.81 | +1.00 | +1.00 | +1.00 | +0.19 | – | +0.01 |
+| 10 | Tahm Kench | +0.81 | +1.00 | +1.00 | +1.00 | +0.30 | – | −0.31 |
+| 11 | Poppy | +0.81 | +1.00 | +1.00 | +1.00 | +0.22 | – | −0.11 |
+| 12 | Fiora | +0.81 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.19 |
+| 13 | Teemo | +0.81 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | −0.45 |
+| 14 | Lulu | +0.81 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | −0.41 |
+| 15 | Twisted Fate | +0.80 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | −0.32 |
+| 16 | Vayne | +0.80 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | −0.52 |
+| 17 | Lee Sin | +0.80 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.05 |
+| 18 | Ornn | +0.80 | +1.00 | +1.00 | +1.00 | +0.24 | – | −0.27 |
+| 19 | K'Sante | +0.80 | +1.00 | +1.00 | +1.00 | +0.26 | +1.00 | −0.74 |
+| 20 | Nocturne | +0.80 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.40 |
+| 21 | Swain | +0.80 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | −0.40 |
+| 22 | Karma | +0.80 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.31 |
+| 23 | Aphelios | +0.80 | +1.00 | +1.00 | +1.00 | +0.25 | +1.00 | −0.76 |
+| 24 | Xayah | +0.80 | +1.00 | +1.00 | +1.00 | +0.24 | +1.00 | −0.73 |
+| 25 | Gnar | +0.80 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | −0.62 |
+| 26 | Brand | +0.80 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.37 |
+| 27 | Garen | +0.80 | +1.00 | +1.00 | +1.00 | +0.33 | – | −0.60 |
+| 28 | Kalista | +0.80 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | −0.69 |
+| 29 | Yasuo | +0.80 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.02 |
+| 30 | Rell | +0.80 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | −0.49 |
+| 31 | Rakan | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.16 |
+| 32 | Quinn | +0.79 | +1.00 | +1.00 | +1.00 | +0.25 | +1.00 | −0.86 |
+| 33 | Fizz | +0.79 | +1.00 | +1.00 | +1.00 | +0.12 | – | −0.07 |
+| 34 | Sejuani | +0.79 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.06 |
+| 35 | Volibear | +0.79 | +1.00 | +1.00 | +1.00 | +0.14 | – | −0.18 |
+| 36 | Renekton | +0.79 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.04 |
+| 37 | Pantheon | +0.79 | +1.00 | +1.00 | +1.00 | +0.14 | – | −0.22 |
+| 38 | Kennen | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.20 |
+| 39 | Mordekaiser | +0.79 | +1.00 | +1.00 | +1.00 | +0.10 | – | −0.12 |
+| 40 | Taric | +0.78 | +1.00 | +1.00 | +1.00 | +0.09 | – | −0.18 |
+| 41 | Kled | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.10 |
+| 42 | Samira | +0.78 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.41 |
+| 43 | Darius | +0.78 | +1.00 | +1.00 | +1.00 | +0.18 | – | −0.51 |
+| 44 | Amumu | +0.78 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.12 |
+| 45 | Warwick | +0.78 | +1.00 | +1.00 | +1.00 | +0.13 | – | −0.42 |
+| 46 | Shyvana | +0.78 | +1.00 | +1.00 | +1.00 | +0.14 | – | −0.44 |
+| 47 | Sion | +0.78 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.20 |
+| 48 | Riven | +0.78 | +1.00 | +1.00 | +1.00 | +0.13 | – | −0.43 |
+| 49 | Yorick | +0.77 | +1.00 | +1.00 | +1.00 | +0.08 | – | −0.30 |
+| 50 | Jax | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.00 |
+| 51 | Cho'Gath | +0.77 | +1.00 | +1.00 | +1.00 | +0.10 | – | −0.40 |
+| 52 | Ivern | +0.77 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | −0.75 |
+| 53 | Singed | +0.77 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.04 |
+| 54 | Sett | +0.77 | +1.00 | +1.00 | +1.00 | +0.09 | – | −0.39 |
+| 55 | Dr. Mundo | +0.77 | +1.00 | +1.00 | +1.00 | +0.02 | – | −0.19 |
+| 56 | Illaoi | +0.77 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.32 |
+| 57 | Sivir | +0.77 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | −0.87 |
+| 58 | Aatrox | +0.77 | +1.00 | +1.00 | +1.00 | +0.20 | – | −0.77 |
+| 59 | Rammus | +0.77 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.32 |
+| 60 | Zac | +0.76 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.08 |
+| 61 | Bel'Veth | +0.76 | +1.00 | +1.00 | +1.00 | +0.12 | – | −0.65 |
+| 62 | Braum | +0.76 | +1.00 | +1.00 | +1.00 | −0.00 | – | −0.28 |
+| 63 | Viego | +0.76 | +1.00 | +1.00 | +1.00 | +0.14 | – | −0.71 |
+| 64 | Vi | +0.76 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.42 |
+| 65 | Diana | +0.76 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.45 |
+| 66 | Zaahen | +0.76 | +1.00 | +1.00 | +1.00 | +0.13 | – | −0.67 |
+| 67 | Tristana | +0.76 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | −0.76 |
+| 68 | Gangplank | +0.76 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.42 |
+| 69 | Wukong | +0.76 | +1.00 | +1.00 | +1.00 | +0.18 | – | −0.94 |
+| 70 | Olaf | +0.75 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.60 |
+| 71 | Kayn | +0.75 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.71 |
+| 72 | Tryndamere | +0.75 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.44 |
+| 73 | Alistar | +0.74 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.63 |
+| 74 | Xin Zhao | +0.73 | +1.00 | +1.00 | +1.00 | −0.09 | – | −0.62 |
+| 75 | Vel'Koz | +0.66 | +0.96 | +1.00 | +1.00 | +0.32 | −0.59 | −0.45 |
+| 76 | Ashe | +0.59 | +1.00 | +1.00 | +0.00 | +0.25 | +1.00 | −0.94 |
+| 77 | Yunara | +0.57 | +1.00 | +0.50 | +0.50 | +0.23 | +1.00 | −0.74 |
+| 78 | Urgot | +0.57 | +1.00 | +0.91 | +1.00 | +0.19 | −1.00 | −0.67 |
+| 79 | Kai'Sa | +0.56 | +1.00 | +1.00 | +0.00 | +0.01 | +1.00 | −0.86 |
+| 80 | Hwei | +0.54 | +1.00 | +0.00 | +1.00 | +0.06 | +1.00 | −0.38 |
+| 81 | Shen | +0.52 | +1.00 | +0.00 | +1.00 | +0.12 | – | −0.06 |
+| 82 | Jayce | +0.51 | +1.00 | +0.00 | +1.00 | +0.19 | – | −0.40 |
+| 83 | Lillia | +0.50 | +0.96 | −0.05 | +0.91 | +0.12 | +1.00 | −0.43 |
+| 84 | Heimerdinger | +0.43 | +1.00 | −0.54 | +1.00 | +0.19 | +1.00 | −0.34 |
+| 85 | Gragas | +0.39 | +0.65 | −0.31 | +1.00 | +0.01 | +1.00 | +0.10 |
+| 86 | Akali | +0.38 | −0.06 | +0.68 | +1.00 | +0.07 | – | −0.43 |
+| 87 | Ambessa | +0.33 | −1.00 | +1.00 | +1.00 | +0.54 | – | +0.30 |
+| 88 | Nilah | +0.31 | +1.00 | +0.00 | +0.00 | +0.01 | +1.00 | −0.82 |
+| 89 | Anivia | +0.31 | +0.09 | +0.64 | +0.68 | −0.03 | +0.20 | −0.50 |
+| 90 | Jinx | +0.30 | +1.00 | −1.00 | +0.99 | +0.15 | +1.00 | −0.32 |
+| 91 | Orianna | +0.30 | +1.00 | −1.00 | +1.00 | +0.18 | +1.00 | −0.49 |
+| 92 | Leona | +0.29 | +1.00 | +1.00 | −1.00 | −0.06 | – | −0.60 |
+| 93 | Skarner | +0.27 | +1.00 | +0.00 | +0.00 | −0.01 | – | −0.04 |
+| 94 | Camille | +0.26 | +1.00 | +0.00 | +0.00 | +0.04 | – | −0.44 |
+| 95 | Yone | +0.25 | +1.00 | +0.00 | +0.00 | +0.06 | – | −0.71 |
+| 96 | Rumble | +0.25 | +1.00 | +0.00 | +0.00 | +0.03 | – | −0.66 |
+| 97 | Annie | +0.15 | +1.00 | +0.00 | −1.00 | +0.13 | +1.00 | −0.37 |
+| 98 | Rengar | +0.10 | +1.00 | −1.00 | +0.00 | +0.54 | – | +0.17 |
+| 99 | Elise | +0.09 | +1.00 | −1.00 | +1.00 | +0.12 | −1.00 | −0.60 |
+| 100 | Lissandra | +0.08 | +1.00 | −1.00 | +0.00 | +0.06 | +1.00 | −0.51 |
+| 101 | Kayle | −0.05 | +1.00 | −1.00 | −1.00 | +0.58 | +1.00 | −0.81 |
+| 102 | Cassiopeia | −0.08 | +1.00 | −1.00 | −1.00 | +0.26 | +1.00 | −0.35 |
+| 103 | Zoe | −0.10 | +1.00 | −1.00 | −1.00 | +0.09 | +1.00 | −0.32 |
+| 104 | Aurora | −0.10 | +1.00 | −1.00 | −1.00 | +0.09 | +1.00 | −0.34 |
+| 105 | Milio | −0.11 | +1.00 | −1.00 | −1.00 | +0.21 | +1.00 | −0.82 |
+| 106 | Corki | −0.11 | +1.00 | −1.00 | −1.00 | +0.16 | +1.00 | −0.70 |
+| 107 | Azir | −0.12 | +1.00 | −1.00 | −1.00 | +0.10 | +1.00 | −0.64 |
+| 108 | Zeri | −0.12 | +1.00 | −1.00 | −1.00 | +0.08 | +1.00 | −0.67 |
+| 109 | Ezreal | −0.14 | +0.99 | −1.00 | −1.00 | +0.07 | +0.82 | −0.69 |
+| 110 | Irelia | −0.16 | −1.00 | −0.32 | +1.00 | +0.14 | – | −0.63 |
+| 111 | Ziggs | −0.20 | +1.00 | −1.00 | −1.00 | +0.11 | +0.00 | −0.36 |
+| 112 | Soraka | −0.21 | −1.00 | −1.00 | +1.00 | +0.01 | +1.00 | −0.26 |
+| 113 | Jhin | −0.22 | −1.00 | −0.94 | +1.00 | −0.03 | +1.00 | −0.60 |
+| 114 | Draven | −0.24 | +0.50 | −1.00 | −1.00 | +0.12 | +1.00 | −0.65 |
+| 115 | Ekko | −0.25 | −1.00 | +1.00 | −1.00 | −0.01 | – | −0.48 |
+| 116 | Naafiri | −0.30 | −1.00 | +0.00 | +0.00 | +0.04 | – | −0.52 |
+| 117 | Miss Fortune | −0.30 | +1.00 | −1.00 | −1.00 | +0.22 | −1.00 | −0.74 |
+| 118 | Viktor | −0.31 | +1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.36 |
+| 119 | Caitlyn | −0.31 | +1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.62 |
+| 120 | Briar | −0.33 | −0.34 | −0.34 | −0.34 | −0.09 | – | −0.82 |
+| 121 | Graves | −0.33 | +1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.84 |
+| 122 | Bard | −0.39 | −0.03 | −1.00 | +0.00 | +0.11 | −1.00 | −1.00 |
+| 123 | Ahri | −0.55 | +0.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.17 |
+| 124 | Nami | −0.58 | −0.83 | −0.99 | −0.99 | +0.11 | +0.88 | −0.69 |
+| 125 | Varus | −0.61 | −1.00 | −1.00 | −1.00 | +0.06 | +1.00 | −0.34 |
+| 126 | Lucian | −0.61 | −1.00 | −1.00 | −1.00 | +0.15 | +1.00 | −0.72 |
+| 127 | Morgana | −0.61 | −1.00 | −1.00 | −1.00 | +0.21 | +1.00 | −0.93 |
+| 128 | LeBlanc | −0.62 | −1.00 | −1.00 | −1.00 | +0.01 | +1.00 | −0.40 |
+| 129 | Lux | −0.62 | −1.00 | −1.00 | −0.02 | +0.16 | −1.00 | −0.76 |
+| 130 | Syndra | −0.62 | −1.00 | −1.00 | −1.00 | +0.13 | +1.00 | −0.87 |
+| 131 | Karthus | −0.66 | −1.00 | −0.50 | −1.00 | +0.19 | −1.00 | −0.32 |
+| 132 | Aurelion Sol | −0.73 | −1.00 | −1.00 | −1.00 | +0.52 | −1.00 | −0.13 |
+| 133 | Jarvan IV | −0.77 | −1.00 | −1.00 | −1.00 | +0.11 | – | −0.10 |
+| 134 | Veigar | −0.77 | −1.00 | −1.00 | −1.00 | +0.04 | −0.58 | −0.30 |
+| 135 | Kha'Zix | −0.77 | −1.00 | −1.00 | −1.00 | −0.09 | – | +0.42 |
+| 136 | Hecarim | −0.78 | −1.00 | −1.00 | −1.00 | +0.14 | – | −0.36 |
+| 137 | Sylas | −0.78 | −1.00 | −1.00 | −1.00 | +0.14 | – | −0.42 |
+| 138 | Kassadin | −0.78 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.28 |
+| 139 | Mel | −0.79 | −1.00 | −1.00 | −1.00 | +0.18 | −1.00 | −0.28 |
+| 140 | Shaco | −0.79 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.30 |
+| 141 | Galio | −0.79 | −1.00 | −1.00 | −1.00 | +0.08 | – | −0.45 |
+| 142 | Ryze | −0.79 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −0.27 |
+| 143 | Taliyah | −0.79 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.14 |
+| 144 | Nunu & Willump | −0.79 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.38 |
+| 145 | Nautilus | −0.80 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.30 |
+| 146 | Janna | −0.80 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.48 |
+| 147 | Twitch | −0.80 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.45 |
+| 148 | Smolder | −0.80 | −1.00 | −1.00 | −1.00 | +0.23 | −1.00 | −0.78 |
+| 149 | Akshan | −0.80 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.49 |
+| 150 | Locke | −0.81 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.47 |
+| 151 | Rek'Sai | −0.81 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.76 |
+| 152 | Xerath | −0.81 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.46 |
+| 153 | Evelynn | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | – | −0.74 |
+| 154 | Zyra | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.27 |
+| 155 | Yuumi | −0.81 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.54 |
+| 156 | Vex | −0.81 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.41 |
+| 157 | Fiddlesticks | −0.81 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | −0.67 |
+| 158 | Blitzcrank | −0.81 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.44 |
+| 159 | Sona | −0.81 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | −0.73 |
+| 160 | Nidalee | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.46 |
+| 161 | Qiyana | −0.82 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.62 |
+| 162 | Malzahar | −0.82 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.47 |
+| 163 | Senna | −0.82 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.76 |
+| 164 | Talon | −0.82 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.54 |
+| 165 | Renata Glasc | −0.82 | −1.00 | −1.00 | −1.00 | +0.20 | −1.00 | −1.00 |
+| 166 | Katarina | −0.82 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.60 |
+| 167 | Vladimir | −0.82 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.33 |
+| 168 | Kindred | −0.83 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.76 |
+| 169 | Zilean | −0.83 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.84 |
+| 170 | Seraphine | −0.83 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −1.00 |
+| 171 | Pyke | −0.85 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.75 |
+| 172 | Thresh | −0.86 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | −0.97 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Zed's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,65 +189,65 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Zed` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Kayle (net +1.02)
+#### 1. Kayle (net +1.02)
 
 - **0.90** invulnerable: Divine Judgment makes Kayle invulnerable to Zed's Death Mark. Invulnerable for 2.5 s, long enough to use ahead of Death Mark. (Kayle R Divine Judgment → Zed R Death Mark)
 - **0.24** range: Kayle's basic attacks reach 500 units farther than Zed's (625 vs 125 attack range). Zed closes the gap with Death Mark, Living Shadow. (Kayle basic attacks → Zed basic attacks)
 - Watch out: Death Mark makes Zed untargetable, dodging Kayle's Starfire Spellblade.
 
-### 2. Sivir (net +0.76)
+#### 2. Sivir (net +0.76)
 
 - **0.45** spell shield: Spell Shield's spell shield blocks part of Zed's Death Mark. Spell shield for 1.5 s, long enough to use ahead of Death Mark. A spell shield blocks only the first enemy ability that reaches it. Spell shield will only block the mark's application. They will not prevent Zed from initiating Death Mark against the target nor block the detonation from a mark that is already applied. (Sivir E Spell Shield → Zed R Death Mark)
 - **0.31** range: Sivir's basic attacks reach 375 units farther than Zed's (500 vs 125 attack range). Zed closes the gap with Death Mark, Living Shadow. (Sivir basic attacks → Zed basic attacks)
 
-### 3. Xayah (net +0.73)
+#### 3. Xayah (net +0.73)
 
 - **0.90** untargetable: Featherstorm makes Xayah untargetable, dodging Zed's Death Mark. Untargetable for 1.5 s, long enough to use ahead of Death Mark. (Xayah R Featherstorm → Zed R Death Mark)
 - **0.26** range: Xayah's basic attacks reach 400 units farther than Zed's (525 vs 125 attack range). Zed closes the gap with Death Mark, Living Shadow. (Xayah basic attacks → Zed basic attacks)
 - Watch out: Death Mark makes Zed untargetable, dodging Xayah's Featherstorm.
 
-### 4. Vladimir (net +0.59)
+#### 4. Vladimir (net +0.59)
 
 - **0.90** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Zed's Death Mark. Untargetable for 2 s, long enough to use ahead of Death Mark. (Vladimir W Sanguine Pool → Zed R Death Mark)
 - **0.12** range: Vladimir's basic attacks reach 325 units farther than Zed's (450 vs 125 attack range). Zed closes the gap with Death Mark, Living Shadow. (Vladimir basic attacks → Zed basic attacks)
 - Watch out: Death Mark makes Zed untargetable, dodging Vladimir's Hemoplague.
 
-### 5. Bard (net +0.39)
+#### 5. Bard (net +0.39)
 
 - **0.90** untargetable: Tempered Fate makes Bard untargetable, dodging Zed's Death Mark. Untargetable for 2.5 s, long enough to use ahead of Death Mark. (Bard R Tempered Fate → Zed R Death Mark)
 - **0.24** range: Bard's basic attacks reach 375 units farther than Zed's (500 vs 125 attack range). Zed closes the gap with Death Mark, Living Shadow. (Bard basic attacks → Zed basic attacks)
 - Watch out: Death Mark makes Zed untargetable, dodging Bard's Tempered Fate.
 
-### 6. Master Yi (net +0.39)
+#### 6. Master Yi (net +0.39)
 
 - **0.54** untargetable: Alpha Strike makes Master Yi untargetable, dodging Zed's Death Mark. Untargetable for ?; Death Mark lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Master Yi Q Alpha Strike → Zed R Death Mark)
 - **0.06** cc immunity: Highlander makes Master Yi immune to Zed's Shadow Slash (slow). Highlander lasts 7 s on a 85 s cooldown. (Master Yi R Highlander → Zed E Shadow Slash)
 - **0.05** cleanse: Highlander cleanses Zed's Shadow Slash (slow) after it lands. 85 s cooldown; usable while crowd controlled. (Master Yi R Highlander → Zed E Shadow Slash)
 - Watch out: Death Mark makes Zed untargetable, dodging Master Yi's Alpha Strike.
 
-### 7. Aurora (net +0.31)
+#### 7. Aurora (net +0.31)
 
 - **0.54** untargetable: Between Worlds makes Aurora untargetable, dodging Zed's Death Mark. Untargetable for 0.4 s; Death Mark lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles. (Aurora R Between Worlds → Zed R Death Mark)
 - **0.19** range: Aurora's basic attacks reach 425 units farther than Zed's (550 vs 125 attack range). Zed closes the gap with Death Mark, Living Shadow. (Aurora basic attacks → Zed basic attacks)
 - Watch out: Death Mark makes Zed untargetable, dodging Aurora's Between Worlds.
 
-### 8. Fiora (net +0.30)
+#### 8. Fiora (net +0.30)
 
 - **0.54** parry: Riposte parries Zed's Death Mark. Parry for 0.75 s; Death Mark lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fiora W Riposte → Zed R Death Mark)
 - **0.07** attack speed slow: Riposte cuts Zed's attack speed by 25% for 2 s. 2 s on a 16 s cooldown. (Fiora W Riposte → Zed basic attacks)
 - Watch out: Death Mark makes Zed untargetable, dodging Fiora's Riposte.
 
-### 9. Twitch (net +0.29)
+#### 9. Twitch (net +0.29)
 
 - **0.29** range: Twitch's basic attacks reach 425 units farther than Zed's (550 vs 125 attack range). Zed closes the gap with Death Mark, Living Shadow. (Twitch basic attacks → Zed basic attacks)
 
-### 10. Kai'Sa (net +0.26)
+#### 10. Kai'Sa (net +0.26)
 
 - **0.26** range: Kai'Sa's basic attacks reach 400 units farther than Zed's (525 vs 125 attack range). Zed closes the gap with Death Mark, Living Shadow. (Kai'Sa basic attacks → Zed basic attacks)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

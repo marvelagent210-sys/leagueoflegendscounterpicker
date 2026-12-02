@@ -1,5 +1,186 @@
 # Counters to Malzahar (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Malzahar: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Malzahar wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Malzahar --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.85 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.90 |
+| 2 | Gangplank | +0.85 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.94 |
+| 3 | Olaf | +0.84 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.94 |
+| 4 | Master Yi | +0.84 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.74 |
+| 5 | Zaahen | +0.84 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.82 |
+| 6 | Garen | +0.84 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.49 |
+| 7 | Trundle | +0.83 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.83 |
+| 8 | Yorick | +0.83 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.65 |
+| 9 | Shyvana | +0.83 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.67 |
+| 10 | Nasus | +0.83 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.60 |
+| 11 | Poppy | +0.83 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.27 |
+| 12 | K'Sante | +0.83 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.69 |
+| 13 | Jax | +0.83 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.46 |
+| 14 | Kayle | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.08 |
+| 15 | Lillia | +0.82 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.31 |
+| 16 | Udyr | +0.82 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.56 |
+| 17 | Rumble | +0.82 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.60 |
+| 18 | Nocturne | +0.82 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.51 |
+| 19 | Jayce | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.32 |
+| 20 | Dr. Mundo | +0.82 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.42 |
+| 21 | Aatrox | +0.82 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.41 |
+| 22 | Zed | +0.82 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.47 |
+| 23 | Lee Sin | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.38 |
+| 24 | Ambessa | +0.81 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.48 |
+| 25 | Vayne | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.76 |
+| 26 | Malphite | +0.81 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +0.26 |
+| 27 | Volibear | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.37 |
+| 28 | Gragas | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.20 |
+| 29 | Diana | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.04 |
+| 30 | Galio | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.24 |
+| 31 | Sett | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.25 |
+| 32 | Rammus | +0.81 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.36 |
+| 33 | Riven | +0.81 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.34 |
+| 34 | Alistar | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.22 |
+| 35 | Bel'Veth | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.19 |
+| 36 | Tristana | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | −0.02 |
+| 37 | Annie | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.02 |
+| 38 | Ekko | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.17 |
+| 39 | Gnar | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.13 |
+| 40 | Ashe | +0.80 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.21 |
+| 41 | Xayah | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.26 |
+| 42 | Tryndamere | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.19 |
+| 43 | Taliyah | +0.80 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.10 |
+| 44 | Zeri | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.49 |
+| 45 | Braum | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.13 |
+| 46 | Katarina | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.09 |
+| 47 | Gwen | +0.80 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.34 |
+| 48 | Orianna | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.34 |
+| 49 | Kog'Maw | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.14 |
+| 50 | Maokai | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.05 |
+| 51 | Yasuo | +0.80 | +0.98 | +0.99 | +1.00 | −0.04 | +1.00 | +0.19 |
+| 52 | Kalista | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.12 |
+| 53 | Caitlyn | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.25 |
+| 54 | Skarner | +0.79 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | −0.09 |
+| 55 | Fizz | +0.79 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | +0.22 |
+| 56 | Corki | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.13 |
+| 57 | Darius | +0.79 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.02 |
+| 58 | Aphelios | +0.79 | +1.00 | +1.00 | +1.00 | +0.09 | – | −0.04 |
+| 59 | Karma | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.16 |
+| 60 | Yunara | +0.79 | +1.00 | +1.00 | +1.00 | +0.09 | – | −0.07 |
+| 61 | Sivir | +0.79 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.18 |
+| 62 | Renekton | +0.79 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.00 |
+| 63 | Aurora | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.11 |
+| 64 | Jinx | +0.78 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.03 |
+| 65 | Heimerdinger | +0.78 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.12 |
+| 66 | Amumu | +0.78 | +1.00 | +1.00 | +1.00 | −0.07 | +0.90 | +0.10 |
+| 67 | Smolder | +0.78 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.11 |
+| 68 | Kai'Sa | +0.78 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.04 |
+| 69 | Swain | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.14 |
+| 70 | Jhin | +0.78 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.00 |
+| 71 | Twitch | +0.78 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.07 |
+| 72 | Varus | +0.78 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.09 |
+| 73 | Singed | +0.78 | +1.00 | +1.00 | +1.00 | −0.19 | +1.00 | +0.16 |
+| 74 | Lulu | +0.78 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.00 |
+| 75 | Ezreal | +0.78 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.00 |
+| 76 | Akshan | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.00 |
+| 77 | Vex | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.00 |
+| 78 | Xerath | +0.77 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.08 |
+| 79 | Graves | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.07 |
+| 80 | Lissandra | +0.77 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.08 |
+| 81 | Kled | +0.77 | +1.00 | +1.00 | +0.71 | +0.10 | +1.00 | +0.22 |
+| 82 | Twisted Fate | +0.75 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.42 |
+| 83 | Ornn | +0.75 | +1.00 | +0.72 | +1.00 | −0.03 | +1.00 | +0.42 |
+| 84 | Mordekaiser | +0.70 | +0.98 | +0.98 | +0.97 | +0.05 | +0.07 | +0.11 |
+| 85 | Pantheon | +0.70 | +0.71 | +0.85 | +1.00 | +0.02 | +1.00 | +0.05 |
+| 86 | Xin Zhao | +0.66 | +1.00 | +0.39 | +1.00 | +0.10 | +1.00 | −0.03 |
+| 87 | Cho'Gath | +0.66 | +0.99 | +0.49 | +1.00 | −0.05 | +1.00 | −0.07 |
+| 88 | Viego | +0.64 | +0.42 | +0.85 | +1.00 | −0.04 | +1.00 | +0.59 |
+| 89 | Illaoi | +0.61 | +0.98 | +0.56 | +1.00 | −0.02 | +0.24 | +0.10 |
+| 90 | Vel'Koz | +0.61 | +0.27 | +1.00 | +1.00 | +0.15 | – | +0.17 |
+| 91 | Karthus | +0.55 | +1.00 | +1.00 | −0.03 | −0.01 | – | +0.00 |
+| 92 | Wukong | +0.53 | +1.00 | −0.06 | +1.00 | −0.16 | +1.00 | +0.43 |
+| 93 | Vi | +0.40 | +1.00 | +1.00 | −1.00 | −0.06 | +1.00 | +0.10 |
+| 94 | Leona | +0.40 | +1.00 | +0.96 | −1.00 | −0.00 | +1.00 | +0.15 |
+| 95 | Lucian | +0.35 | +1.00 | +1.00 | −1.00 | −0.01 | – | +0.34 |
+| 96 | Tahm Kench | +0.35 | +0.28 | +0.24 | +1.00 | −0.06 | +0.28 | −0.09 |
+| 97 | Draven | +0.33 | +1.00 | +1.00 | −1.00 | +0.00 | – | +0.00 |
+| 98 | Kha'Zix | +0.31 | +1.00 | −1.00 | +1.00 | −0.06 | +1.00 | +0.33 |
+| 99 | Taric | +0.31 | +0.45 | +0.31 | +0.45 | −0.02 | +0.29 | +0.03 |
+| 100 | Yone | +0.30 | −0.01 | −0.01 | +1.00 | −0.03 | +1.00 | +0.30 |
+| 101 | Rengar | +0.29 | −0.40 | +0.03 | +1.00 | +0.43 | +1.00 | +0.27 |
+| 102 | Morgana | +0.24 | +1.00 | −1.00 | +1.00 | +0.05 | – | +0.22 |
+| 103 | Sejuani | +0.22 | +1.00 | +1.00 | −1.00 | +0.02 | −1.00 | +0.40 |
+| 104 | Rakan | +0.21 | +1.00 | +1.00 | −1.00 | +0.00 | −1.00 | +0.26 |
+| 105 | Zoe | +0.19 | +1.00 | +0.48 | −1.00 | −0.01 | – | +0.01 |
+| 106 | Zac | +0.13 | +0.02 | +0.29 | +0.27 | −0.07 | +0.13 | −0.07 |
+| 107 | Akali | +0.08 | −0.33 | +0.85 | −0.28 | −0.04 | −0.01 | +0.31 |
+| 108 | Anivia | +0.08 | +0.19 | +0.13 | +0.01 | −0.11 | +0.12 | +0.03 |
+| 109 | Nautilus | +0.06 | +0.65 | +0.67 | −1.00 | +0.07 | −0.86 | +0.06 |
+| 110 | Azir | +0.05 | +1.00 | −0.85 | +0.00 | +0.01 | – | +0.09 |
+| 111 | Nunu & Willump | +0.04 | +0.04 | +0.07 | +0.04 | −0.01 | −0.04 | +0.12 |
+| 112 | Hwei | +0.02 | −0.02 | +0.05 | +0.00 | +0.04 | – | +0.01 |
+| 113 | Neeko | +0.00 | −0.05 | −0.79 | +1.00 | +0.10 | – | −0.07 |
+| 114 | Urgot | −0.01 | −0.26 | −1.00 | +1.00 | −0.02 | +1.00 | +0.10 |
+| 115 | Camille | −0.12 | −1.00 | −0.82 | +1.00 | +0.01 | +1.00 | +0.62 |
+| 116 | Sion | −0.14 | +0.57 | +0.03 | −1.00 | −0.03 | −1.00 | +0.26 |
+| 117 | Ahri | −0.19 | −0.95 | +1.00 | −1.00 | +0.02 | – | +0.23 |
+| 118 | Miss Fortune | −0.21 | −1.00 | +1.00 | −1.00 | +0.04 | – | +0.05 |
+| 119 | Evelynn | −0.22 | −0.00 | −0.05 | −1.00 | −0.02 | −0.08 | −0.01 |
+| 120 | Shen | −0.24 | −1.00 | +0.05 | +0.00 | −0.01 | −0.04 | +0.15 |
+| 121 | Irelia | −0.25 | −1.00 | +0.91 | −1.00 | −0.01 | −0.30 | +0.03 |
+| 122 | Blitzcrank | −0.26 | −0.08 | −0.08 | −1.00 | −0.04 | −0.17 | +0.03 |
+| 123 | Locke | −0.30 | −1.00 | +0.99 | −1.00 | −0.01 | −1.00 | +0.14 |
+| 124 | Ziggs | −0.31 | −1.00 | −1.00 | +1.00 | +0.13 | – | +0.11 |
+| 125 | Syndra | −0.32 | −1.00 | −1.00 | +1.00 | +0.07 | – | +0.07 |
+| 126 | Viktor | −0.32 | −1.00 | −1.00 | +1.00 | +0.01 | – | +0.19 |
+| 127 | Kassadin | −0.33 | −1.00 | +0.85 | −1.00 | −0.02 | −1.00 | +0.30 |
+| 128 | Senna | −0.33 | +0.88 | −1.00 | −1.00 | +0.09 | −1.00 | −0.22 |
+| 129 | Lux | −0.33 | −1.00 | −1.00 | +1.00 | +0.02 | – | +0.03 |
+| 130 | Samira | −0.34 | −1.00 | −1.00 | +1.00 | −0.02 | – | +0.01 |
+| 131 | Elise | −0.34 | −1.00 | −1.00 | +1.00 | +0.01 | – | −0.12 |
+| 132 | Brand | −0.34 | −1.00 | −1.00 | +1.00 | +0.00 | – | −0.10 |
+| 133 | Nami | −0.34 | −1.00 | −1.00 | +1.00 | +0.00 | – | −0.11 |
+| 134 | Soraka | −0.34 | −1.00 | −1.00 | +1.00 | −0.01 | – | −0.10 |
+| 135 | Ryze | −0.34 | −1.00 | −1.00 | +1.00 | +0.00 | – | −0.14 |
+| 136 | Kindred | −0.34 | −1.00 | −1.00 | +1.00 | −0.05 | – | −0.01 |
+| 137 | Sylas | −0.54 | −1.00 | −0.85 | −1.00 | +0.14 | +1.00 | +0.11 |
+| 138 | Jarvan IV | −0.56 | −1.00 | −1.00 | −1.00 | +0.12 | +1.00 | +0.53 |
+| 139 | Shaco | −0.56 | −1.00 | −0.85 | −1.00 | −0.04 | +1.00 | +0.06 |
+| 140 | Veigar | −0.57 | −1.00 | −1.00 | −0.04 | −0.01 | – | −0.11 |
+| 141 | Nilah | −0.59 | −1.00 | −1.00 | −1.00 | −0.03 | +1.00 | +0.30 |
+| 142 | Rell | −0.75 | −1.00 | −0.85 | −1.00 | +0.08 | −1.00 | +0.08 |
+| 143 | Aurelion Sol | −0.75 | −1.00 | −1.00 | −1.00 | +0.16 | – | +0.07 |
+| 144 | Kayn | −0.76 | −1.00 | −0.85 | −1.00 | −0.04 | −1.00 | +0.20 |
+| 145 | Quinn | −0.76 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.19 |
+| 146 | Naafiri | −0.76 | −1.00 | −1.00 | −0.92 | +0.05 | −1.00 | +0.24 |
+| 147 | Sona | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.17 |
+| 148 | Renata Glasc | −0.77 | −1.00 | −1.00 | −1.00 | +0.09 | – | −0.06 |
+| 149 | Kennen | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.10 |
+| 150 | Mel | −0.77 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.04 |
+| 151 | Nidalee | −0.77 | −0.99 | −1.00 | −1.00 | −0.01 | – | +0.08 |
+| 152 | LeBlanc | −0.77 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.18 |
+| 153 | Janna | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.04 |
+| 154 | Teemo | −0.78 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.03 |
+| 155 | Cassiopeia | −0.78 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.11 |
+| 156 | Milio | −0.78 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.11 |
+| 157 | Zyra | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.09 |
+| 158 | Seraphine | −0.78 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.09 |
+| 159 | Ivern | −0.78 | −1.00 | −1.00 | −1.00 | −0.05 | – | +0.03 |
+| 160 | Yuumi | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.04 |
+| 161 | Hecarim | −0.79 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | +0.21 |
+| 162 | Vladimir | −0.79 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.07 |
+| 163 | Zilean | −0.79 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.13 |
+| 164 | Fiddlesticks | −0.79 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.18 |
+| 165 | Bard | −0.79 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.19 |
+| 166 | Thresh | −0.79 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.03 |
+| 167 | Warwick | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.21 |
+| 168 | Talon | −0.80 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.08 |
+| 169 | Pyke | −0.81 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.13 |
+| 170 | Qiyana | −0.81 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.03 |
+| 171 | Briar | −0.83 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | −0.07 |
+| 172 | Rek'Sai | −0.86 | −1.00 | −1.00 | −1.00 | −0.47 | −1.00 | +0.24 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Malzahar's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,78 +189,78 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Malzahar` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Vladimir (net +0.78)
+#### 1. Vladimir (net +0.78)
 
 - **0.80** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Malzahar's Nether Grasp. Untargetable for 2 s, long enough to use ahead of Nether Grasp. (Vladimir W Sanguine Pool → Malzahar R Nether Grasp)
 - **0.30** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Malzahar's Malefic Visions. Untargetable for 2 s, long enough to use ahead of Malefic Visions. (Vladimir W Sanguine Pool → Malzahar E Malefic Visions)
 - **0.28** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Malzahar's Call of the Void. Untargetable for 2 s, long enough to use ahead of Call of the Void. (Vladimir W Sanguine Pool → Malzahar Q Call of the Void)
 - Watch out: Call of the Void's silence interrupts Vladimir's Tides of Blood (charge-up).
 
-### 2. Kayle (net +0.69)
+#### 2. Kayle (net +0.69)
 
 - **0.40** invulnerable: Divine Judgment makes Kayle invulnerable to Malzahar's Nether Grasp (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Nether Grasp. (Kayle R Divine Judgment → Malzahar R Nether Grasp)
 - **0.22** range: Kayle's basic attacks reach 125 units farther than Malzahar's (625 vs 500 attack range). Malzahar has no dash or blink to close the gap. (Kayle basic attacks → Malzahar basic attacks)
 - **0.20** invulnerable: Divine Judgment makes Kayle invulnerable to Malzahar's Malefic Visions. Invulnerable for 2.5 s, long enough to use ahead of Malefic Visions. (Kayle R Divine Judgment → Malzahar E Malefic Visions)
 - Watch out: Void Shift makes Malzahar immune to Kayle's Radiant Blast (slow).
 
-### 3. Rell (net +0.66)
+#### 3. Rell (net +0.66)
 
 - **0.40** interrupt: Ferromancy: Crash Down's airborne interrupts Malzahar's Nether Grasp (normal channel). Ferromancy: Crash Down must land during the channel. (Rell W Ferromancy: Crash Down → Malzahar R Nether Grasp)
 - **0.40** interrupt: Ferromancy: Mount Up's airborne interrupts Malzahar's Nether Grasp (normal channel). Ferromancy: Mount Up must land during the channel. (Rell W Ferromancy: Mount Up → Malzahar R Nether Grasp)
 - **0.40** interrupt: Full Tilt's stun interrupts Malzahar's Nether Grasp (normal channel). Full Tilt must land during the channel. (Rell E Full Tilt → Malzahar R Nether Grasp)
 - Watch out: Void Shift makes Malzahar immune to Rell's Ferromancy: Crash Down (airborne, stun).
 
-### 4. Rek'Sai (net +0.64)
+#### 4. Rek'Sai (net +0.64)
 
 - **0.80** untargetable: Void Rush makes Rek'Sai untargetable, dodging Malzahar's Nether Grasp. Untargetable for 1.5 s, long enough to use ahead of Nether Grasp. (Rek'Sai R Void Rush → Malzahar R Nether Grasp)
 - **0.40** interrupt: Unburrow's airborne interrupts Malzahar's Nether Grasp (normal channel). Unburrow must land during the channel. (Rek'Sai W Unburrow → Malzahar R Nether Grasp)
 - **0.20** untargetable: Void Rush makes Rek'Sai untargetable, dodging Malzahar's Call of the Void. Untargetable for 1.5 s, long enough to use ahead of Call of the Void. (Rek'Sai R Void Rush → Malzahar Q Call of the Void)
 - Watch out: Void Shift makes Malzahar immune to Rek'Sai's Unburrow (airborne).
 
-### 5. Sivir (net +0.61)
+#### 5. Sivir (net +0.61)
 
 - **0.40** spell shield: Spell Shield's spell shield blocks part of Malzahar's Nether Grasp. Spell shield for 1.5 s, long enough to use ahead of Nether Grasp. A spell shield blocks only the first enemy ability that reaches it. Spell shield prevents both the tether and the Null Zone from appearing, however Malzahar will continue to channel. [https://www.reddit.com/r/Sivir/comments/g7yt38/if_you_shield_malzahar_ult_he_ironically_gets_ccd/]. (Sivir E Spell Shield → Malzahar R Nether Grasp)
 - **0.28** spell shield: Spell Shield's spell shield blocks Malzahar's Malefic Visions. Spell shield for 1.5 s, long enough to use ahead of Malefic Visions. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Malzahar E Malefic Visions)
 - **0.27** spell shield: Spell Shield's spell shield blocks Malzahar's Call of the Void. Spell shield for 1.5 s, long enough to use ahead of Call of the Void. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Malzahar Q Call of the Void)
 
-### 6. Milio (net +0.60)
+#### 6. Milio (net +0.60)
 
 - **0.49** cleanse: Breath of Life cleanses Malzahar's Nether Grasp (suppression) after it lands. 130 s cooldown; usable while crowd controlled. Doesn't remove knockdown. (Milio R Breath of Life → Malzahar R Nether Grasp)
 - **0.40** interrupt: Ultra Mega Fire Kick's airborne interrupts Malzahar's Nether Grasp (normal channel). Ultra Mega Fire Kick must land during the channel. (Milio Q Ultra Mega Fire Kick → Malzahar R Nether Grasp)
 - **0.09** cleanse: Breath of Life cleanses Malzahar's Call of the Void (silence) after it lands. 130 s cooldown; usable while crowd controlled. (Milio R Breath of Life → Malzahar Q Call of the Void)
 - Watch out: Void Shift makes Malzahar immune to Milio's Ultra Mega Fire Kick (airborne, slow, stun).
 
-### 7. Zaahen (net +0.52)
+#### 7. Zaahen (net +0.52)
 
 - **0.48** cc immunity: Grim Deliverance makes Zaahen immune to Malzahar's Nether Grasp (knockdown, suppression). Immune for ?; Nether Grasp lands within 0.01 s, faster than a 0.25 s reaction, so it needs prediction. (Zaahen R Grim Deliverance → Malzahar R Nether Grasp)
 - **0.40** interrupt: Dreaded Return's airborne interrupts Malzahar's Nether Grasp (normal channel). Dreaded Return must land during the channel. (Zaahen W Dreaded Return → Malzahar R Nether Grasp)
 - **0.40** interrupt: The Darkin Glaive's airborne interrupts Malzahar's Nether Grasp (normal channel). The Darkin Glaive must land during the channel. (Zaahen Q The Darkin Glaive → Malzahar R Nether Grasp)
 - Watch out: Void Shift makes Malzahar immune to Zaahen's Dreaded Return (airborne, stun).
 
-### 8. Xayah (net +0.50)
+#### 8. Xayah (net +0.50)
 
 - **0.70** untargetable: Featherstorm makes Xayah untargetable, dodging Malzahar's Nether Grasp. Untargetable for 1.5 s, long enough to use ahead of Nether Grasp. (Xayah R Featherstorm → Malzahar R Nether Grasp)
 - **0.20** untargetable: Featherstorm makes Xayah untargetable, dodging Malzahar's Call of the Void. Untargetable for 1.5 s, long enough to use ahead of Call of the Void. (Xayah R Featherstorm → Malzahar Q Call of the Void)
 - **0.20** untargetable: Featherstorm makes Xayah untargetable, dodging Malzahar's Malefic Visions. Untargetable for 1.5 s, long enough to use ahead of Malefic Visions. (Xayah R Featherstorm → Malzahar E Malefic Visions)
 - Watch out: Void Shift makes Malzahar immune to Xayah's Bladecaller (root).
 
-### 9. Nocturne (net +0.48)
+#### 9. Nocturne (net +0.48)
 
 - **0.40** interrupt: Unspeakable Horror's fear interrupts Malzahar's Nether Grasp (normal channel). Unspeakable Horror must land during the channel. (Nocturne E Unspeakable Horror → Malzahar R Nether Grasp)
 - **0.40** spell shield: Shroud of Darkness's spell shield blocks part of Malzahar's Nether Grasp. Spell shield for 1.5 s, long enough to use ahead of Nether Grasp. A spell shield blocks only the first enemy ability that reaches it. Spell shield prevents both the tether and the Null Zone from appearing, however Malzahar will continue to channel. [https://www.reddit.com/r/Sivir/comments/g7yt38/if_you_shield_malzahar_ult_he_ironically_gets_ccd/]. (Nocturne W Shroud of Darkness → Malzahar R Nether Grasp)
 - **0.34** spell shield: Shroud of Darkness's spell shield blocks Malzahar's Malefic Visions. Spell shield for 1.5 s, long enough to use ahead of Malefic Visions. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Malzahar E Malefic Visions)
 - Watch out: Void Shift makes Malzahar immune to Nocturne's Unspeakable Horror (fear, slow).
 
-### 10. Lissandra (net +0.48)
+#### 10. Lissandra (net +0.48)
 
 - **0.80** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Malzahar's Nether Grasp. Untargetable for 2.5 s, long enough to use ahead of Nether Grasp. (Lissandra R Frozen Tomb → Malzahar R Nether Grasp)
 - **0.40** interrupt: Frozen Tomb's stun interrupts Malzahar's Nether Grasp (normal channel). Frozen Tomb must land during the channel. (Lissandra R Frozen Tomb → Malzahar R Nether Grasp)
 - **0.20** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Malzahar's Call of the Void. Untargetable for 2.5 s, long enough to use ahead of Call of the Void. (Lissandra R Frozen Tomb → Malzahar Q Call of the Void)
 - Watch out: Void Shift makes Malzahar immune to Lissandra's Frozen Tomb (knockdown, slow, stun).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

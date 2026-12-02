@@ -1,5 +1,186 @@
 # Counters to Riven (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Riven: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Riven wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Riven --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Vayne | +0.88 | +1.00 | +1.00 | +1.00 | +0.33 | +1.00 | +0.69 |
+| 2 | Poppy | +0.87 | +1.00 | +1.00 | +1.00 | +0.38 | – | +0.46 |
+| 3 | Teemo | +0.84 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.53 |
+| 4 | Yorick | +0.83 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.76 |
+| 5 | Malphite | +0.83 | +1.00 | +1.00 | +1.00 | +0.15 | – | +0.51 |
+| 6 | K'Sante | +0.82 | +1.00 | +1.00 | +1.00 | +0.39 | – | −0.35 |
+| 7 | Garen | +0.82 | +1.00 | +1.00 | +1.00 | +0.30 | – | −0.09 |
+| 8 | Cassiopeia | +0.82 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | −0.14 |
+| 9 | Lulu | +0.82 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | −0.20 |
+| 10 | Gangplank | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.45 |
+| 11 | Kayle | +0.80 | +1.00 | +1.00 | +1.00 | +0.25 | +1.00 | −0.69 |
+| 12 | Ornn | +0.80 | +1.00 | +1.00 | +1.00 | +0.18 | – | −0.14 |
+| 13 | Jax | +0.80 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.53 |
+| 14 | Udyr | +0.80 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.49 |
+| 15 | Olaf | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.42 |
+| 16 | Heimerdinger | +0.79 | +1.00 | +1.00 | +1.00 | +0.11 | +0.90 | −0.25 |
+| 17 | Taric | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.12 |
+| 18 | Alistar | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.02 |
+| 19 | Nasus | +0.79 | +1.00 | +1.00 | +1.00 | −0.13 | – | +0.54 |
+| 20 | Fiora | +0.78 | +1.00 | +1.00 | +1.00 | −0.25 | – | +0.85 |
+| 21 | Bel'Veth | +0.78 | +1.00 | +1.00 | +1.00 | +0.22 | – | −0.57 |
+| 22 | Kled | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.20 |
+| 23 | Aphelios | +0.78 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | −0.94 |
+| 24 | Renekton | +0.77 | +1.00 | +1.00 | +1.00 | −0.00 | – | −0.05 |
+| 25 | Diana | +0.77 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.18 |
+| 26 | Illaoi | +0.77 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.10 |
+| 27 | Pantheon | +0.77 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.03 |
+| 28 | Volibear | +0.77 | +1.00 | +1.00 | +1.00 | −0.15 | – | +0.26 |
+| 29 | Quinn | +0.77 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −1.00 |
+| 30 | Tryndamere | +0.76 | +1.00 | +1.00 | +1.00 | −0.15 | – | +0.18 |
+| 31 | Sett | +0.76 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.25 |
+| 32 | Shyvana | +0.76 | +1.00 | +1.00 | +1.00 | −0.13 | – | +0.10 |
+| 33 | Dr. Mundo | +0.76 | +1.00 | +1.00 | +1.00 | −0.20 | – | +0.24 |
+| 34 | Trundle | +0.75 | +1.00 | +1.00 | +1.00 | −0.28 | – | +0.43 |
+| 35 | Darius | +0.75 | +1.00 | +1.00 | +1.00 | −0.08 | – | −0.26 |
+| 36 | Wukong | +0.75 | +1.00 | +1.00 | +1.00 | −0.10 | – | −0.23 |
+| 37 | Viego | +0.74 | +1.00 | +1.00 | +1.00 | −0.14 | – | −0.22 |
+| 38 | Braum | +0.74 | +1.00 | +1.00 | +1.00 | −0.18 | – | −0.11 |
+| 39 | Kog'Maw | +0.72 | +1.00 | +1.00 | +0.50 | +0.15 | +1.00 | +0.01 |
+| 40 | Cho'Gath | +0.72 | +1.00 | +1.00 | +1.00 | −0.21 | – | −0.39 |
+| 41 | Xin Zhao | +0.71 | +1.00 | +1.00 | +1.00 | −0.17 | – | −0.69 |
+| 42 | Aatrox | +0.70 | +1.00 | +1.00 | +1.00 | −0.22 | – | −0.66 |
+| 43 | Anivia | +0.70 | +1.00 | +1.00 | +0.55 | −0.16 | +1.00 | +0.24 |
+| 44 | Sivir | +0.64 | +1.00 | +1.00 | +0.00 | +0.36 | +1.00 | −0.33 |
+| 45 | Rell | +0.60 | +1.00 | +1.00 | +0.00 | +0.09 | +1.00 | −0.33 |
+| 46 | Rakan | +0.59 | +1.00 | +1.00 | +0.00 | −0.06 | +1.00 | −0.09 |
+| 47 | Kalista | +0.57 | +1.00 | +1.00 | +0.00 | +0.01 | +1.00 | −0.58 |
+| 48 | Shen | +0.56 | +1.00 | +1.00 | +0.00 | +0.03 | – | +0.07 |
+| 49 | Camille | +0.56 | +1.00 | +1.00 | +0.00 | −0.07 | – | +0.37 |
+| 50 | Morgana | +0.56 | +1.00 | +1.00 | +0.00 | −0.22 | +1.00 | −0.20 |
+| 51 | Irelia | +0.55 | +1.00 | +1.00 | +0.00 | +0.05 | – | −0.19 |
+| 52 | Ivern | +0.55 | +1.00 | +1.00 | +0.00 | −0.23 | +1.00 | −0.41 |
+| 53 | Rammus | +0.54 | +1.00 | +1.00 | +0.00 | −0.15 | – | +0.14 |
+| 54 | Aurora | +0.51 | +1.00 | +1.00 | +0.00 | −0.01 | +0.00 | +0.17 |
+| 55 | Nocturne | +0.50 | +1.00 | +0.00 | +1.00 | −0.23 | – | +0.64 |
+| 56 | Sion | +0.50 | +1.00 | +0.00 | +1.00 | −0.18 | – | +0.48 |
+| 57 | Xayah | +0.50 | +1.00 | +1.00 | +0.00 | +0.17 | +0.00 | −0.56 |
+| 58 | Lee Sin | +0.48 | +0.00 | +1.00 | +1.00 | −0.15 | – | +0.09 |
+| 59 | Mordekaiser | +0.40 | +0.75 | +0.98 | −0.33 | −0.05 | – | −0.06 |
+| 60 | Gnar | +0.39 | +1.00 | +1.00 | +0.00 | +0.02 | −1.00 | −0.32 |
+| 61 | Corki | +0.39 | +1.00 | +1.00 | −1.00 | +0.21 | +1.00 | −0.91 |
+| 62 | Ambessa | +0.35 | +1.00 | +1.00 | −1.00 | +0.05 | – | +0.11 |
+| 63 | Hecarim | +0.34 | +1.00 | +1.00 | −1.00 | +0.12 | – | −0.30 |
+| 64 | Tahm Kench | +0.31 | +1.00 | +1.00 | −1.00 | −0.08 | – | −0.15 |
+| 65 | Jarvan IV | +0.28 | +1.00 | −1.00 | +1.00 | +0.10 | – | +0.73 |
+| 66 | Warwick | +0.27 | +0.00 | +1.00 | +0.00 | −0.18 | – | +0.31 |
+| 67 | Gwen | +0.22 | −1.00 | +1.00 | +1.00 | −0.08 | – | +0.22 |
+| 68 | Kassadin | +0.21 | +1.00 | −1.00 | +1.00 | −0.16 | – | +0.32 |
+| 69 | Elise | +0.20 | +1.00 | +1.00 | −1.00 | +0.09 | −1.00 | −0.32 |
+| 70 | Shaco | +0.19 | −1.00 | +1.00 | +1.00 | −0.11 | – | −0.18 |
+| 71 | Milio | +0.18 | +1.00 | +1.00 | −1.00 | +0.16 | −1.00 | −0.88 |
+| 72 | Annie | +0.17 | +1.00 | +0.00 | −1.00 | +0.27 | +1.00 | −0.33 |
+| 73 | Neeko | +0.11 | +1.00 | −1.00 | +0.00 | +0.21 | +0.95 | −0.24 |
+| 74 | Graves | −0.03 | +1.00 | −1.00 | −0.50 | +0.08 | +1.00 | −0.91 |
+| 75 | Samira | −0.06 | +1.00 | +0.00 | −1.00 | +0.09 | −1.00 | −0.46 |
+| 76 | Ashe | −0.08 | +1.00 | −1.00 | −1.00 | +0.14 | +1.00 | −0.05 |
+| 77 | Akshan | −0.09 | +1.00 | −1.00 | −1.00 | +0.16 | +1.00 | −0.28 |
+| 78 | Ryze | −0.10 | +1.00 | −1.00 | −1.00 | +0.31 | +1.00 | −0.87 |
+| 79 | Twisted Fate | −0.10 | +1.00 | −1.00 | −1.00 | +0.14 | +1.00 | −0.47 |
+| 80 | Zilean | −0.11 | +1.00 | −1.00 | −1.00 | −0.02 | +1.00 | −0.05 |
+| 81 | Twitch | −0.11 | +1.00 | −1.00 | −1.00 | +0.21 | +1.00 | −0.77 |
+| 82 | Rengar | −0.16 | +1.00 | −1.00 | −1.00 | +0.28 | – | +0.29 |
+| 83 | Kennen | −0.18 | −0.92 | −1.00 | +1.00 | −0.08 | +0.94 | +0.42 |
+| 84 | Maokai | −0.23 | +0.00 | +0.00 | −1.00 | +0.03 | – | −0.19 |
+| 85 | Ezreal | −0.24 | +0.75 | −1.00 | −1.00 | +0.02 | +0.54 | −0.73 |
+| 86 | Zaahen | −0.28 | +1.00 | −1.00 | −1.00 | −0.16 | – | −0.49 |
+| 87 | Yone | −0.28 | +0.92 | −0.94 | −1.00 | −0.17 | – | −0.43 |
+| 88 | Nautilus | −0.29 | +1.00 | −1.00 | −1.00 | −0.00 | −1.00 | +0.24 |
+| 89 | Singed | −0.30 | +0.00 | −1.00 | +0.00 | −0.08 | – | −0.10 |
+| 90 | Karma | −0.30 | +1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.20 |
+| 91 | Miss Fortune | −0.32 | +1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.51 |
+| 92 | Kindred | −0.32 | −1.00 | +1.00 | −1.00 | +0.03 | −1.00 | −0.51 |
+| 93 | Yasuo | −0.32 | −1.00 | −1.00 | +1.00 | +0.08 | – | −0.04 |
+| 94 | Draven | −0.33 | +1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.45 |
+| 95 | Leona | −0.33 | +0.66 | −1.00 | −1.00 | −0.16 | – | +0.20 |
+| 96 | Mel | −0.36 | +0.84 | −1.00 | −1.00 | +0.05 | −1.00 | −0.48 |
+| 97 | Azir | −0.36 | +0.00 | −1.00 | −1.00 | +0.00 | +1.00 | −0.14 |
+| 98 | Jayce | −0.36 | +0.00 | −1.00 | −0.48 | +0.13 | – | +0.10 |
+| 99 | Zac | −0.38 | −1.00 | −0.04 | −0.12 | −0.35 | – | −0.06 |
+| 100 | Vel'Koz | −0.43 | +0.39 | −1.00 | −1.00 | +0.21 | −1.00 | −0.20 |
+| 101 | Bard | −0.50 | +0.20 | −1.00 | −1.00 | +0.18 | −1.00 | −0.47 |
+| 102 | Nilah | −0.53 | +0.00 | −1.00 | −1.00 | +0.09 | −1.00 | +0.14 |
+| 103 | Sona | −0.55 | +0.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.24 |
+| 104 | Karthus | −0.55 | +0.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.26 |
+| 105 | Jinx | −0.56 | +0.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.34 |
+| 106 | Kayn | −0.56 | +0.00 | −1.00 | −1.00 | −0.16 | – | −0.59 |
+| 107 | Briar | −0.56 | +0.00 | −1.00 | −1.00 | −0.24 | – | −0.42 |
+| 108 | Orianna | −0.57 | −1.00 | −1.00 | −1.00 | +0.25 | +1.00 | −0.05 |
+| 109 | Zeri | −0.58 | −1.00 | −1.00 | −1.00 | +0.12 | +1.00 | +0.04 |
+| 110 | Janna | −0.60 | −1.00 | −1.00 | −1.00 | +0.29 | +1.00 | −0.91 |
+| 111 | Brand | −0.61 | −0.98 | −0.94 | −1.00 | −0.01 | +0.85 | −0.31 |
+| 112 | Smolder | −0.62 | −1.00 | −1.00 | −1.00 | +0.14 | +1.00 | −0.73 |
+| 113 | Seraphine | −0.62 | −1.00 | −1.00 | −1.00 | +0.06 | +1.00 | −0.56 |
+| 114 | Lucian | −0.62 | −1.00 | −1.00 | −1.00 | −0.12 | +1.00 | −0.06 |
+| 115 | Yunara | −0.63 | −1.00 | −1.00 | −1.00 | +0.07 | +1.00 | −0.76 |
+| 116 | Tristana | −0.64 | −1.00 | −1.00 | −1.00 | +0.01 | +1.00 | −0.78 |
+| 117 | Caitlyn | −0.65 | −1.00 | −1.00 | −1.00 | −0.04 | +0.94 | −0.71 |
+| 118 | Urgot | −0.68 | −1.00 | −1.00 | −0.50 | +0.28 | −1.00 | −0.47 |
+| 119 | Akali | −0.72 | −1.00 | −1.00 | −0.40 | −0.33 | – | −0.45 |
+| 120 | Aurelion Sol | −0.75 | −1.00 | −1.00 | −1.00 | +0.45 | −1.00 | −0.26 |
+| 121 | Gragas | −0.77 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.29 |
+| 122 | Vex | −0.77 | −0.93 | −1.00 | −1.00 | +0.02 | −1.00 | +0.21 |
+| 123 | Sejuani | −0.77 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.21 |
+| 124 | Zed | −0.78 | −1.00 | −1.00 | −1.00 | −0.13 | – | +0.43 |
+| 125 | Naafiri | −0.78 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.02 |
+| 126 | Sylas | −0.78 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.03 |
+| 127 | Evelynn | −0.78 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.16 |
+| 128 | Ziggs | −0.79 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.14 |
+| 129 | Kha'Zix | −0.79 | −1.00 | −1.00 | −1.00 | −0.24 | – | +0.56 |
+| 130 | Nunu & Willump | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.18 |
+| 131 | Amumu | −0.79 | −1.00 | −1.00 | −1.00 | −0.14 | – | +0.26 |
+| 132 | Fiddlesticks | −0.79 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | +0.00 |
+| 133 | Lillia | −0.79 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | +0.22 |
+| 134 | Syndra | −0.79 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.20 |
+| 135 | Rumble | −0.79 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.10 |
+| 136 | Taliyah | −0.79 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.24 |
+| 137 | Galio | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.17 |
+| 138 | Swain | −0.80 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | −0.42 |
+| 139 | Katarina | −0.80 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.22 |
+| 140 | Soraka | −0.80 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.27 |
+| 141 | Jhin | −0.80 | −0.94 | −1.00 | −1.00 | +0.02 | −1.00 | −0.41 |
+| 142 | Xerath | −0.80 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.05 |
+| 143 | Fizz | −0.81 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.30 |
+| 144 | Malzahar | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.34 |
+| 145 | Zyra | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.28 |
+| 146 | Rek'Sai | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | – | −0.29 |
+| 147 | Thresh | −0.81 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.50 |
+| 148 | Viktor | −0.81 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.13 |
+| 149 | Varus | −0.81 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.11 |
+| 150 | LeBlanc | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.40 |
+| 151 | Veigar | −0.81 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.24 |
+| 152 | Lissandra | −0.82 | −1.00 | −1.00 | −1.00 | −0.16 | −1.00 | +0.16 |
+| 153 | Zoe | −0.82 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.33 |
+| 154 | Vladimir | −0.82 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.35 |
+| 155 | Qiyana | −0.82 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.47 |
+| 156 | Master Yi | −0.82 | −1.00 | −1.00 | −1.00 | −0.22 | −1.00 | +0.27 |
+| 157 | Skarner | −0.82 | −1.00 | −1.00 | −1.00 | −0.13 | – | −0.38 |
+| 158 | Ahri | −0.82 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | +0.05 |
+| 159 | Talon | −0.82 | −1.00 | −1.00 | −1.00 | −0.20 | – | −0.21 |
+| 160 | Hwei | −0.82 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.39 |
+| 161 | Vi | −0.82 | −1.00 | −1.00 | −1.00 | −0.11 | – | −0.50 |
+| 162 | Lux | −0.83 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.40 |
+| 163 | Locke | −0.83 | −1.00 | −1.00 | −1.00 | −0.21 | – | −0.22 |
+| 164 | Ekko | −0.83 | −1.00 | −1.00 | −1.00 | −0.12 | – | −0.54 |
+| 165 | Nami | −0.83 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.64 |
+| 166 | Blitzcrank | −0.83 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.25 |
+| 167 | Yuumi | −0.84 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.74 |
+| 168 | Nidalee | −0.84 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.60 |
+| 169 | Senna | −0.85 | −1.00 | −1.00 | −1.00 | −0.21 | −1.00 | −0.32 |
+| 170 | Kai'Sa | −0.87 | −1.00 | −1.00 | −1.00 | −0.16 | −1.00 | −0.98 |
+| 171 | Renata Glasc | −0.88 | −1.00 | −1.00 | −1.00 | −0.26 | −1.00 | −0.84 |
+| 172 | Pyke | −0.89 | −1.00 | −1.00 | −1.00 | −0.35 | – | −0.96 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Riven's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,68 +189,68 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Riven` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Nocturne (net +1.59)
+#### 1. Nocturne (net +1.59)
 
 - **1.00** spell shield: Shroud of Darkness's spell shield blocks Riven's Broken Wings. Spell shield for 1.5 s, long enough to use ahead of Broken Wings. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Riven Q Broken Wings)
 - **0.52** spell shield: Shroud of Darkness's spell shield blocks Riven's Ki Burst. Spell shield for 1.5 s, long enough to use ahead of Ki Burst. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Riven W Ki Burst)
 - **0.50** spell shield: Shroud of Darkness's spell shield blocks Riven's Wind Slash. Spell shield for 1.5 s, long enough to use ahead of Wind Slash. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Riven R Wind Slash)
 
-### 2. Sivir (net +1.46)
+#### 2. Sivir (net +1.46)
 
 - **0.83** spell shield: Spell Shield's spell shield blocks Riven's Broken Wings. Spell shield for 1.5 s, long enough to use ahead of Broken Wings. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Riven Q Broken Wings)
 - **0.44** spell shield: Spell Shield's spell shield blocks Riven's Ki Burst. Spell shield for 1.5 s, long enough to use ahead of Ki Burst. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Riven W Ki Burst)
 - **0.40** spell shield: Spell Shield's spell shield blocks Riven's Wind Slash. Spell shield for 1.5 s, long enough to use ahead of Wind Slash. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Riven R Wind Slash)
 
-### 3. Udyr (net +1.35)
+#### 3. Udyr (net +1.35)
 
 - **1.00** cc immunity: Blazing Stampede makes Udyr immune to Riven's Broken Wings (airborne). Immune for 1.5 s, long enough to use ahead of Broken Wings. (Udyr E Blazing Stampede → Riven Q Broken Wings)
 - **0.70** cc immunity: Blazing Stampede makes Udyr immune to Riven's Ki Burst (stun). Immune for 1.5 s, long enough to use ahead of Ki Burst. (Udyr E Blazing Stampede → Riven W Ki Burst)
 
-### 4. Morgana (net +1.25)
+#### 4. Morgana (net +1.25)
 
 - **0.89** cc immunity: Black Shield makes Morgana immune to Riven's Broken Wings (airborne). Immune for 5 s, long enough to use ahead of Broken Wings. (Morgana E Black Shield → Riven Q Broken Wings)
 - **0.46** cc immunity: Black Shield makes Morgana immune to Riven's Ki Burst (stun). Immune for 5 s, long enough to use ahead of Ki Burst. (Morgana E Black Shield → Riven W Ki Burst)
 - **0.13** range: Morgana's basic attacks reach 325 units farther than Riven's (450 vs 125 attack range). Riven closes the gap with Broken Wings, Valor. (Morgana basic attacks → Riven basic attacks)
 
-### 5. Vladimir (net +1.19)
+#### 5. Vladimir (net +1.19)
 
 - **0.89** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Riven's Broken Wings. Untargetable for 2 s, long enough to use ahead of Broken Wings. (Vladimir W Sanguine Pool → Riven Q Broken Wings)
 - **0.46** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Riven's Ki Burst. Untargetable for 2 s, long enough to use ahead of Ki Burst. (Vladimir W Sanguine Pool → Riven W Ki Burst)
 - **0.43** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Riven's Wind Slash. Untargetable for 2 s, long enough to use ahead of Wind Slash. (Vladimir W Sanguine Pool → Riven R Wind Slash)
 - Watch out: Ki Burst's stun interrupts Vladimir's Tides of Blood (charge-up).
 
-### 6. Fizz (net +1.09)
+#### 6. Fizz (net +1.09)
 
 - **0.65** untargetable: Playful makes Fizz untargetable, dodging Riven's Ki Burst. Untargetable for 0.75 s; Ki Burst takes 0.25 s to land, enough to react. (Fizz E Playful → Riven W Ki Burst)
 - **0.60** untargetable: Playful makes Fizz untargetable, dodging Riven's Broken Wings. Untargetable for 0.75 s; Broken Wings lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fizz E Playful → Riven Q Broken Wings)
 - **0.55** untargetable: Playful makes Fizz untargetable, dodging Riven's Wind Slash. Untargetable for 0.75 s; Wind Slash takes 0.94 s to land, enough to react. (Fizz E Playful → Riven R Wind Slash)
 
-### 7. Fiora (net +1.03)
+#### 7. Fiora (net +1.03)
 
 - **0.63** parry: Riposte parries Riven's Broken Wings and stuns back. Parry for 0.75 s; Broken Wings lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Negating Broken Wings's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Riven Q Broken Wings)
 - **0.56** parry: Riposte parries Riven's Ki Burst and stuns back. Parry for 0.75 s; Ki Burst takes 0.25 s to land, enough to react. Negating Ki Burst's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Riven W Ki Burst)
 - **0.43** parry: Riposte parries Riven's Wind Slash. Parry for 0.75 s; Wind Slash takes 0.94 s to land, enough to react. (Fiora W Riposte → Riven R Wind Slash)
 
-### 8. Rengar (net +1.03)
+#### 8. Rengar (net +1.03)
 
 - **0.80** cleanse: Battle Roar cleanses Riven's Broken Wings (airborne) after it lands. 10 s cooldown; usable while crowd controlled. (Rengar W Battle Roar → Riven Q Broken Wings)
 - **0.46** cleanse: Battle Roar cleanses Riven's Ki Burst (stun) after it lands. 10 s cooldown; usable while crowd controlled. (Rengar W Battle Roar → Riven W Ki Burst)
 
-### 9. Maokai (net +1.02)
+#### 9. Maokai (net +1.02)
 
 - **0.60** untargetable: Twisted Advance makes Maokai untargetable, dodging Riven's Broken Wings. Untargetable for 1.4 s; Broken Wings lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Maokai W Twisted Advance → Riven Q Broken Wings)
 - **0.57** untargetable: Twisted Advance makes Maokai untargetable, dodging Riven's Ki Burst. Untargetable for 1.4 s; Ki Burst takes 0.25 s to land, enough to react. (Maokai W Twisted Advance → Riven W Ki Burst)
 - **0.55** untargetable: Twisted Advance makes Maokai untargetable, dodging Riven's Wind Slash. Untargetable for 1.4 s; Wind Slash takes 0.94 s to land, enough to react. (Maokai W Twisted Advance → Riven R Wind Slash)
 
-### 10. Bard (net +0.97)
+#### 10. Bard (net +0.97)
 
 - **0.50** untargetable: Tempered Fate makes Bard untargetable, dodging Riven's Broken Wings. Untargetable for 2.5 s, long enough to use ahead of Broken Wings. (Bard R Tempered Fate → Riven Q Broken Wings)
 - **0.32** untargetable: Tempered Fate makes Bard untargetable, dodging Riven's Ki Burst. Untargetable for 2.5 s, long enough to use ahead of Ki Burst. (Bard R Tempered Fate → Riven W Ki Burst)
 - **0.26** untargetable: Tempered Fate makes Bard untargetable, dodging Riven's Wind Slash. Untargetable for 2.5 s, long enough to use ahead of Wind Slash. (Bard R Tempered Fate → Riven R Wind Slash)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

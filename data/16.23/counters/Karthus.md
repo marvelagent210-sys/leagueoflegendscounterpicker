@@ -1,5 +1,186 @@
 # Counters to Karthus (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Karthus: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Karthus wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Karthus --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Rengar | +0.87 | +1.00 | +1.00 | +1.00 | +0.37 | +1.00 | +0.27 |
+| 2 | Vayne | +0.86 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.88 |
+| 3 | Master Yi | +0.85 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.85 |
+| 4 | K'Sante | +0.85 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.98 |
+| 5 | Zeri | +0.85 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.74 |
+| 6 | Fiora | +0.84 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.95 |
+| 7 | Jayce | +0.83 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.53 |
+| 8 | Poppy | +0.83 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.25 |
+| 9 | Jarvan IV | +0.83 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.42 |
+| 10 | Camille | +0.83 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.64 |
+| 11 | Jax | +0.83 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.43 |
+| 12 | Gwen | +0.82 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.18 |
+| 13 | Lillia | +0.82 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.33 |
+| 14 | Fizz | +0.82 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.24 |
+| 15 | Garen | +0.82 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.37 |
+| 16 | Yorick | +0.82 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.58 |
+| 17 | Rammus | +0.82 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.38 |
+| 18 | Diana | +0.82 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.05 |
+| 19 | Kled | +0.82 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.29 |
+| 20 | Kassadin | +0.82 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.36 |
+| 21 | Sylas | +0.82 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.01 |
+| 22 | Shyvana | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.32 |
+| 23 | Yasuo | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.16 |
+| 24 | Lee Sin | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.22 |
+| 25 | Pantheon | +0.81 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.18 |
+| 26 | Naafiri | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.11 |
+| 27 | Renekton | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.19 |
+| 28 | Rumble | +0.81 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.38 |
+| 29 | Malphite | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.29 |
+| 30 | Mordekaiser | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.26 |
+| 31 | Irelia | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.14 |
+| 32 | Udyr | +0.81 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.47 |
+| 33 | Nocturne | +0.81 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.34 |
+| 34 | Wukong | +0.81 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.32 |
+| 35 | Azir | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.15 |
+| 36 | Volibear | +0.80 | +0.99 | +1.00 | +0.99 | −0.05 | +1.00 | +0.28 |
+| 37 | Zaahen | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.16 |
+| 38 | Corki | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.04 |
+| 39 | Sion | +0.80 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.29 |
+| 40 | Lulu | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.01 |
+| 41 | Tryndamere | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.14 |
+| 42 | Dr. Mundo | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.17 |
+| 43 | Gangplank | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.00 |
+| 44 | Yone | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.13 |
+| 45 | Kayn | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.09 |
+| 46 | Braum | +0.80 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.16 |
+| 47 | Warwick | +0.80 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.17 |
+| 48 | Aphelios | +0.80 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | −0.02 |
+| 49 | Trundle | +0.80 | +1.00 | +1.00 | +1.00 | −0.21 | +1.00 | +0.61 |
+| 50 | Kayle | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.06 |
+| 51 | Vi | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.06 |
+| 52 | Darius | +0.80 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.06 |
+| 53 | Xin Zhao | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.02 |
+| 54 | Jhin | +0.80 | +0.98 | +1.00 | +1.00 | +0.02 | +1.00 | −0.06 |
+| 55 | Sett | +0.79 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.16 |
+| 56 | Orianna | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.24 |
+| 57 | Graves | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.03 |
+| 58 | Illaoi | +0.79 | +1.00 | +1.00 | +0.97 | −0.04 | +1.00 | +0.01 |
+| 59 | Cho'Gath | +0.79 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | −0.03 |
+| 60 | Kog'Maw | +0.79 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.18 |
+| 61 | Shaco | +0.79 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.03 |
+| 62 | Nasus | +0.79 | +1.00 | +1.00 | +1.00 | −0.15 | +1.00 | +0.14 |
+| 63 | Twisted Fate | +0.78 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.04 |
+| 64 | Samira | +0.78 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.01 |
+| 65 | Olaf | +0.78 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | −0.08 |
+| 66 | Heimerdinger | +0.78 | +0.88 | +1.00 | +1.00 | +0.05 | +1.00 | −0.01 |
+| 67 | Kalista | +0.78 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.00 |
+| 68 | Gnar | +0.77 | +1.00 | +1.00 | +1.00 | +0.01 | +0.68 | +0.02 |
+| 69 | Quinn | +0.77 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.10 |
+| 70 | Bel'Veth | +0.76 | +1.00 | +1.00 | +1.00 | −0.20 | +1.00 | −0.16 |
+| 71 | Rell | +0.75 | +1.00 | +1.00 | +1.00 | +0.12 | +0.30 | +0.06 |
+| 72 | Kennen | +0.72 | +1.00 | +1.00 | +0.90 | +0.06 | +0.22 | +0.18 |
+| 73 | Ziggs | +0.72 | +1.00 | +1.00 | +1.00 | +0.12 | +0.00 | +0.05 |
+| 74 | Aurora | +0.70 | +1.00 | +1.00 | +0.53 | −0.05 | +1.00 | +0.11 |
+| 75 | Elise | +0.69 | +1.00 | +1.00 | +1.00 | −0.02 | −0.07 | −0.04 |
+| 76 | Zed | +0.66 | +0.50 | +1.00 | +1.00 | −0.19 | +1.00 | +0.32 |
+| 77 | Yunara | +0.66 | +0.50 | +1.00 | +0.93 | −0.03 | +1.00 | −0.02 |
+| 78 | Aatrox | +0.65 | +0.53 | +1.00 | +1.00 | −0.13 | +1.00 | −0.21 |
+| 79 | Ryze | +0.65 | +0.79 | +0.89 | +0.98 | −0.03 | +0.40 | −0.03 |
+| 80 | Maokai | +0.64 | +1.00 | +0.35 | +1.00 | −0.02 | +1.00 | +0.20 |
+| 81 | Skarner | +0.64 | +1.00 | +0.26 | +1.00 | +0.11 | +1.00 | +0.08 |
+| 82 | Hwei | +0.63 | +0.68 | +0.92 | +1.00 | −0.04 | +0.32 | −0.00 |
+| 83 | Rek'Sai | +0.63 | +0.36 | +1.00 | +1.00 | −0.10 | +1.00 | +0.02 |
+| 84 | Akali | +0.62 | +0.71 | +0.75 | +0.92 | −0.06 | +0.75 | +0.12 |
+| 85 | Ezreal | +0.61 | +0.55 | +0.66 | +1.00 | +0.02 | +1.00 | +0.02 |
+| 86 | Briar | +0.60 | +0.00 | +1.00 | +1.00 | +0.24 | +1.00 | +0.19 |
+| 87 | Smolder | +0.56 | +1.00 | +0.00 | +1.00 | +0.05 | +1.00 | +0.09 |
+| 88 | Teemo | +0.55 | +1.00 | +1.00 | +0.00 | +0.02 | – | −0.09 |
+| 89 | Amumu | +0.55 | +0.00 | +0.97 | +1.00 | −0.00 | +1.00 | +0.14 |
+| 90 | Riven | +0.55 | +1.00 | +0.00 | +1.00 | −0.11 | +1.00 | +0.26 |
+| 91 | Ekko | +0.54 | +1.00 | +0.10 | +1.00 | −0.18 | +1.00 | −0.11 |
+| 92 | Vel'Koz | +0.54 | +0.90 | +0.20 | +0.96 | +0.11 | – | +0.07 |
+| 93 | Varus | +0.54 | +0.00 | +1.00 | +1.00 | −0.01 | +0.88 | +0.07 |
+| 94 | Xayah | +0.52 | +1.00 | +0.00 | +1.00 | +0.02 | – | +0.35 |
+| 95 | Twitch | +0.51 | +1.00 | +1.00 | +0.00 | +0.05 | +0.00 | +0.03 |
+| 96 | Kindred | +0.51 | +0.03 | +1.00 | +1.00 | +0.01 | – | −0.04 |
+| 97 | Miss Fortune | +0.51 | +1.00 | +1.00 | +0.00 | +0.01 | +0.00 | +0.09 |
+| 98 | Ivern | +0.50 | +0.00 | +1.00 | +1.00 | −0.03 | – | −0.01 |
+| 99 | Neeko | +0.48 | +0.19 | +0.50 | +1.00 | +0.04 | +1.00 | −0.01 |
+| 100 | Ashe | +0.47 | +0.00 | +0.72 | +0.96 | +0.02 | +1.00 | −0.07 |
+| 101 | Urgot | +0.41 | +0.18 | +0.19 | +1.00 | +0.05 | +1.00 | +0.11 |
+| 102 | Shen | +0.39 | +0.32 | +0.26 | +0.62 | +0.10 | +1.00 | +0.18 |
+| 103 | Nilah | +0.39 | +1.00 | +0.00 | +0.50 | +0.15 | +0.00 | +0.37 |
+| 104 | Taric | +0.37 | +0.45 | +0.50 | +0.42 | −0.01 | +0.47 | +0.06 |
+| 105 | Aurelion Sol | +0.37 | +1.00 | +0.20 | +0.19 | +0.18 | +0.00 | +0.02 |
+| 106 | Swain | +0.36 | +0.46 | +0.48 | +0.43 | +0.03 | – | +0.01 |
+| 107 | Rakan | +0.35 | +0.40 | +0.39 | +0.47 | +0.03 | +0.45 | +0.20 |
+| 108 | Zac | +0.34 | +0.47 | +0.38 | +0.44 | +0.08 | +0.36 | −0.06 |
+| 109 | Gragas | +0.34 | +0.00 | +0.34 | +1.00 | +0.06 | +0.36 | +0.15 |
+| 110 | Jinx | +0.33 | +1.00 | +0.06 | +0.17 | +0.01 | – | −0.01 |
+| 111 | Nautilus | +0.31 | +0.42 | +0.37 | +0.36 | +0.07 | +0.31 | −0.02 |
+| 112 | Draven | +0.31 | +0.18 | +0.19 | +1.00 | −0.03 | +0.22 | −0.07 |
+| 113 | Galio | +0.29 | +0.32 | +0.34 | +0.36 | +0.10 | +0.33 | +0.13 |
+| 114 | Tristana | +0.28 | +1.00 | +0.00 | +0.00 | +0.10 | +0.00 | +0.36 |
+| 115 | Lucian | +0.27 | +0.00 | +1.00 | +0.00 | −0.10 | – | +0.20 |
+| 116 | Sona | +0.27 | +0.31 | +0.40 | +0.32 | −0.01 | +0.25 | +0.09 |
+| 117 | Karma | +0.27 | +0.19 | +0.08 | +0.87 | −0.03 | – | +0.06 |
+| 118 | Ornn | +0.25 | +0.24 | +0.25 | +0.24 | −0.04 | +0.81 | +0.00 |
+| 119 | Singed | +0.24 | +0.28 | +0.35 | +0.24 | −0.03 | +0.30 | +0.16 |
+| 120 | Viego | +0.24 | +0.50 | +0.04 | +0.00 | −0.16 | +1.00 | +0.48 |
+| 121 | Caitlyn | +0.24 | +0.03 | +0.92 | +0.00 | −0.02 | +0.01 | −0.01 |
+| 122 | Locke | +0.23 | +0.00 | +0.93 | +0.00 | −0.03 | +0.00 | +0.10 |
+| 123 | Nunu & Willump | +0.23 | +0.27 | +0.27 | +0.26 | +0.10 | +0.13 | +0.23 |
+| 124 | Janna | +0.23 | +0.23 | +0.30 | +0.34 | +0.03 | +0.20 | +0.01 |
+| 125 | Leona | +0.23 | +0.18 | +0.20 | +0.22 | −0.05 | +0.93 | +0.04 |
+| 126 | Tahm Kench | +0.22 | +0.00 | +0.36 | +0.36 | +0.14 | +0.35 | +0.07 |
+| 127 | Alistar | +0.20 | +0.25 | +0.30 | +0.25 | −0.06 | +0.29 | −0.09 |
+| 128 | Fiddlesticks | +0.20 | +0.28 | +0.22 | +0.30 | −0.06 | – | +0.11 |
+| 129 | Senna | +0.20 | +0.25 | +0.33 | +0.14 | +0.02 | +0.27 | −0.03 |
+| 130 | Annie | +0.20 | +0.24 | +0.25 | +0.23 | +0.01 | +0.25 | +0.10 |
+| 131 | Sejuani | +0.20 | +0.23 | +0.20 | +0.23 | +0.02 | +0.23 | +0.35 |
+| 132 | Milio | +0.19 | +0.28 | +0.36 | +0.05 | −0.02 | – | −0.01 |
+| 133 | Nidalee | +0.18 | +0.24 | +0.27 | +0.27 | −0.08 | – | −0.12 |
+| 134 | Zoe | +0.18 | +0.25 | +0.19 | +0.21 | +0.02 | +0.25 | +0.06 |
+| 135 | Ahri | +0.17 | +0.27 | +0.18 | +0.21 | −0.05 | +0.17 | +0.07 |
+| 136 | Soraka | +0.16 | +0.22 | +0.23 | +0.23 | −0.02 | +0.15 | −0.14 |
+| 137 | Lux | +0.16 | +0.22 | +0.20 | +0.21 | +0.02 | +0.10 | +0.03 |
+| 138 | Mel | +0.16 | +0.17 | +0.22 | +0.22 | −0.02 | +0.21 | +0.03 |
+| 139 | Talon | +0.16 | +0.50 | +0.00 | +0.00 | −0.13 | +0.50 | +0.05 |
+| 140 | Brand | +0.16 | +0.22 | +0.22 | +0.14 | +0.00 | +0.19 | −0.05 |
+| 141 | Nami | +0.15 | +0.18 | +0.19 | +0.23 | −0.01 | +0.13 | −0.02 |
+| 142 | Akshan | +0.14 | +0.21 | +0.17 | +0.16 | −0.03 | – | +0.10 |
+| 143 | Xerath | +0.13 | +0.13 | +0.17 | +0.18 | +0.02 | – | +0.14 |
+| 144 | Viktor | +0.13 | +0.17 | +0.17 | +0.14 | +0.02 | – | +0.08 |
+| 145 | Cassiopeia | +0.13 | +0.19 | +0.15 | +0.17 | +0.00 | +0.13 | −0.07 |
+| 146 | Kha'Zix | +0.12 | +0.21 | +0.14 | +0.12 | −0.07 | +0.17 | +0.15 |
+| 147 | Blitzcrank | +0.12 | +0.15 | +0.16 | +0.15 | −0.03 | +0.15 | −0.01 |
+| 148 | Qiyana | +0.12 | +0.15 | +0.12 | +0.18 | +0.00 | +0.09 | +0.09 |
+| 149 | Lissandra | +0.11 | +0.15 | +0.15 | +0.15 | −0.12 | +0.15 | +0.22 |
+| 150 | Vex | +0.10 | +0.16 | +0.09 | +0.13 | −0.06 | +0.12 | +0.13 |
+| 151 | Seraphine | +0.10 | +0.17 | +0.14 | +0.08 | −0.03 | – | +0.01 |
+| 152 | Anivia | +0.09 | +0.12 | +0.16 | +0.10 | −0.10 | +0.06 | +0.16 |
+| 153 | Kai'Sa | +0.09 | +0.00 | +0.33 | +0.00 | −0.03 | – | −0.03 |
+| 154 | Syndra | +0.08 | +0.10 | +0.11 | +0.15 | +0.00 | +0.02 | −0.01 |
+| 155 | Morgana | +0.08 | +0.00 | +0.09 | +0.18 | +0.06 | – | +0.05 |
+| 156 | Bard | +0.07 | +0.15 | +0.13 | +0.06 | −0.10 | – | −0.04 |
+| 157 | Zilean | +0.07 | +0.07 | +0.10 | +0.09 | −0.05 | +0.14 | +0.01 |
+| 158 | Katarina | +0.06 | +0.06 | +0.16 | +0.06 | −0.12 | +0.06 | +0.13 |
+| 159 | Taliyah | +0.05 | +0.07 | +0.06 | +0.03 | +0.04 | – | +0.09 |
+| 160 | LeBlanc | +0.04 | +0.01 | +0.08 | +0.03 | +0.01 | – | +0.01 |
+| 161 | Veigar | +0.03 | +0.03 | +0.06 | +0.06 | +0.01 | +0.04 | −0.09 |
+| 162 | Evelynn | +0.03 | +0.06 | +0.00 | +0.02 | −0.00 | +0.08 | +0.07 |
+| 163 | Zyra | +0.02 | +0.04 | +0.01 | +0.07 | −0.05 | +0.05 | +0.01 |
+| 164 | Sivir | +0.02 | +0.00 | +0.03 | +0.07 | −0.04 | – | −0.01 |
+| 165 | Renata Glasc | +0.01 | +0.00 | +0.06 | +0.03 | +0.01 | −0.08 | −0.06 |
+| 166 | Vladimir | +0.00 | +0.01 | +0.03 | +0.04 | −0.09 | – | −0.04 |
+| 167 | Hecarim | +0.00 | +0.00 | +0.00 | +0.00 | −0.07 | +0.00 | +0.28 |
+| 168 | Ambessa | −0.00 | +0.00 | +0.00 | +0.00 | −0.07 | +0.00 | +0.17 |
+| 169 | Pyke | −0.28 | +0.00 | −1.00 | +0.00 | −0.21 | +0.00 | +0.01 |
+| 170 | Yuumi | −0.55 | −1.00 | −1.00 | +0.01 | −0.02 | – | +0.15 |
+| 171 | Malzahar | −0.55 | −1.00 | −1.00 | +0.03 | +0.01 | – | −0.00 |
+| 172 | Thresh | −0.80 | −1.00 | −1.00 | −1.00 | −0.14 | – | +0.07 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Karthus's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,72 +189,72 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Karthus` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Rell (net +1.29)
+#### 1. Rell (net +1.29)
 
 - **0.28** interrupt: Ferromancy: Crash Down's airborne interrupts Karthus's Requiem (normal channel). Ferromancy: Crash Down must land during the channel. (Rell W Ferromancy: Crash Down → Karthus R Requiem)
 - **0.28** interrupt: Ferromancy: Mount Up's airborne interrupts Karthus's Requiem (normal channel). Ferromancy: Mount Up must land during the channel. (Rell W Ferromancy: Mount Up → Karthus R Requiem)
 - **0.28** interrupt: Full Tilt's stun interrupts Karthus's Requiem (normal channel). Full Tilt must land during the channel. (Rell E Full Tilt → Karthus R Requiem)
 - Watch out: Karthus's basic attacks reach 275 units farther than Rell's (450 vs 175 attack range).
 
-### 2. Taliyah (net +0.94)
+#### 2. Taliyah (net +0.94)
 
 - **0.28** interrupt: Seismic Shove's airborne interrupts Karthus's Requiem (normal channel). Seismic Shove must land during the channel. (Taliyah W Seismic Shove → Karthus R Requiem)
 - **0.28** interrupt: Unraveled Earth's stun interrupts Karthus's Requiem (normal channel). Unraveled Earth must land during the channel. (Taliyah E Unraveled Earth → Karthus R Requiem)
 - **0.28** interrupt: Weaver's Wall's airborne interrupts Karthus's Requiem (normal channel). Weaver's Wall must land during the channel. (Taliyah R Weaver's Wall → Karthus R Requiem)
 
-### 3. Camille (net +0.87)
+#### 3. Camille (net +0.87)
 
 - **0.55** untargetable: The Hextech Ultimatum makes Camille untargetable, dodging Karthus's Requiem. Untargetable for 0.5 s; Requiem takes 0.25 s to land, enough to react. (Camille R The Hextech Ultimatum → Karthus R Requiem)
 - **0.28** interrupt: The Hextech Ultimatum's airborne interrupts Karthus's Requiem (normal channel). The Hextech Ultimatum must land during the channel. (Camille R The Hextech Ultimatum → Karthus R Requiem)
 - **0.28** interrupt: Wall Dive's airborne interrupts Karthus's Requiem (normal channel). Wall Dive must land during the channel. (Camille E Wall Dive → Karthus R Requiem)
 - Watch out: Karthus's basic attacks reach 325 units farther than Camille's (450 vs 125 attack range).
 
-### 4. Kayle (net +0.87)
+#### 4. Kayle (net +0.87)
 
 - **0.55** invulnerable: Divine Judgment makes Kayle invulnerable to Karthus's Requiem. Invulnerable for 2.5 s, long enough to use ahead of Requiem. (Kayle R Divine Judgment → Karthus R Requiem)
 - **0.32** range: Kayle's basic attacks reach 175 units farther than Karthus's (625 vs 450 attack range). Karthus has no dash or blink to close the gap. (Kayle basic attacks → Karthus basic attacks)
 
-### 5. Lulu (net +0.85)
+#### 5. Lulu (net +0.85)
 
 - **0.28** interrupt: Whimsy's polymorph interrupts Karthus's Requiem (normal channel). Whimsy must land during the channel. (Lulu W Whimsy → Karthus R Requiem)
 - **0.28** interrupt: Wild Growth's airborne interrupts Karthus's Requiem (normal channel). Wild Growth must land during the channel. (Lulu R Wild Growth → Karthus R Requiem)
 - **0.22** disarm: Whimsy disarms Karthus for 2 s: no basic attacks. Disarm for 2 s on a 18 s cooldown. (Lulu W Whimsy → Karthus basic attacks)
 
-### 6. Xin Zhao (net +0.81)
+#### 6. Xin Zhao (net +0.81)
 
 - **0.55** invulnerable: Crescent Guard makes Xin Zhao invulnerable to Karthus's Requiem. Invulnerable for 4 s, long enough to use ahead of Requiem. Only invulnerable to champions a certain distance away. (Xin Zhao R Crescent Guard → Karthus R Requiem)
 - **0.28** interrupt: Crescent Guard's airborne interrupts Karthus's Requiem (normal channel). Crescent Guard must land during the channel. (Xin Zhao R Crescent Guard → Karthus R Requiem)
 - **0.28** interrupt: Three Talon Strike's airborne interrupts Karthus's Requiem (normal channel). Three Talon Strike must land during the channel. (Xin Zhao Q Three Talon Strike → Karthus R Requiem)
 - Watch out: Karthus's basic attacks reach 275 units farther than Xin Zhao's (450 vs 175 attack range).
 
-### 7. Lissandra (net +0.80)
+#### 7. Lissandra (net +0.80)
 
 - **0.55** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Karthus's Requiem. Untargetable for 2.5 s, long enough to use ahead of Requiem. (Lissandra R Frozen Tomb → Karthus R Requiem)
 - **0.28** interrupt: Frozen Tomb's stun interrupts Karthus's Requiem (normal channel). Frozen Tomb must land during the channel. (Lissandra R Frozen Tomb → Karthus R Requiem)
 - **0.11** range: Lissandra's basic attacks reach 100 units farther than Karthus's (550 vs 450 attack range). Karthus has no dash or blink to close the gap. (Lissandra basic attacks → Karthus basic attacks)
 
-### 8. K'Sante (net +0.75)
+#### 8. K'Sante (net +0.75)
 
 - **0.28** interrupt: All Out's airborne interrupts Karthus's Requiem (normal channel). All Out must land during the channel. (K'Sante R All Out → Karthus R Requiem)
 - **0.28** interrupt: Ntofo Strikes's airborne interrupts Karthus's Requiem (normal channel). Ntofo Strikes must land during the channel. (K'Sante Q Ntofo Strikes → Karthus R Requiem)
 - **0.28** interrupt: Path Maker's airborne interrupts Karthus's Requiem (normal channel). Path Maker must land during the channel. (K'Sante W Path Maker → Karthus R Requiem)
 - Watch out: Karthus's basic attacks reach 300 units farther than K'Sante's (450 vs 150 attack range).
 
-### 9. Fizz (net +0.75)
+#### 9. Fizz (net +0.75)
 
 - **0.55** untargetable: Playful makes Fizz untargetable, dodging Karthus's Requiem. Untargetable for 0.75 s; Requiem takes 0.25 s to land, enough to react. (Fizz E Playful → Karthus R Requiem)
 - **0.28** interrupt: Chum the Waters's airborne interrupts Karthus's Requiem (normal channel). Chum the Waters must land during the channel. (Fizz R Chum the Waters → Karthus R Requiem)
 - Watch out: Karthus's basic attacks reach 275 units farther than Fizz's (450 vs 175 attack range).
 
-### 10. Renata Glasc (net +0.75)
+#### 10. Renata Glasc (net +0.75)
 
 - **0.28** interrupt: Handshake's airborne interrupts Karthus's Requiem (normal channel). Handshake must land during the channel. (Renata Glasc Q Handshake → Karthus R Requiem)
 - **0.28** interrupt: Hostile Takeover's berserk interrupts Karthus's Requiem (normal channel). Hostile Takeover must land during the channel. (Renata Glasc R Hostile Takeover → Karthus R Requiem)
 - **0.19** range: Renata Glasc's basic attacks reach 100 units farther than Karthus's (550 vs 450 attack range). Karthus has no dash or blink to close the gap. (Renata Glasc basic attacks → Karthus basic attacks)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

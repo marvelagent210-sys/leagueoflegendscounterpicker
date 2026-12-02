@@ -1,5 +1,186 @@
 # Counters to Vayne (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Vayne: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Vayne wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Vayne --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Kayle | +0.81 | +1.00 | +1.00 | +1.00 | +0.48 | – | −0.77 |
+| 2 | Heimerdinger | +0.78 | +1.00 | +1.00 | +1.00 | +0.08 | – | −0.21 |
+| 3 | K'Sante | +0.77 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | −0.77 |
+| 4 | Teemo | +0.76 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.33 |
+| 5 | Fiora | +0.76 | +1.00 | +1.00 | +1.00 | +0.46 | −0.10 | +0.01 |
+| 6 | Kog'Maw | +0.26 | +1.00 | +0.00 | +0.00 | +0.11 | – | −0.65 |
+| 7 | Yorick | +0.26 | −1.00 | +1.00 | +1.00 | −0.20 | +0.50 | +0.72 |
+| 8 | Poppy | +0.22 | +1.00 | +1.00 | −1.00 | +0.10 | −1.00 | +0.16 |
+| 9 | Aphelios | +0.01 | +1.00 | +0.00 | −1.00 | −0.02 | – | −0.83 |
+| 10 | Shyvana | −0.03 | −1.00 | +0.78 | +1.00 | −0.24 | −1.00 | −0.81 |
+| 11 | Kai'Sa | −0.20 | −1.00 | +0.02 | +0.71 | −0.16 | – | −1.00 |
+| 12 | Gangplank | −0.36 | +1.00 | −1.00 | −1.00 | −0.32 | −1.00 | −0.20 |
+| 13 | Lulu | −0.38 | −1.00 | −1.00 | +1.00 | +0.03 | – | −1.00 |
+| 14 | Nilah | −0.39 | +0.00 | −1.00 | +0.00 | −0.04 | −1.00 | −0.65 |
+| 15 | Trundle | −0.43 | −1.00 | −1.00 | +1.00 | −0.28 | −1.00 | +0.20 |
+| 16 | Nasus | −0.43 | −1.00 | −1.00 | +1.00 | −0.14 | −1.00 | −0.23 |
+| 17 | Gwen | −0.43 | −1.00 | +0.79 | −1.00 | −0.52 | −1.00 | −0.07 |
+| 18 | Yasuo | −0.44 | −1.00 | +0.00 | −0.51 | +0.04 | −1.00 | +0.08 |
+| 19 | Darius | −0.45 | −1.00 | −1.00 | +1.00 | −0.14 | −1.00 | −0.59 |
+| 20 | Annie | −0.47 | +0.00 | −1.00 | −1.00 | +0.12 | – | +0.10 |
+| 21 | Twisted Fate | −0.54 | +0.00 | −1.00 | −1.00 | −0.03 | – | −0.56 |
+| 22 | Samira | −0.56 | −1.00 | −0.14 | −1.00 | +0.09 | – | −0.64 |
+| 23 | Hwei | −0.64 | −1.00 | −0.46 | −1.00 | +0.01 | – | −0.30 |
+| 24 | Sett | −0.66 | −1.00 | −1.00 | +0.00 | −0.16 | −1.00 | −0.65 |
+| 25 | Aurelion Sol | −0.75 | −1.00 | −1.00 | −1.00 | +0.47 | – | −0.98 |
+| 26 | Ziggs | −0.76 | −1.00 | −1.00 | −1.00 | +0.11 | – | +0.05 |
+| 27 | Zeri | −0.76 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.25 |
+| 28 | Mel | −0.76 | −1.00 | −1.00 | −1.00 | +0.20 | – | −0.36 |
+| 29 | Lissandra | −0.77 | −1.00 | −1.00 | −1.00 | +0.20 | – | −0.47 |
+| 30 | Udyr | −0.77 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.86 |
+| 31 | Aurora | −0.78 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.09 |
+| 32 | Senna | −0.78 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.09 |
+| 33 | Evelynn | −0.78 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | +0.08 |
+| 34 | Varus | −0.78 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.06 |
+| 35 | Lucian | −0.79 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.04 |
+| 36 | Zyra | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.31 |
+| 37 | Jarvan IV | −0.79 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | +0.61 |
+| 38 | Zilean | −0.79 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.01 |
+| 39 | Corki | −0.79 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.40 |
+| 40 | Karma | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.23 |
+| 41 | Xayah | −0.79 | −1.00 | −1.00 | −1.00 | +0.18 | – | −0.74 |
+| 42 | Ambessa | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.32 |
+| 43 | Cassiopeia | −0.79 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.32 |
+| 44 | Sivir | −0.79 | −1.00 | −1.00 | −1.00 | +0.08 | – | −0.48 |
+| 45 | Milio | −0.79 | −1.00 | −1.00 | −1.00 | +0.18 | – | −0.82 |
+| 46 | Ahri | −0.79 | −1.00 | −1.00 | −1.00 | −0.13 | – | +0.10 |
+| 47 | Fiddlesticks | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.34 |
+| 48 | Kennen | −0.80 | −1.00 | −1.00 | −1.00 | −0.19 | – | +0.22 |
+| 49 | Sion | −0.80 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | +0.39 |
+| 50 | Hecarim | −0.80 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | +0.28 |
+| 51 | Warwick | −0.80 | −1.00 | −1.00 | −1.00 | +0.25 | −1.00 | −0.73 |
+| 52 | Soraka | −0.80 | −1.00 | −1.00 | −1.00 | +0.00 | – | −0.39 |
+| 53 | Janna | −0.80 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.55 |
+| 54 | Syndra | −0.80 | −1.00 | −1.00 | −1.00 | +0.00 | – | −0.40 |
+| 55 | Ezreal | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.48 |
+| 56 | Olaf | −0.80 | −1.00 | −1.00 | −1.00 | −0.18 | −1.00 | +0.54 |
+| 57 | Rakan | −0.80 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | +0.23 |
+| 58 | Taliyah | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.31 |
+| 59 | Veigar | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.35 |
+| 60 | Bard | −0.80 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.18 |
+| 61 | Lillia | −0.80 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | +0.08 |
+| 62 | Zed | −0.80 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | +0.52 |
+| 63 | Sona | −0.80 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.42 |
+| 64 | Ashe | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.57 |
+| 65 | LeBlanc | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.59 |
+| 66 | Master Yi | −0.81 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.20 |
+| 67 | Neeko | −0.81 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.33 |
+| 68 | Gragas | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.34 |
+| 69 | Azir | −0.81 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.72 |
+| 70 | Akshan | −0.81 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.74 |
+| 71 | Malzahar | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.76 |
+| 72 | Morgana | −0.81 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | −0.26 |
+| 73 | Nautilus | −0.81 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.28 |
+| 74 | Yunara | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.77 |
+| 75 | Miss Fortune | −0.82 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.78 |
+| 76 | Lux | −0.82 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.80 |
+| 77 | Gnar | −0.82 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.35 |
+| 78 | Orianna | −0.82 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.89 |
+| 79 | Dr. Mundo | −0.82 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.04 |
+| 80 | Jhin | −0.82 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.97 |
+| 81 | Nocturne | −0.82 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | +0.01 |
+| 82 | Jinx | −0.82 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.92 |
+| 83 | Anivia | −0.82 | −1.00 | −1.00 | −1.00 | −0.23 | – | −0.11 |
+| 84 | Yuumi | −0.82 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | −0.01 |
+| 85 | Ivern | −0.82 | −1.00 | −1.00 | −1.00 | −0.19 | – | −0.25 |
+| 86 | Zoe | −0.82 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.87 |
+| 87 | Kassadin | −0.82 | −1.00 | −1.00 | −1.00 | −0.21 | −1.00 | +0.16 |
+| 88 | Nami | −0.82 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.94 |
+| 89 | Tahm Kench | −0.83 | −1.00 | −1.00 | −1.00 | −0.18 | −1.00 | +0.04 |
+| 90 | Viktor | −0.83 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.90 |
+| 91 | Vel'Koz | −0.83 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.79 |
+| 92 | Kalista | −0.83 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.69 |
+| 93 | Elise | −0.83 | −1.00 | −1.00 | −1.00 | −0.15 | – | −0.45 |
+| 94 | Swain | −0.83 | −1.00 | −1.00 | −1.00 | +0.03 | – | −1.00 |
+| 95 | Malphite | −0.83 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | −0.05 |
+| 96 | Quinn | −0.83 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.81 |
+| 97 | Vex | −0.83 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.98 |
+| 98 | Smolder | −0.83 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.92 |
+| 99 | Zaahen | −0.83 | −1.00 | −1.00 | −0.94 | −0.25 | −1.00 | −0.13 |
+| 100 | Sylas | −0.83 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.28 |
+| 101 | Sejuani | −0.83 | −1.00 | −1.00 | −1.00 | −0.16 | −1.00 | −0.16 |
+| 102 | Kindred | −0.83 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.94 |
+| 103 | Kha'Zix | −0.83 | −1.00 | −1.00 | −1.00 | −0.31 | −1.00 | +0.29 |
+| 104 | Xerath | −0.83 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.95 |
+| 105 | Ryze | −0.84 | −1.00 | −1.00 | −1.00 | −0.01 | – | −1.00 |
+| 106 | Lee Sin | −0.84 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | −0.33 |
+| 107 | Caitlyn | −0.84 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.82 |
+| 108 | Draven | −0.84 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.95 |
+| 109 | Renata Glasc | −0.84 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.95 |
+| 110 | Jayce | −0.84 | −1.00 | −1.00 | −1.00 | −0.18 | −1.00 | −0.24 |
+| 111 | Qiyana | −0.84 | −1.00 | −1.00 | −1.00 | −0.21 | −1.00 | −0.16 |
+| 112 | Taric | −0.84 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.48 |
+| 113 | Wukong | −0.84 | −1.00 | −1.00 | −1.00 | −0.28 | −1.00 | +0.01 |
+| 114 | Nidalee | −0.84 | −1.00 | −1.00 | −1.00 | −0.05 | – | −1.00 |
+| 115 | Skarner | −0.84 | −1.00 | −1.00 | −1.00 | −0.26 | −1.00 | −0.08 |
+| 116 | Mordekaiser | −0.84 | −1.00 | −1.00 | −1.00 | −0.16 | −1.00 | −0.36 |
+| 117 | Blitzcrank | −0.84 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | −0.40 |
+| 118 | Jax | −0.84 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.68 |
+| 119 | Tryndamere | −0.84 | −1.00 | −1.00 | −1.00 | −0.23 | −1.00 | −0.19 |
+| 120 | Rammus | −0.84 | −1.00 | −1.00 | −1.00 | −0.30 | −1.00 | +0.03 |
+| 121 | Twitch | −0.84 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.97 |
+| 122 | Ekko | −0.85 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | −0.47 |
+| 123 | Akali | −0.85 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.83 |
+| 124 | Tristana | −0.85 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.87 |
+| 125 | Graves | −0.85 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.94 |
+| 126 | Brand | −0.85 | −1.00 | −1.00 | −1.00 | −0.13 | – | −0.88 |
+| 127 | Seraphine | −0.85 | −1.00 | −1.00 | −1.00 | −0.11 | – | −0.94 |
+| 128 | Ornn | −0.85 | −1.00 | −1.00 | −1.00 | −0.16 | −1.00 | −0.50 |
+| 129 | Rek'Sai | −0.85 | −1.00 | −1.00 | −1.00 | −0.35 | −1.00 | +0.03 |
+| 130 | Pantheon | −0.85 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | −0.73 |
+| 131 | Thresh | −0.85 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | −0.79 |
+| 132 | Braum | −0.85 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | −0.77 |
+| 133 | Pyke | −0.85 | −1.00 | −1.00 | −1.00 | −0.26 | −1.00 | −0.30 |
+| 134 | Shaco | −0.85 | −1.00 | −1.00 | −1.00 | −0.24 | −1.00 | −0.36 |
+| 135 | Fizz | −0.86 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | −0.69 |
+| 136 | Illaoi | −0.86 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | −0.54 |
+| 137 | Karthus | −0.86 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.88 |
+| 138 | Shen | −0.86 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | −0.54 |
+| 139 | Naafiri | −0.86 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | −0.67 |
+| 140 | Kled | −0.86 | −1.00 | −1.00 | −1.00 | −0.27 | −1.00 | −0.38 |
+| 141 | Kayn | −0.86 | −1.00 | −1.00 | −1.00 | −0.33 | −1.00 | −0.23 |
+| 142 | Xin Zhao | −0.86 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | −0.64 |
+| 143 | Rumble | −0.86 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.89 |
+| 144 | Yone | −0.86 | −1.00 | −1.00 | −0.82 | −0.36 | −1.00 | −0.84 |
+| 145 | Alistar | −0.86 | −1.00 | −1.00 | −1.00 | −0.27 | −1.00 | −0.41 |
+| 146 | Vi | −0.86 | −1.00 | −1.00 | −1.00 | −0.27 | −1.00 | −0.43 |
+| 147 | Leona | −0.86 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | −0.81 |
+| 148 | Garen | −0.87 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | −0.71 |
+| 149 | Cho'Gath | −0.87 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | −0.87 |
+| 150 | Maokai | −0.87 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | −0.93 |
+| 151 | Bel'Veth | −0.87 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | −0.97 |
+| 152 | Nunu & Willump | −0.87 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | −0.83 |
+| 153 | Urgot | −0.87 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | −0.88 |
+| 154 | Amumu | −0.87 | −1.00 | −1.00 | −1.00 | −0.27 | −1.00 | −0.58 |
+| 155 | Diana | −0.87 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | −0.80 |
+| 156 | Volibear | −0.87 | −1.00 | −1.00 | −1.00 | −0.21 | −1.00 | −0.83 |
+| 157 | Viego | −0.87 | −1.00 | −1.00 | −1.00 | −0.23 | −1.00 | −0.77 |
+| 158 | Locke | −0.87 | −1.00 | −1.00 | −1.00 | −0.30 | −1.00 | −0.60 |
+| 159 | Galio | −0.88 | −1.00 | −1.00 | −1.00 | −0.26 | −1.00 | −0.72 |
+| 160 | Aatrox | −0.88 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | −0.94 |
+| 161 | Irelia | −0.88 | −1.00 | −1.00 | −1.00 | −0.23 | −1.00 | −0.87 |
+| 162 | Vladimir | −0.88 | −1.00 | −1.00 | −1.00 | −0.27 | −1.00 | −0.75 |
+| 163 | Rengar | −0.88 | −1.00 | −1.00 | −1.00 | −0.29 | −1.00 | −0.75 |
+| 164 | Camille | −0.88 | −1.00 | −1.00 | −1.00 | −0.22 | −1.00 | −1.00 |
+| 165 | Riven | −0.88 | −1.00 | −1.00 | −1.00 | −0.33 | −1.00 | −0.69 |
+| 166 | Zac | −0.88 | −1.00 | −1.00 | −1.00 | −0.39 | −1.00 | −0.50 |
+| 167 | Rell | −0.89 | −1.00 | −1.00 | −1.00 | −0.24 | −1.00 | −1.00 |
+| 168 | Katarina | −0.89 | −1.00 | −1.00 | −1.00 | −0.34 | −1.00 | −0.70 |
+| 169 | Renekton | −0.89 | −1.00 | −1.00 | −1.00 | −0.33 | −1.00 | −0.81 |
+| 170 | Singed | −0.89 | −1.00 | −1.00 | −1.00 | −0.55 | −1.00 | −0.23 |
+| 171 | Talon | −0.90 | −1.00 | −1.00 | −1.00 | −0.35 | −1.00 | −0.88 |
+| 172 | Briar | −0.92 | −1.00 | −1.00 | −1.00 | −0.52 | −1.00 | −0.91 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Vayne's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,65 +189,65 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Vayne` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Fizz (net +0.84)
+#### 1. Fizz (net +0.84)
 
 - **0.70** untargetable: Playful makes Fizz untargetable, dodging Vayne's Condemn. Untargetable for 0.75 s; Condemn takes 0.5 s to land, enough to react. (Fizz E Playful → Vayne E Condemn)
 - **0.39** untargetable: Playful makes Fizz untargetable, dodging Vayne's Tumble. Untargetable for 0.75 s; Tumble takes 0.6 s to land, enough to react. (Fizz E Playful → Vayne Q Tumble)
 - **0.14** reveal: Chum the Waters reveals Vayne through Final Hour's stealth. (Fizz R Chum the Waters → Vayne R Final Hour)
 - Watch out: Vayne's basic attacks reach 375 units farther than Fizz's (550 vs 175 attack range).
 
-### 2. Teemo (net +0.80)
+#### 2. Teemo (net +0.80)
 
 - **0.57** blind: Blinding Dart's blind makes Vayne's basic attacks miss for 3 s. Blind for 3 s on a 7 s cooldown. (Teemo Q Blinding Dart → Vayne basic attacks)
 - **0.46** blind: Blinding Dart's blind makes Vayne's Tumble, an empowered attack, miss. Blind for 3 s. (Teemo Q Blinding Dart → Vayne Q Tumble)
 
-### 3. Yasuo (net +0.69)
+#### 3. Yasuo (net +0.69)
 
 - **0.58** projectile block: Wind Wall blocks Vayne's Condemn, a projectile. Wind Wall for 4 s, long enough to use ahead of Condemn. (Yasuo W Wind Wall → Vayne E Condemn)
 - **0.47** projectile block: Wind Wall blocks Vayne's basic attacks, which are projectiles. Wind Wall lasts 4 s on a 17 s cooldown. (Yasuo W Wind Wall → Vayne basic attacks)
 - **0.14** reveal: Last Breath reveals Vayne through Final Hour's stealth. (Yasuo R Last Breath → Vayne R Final Hour)
 - Watch out: Vayne's basic attacks reach 375 units farther than Yasuo's (550 vs 175 attack range).
 
-### 4. Samira (net +0.69)
+#### 4. Samira (net +0.69)
 
 - **0.51** projectile block: Blade Whirl blocks Vayne's Condemn, a projectile. Blade Whirl for 0.75 s; Condemn takes 0.5 s to land, enough to react. (Samira W Blade Whirl → Vayne E Condemn)
 - **0.36** projectile block: Blade Whirl blocks Vayne's basic attacks, which are projectiles. Blade Whirl lasts 0.75 s on a 22 s cooldown. (Samira W Blade Whirl → Vayne basic attacks)
 
-### 5. Mel (net +0.66)
+#### 5. Mel (net +0.66)
 
 - **0.49** projectile block: Rebuttal blocks Vayne's Condemn, a projectile. Rebuttal for ?; Condemn takes 0.5 s to land, enough to react. (Mel W Rebuttal → Vayne E Condemn)
 - **0.34** projectile block: Rebuttal blocks Vayne's basic attacks, which are projectiles. Rebuttal lasts ? on a 24 s cooldown. (Mel W Rebuttal → Vayne basic attacks)
 
-### 6. Braum (net +0.57)
+#### 6. Braum (net +0.57)
 
 - **0.70** projectile block: Unbreakable blocks Vayne's Condemn, a projectile. Unbreakable for 4 s, long enough to use ahead of Condemn. (Braum E Unbreakable → Vayne E Condemn)
 - **0.60** projectile block: Unbreakable blocks Vayne's basic attacks, which are projectiles. Unbreakable lasts 4 s on a 8 s cooldown. (Braum E Unbreakable → Vayne basic attacks)
 - Watch out: Vayne's basic attacks reach 425 units farther than Braum's (550 vs 125 attack range).
 
-### 7. Sivir (net +0.56)
+#### 7. Sivir (net +0.56)
 
 - **0.56** spell shield: Spell Shield's spell shield blocks Vayne's Condemn. Spell shield for 1.5 s, long enough to use ahead of Condemn. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Vayne E Condemn)
 
-### 8. Lulu (net +0.54)
+#### 8. Lulu (net +0.54)
 
 - **0.40** disarm: Whimsy disarms Vayne for 2 s: no basic attacks. Disarm for 2 s on a 18 s cooldown. (Lulu W Whimsy → Vayne basic attacks)
 - **0.14** reveal: Help, Pix! reveals Vayne through Final Hour's stealth. (Lulu E Help, Pix! → Vayne R Final Hour)
 
-### 9. Morgana (net +0.53)
+#### 9. Morgana (net +0.53)
 
 - **0.60** cc immunity: Black Shield makes Morgana immune to Vayne's Condemn (airborne, stun). Immune for 5 s, long enough to use ahead of Condemn. (Morgana E Black Shield → Vayne E Condemn)
 - **0.14** reveal: Soul Shackles reveals Vayne through Final Hour's stealth. (Morgana R Soul Shackles → Vayne R Final Hour)
 - Watch out: Vayne's basic attacks reach 100 units farther than Morgana's (550 vs 450 attack range).
 
-### 10. Yuumi (net +0.52)
+#### 10. Yuumi (net +0.52)
 
 - **0.70** untargetable: You and Me! makes Yuumi untargetable, dodging Vayne's Condemn. Untargetable for ?; Condemn takes 0.5 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Vayne E Condemn)
 - **0.70** untargetable: You and Me! makes Yuumi untargetable, dodging Vayne's Tumble. Untargetable for ?; Tumble takes 0.6 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Vayne Q Tumble)
 - Watch out: Condemn's airborne interrupts Yuumi's Final Chapter (normal channel).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

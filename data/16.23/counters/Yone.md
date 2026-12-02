@@ -1,5 +1,186 @@
 # Counters to Yone (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Yone: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Yone wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Yone --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Kayle | +0.96 | +1.00 | +1.00 | +1.00 | +0.83 | +1.00 | +0.63 |
+| 2 | K'Sante | +0.88 | +1.00 | +1.00 | +1.00 | +0.35 | +1.00 | +0.47 |
+| 3 | Sivir | +0.86 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | +0.68 |
+| 4 | Vayne | +0.86 | +1.00 | +1.00 | +0.82 | +0.36 | +1.00 | +0.84 |
+| 5 | Morgana | +0.85 | +0.99 | +1.00 | +1.00 | +0.09 | +0.98 | +0.77 |
+| 6 | Zilean | +0.85 | +1.00 | +1.00 | +1.00 | +0.25 | +1.00 | +0.18 |
+| 7 | Poppy | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.55 |
+| 8 | Ambessa | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.50 |
+| 9 | Shyvana | +0.83 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.58 |
+| 10 | Heimerdinger | +0.82 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | −0.10 |
+| 11 | Draven | +0.82 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | −0.23 |
+| 12 | Lulu | +0.82 | +1.00 | +1.00 | +1.00 | +0.23 | +0.75 | +0.26 |
+| 13 | Malphite | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.56 |
+| 14 | Yorick | +0.82 | +1.00 | +1.00 | +1.00 | −0.06 | – | +0.91 |
+| 15 | Olaf | +0.82 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.95 |
+| 16 | Teemo | +0.81 | +1.00 | +1.00 | +0.82 | +0.26 | +1.00 | +0.17 |
+| 17 | Darius | +0.81 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.20 |
+| 18 | Fiora | +0.81 | +1.00 | +1.00 | +1.00 | +0.19 | – | +0.00 |
+| 19 | Nocturne | +0.81 | +1.00 | +1.00 | +1.00 | −0.16 | – | +1.00 |
+| 20 | Jax | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.46 |
+| 21 | Nasus | +0.80 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.64 |
+| 22 | Trundle | +0.80 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.54 |
+| 23 | Alistar | +0.79 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.04 |
+| 24 | Taric | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.08 |
+| 25 | Brand | +0.78 | +0.97 | +1.00 | +1.00 | +0.04 | +0.88 | −0.09 |
+| 26 | Braum | +0.78 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.18 |
+| 27 | Kennen | +0.78 | +0.92 | +1.00 | +1.00 | −0.07 | +1.00 | +0.12 |
+| 28 | Sett | +0.78 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.23 |
+| 29 | Warwick | +0.77 | +1.00 | +1.00 | +1.00 | +0.11 | – | −0.37 |
+| 30 | Dr. Mundo | +0.77 | +1.00 | +1.00 | +1.00 | −0.15 | – | +0.31 |
+| 31 | Pantheon | +0.77 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.26 |
+| 32 | Tryndamere | +0.77 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.12 |
+| 33 | Ivern | +0.77 | +1.00 | +0.89 | +1.00 | −0.01 | +1.00 | −0.06 |
+| 34 | Xin Zhao | +0.76 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.48 |
+| 35 | Renekton | +0.75 | +1.00 | +1.00 | +1.00 | −0.06 | – | −0.33 |
+| 36 | Kog'Maw | +0.74 | +1.00 | +0.41 | +1.00 | +0.41 | +1.00 | +0.51 |
+| 37 | Garen | +0.74 | +1.00 | +0.77 | +1.00 | +0.10 | – | +0.12 |
+| 38 | Wukong | +0.74 | +1.00 | +1.00 | +1.00 | −0.29 | – | +0.13 |
+| 39 | Aphelios | +0.73 | +1.00 | +1.00 | +0.79 | +0.30 | +0.38 | −0.29 |
+| 40 | Karma | +0.72 | +1.00 | +1.00 | +0.44 | +0.14 | +1.00 | +0.23 |
+| 41 | Gwen | +0.72 | +1.00 | +1.00 | +0.53 | −0.03 | – | +0.90 |
+| 42 | Neeko | +0.64 | +1.00 | +0.42 | +1.00 | +0.21 | +0.44 | +0.16 |
+| 43 | Xayah | +0.60 | −0.17 | +1.00 | +1.00 | +0.35 | +1.00 | +0.79 |
+| 44 | Kled | +0.55 | +1.00 | +1.00 | +0.00 | −0.05 | – | +0.14 |
+| 45 | Annie | +0.52 | +0.14 | +1.00 | +0.57 | +0.15 | +1.00 | +0.04 |
+| 46 | Zaahen | +0.45 | +0.09 | +0.77 | +1.00 | +0.06 | – | −0.40 |
+| 47 | Lucian | +0.44 | +1.00 | +1.00 | −1.00 | +0.12 | +1.00 | +0.45 |
+| 48 | Quinn | +0.42 | +1.00 | +1.00 | −1.00 | +0.15 | +1.00 | −0.06 |
+| 49 | Anivia | +0.37 | +0.52 | +0.32 | +0.78 | −0.13 | +0.29 | −0.10 |
+| 50 | Gnar | +0.35 | +1.00 | −1.00 | +1.00 | +0.33 | +1.00 | −0.05 |
+| 51 | Aatrox | +0.34 | +1.00 | +1.00 | −1.00 | −0.07 | – | +0.40 |
+| 52 | Nami | +0.34 | +0.62 | +0.93 | −0.68 | +0.09 | +0.82 | −0.05 |
+| 53 | Cassiopeia | +0.34 | +0.88 | +0.92 | −0.56 | +0.32 | −0.56 | +0.22 |
+| 54 | Sion | +0.34 | +1.00 | +0.97 | −1.00 | −0.04 | – | +0.41 |
+| 55 | Cho'Gath | +0.33 | +1.00 | −0.63 | +1.00 | +0.01 | – | +0.04 |
+| 56 | Rammus | +0.32 | +1.00 | +1.00 | −1.00 | −0.26 | – | +0.52 |
+| 57 | Riven | +0.28 | +0.94 | −0.92 | +1.00 | +0.17 | – | +0.43 |
+| 58 | Master Yi | +0.27 | +0.00 | +0.00 | +1.00 | +0.11 | – | +0.61 |
+| 59 | Ezreal | +0.27 | −0.24 | +0.92 | +0.61 | +0.11 | −0.11 | −0.47 |
+| 60 | Nilah | +0.25 | +1.00 | −1.00 | +1.00 | +0.07 | – | +0.32 |
+| 61 | Sona | +0.25 | +0.53 | +0.53 | −0.13 | +0.16 | −0.13 | +0.03 |
+| 62 | Janna | +0.24 | +0.25 | +0.25 | +0.25 | +0.26 | +0.25 | +0.02 |
+| 63 | Yasuo | +0.22 | +1.00 | −1.00 | +1.00 | +0.02 | – | −0.01 |
+| 64 | Diana | +0.22 | +1.00 | −1.00 | +1.00 | +0.08 | – | −0.27 |
+| 65 | Milio | +0.20 | +0.09 | +0.17 | +0.27 | +0.29 | +0.51 | −0.20 |
+| 66 | Ashe | +0.20 | +1.00 | −0.24 | −0.24 | +0.40 | −0.24 | +0.43 |
+| 67 | Kai'Sa | +0.20 | −0.16 | −0.11 | +0.94 | −0.06 | +1.00 | −0.32 |
+| 68 | Jinx | +0.19 | +0.89 | +0.94 | −1.00 | +0.05 | −0.62 | −0.21 |
+| 69 | Zoe | +0.17 | +0.29 | +0.11 | +0.07 | +0.16 | +0.29 | −0.02 |
+| 70 | Corki | +0.11 | −0.24 | +1.00 | −1.00 | +0.32 | +1.00 | −0.56 |
+| 71 | Tristana | +0.06 | −1.00 | +1.00 | +0.12 | +0.22 | +0.12 | −0.12 |
+| 72 | Ahri | +0.05 | +0.23 | +0.31 | −1.00 | +0.06 | +0.99 | +0.23 |
+| 73 | Viego | +0.01 | −0.03 | −0.02 | +0.02 | +0.10 | – | +0.01 |
+| 74 | Aurora | −0.01 | +1.00 | +0.00 | −1.00 | +0.17 | −1.00 | +0.37 |
+| 75 | Twisted Fate | −0.03 | −0.07 | −0.07 | −0.07 | +0.14 | −0.07 | −0.04 |
+| 76 | Caitlyn | −0.04 | +0.54 | +0.52 | −1.00 | +0.27 | −1.00 | −0.83 |
+| 77 | Gangplank | −0.04 | +0.12 | −1.00 | +0.78 | −0.02 | – | +0.59 |
+| 78 | Kalista | −0.04 | −1.00 | +1.00 | −0.89 | +0.18 | +1.00 | +0.18 |
+| 79 | Hwei | −0.05 | −0.15 | −0.91 | +1.00 | +0.11 | −0.17 | +0.34 |
+| 80 | Leona | −0.06 | +0.79 | −0.11 | −1.00 | −0.04 | – | −0.39 |
+| 81 | Zeri | −0.06 | −1.00 | +1.00 | −1.00 | +0.09 | +1.00 | +0.47 |
+| 82 | Varus | −0.07 | −0.07 | −0.85 | +0.46 | +0.14 | +0.46 | +0.04 |
+| 83 | Illaoi | −0.08 | +0.00 | −1.00 | +1.00 | +0.00 | – | −0.41 |
+| 84 | Twitch | −0.11 | −0.17 | −0.17 | −0.17 | +0.23 | −0.17 | −0.13 |
+| 85 | Orianna | −0.12 | −1.00 | −0.24 | +0.88 | +0.27 | −0.24 | −0.01 |
+| 86 | Smolder | −0.16 | −0.17 | −0.05 | −1.00 | +0.13 | +0.90 | −0.24 |
+| 87 | Syndra | −0.19 | −1.00 | −1.00 | +1.00 | +0.07 | +1.00 | −0.06 |
+| 88 | Shen | −0.20 | −0.52 | −1.00 | +1.00 | −0.01 | – | +0.05 |
+| 89 | Jayce | −0.22 | +0.00 | −1.00 | −0.09 | +0.22 | – | +0.75 |
+| 90 | Akshan | −0.22 | −0.17 | −0.17 | −1.00 | +0.13 | +0.51 | −0.11 |
+| 91 | Vi | −0.24 | +1.00 | −1.00 | −1.00 | −0.04 | – | −0.24 |
+| 92 | Zed | −0.25 | +0.00 | −1.00 | +0.00 | −0.06 | – | +0.71 |
+| 93 | Rakan | −0.25 | −0.53 | −1.00 | +1.00 | −0.02 | −1.00 | +0.65 |
+| 94 | Jhin | −0.28 | −1.00 | −0.94 | +1.00 | +0.09 | +0.00 | −0.20 |
+| 95 | Malzahar | −0.30 | +0.01 | +0.01 | −1.00 | +0.03 | −1.00 | −0.30 |
+| 96 | Briar | −0.31 | −1.00 | −1.00 | +1.00 | +0.05 | – | +0.28 |
+| 97 | Irelia | −0.31 | −1.00 | −1.00 | +1.00 | −0.04 | – | +0.46 |
+| 98 | Camille | −0.31 | −1.00 | −1.00 | +1.00 | +0.02 | – | +0.28 |
+| 99 | Bard | −0.36 | −0.45 | −0.45 | −1.00 | +0.14 | +0.50 | −0.15 |
+| 100 | Lee Sin | −0.38 | −1.00 | +0.02 | −0.49 | +0.04 | – | −0.01 |
+| 101 | Elise | −0.39 | −0.14 | −0.54 | −1.00 | +0.16 | −0.66 | +0.45 |
+| 102 | Viktor | −0.39 | −1.00 | −1.00 | +1.00 | +0.10 | −1.00 | −0.14 |
+| 103 | Samira | −0.40 | −1.00 | −0.98 | +0.47 | +0.00 | +0.04 | +0.02 |
+| 104 | Kindred | −0.40 | −0.24 | −1.00 | −1.00 | +0.10 | +1.00 | −0.16 |
+| 105 | Seraphine | −0.43 | −0.17 | −0.59 | −1.00 | +0.26 | −0.59 | −0.41 |
+| 106 | Udyr | −0.44 | −1.00 | −0.04 | −1.00 | +0.16 | – | +0.87 |
+| 107 | Swain | −0.47 | −0.01 | −1.00 | −1.00 | +0.06 | −0.01 | −0.41 |
+| 108 | Zyra | −0.47 | −0.05 | −0.68 | −1.00 | +0.04 | −1.00 | +0.08 |
+| 109 | Renata Glasc | −0.48 | −0.17 | −1.00 | −1.00 | +0.30 | −0.01 | −0.62 |
+| 110 | Senna | −0.49 | −1.00 | −1.00 | +0.46 | +0.20 | −1.00 | −0.19 |
+| 111 | Ziggs | −0.50 | +0.12 | −1.00 | −1.00 | +0.23 | −1.00 | −0.33 |
+| 112 | Bel'Veth | −0.55 | −1.00 | −1.00 | −0.04 | −0.04 | – | +0.47 |
+| 113 | Lux | −0.55 | −0.76 | −0.59 | −1.00 | +0.16 | −0.18 | −0.44 |
+| 114 | Yunara | −0.56 | −1.00 | −1.00 | −1.00 | +0.38 | +1.00 | −0.31 |
+| 115 | Lissandra | −0.58 | −1.00 | −1.00 | −1.00 | +0.06 | +1.00 | +0.21 |
+| 116 | Vex | −0.59 | −1.00 | −1.00 | −0.01 | +0.07 | −1.00 | +0.04 |
+| 117 | Rell | −0.59 | −1.00 | −1.00 | −1.00 | +0.14 | +1.00 | −0.20 |
+| 118 | Azir | −0.61 | −1.00 | −1.00 | −0.57 | +0.13 | −0.13 | −0.09 |
+| 119 | Vel'Koz | −0.62 | −1.00 | −1.00 | −1.00 | +0.16 | +0.73 | −0.34 |
+| 120 | Veigar | −0.63 | −0.41 | −1.00 | −1.00 | +0.10 | −1.00 | +0.10 |
+| 121 | Soraka | −0.63 | −0.59 | −0.74 | −0.93 | −0.02 | −1.00 | −0.27 |
+| 122 | Mel | −0.65 | −1.00 | −0.60 | −1.00 | +0.12 | −0.59 | −0.15 |
+| 123 | Volibear | −0.66 | −1.00 | −0.56 | −1.00 | +0.00 | – | −0.13 |
+| 124 | Rengar | −0.69 | −1.00 | −1.00 | −1.00 | +0.43 | – | +0.37 |
+| 125 | Mordekaiser | −0.72 | −1.00 | −1.00 | −0.76 | −0.01 | – | +0.11 |
+| 126 | Jarvan IV | −0.73 | −1.00 | −1.00 | −1.00 | +0.08 | – | +0.56 |
+| 127 | Kha'Zix | −0.74 | −1.00 | −1.00 | −1.00 | −0.00 | – | +0.77 |
+| 128 | Aurelion Sol | −0.74 | −1.00 | −1.00 | −1.00 | +0.53 | −0.97 | −0.49 |
+| 129 | Evelynn | −0.75 | −1.00 | −1.00 | −1.00 | +0.13 | – | +0.13 |
+| 130 | Shaco | −0.75 | −1.00 | −1.00 | −1.00 | +0.06 | – | +0.29 |
+| 131 | Hecarim | −0.75 | −1.00 | −1.00 | −1.00 | +0.10 | – | +0.13 |
+| 132 | Miss Fortune | −0.76 | −1.00 | −1.00 | −1.00 | +0.34 | −1.00 | −0.19 |
+| 133 | Kayn | −0.76 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.12 |
+| 134 | Kassadin | −0.76 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.39 |
+| 135 | Ornn | −0.77 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.10 |
+| 136 | Naafiri | −0.77 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.07 |
+| 137 | Gragas | −0.77 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | +0.14 |
+| 138 | Sylas | −0.77 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.12 |
+| 139 | Maokai | −0.77 | −1.00 | −1.00 | −1.00 | +0.15 | – | −0.30 |
+| 140 | Taliyah | −0.77 | −1.00 | −1.00 | −1.00 | +0.28 | −1.00 | −0.26 |
+| 141 | Rumble | −0.77 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.21 |
+| 142 | Urgot | −0.78 | −1.00 | −1.00 | −1.00 | +0.21 | −1.00 | −0.15 |
+| 143 | Xerath | −0.78 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | +0.01 |
+| 144 | Akali | −0.78 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.20 |
+| 145 | Lillia | −0.78 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.59 |
+| 146 | Nunu & Willump | −0.78 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.08 |
+| 147 | Fizz | −0.78 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.14 |
+| 148 | Galio | −0.78 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.18 |
+| 149 | Singed | −0.78 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.17 |
+| 150 | Nautilus | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | +0.25 |
+| 151 | Tahm Kench | −0.79 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.28 |
+| 152 | Amumu | −0.79 | −1.00 | −1.00 | −1.00 | −0.14 | – | +0.14 |
+| 153 | Locke | −0.79 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.12 |
+| 154 | Yuumi | −0.79 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.10 |
+| 155 | Fiddlesticks | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.09 |
+| 156 | Sejuani | −0.80 | −1.00 | −1.00 | −1.00 | −0.11 | – | +0.02 |
+| 157 | Talon | −0.80 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.11 |
+| 158 | Graves | −0.80 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.29 |
+| 159 | Zac | −0.80 | −1.00 | −1.00 | −1.00 | −0.16 | – | +0.14 |
+| 160 | Katarina | −0.80 | −1.00 | −1.00 | −1.00 | −0.15 | – | +0.08 |
+| 161 | Nidalee | −0.80 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.25 |
+| 162 | LeBlanc | −0.80 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.06 |
+| 163 | Karthus | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.13 |
+| 164 | Vladimir | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.04 |
+| 165 | Ekko | −0.81 | −1.00 | −1.00 | −1.00 | −0.18 | – | −0.01 |
+| 166 | Skarner | −0.81 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.61 |
+| 167 | Qiyana | −0.81 | −1.00 | −1.00 | −1.00 | −0.14 | – | −0.19 |
+| 168 | Ryze | −0.81 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.68 |
+| 169 | Blitzcrank | −0.82 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | −0.05 |
+| 170 | Pyke | −0.83 | −1.00 | −1.00 | −1.00 | −0.18 | −1.00 | −0.04 |
+| 171 | Thresh | −0.83 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.23 |
+| 172 | Rek'Sai | −0.86 | −1.00 | −1.00 | −1.00 | −0.26 | – | −0.72 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Yone's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,70 +189,70 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Yone` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Udyr (net +1.40)
+#### 1. Udyr (net +1.40)
 
 - **1.00** cc immunity: Blazing Stampede makes Udyr immune to Yone's Fate Sealed (airborne, knockdown, stun). Immune for 1.5 s, long enough to use ahead of Fate Sealed. (Udyr E Blazing Stampede → Yone R Fate Sealed)
 - **0.80** cc immunity: Blazing Stampede makes Udyr immune to Yone's Mortal Steel (airborne). Immune for 1.5 s, long enough to use ahead of Mortal Steel. (Udyr E Blazing Stampede → Yone Q Mortal Steel)
 
-### 2. Morgana (net +1.36)
+#### 2. Morgana (net +1.36)
 
 - **1.00** cc immunity: Black Shield makes Morgana immune to Yone's Fate Sealed (airborne, knockdown, stun). Immune for 5 s, long enough to use ahead of Fate Sealed. (Morgana E Black Shield → Yone R Fate Sealed)
 - **0.55** cc immunity: Black Shield makes Morgana immune to Yone's Mortal Steel (airborne). Immune for 5 s, long enough to use ahead of Mortal Steel. (Morgana E Black Shield → Yone Q Mortal Steel)
 - **0.08** range: Morgana's basic attacks reach 275 units farther than Yone's (450 vs 175 attack range). Yone closes the gap with Fate Sealed, Mortal Steel, Soul Unbound. (Morgana basic attacks → Yone basic attacks)
 
-### 3. Lissandra (net +1.32)
+#### 3. Lissandra (net +1.32)
 
 - **1.00** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Yone's Fate Sealed. Untargetable for 2.5 s, long enough to use ahead of Fate Sealed. (Lissandra R Frozen Tomb → Yone R Fate Sealed)
 - **0.43** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Yone's Mortal Steel. Untargetable for 2.5 s, long enough to use ahead of Mortal Steel. (Lissandra R Frozen Tomb → Yone Q Mortal Steel)
 - **0.22** dash stop: Frozen Tomb's knockdown can stop Yone's Mortal Steel mid-dash. Must land during the dash. Fails if the dashing unit is crowd control immune, displacement immune, untargetable or spell shielded. (Lissandra R Frozen Tomb → Yone Q Mortal Steel)
 - Watch out: Soul Unbound is displacement immune, ignoring Lissandra's Frozen Tomb (knockdown) during it.
 
-### 4. Xayah (net +1.26)
+#### 4. Xayah (net +1.26)
 
 - **0.88** untargetable: Featherstorm makes Xayah untargetable, dodging Yone's Fate Sealed. Untargetable for 1.5 s, long enough to use ahead of Fate Sealed. (Xayah R Featherstorm → Yone R Fate Sealed)
 - **0.42** untargetable: Featherstorm makes Xayah untargetable, dodging Yone's Mortal Steel. Untargetable for 1.5 s, long enough to use ahead of Mortal Steel. (Xayah R Featherstorm → Yone Q Mortal Steel)
 - **0.17** range: Xayah's basic attacks reach 350 units farther than Yone's (525 vs 175 attack range). Yone closes the gap with Fate Sealed, Mortal Steel, Soul Unbound. (Xayah basic attacks → Yone basic attacks)
 
-### 5. Maokai (net +1.25)
+#### 5. Maokai (net +1.25)
 
 - **1.00** untargetable: Twisted Advance makes Maokai untargetable, dodging Yone's Fate Sealed. Untargetable for 1.4 s; Fate Sealed takes 0.75 s to land, enough to react. (Maokai W Twisted Advance → Yone R Fate Sealed)
 - **0.64** untargetable: Twisted Advance makes Maokai untargetable, dodging Yone's Mortal Steel. Untargetable for 1.4 s; Mortal Steel takes 0.65 s to land, enough to react. (Maokai W Twisted Advance → Yone Q Mortal Steel)
 - Watch out: Soul Unbound is displacement immune, ignoring Maokai's Bramble Smash (airborne) during it.
 
-### 6. Olaf (net +1.22)
+#### 6. Olaf (net +1.22)
 
 - **1.00** cc immunity: Ragnarok makes Olaf immune to Yone's Fate Sealed (airborne, knockdown, stun). Immune for 3 s, long enough to use ahead of Fate Sealed. (Olaf R Ragnarok → Yone R Fate Sealed)
 - **0.43** cc immunity: Ragnarok makes Olaf immune to Yone's Mortal Steel (airborne). Immune for 3 s, long enough to use ahead of Mortal Steel. (Olaf R Ragnarok → Yone Q Mortal Steel)
 
-### 7. Shaco (net +1.22)
+#### 7. Shaco (net +1.22)
 
 - **1.00** untargetable: Hallucinate makes Shaco untargetable, dodging Yone's Fate Sealed. Untargetable for 0.5 s; Fate Sealed takes 0.75 s to land, enough to react. (Shaco R Hallucinate → Yone R Fate Sealed)
 - **0.43** untargetable: Hallucinate makes Shaco untargetable, dodging Yone's Mortal Steel. Untargetable for 0.5 s; Mortal Steel takes 0.65 s to land, enough to react. (Shaco R Hallucinate → Yone Q Mortal Steel)
 
-### 8. Vladimir (net +1.20)
+#### 8. Vladimir (net +1.20)
 
 - **1.00** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Yone's Fate Sealed. Untargetable for 2 s, long enough to use ahead of Fate Sealed. (Vladimir W Sanguine Pool → Yone R Fate Sealed)
 - **0.55** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Yone's Mortal Steel. Untargetable for 2 s, long enough to use ahead of Mortal Steel. (Vladimir W Sanguine Pool → Yone Q Mortal Steel)
 - **0.08** range: Vladimir's basic attacks reach 275 units farther than Yone's (450 vs 175 attack range). Yone closes the gap with Fate Sealed, Mortal Steel, Soul Unbound. (Vladimir basic attacks → Yone basic attacks)
 - Watch out: Mortal Steel's airborne interrupts Vladimir's Tides of Blood (charge-up).
 
-### 9. Fiora (net +1.16)
+#### 9. Fiora (net +1.16)
 
 - **1.00** parry: Riposte parries Yone's Fate Sealed and stuns back. Parry for 0.75 s; Fate Sealed takes 0.75 s to land, enough to react. Negating Fate Sealed's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Yone R Fate Sealed)
 - **0.65** parry: Riposte parries Yone's Mortal Steel and stuns back. Parry for 0.75 s; Mortal Steel takes 0.65 s to land, enough to react. Negating Mortal Steel's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Yone Q Mortal Steel)
 - **0.06** attack speed slow: Riposte cuts Yone's attack speed by 25% for 2 s. 2 s on a 16 s cooldown. (Fiora W Riposte → Yone basic attacks)
 - Watch out: Fate Sealed's knockdown can stop Fiora's Lunge mid-dash.
 
-### 10. Bard (net +1.14)
+#### 10. Bard (net +1.14)
 
 - **1.00** untargetable: Tempered Fate makes Bard untargetable, dodging Yone's Fate Sealed. Untargetable for 2.5 s, long enough to use ahead of Fate Sealed. (Bard R Tempered Fate → Yone R Fate Sealed)
 - **0.43** untargetable: Tempered Fate makes Bard untargetable, dodging Yone's Mortal Steel. Untargetable for 2.5 s, long enough to use ahead of Mortal Steel. (Bard R Tempered Fate → Yone Q Mortal Steel)
 - **0.16** range: Bard's basic attacks reach 325 units farther than Yone's (500 vs 175 attack range). Yone closes the gap with Fate Sealed, Mortal Steel, Soul Unbound. (Bard basic attacks → Yone basic attacks)
 - Watch out: Fate Sealed's knockdown can stop Bard's Magical Journey mid-dash.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

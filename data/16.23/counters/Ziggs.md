@@ -1,5 +1,186 @@
 # Counters to Ziggs (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Ziggs: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Ziggs wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Ziggs --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Rengar | +0.87 | +1.00 | +1.00 | +1.00 | +0.38 | +1.00 | +0.34 |
+| 2 | Sylas | +0.83 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | +0.01 |
+| 3 | Fiora | +0.83 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.73 |
+| 4 | Master Yi | +0.82 | +1.00 | +1.00 | +1.00 | −0.17 | +1.00 | +0.90 |
+| 5 | Poppy | +0.82 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +0.36 |
+| 6 | Galio | +0.82 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.00 |
+| 7 | Gwen | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.02 |
+| 8 | Trundle | +0.81 | +1.00 | +1.00 | +1.00 | −0.23 | +1.00 | +0.92 |
+| 9 | Diana | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.01 |
+| 10 | Jarvan IV | +0.81 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.43 |
+| 11 | Renekton | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.24 |
+| 12 | Yasuo | +0.81 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.05 |
+| 13 | Sejuani | +0.80 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.24 |
+| 14 | Shen | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.12 |
+| 15 | Kled | +0.80 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.26 |
+| 16 | Jax | +0.80 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.22 |
+| 17 | Shyvana | +0.80 | +1.00 | +1.00 | +1.00 | −0.27 | +1.00 | +0.80 |
+| 18 | Volibear | +0.80 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.34 |
+| 19 | Fizz | +0.80 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.23 |
+| 20 | Kayn | +0.80 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.26 |
+| 21 | Alistar | +0.79 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.08 |
+| 22 | Gangplank | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.00 |
+| 23 | Zeri | +0.79 | +1.00 | +1.00 | +1.00 | −0.16 | – | +0.78 |
+| 24 | Viego | +0.79 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.27 |
+| 25 | Irelia | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.09 |
+| 26 | Taric | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.01 |
+| 27 | Braum | +0.79 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.02 |
+| 28 | Yorick | +0.79 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.09 |
+| 29 | Rammus | +0.79 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.10 |
+| 30 | Mordekaiser | +0.79 | +1.00 | +1.00 | +1.00 | −0.19 | +1.00 | +0.33 |
+| 31 | Sion | +0.79 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | −0.03 |
+| 32 | Dr. Mundo | +0.79 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.12 |
+| 33 | Xin Zhao | +0.79 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | −0.01 |
+| 34 | Tristana | +0.79 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | −0.16 |
+| 35 | Nocturne | +0.79 | +1.00 | +1.00 | +1.00 | −0.25 | +1.00 | +0.47 |
+| 36 | Maokai | +0.79 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.06 |
+| 37 | Jayce | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | −0.22 |
+| 38 | Riven | +0.79 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | +0.14 |
+| 39 | Heimerdinger | +0.78 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | −0.03 |
+| 40 | Naafiri | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | −0.18 |
+| 41 | Nilah | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | −0.22 |
+| 42 | Zac | +0.78 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | −0.11 |
+| 43 | Ambessa | +0.78 | +1.00 | +1.00 | +1.00 | −0.24 | +1.00 | +0.36 |
+| 44 | Tryndamere | +0.78 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | −0.06 |
+| 45 | Lee Sin | +0.78 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | +0.06 |
+| 46 | K'Sante | +0.78 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | −0.08 |
+| 47 | Pantheon | +0.78 | +1.00 | +1.00 | +1.00 | −0.21 | +1.00 | +0.24 |
+| 48 | Wukong | +0.78 | +1.00 | +1.00 | +1.00 | −0.21 | +1.00 | +0.22 |
+| 49 | Sett | +0.78 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | +0.00 |
+| 50 | Malphite | +0.78 | +1.00 | +1.00 | +1.00 | −0.21 | +1.00 | +0.20 |
+| 51 | Teemo | +0.78 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.30 |
+| 52 | Gnar | +0.78 | +1.00 | +1.00 | +1.00 | −0.18 | +1.00 | +0.06 |
+| 53 | Gragas | +0.78 | +1.00 | +1.00 | +1.00 | −0.16 | +1.00 | −0.01 |
+| 54 | Udyr | +0.78 | +1.00 | +1.00 | +1.00 | −0.16 | +1.00 | −0.01 |
+| 55 | Skarner | +0.78 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | −0.10 |
+| 56 | Urgot | +0.78 | +1.00 | +1.00 | +1.00 | −0.12 | +0.98 | −0.09 |
+| 57 | Kassadin | +0.78 | +1.00 | +1.00 | +1.00 | −0.17 | +1.00 | +0.01 |
+| 58 | Vi | +0.77 | +1.00 | +1.00 | +1.00 | −0.23 | +1.00 | +0.17 |
+| 59 | Nasus | +0.77 | +1.00 | +1.00 | +1.00 | −0.17 | +1.00 | +0.00 |
+| 60 | Olaf | +0.77 | +1.00 | +1.00 | +1.00 | −0.19 | +1.00 | +0.03 |
+| 61 | Zaahen | +0.77 | +1.00 | +1.00 | +1.00 | −0.18 | +1.00 | −0.02 |
+| 62 | Annie | +0.77 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.15 |
+| 63 | Bel'Veth | +0.77 | +1.00 | +1.00 | +1.00 | −0.16 | +1.00 | −0.10 |
+| 64 | Caitlyn | +0.77 | +1.00 | +1.00 | +1.00 | −0.14 | +0.99 | −0.15 |
+| 65 | Darius | +0.77 | +1.00 | +1.00 | +1.00 | −0.22 | +1.00 | +0.06 |
+| 66 | Corki | +0.77 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.00 |
+| 67 | Camille | +0.77 | +1.00 | +1.00 | +1.00 | −0.15 | +1.00 | −0.21 |
+| 68 | Cho'Gath | +0.77 | +1.00 | +1.00 | +1.00 | −0.15 | +1.00 | −0.22 |
+| 69 | Swain | +0.77 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.14 |
+| 70 | Azir | +0.76 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.05 |
+| 71 | Rell | +0.76 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | −0.50 |
+| 72 | Aatrox | +0.76 | +1.00 | +1.00 | +1.00 | −0.22 | +1.00 | −0.09 |
+| 73 | Lulu | +0.76 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.01 |
+| 74 | Aphelios | +0.76 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.15 |
+| 75 | Warwick | +0.76 | +1.00 | +1.00 | +1.00 | −0.29 | +1.00 | +0.03 |
+| 76 | Vayne | +0.76 | +1.00 | +1.00 | +1.00 | −0.11 | – | −0.05 |
+| 77 | Kog'Maw | +0.76 | +1.00 | +1.00 | +1.00 | −0.13 | – | +0.00 |
+| 78 | Kayle | +0.76 | +1.00 | +1.00 | +1.00 | −0.15 | – | +0.06 |
+| 79 | Akshan | +0.75 | +1.00 | +1.00 | +1.00 | −0.18 | – | +0.09 |
+| 80 | Anivia | +0.75 | +1.00 | +1.00 | +1.00 | −0.20 | – | +0.16 |
+| 81 | Aurora | +0.75 | +1.00 | +1.00 | +1.00 | −0.13 | – | −0.07 |
+| 82 | Yunara | +0.75 | +1.00 | +1.00 | +1.00 | −0.17 | – | −0.01 |
+| 83 | Kindred | +0.75 | +1.00 | +1.00 | +1.00 | −0.17 | – | −0.08 |
+| 84 | Rumble | +0.74 | +1.00 | +0.91 | +1.00 | −0.19 | +1.00 | −0.12 |
+| 85 | Xayah | +0.74 | +1.00 | +1.00 | +1.00 | −0.19 | – | −0.05 |
+| 86 | Smolder | +0.74 | +1.00 | +1.00 | +1.00 | −0.18 | – | −0.09 |
+| 87 | Cassiopeia | +0.73 | +1.00 | +1.00 | +1.00 | −0.16 | – | −0.30 |
+| 88 | Twitch | +0.73 | +1.00 | +1.00 | +1.00 | −0.26 | – | −0.05 |
+| 89 | Nunu & Willump | +0.70 | +1.00 | +1.00 | +1.00 | −0.05 | +0.04 | −0.04 |
+| 90 | Tahm Kench | +0.60 | +0.82 | +0.83 | +1.00 | −0.12 | +0.15 | −0.13 |
+| 91 | Samira | +0.60 | +0.82 | +0.58 | +1.00 | −0.07 | – | −0.07 |
+| 92 | Ornn | +0.58 | +1.00 | +0.96 | +0.34 | −0.09 | +0.38 | −0.01 |
+| 93 | Kha'Zix | +0.56 | +1.00 | +0.50 | +1.00 | −0.27 | +0.00 | +0.53 |
+| 94 | Hecarim | +0.56 | +1.00 | +1.00 | +1.00 | −0.35 | −1.00 | +0.24 |
+| 95 | Ashe | +0.55 | +0.94 | +0.36 | +1.00 | −0.17 | – | −0.07 |
+| 96 | Garen | +0.54 | +1.00 | +0.00 | +1.00 | +0.01 | +1.00 | −0.16 |
+| 97 | Amumu | +0.52 | +1.00 | +0.04 | +1.00 | −0.14 | +0.66 | +0.37 |
+| 98 | Yone | +0.50 | +1.00 | −0.12 | +1.00 | −0.23 | +1.00 | +0.33 |
+| 99 | Illaoi | +0.49 | +0.94 | +0.34 | +1.00 | −0.12 | −0.06 | −0.18 |
+| 100 | Draven | +0.48 | +0.00 | +1.00 | +1.00 | −0.12 | – | −0.06 |
+| 101 | Kai'Sa | +0.45 | +0.00 | +1.00 | +1.00 | −0.23 | – | −0.21 |
+| 102 | Ekko | +0.37 | +1.00 | +1.00 | −1.00 | −0.18 | +1.00 | −0.06 |
+| 103 | Jhin | +0.31 | +1.00 | +1.00 | −1.00 | −0.12 | – | −0.02 |
+| 104 | Malzahar | +0.31 | +1.00 | +1.00 | −1.00 | −0.13 | – | −0.11 |
+| 105 | Nautilus | +0.29 | +1.00 | −1.00 | +1.00 | −0.04 | +1.00 | −0.06 |
+| 106 | Singed | +0.28 | +1.00 | −1.00 | +1.00 | −0.12 | +1.00 | −0.00 |
+| 107 | Rek'Sai | +0.28 | +1.00 | −1.00 | +1.00 | −0.14 | +1.00 | +0.01 |
+| 108 | Talon | +0.27 | +1.00 | −1.00 | +1.00 | −0.19 | +1.00 | +0.03 |
+| 109 | Mel | +0.23 | +1.00 | −1.00 | +1.00 | +0.01 | – | +0.06 |
+| 110 | Milio | +0.20 | −1.00 | +1.00 | +1.00 | −0.04 | – | −0.22 |
+| 111 | Zed | +0.20 | +1.00 | −1.00 | +1.00 | −0.11 | +0.00 | +0.36 |
+| 112 | Orianna | +0.20 | +1.00 | −1.00 | +1.00 | −0.14 | – | +0.04 |
+| 113 | Kennen | +0.19 | −1.00 | +1.00 | +1.00 | −0.17 | – | +0.02 |
+| 114 | Leona | +0.17 | +0.06 | −0.08 | +1.00 | −0.20 | +0.04 | +0.00 |
+| 115 | Quinn | +0.16 | +1.00 | −1.00 | +1.00 | −0.21 | – | −0.40 |
+| 116 | Graves | +0.16 | +1.00 | +1.00 | −1.00 | −0.23 | −1.00 | −0.15 |
+| 117 | Neeko | +0.11 | +0.00 | −0.61 | +1.00 | −0.20 | +1.00 | −0.17 |
+| 118 | Rakan | +0.09 | +1.00 | −1.00 | +1.00 | −0.09 | −1.00 | +0.10 |
+| 119 | Shaco | +0.09 | +1.00 | −1.00 | +0.00 | −0.08 | +1.00 | −0.03 |
+| 120 | Zoe | −0.02 | +0.43 | −1.00 | +0.52 | −0.16 | +0.43 | −0.11 |
+| 121 | Briar | −0.08 | −0.30 | −1.00 | +1.00 | −0.49 | +1.00 | +0.32 |
+| 122 | Miss Fortune | −0.08 | +0.00 | −1.00 | +1.00 | −0.16 | – | −0.03 |
+| 123 | Kalista | −0.16 | −0.95 | −0.18 | +0.88 | −0.20 | – | −0.13 |
+| 124 | Lillia | −0.19 | −0.90 | −1.00 | +1.00 | −0.22 | +1.00 | +0.39 |
+| 125 | Akali | −0.21 | +0.46 | −0.94 | −0.44 | −0.07 | +0.12 | −0.13 |
+| 126 | Zilean | −0.25 | +1.00 | −1.00 | −1.00 | −0.18 | – | +0.06 |
+| 127 | Hwei | −0.25 | −1.00 | −0.46 | +0.79 | −0.11 | – | −0.06 |
+| 128 | Nidalee | −0.28 | −0.91 | −0.79 | +1.00 | −0.16 | – | −0.05 |
+| 129 | Lissandra | −0.29 | +0.85 | −1.00 | −1.00 | −0.18 | – | +0.00 |
+| 130 | Evelynn | −0.30 | +1.00 | −1.00 | −1.00 | −0.00 | −1.00 | −0.03 |
+| 131 | Qiyana | −0.31 | +1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.03 |
+| 132 | Vladimir | −0.34 | +1.00 | −1.00 | −1.00 | −0.22 | −1.00 | −0.06 |
+| 133 | Morgana | −0.34 | −1.00 | −1.00 | +0.41 | −0.10 | +1.00 | −0.09 |
+| 134 | Varus | −0.34 | −1.00 | −1.00 | +1.00 | −0.10 | – | +0.15 |
+| 135 | Jinx | −0.36 | −1.00 | −1.00 | +1.00 | −0.13 | – | −0.07 |
+| 136 | Elise | −0.36 | −1.00 | −1.00 | +1.00 | −0.15 | – | −0.13 |
+| 137 | Twisted Fate | −0.37 | −1.00 | −1.00 | +1.00 | −0.17 | – | −0.10 |
+| 138 | Vel'Koz | −0.40 | −1.00 | −1.00 | +1.00 | +0.04 | −1.00 | −0.19 |
+| 139 | Blitzcrank | −0.43 | −1.00 | −1.00 | +0.96 | −0.12 | −1.00 | −0.11 |
+| 140 | Ivern | −0.43 | −1.00 | −0.83 | +0.59 | −0.28 | – | −0.17 |
+| 141 | Vex | −0.48 | −1.00 | −0.65 | +0.00 | −0.10 | – | −0.07 |
+| 142 | Aurelion Sol | −0.58 | −1.00 | −1.00 | −1.00 | +0.13 | +1.00 | −0.05 |
+| 143 | Ahri | −0.61 | −0.55 | −0.79 | −1.00 | −0.19 | – | +0.20 |
+| 144 | Zyra | −0.62 | −1.00 | −1.00 | −1.00 | −0.10 | +1.00 | −0.03 |
+| 145 | LeBlanc | −0.62 | −1.00 | −0.49 | −0.73 | −0.05 | −1.00 | +0.04 |
+| 146 | Karthus | −0.72 | −1.00 | −1.00 | −1.00 | −0.12 | +0.00 | −0.05 |
+| 147 | Locke | −0.74 | −0.59 | −1.00 | −1.00 | −0.27 | −1.00 | −0.03 |
+| 148 | Ezreal | −0.76 | −1.00 | −1.00 | −0.80 | −0.13 | – | −0.08 |
+| 149 | Brand | −0.77 | −1.00 | −1.00 | −0.68 | −0.17 | −1.00 | −0.15 |
+| 150 | Sona | −0.78 | −1.00 | −1.00 | −1.00 | −0.12 | – | +0.36 |
+| 151 | Syndra | −0.79 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.04 |
+| 152 | Lux | −0.79 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.05 |
+| 153 | Taliyah | −0.79 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.07 |
+| 154 | Karma | −0.80 | −0.99 | −1.00 | −1.00 | −0.13 | – | +0.05 |
+| 155 | Senna | −0.80 | −1.00 | −1.00 | −1.00 | −0.12 | – | +0.01 |
+| 156 | Lucian | −0.80 | −1.00 | −1.00 | −1.00 | −0.15 | – | +0.10 |
+| 157 | Xerath | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.19 |
+| 158 | Janna | −0.80 | −1.00 | −1.00 | −1.00 | −0.16 | – | +0.01 |
+| 159 | Seraphine | −0.80 | −1.00 | −1.00 | −1.00 | −0.19 | – | +0.10 |
+| 160 | Soraka | −0.81 | −1.00 | −1.00 | −1.00 | −0.12 | – | −0.18 |
+| 161 | Renata Glasc | −0.81 | −1.00 | −1.00 | −1.00 | −0.17 | – | −0.04 |
+| 162 | Sivir | −0.81 | −1.00 | −1.00 | −1.00 | −0.26 | – | +0.19 |
+| 163 | Viktor | −0.81 | −1.00 | −1.00 | −1.00 | −0.18 | – | −0.05 |
+| 164 | Nami | −0.81 | −1.00 | −1.00 | −1.00 | −0.16 | – | −0.16 |
+| 165 | Thresh | −0.82 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | +0.01 |
+| 166 | Bard | −0.82 | −1.00 | −1.00 | −1.00 | −0.24 | – | −0.10 |
+| 167 | Ryze | −0.82 | −1.00 | −1.00 | −0.97 | −0.11 | −0.99 | −0.28 |
+| 168 | Fiddlesticks | −0.83 | −1.00 | −1.00 | −1.00 | −0.24 | – | −0.15 |
+| 169 | Veigar | −0.83 | −1.00 | −1.00 | −1.00 | −0.16 | −1.00 | −0.07 |
+| 170 | Katarina | −0.83 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | −0.12 |
+| 171 | Yuumi | −0.85 | −1.00 | −1.00 | −1.00 | −0.23 | −1.00 | −0.29 |
+| 172 | Pyke | −0.86 | −1.00 | −1.00 | −1.00 | −0.29 | −1.00 | −0.25 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Ziggs's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,72 +189,72 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Ziggs` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Nocturne (net +1.03)
+#### 1. Nocturne (net +1.03)
 
 - **0.85** spell shield: Shroud of Darkness's spell shield blocks Ziggs's Satchel Charge. Spell shield for 1.5 s, long enough to use ahead of Satchel Charge. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Ziggs W Satchel Charge)
 - **0.55** spell shield: Shroud of Darkness's spell shield blocks Ziggs's Mega Inferno Bomb. Spell shield for 1.5 s, long enough to use ahead of Mega Inferno Bomb. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Ziggs R Mega Inferno Bomb)
 - **0.17** cc immunity: Paranoia is displacement immune, ignoring Ziggs's Satchel Charge (airborne) during it. Only during Paranoia. (Nocturne R Paranoia → Ziggs W Satchel Charge)
 - Watch out: Ziggs's basic attacks reach 425 units farther than Nocturne's (550 vs 125 attack range).
 
-### 2. Fizz (net +1.00)
+#### 2. Fizz (net +1.00)
 
 - **0.85** untargetable: Playful makes Fizz untargetable, dodging Ziggs's Satchel Charge. Untargetable for 0.75 s; Satchel Charge takes 0.82 s to land, enough to react. (Fizz E Playful → Ziggs W Satchel Charge)
 - **0.55** untargetable: Playful makes Fizz untargetable, dodging Ziggs's Mega Inferno Bomb. Untargetable for 0.75 s; Mega Inferno Bomb takes 2.6 s to land, enough to react. (Fizz E Playful → Ziggs R Mega Inferno Bomb)
 - Watch out: Ziggs's basic attacks reach 375 units farther than Fizz's (550 vs 175 attack range).
 
-### 3. Sivir (net +0.96)
+#### 3. Sivir (net +0.96)
 
 - **0.68** spell shield: Spell Shield's spell shield blocks Ziggs's Satchel Charge. Spell shield for 1.5 s, long enough to use ahead of Satchel Charge. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Ziggs W Satchel Charge)
 - **0.55** spell shield: Spell Shield's spell shield blocks Ziggs's Mega Inferno Bomb. Spell shield for 1.5 s, long enough to use ahead of Mega Inferno Bomb. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Ziggs R Mega Inferno Bomb)
 
-### 4. Braum (net +0.95)
+#### 4. Braum (net +0.95)
 
 - **0.85** projectile block: Unbreakable blocks Ziggs's Satchel Charge, a projectile. Unbreakable for 4 s, long enough to use ahead of Satchel Charge. (Braum E Unbreakable → Ziggs W Satchel Charge)
 - **0.45** projectile block: Unbreakable blocks Ziggs's Hexplosive Minefield, a projectile. Unbreakable for 4 s, long enough to use ahead of Hexplosive Minefield. (Braum E Unbreakable → Ziggs E Hexplosive Minefield)
 - **0.39** projectile block: Unbreakable blocks Ziggs's Bouncing Bomb, a projectile. Unbreakable for 4 s, long enough to use ahead of Bouncing Bomb. (Braum E Unbreakable → Ziggs Q Bouncing Bomb)
 - Watch out: Ziggs's basic attacks reach 425 units farther than Braum's (550 vs 125 attack range).
 
-### 5. Samira (net +0.91)
+#### 5. Samira (net +0.91)
 
 - **0.62** projectile block: Blade Whirl blocks Ziggs's Satchel Charge, a projectile. Blade Whirl for 0.75 s; Satchel Charge takes 0.82 s to land, enough to react. (Samira W Blade Whirl → Ziggs W Satchel Charge)
 - **0.38** projectile block: Blade Whirl blocks Ziggs's Hexplosive Minefield, a projectile. Blade Whirl for 0.75 s; Hexplosive Minefield takes 0.83 s to land, enough to react. (Samira W Blade Whirl → Ziggs E Hexplosive Minefield)
 - **0.28** projectile block: Blade Whirl blocks Ziggs's Bouncing Bomb, a projectile. Blade Whirl for 0.75 s; Bouncing Bomb takes 1.07 s to land, enough to react. (Samira W Blade Whirl → Ziggs Q Bouncing Bomb)
 
-### 6. Mel (net +0.88)
+#### 6. Mel (net +0.88)
 
 - **0.60** projectile block: Rebuttal blocks Ziggs's Satchel Charge, a projectile. Rebuttal for ?; Satchel Charge takes 0.82 s to land, enough to react. (Mel W Rebuttal → Ziggs W Satchel Charge)
 - **0.36** projectile block: Rebuttal blocks Ziggs's Hexplosive Minefield, a projectile. Rebuttal for ?; Hexplosive Minefield takes 0.83 s to land, enough to react. (Mel W Rebuttal → Ziggs E Hexplosive Minefield)
 - **0.28** projectile block: Rebuttal blocks Ziggs's Bouncing Bomb, a projectile. Rebuttal for ?; Bouncing Bomb takes 1.07 s to land, enough to react. (Mel W Rebuttal → Ziggs Q Bouncing Bomb)
 
-### 7. Maokai (net +0.86)
+#### 7. Maokai (net +0.86)
 
 - **0.85** untargetable: Twisted Advance makes Maokai untargetable, dodging Ziggs's Satchel Charge. Untargetable for 1.4 s; Satchel Charge takes 0.82 s to land, enough to react. (Maokai W Twisted Advance → Ziggs W Satchel Charge)
 - **0.55** untargetable: Twisted Advance makes Maokai untargetable, dodging Ziggs's Mega Inferno Bomb. Untargetable for 1.4 s; Mega Inferno Bomb takes 2.6 s to land, enough to react. (Maokai W Twisted Advance → Ziggs R Mega Inferno Bomb)
 - Watch out: Ziggs's basic attacks reach 425 units farther than Maokai's (550 vs 125 attack range).
 
-### 8. Yasuo (net +0.86)
+#### 8. Yasuo (net +0.86)
 
 - **0.70** projectile block: Wind Wall blocks Ziggs's Satchel Charge, a projectile. Wind Wall for 4 s, long enough to use ahead of Satchel Charge. (Yasuo W Wind Wall → Ziggs W Satchel Charge)
 - **0.43** projectile block: Wind Wall blocks Ziggs's Hexplosive Minefield, a projectile. Wind Wall for 4 s, long enough to use ahead of Hexplosive Minefield. (Yasuo W Wind Wall → Ziggs E Hexplosive Minefield)
 - **0.30** projectile block: Wind Wall blocks Ziggs's Bouncing Bomb, a projectile. Wind Wall for 4 s, long enough to use ahead of Bouncing Bomb. (Yasuo W Wind Wall → Ziggs Q Bouncing Bomb)
 - Watch out: Ziggs's basic attacks reach 375 units farther than Yasuo's (550 vs 175 attack range).
 
-### 9. Fiora (net +0.84)
+#### 9. Fiora (net +0.84)
 
 - **0.82** parry: Riposte parries Ziggs's Satchel Charge and stuns back. Parry for 0.75 s; Satchel Charge takes 0.82 s to land, enough to react. Negating Satchel Charge's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Ziggs W Satchel Charge)
 - **0.55** parry: Riposte parries Ziggs's Mega Inferno Bomb. Parry for 0.75 s; Mega Inferno Bomb takes 2.6 s to land, enough to react. (Fiora W Riposte → Ziggs R Mega Inferno Bomb)
 - **0.06** attack speed slow: Riposte cuts Ziggs's attack speed by 25% for 2 s. 2 s on a 16 s cooldown. (Fiora W Riposte → Ziggs basic attacks)
 - Watch out: Ziggs's basic attacks reach 400 units farther than Fiora's (550 vs 150 attack range).
 
-### 10. Vladimir (net +0.80)
+#### 10. Vladimir (net +0.80)
 
 - **0.72** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Ziggs's Satchel Charge. Untargetable for 2 s, long enough to use ahead of Satchel Charge. (Vladimir W Sanguine Pool → Ziggs W Satchel Charge)
 - **0.55** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Ziggs's Mega Inferno Bomb. Untargetable for 2 s, long enough to use ahead of Mega Inferno Bomb. (Vladimir W Sanguine Pool → Ziggs R Mega Inferno Bomb)
 - Watch out: Ziggs's basic attacks reach 100 units farther than Vladimir's (550 vs 450 attack range).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

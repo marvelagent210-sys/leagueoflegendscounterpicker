@@ -1,5 +1,186 @@
 # Counters to Leona (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Leona: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Leona wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Leona --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Vayne | +0.86 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.81 |
+| 2 | Ambessa | +0.85 | +1.00 | +1.00 | +1.00 | +0.26 | – | +0.49 |
+| 3 | Master Yi | +0.84 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.62 |
+| 4 | Nasus | +0.84 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.68 |
+| 5 | Olaf | +0.84 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.50 |
+| 6 | Gwen | +0.84 | +1.00 | +1.00 | +1.00 | +0.23 | – | +0.40 |
+| 7 | Poppy | +0.84 | +1.00 | +1.00 | +1.00 | +0.23 | – | +0.38 |
+| 8 | Morgana | +0.83 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.39 |
+| 9 | Udyr | +0.83 | +1.00 | +1.00 | +0.96 | +0.08 | +1.00 | +0.48 |
+| 10 | Trundle | +0.82 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.38 |
+| 11 | Teemo | +0.82 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.06 |
+| 12 | Aphelios | +0.82 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | −0.16 |
+| 13 | Urgot | +0.82 | +1.00 | +1.00 | +1.00 | +0.20 | +0.82 | +0.10 |
+| 14 | K'Sante | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.30 |
+| 15 | Illaoi | +0.82 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.04 |
+| 16 | Heimerdinger | +0.82 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | −0.01 |
+| 17 | Ashe | +0.82 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.11 |
+| 18 | Kog'Maw | +0.82 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.10 |
+| 19 | Smolder | +0.81 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | −0.24 |
+| 20 | Twisted Fate | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.03 |
+| 21 | Jayce | +0.81 | +1.00 | +1.00 | +1.00 | +0.21 | – | −0.01 |
+| 22 | Shyvana | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.07 |
+| 23 | Yasuo | +0.81 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.26 |
+| 24 | Darius | +0.81 | +1.00 | +1.00 | +1.00 | +0.18 | – | +0.07 |
+| 25 | Kalista | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.11 |
+| 26 | Fiora | +0.81 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.31 |
+| 27 | Ivern | +0.81 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.01 |
+| 28 | Jax | +0.81 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.07 |
+| 29 | Malphite | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.27 |
+| 30 | Yunara | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | −0.10 |
+| 31 | Nocturne | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.52 |
+| 32 | Tahm Kench | +0.80 | +1.00 | +1.00 | +1.00 | +0.22 | – | −0.24 |
+| 33 | Lee Sin | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.21 |
+| 34 | Pantheon | +0.80 | +1.00 | +1.00 | +1.00 | +0.17 | – | −0.10 |
+| 35 | Renekton | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.27 |
+| 36 | Kled | +0.80 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.07 |
+| 37 | Diana | +0.79 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.06 |
+| 38 | Volibear | +0.79 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.07 |
+| 39 | Rammus | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.10 |
+| 40 | Alistar | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.04 |
+| 41 | Yorick | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.12 |
+| 42 | Aatrox | +0.79 | +1.00 | +1.00 | +1.00 | +0.09 | – | −0.11 |
+| 43 | Gangplank | +0.79 | +1.00 | +1.00 | +1.00 | +0.12 | – | −0.24 |
+| 44 | Corki | +0.78 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.43 |
+| 45 | Wukong | +0.78 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.09 |
+| 46 | Sivir | +0.78 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.45 |
+| 47 | Viego | +0.78 | +1.00 | +1.00 | +1.00 | +0.14 | – | −0.36 |
+| 48 | Mordekaiser | +0.78 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.05 |
+| 49 | Garen | +0.78 | +1.00 | +1.00 | +1.00 | +0.12 | – | −0.29 |
+| 50 | Zac | +0.78 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.06 |
+| 51 | Dr. Mundo | +0.78 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.03 |
+| 52 | Maokai | +0.78 | +1.00 | +1.00 | +1.00 | +0.08 | – | −0.21 |
+| 53 | Zaahen | +0.78 | +1.00 | +1.00 | +1.00 | +0.13 | – | −0.37 |
+| 54 | Taric | +0.78 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.03 |
+| 55 | Braum | +0.77 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.06 |
+| 56 | Tryndamere | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.02 |
+| 57 | Cho'Gath | +0.77 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.21 |
+| 58 | Xin Zhao | +0.77 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.22 |
+| 59 | Gragas | +0.77 | +0.94 | +0.94 | +1.00 | +0.15 | – | −0.01 |
+| 60 | Gnar | +0.77 | +0.86 | +1.00 | +1.00 | +0.07 | +1.00 | −0.14 |
+| 61 | Camille | +0.76 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.33 |
+| 62 | Bel'Veth | +0.75 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.54 |
+| 63 | Ezreal | +0.73 | +1.00 | +1.00 | +0.68 | +0.02 | +0.99 | −0.19 |
+| 64 | Rek'Sai | +0.65 | +1.00 | +0.53 | +1.00 | +0.03 | – | −0.02 |
+| 65 | Quinn | +0.64 | +1.00 | +1.00 | +1.00 | +0.07 | −0.45 | −0.46 |
+| 66 | Lulu | +0.61 | +1.00 | +1.00 | +1.00 | +0.04 | −1.00 | −0.01 |
+| 67 | Xayah | +0.59 | +1.00 | +1.00 | −0.18 | +0.11 | +1.00 | +0.11 |
+| 68 | Sion | +0.59 | +0.71 | +0.94 | +0.50 | −0.00 | – | +0.29 |
+| 69 | Ornn | +0.57 | +1.00 | +0.17 | +1.00 | +0.06 | – | +0.26 |
+| 70 | Irelia | +0.55 | +1.00 | +0.38 | +0.67 | +0.11 | – | +0.02 |
+| 71 | Shen | +0.52 | +0.04 | +0.92 | +1.00 | +0.09 | – | +0.31 |
+| 72 | Zeri | +0.51 | +1.00 | −0.29 | +1.00 | +0.07 | +1.00 | +0.39 |
+| 73 | Samira | +0.47 | +0.07 | +0.68 | +1.00 | +0.05 | +0.85 | −0.19 |
+| 74 | Aurora | +0.46 | +1.00 | +0.94 | −0.72 | +0.07 | +1.00 | +0.13 |
+| 75 | Nilah | +0.44 | +1.00 | −0.66 | +1.00 | +0.35 | +1.00 | −0.00 |
+| 76 | Rakan | +0.42 | +1.00 | +0.01 | +0.83 | +0.10 | −0.43 | +0.51 |
+| 77 | Kennen | +0.41 | +1.00 | +1.00 | −0.91 | +0.07 | +0.69 | +0.20 |
+| 78 | Milio | +0.40 | +0.28 | +0.39 | +1.00 | +0.10 | +0.33 | −0.26 |
+| 79 | Rengar | +0.39 | −0.20 | +0.48 | +1.00 | +0.46 | – | +0.19 |
+| 80 | Elise | +0.39 | +0.02 | +1.00 | +1.00 | +0.16 | −0.99 | +0.11 |
+| 81 | Jarvan IV | +0.38 | +1.00 | −0.64 | +1.00 | +0.20 | – | +0.49 |
+| 82 | Riven | +0.33 | +1.00 | −0.66 | +1.00 | +0.16 | – | −0.20 |
+| 83 | Vi | +0.32 | +1.00 | −0.66 | +1.00 | +0.05 | – | −0.06 |
+| 84 | Shaco | +0.25 | +0.65 | −0.57 | +1.00 | +0.04 | – | −0.03 |
+| 85 | Neeko | +0.24 | +1.00 | +0.36 | −0.54 | +0.08 | −0.03 | +0.00 |
+| 86 | Miss Fortune | +0.20 | +1.00 | +1.00 | −1.00 | +0.05 | −1.00 | −0.24 |
+| 87 | Karma | +0.19 | +1.00 | +0.29 | −0.67 | +0.05 | −0.10 | +0.04 |
+| 88 | Vel'Koz | +0.18 | +0.93 | +0.93 | −0.99 | +0.19 | −1.00 | −0.24 |
+| 89 | Azir | +0.15 | +1.00 | −0.92 | +1.00 | +0.03 | −0.69 | −0.07 |
+| 90 | Warwick | +0.09 | +1.00 | −0.69 | +0.00 | +0.05 | – | −0.02 |
+| 91 | Anivia | +0.09 | +0.09 | +0.12 | +0.10 | −0.06 | +0.18 | +0.19 |
+| 92 | Yone | +0.06 | +0.11 | −0.79 | +1.00 | +0.04 | – | +0.39 |
+| 93 | Draven | +0.05 | −0.30 | +0.89 | −0.94 | +0.05 | +0.83 | −0.01 |
+| 94 | Zilean | +0.01 | −0.63 | +1.00 | −1.00 | +0.08 | +1.00 | +0.10 |
+| 95 | Brand | −0.03 | +0.99 | −0.08 | −1.00 | +0.03 | −0.60 | −0.05 |
+| 96 | Singed | −0.07 | −0.10 | −0.08 | −0.12 | +0.01 | – | +0.14 |
+| 97 | Hwei | −0.13 | −0.62 | −0.53 | +0.22 | +0.08 | +0.93 | +0.14 |
+| 98 | Graves | −0.14 | +0.00 | +0.49 | −0.89 | +0.25 | −1.00 | −0.32 |
+| 99 | Sett | −0.14 | −0.80 | +1.00 | −0.94 | +0.10 | – | +0.01 |
+| 100 | Soraka | −0.15 | −0.01 | −0.12 | −0.17 | +0.04 | −0.81 | −0.20 |
+| 101 | Ziggs | −0.17 | +0.08 | −0.06 | −1.00 | +0.20 | −0.04 | −0.00 |
+| 102 | Orianna | −0.18 | −0.58 | −0.67 | +0.12 | +0.05 | +1.00 | +0.08 |
+| 103 | Jinx | −0.19 | −0.67 | −0.67 | +1.00 | +0.03 | −0.59 | −0.05 |
+| 104 | Galio | −0.19 | +0.30 | −1.00 | +0.00 | +0.09 | – | −0.25 |
+| 105 | Amumu | −0.20 | −0.50 | +0.57 | −1.00 | −0.02 | – | +0.11 |
+| 106 | Karthus | −0.23 | −0.20 | −0.18 | −0.22 | +0.05 | −0.93 | −0.04 |
+| 107 | Kayn | −0.24 | −1.00 | −0.60 | +0.82 | +0.14 | – | −0.07 |
+| 108 | Caitlyn | −0.25 | −0.79 | +0.96 | −1.00 | +0.04 | −1.00 | +0.01 |
+| 109 | Zed | −0.29 | −1.00 | −1.00 | +1.00 | +0.06 | – | +0.60 |
+| 110 | Sejuani | −0.30 | −1.00 | +0.74 | −1.00 | −0.02 | – | −0.03 |
+| 111 | Skarner | −0.32 | −1.00 | −1.00 | +1.00 | +0.04 | – | +0.07 |
+| 112 | Lux | −0.34 | −0.27 | −0.27 | −0.94 | +0.08 | −0.21 | −0.17 |
+| 113 | Briar | −0.35 | −0.98 | −0.98 | +1.00 | −0.06 | – | −0.36 |
+| 114 | Lucian | −0.37 | −0.68 | −0.64 | −0.77 | +0.10 | +1.00 | +0.01 |
+| 115 | Annie | −0.37 | −0.69 | −0.37 | −0.49 | +0.07 | −0.19 | +0.09 |
+| 116 | Kayle | −0.40 | −0.78 | −0.34 | −0.66 | +0.11 | +0.10 | −0.23 |
+| 117 | Malzahar | −0.40 | −0.96 | −1.00 | +1.00 | +0.00 | −1.00 | −0.15 |
+| 118 | Kai'Sa | −0.41 | −1.00 | −1.00 | +0.33 | +0.02 | +0.33 | −0.13 |
+| 119 | Zyra | −0.43 | −0.11 | −0.61 | −0.97 | +0.03 | −0.61 | +0.00 |
+| 120 | Lillia | −0.44 | −0.79 | −0.79 | −0.88 | +0.08 | +1.00 | +0.31 |
+| 121 | Fizz | −0.47 | +0.00 | −1.00 | −0.94 | +0.02 | – | +0.19 |
+| 122 | Rell | −0.48 | −1.00 | −0.53 | −1.00 | +0.08 | +1.00 | −0.17 |
+| 123 | Jhin | −0.52 | −0.86 | −0.86 | −0.87 | −0.01 | +1.00 | −0.19 |
+| 124 | Veigar | −0.53 | −0.94 | −0.11 | −1.00 | +0.02 | −0.70 | +0.02 |
+| 125 | Syndra | −0.53 | −1.00 | −0.67 | −0.96 | +0.05 | +0.77 | −0.17 |
+| 126 | Ryze | −0.58 | −0.20 | −0.85 | −1.00 | +0.03 | −1.00 | −0.35 |
+| 127 | Rumble | −0.58 | −0.63 | −0.63 | −1.00 | +0.00 | – | −0.12 |
+| 128 | Vex | −0.59 | −0.99 | −0.99 | −0.14 | +0.03 | −0.79 | +0.20 |
+| 129 | Tristana | −0.59 | −0.96 | −0.96 | −0.91 | +0.28 | +0.27 | −0.04 |
+| 130 | Janna | −0.60 | −0.92 | −0.53 | −1.00 | +0.09 | −0.37 | −0.38 |
+| 131 | Bard | −0.62 | −0.83 | −0.60 | −0.98 | +0.04 | −0.66 | −0.14 |
+| 132 | Aurelion Sol | −0.66 | −1.00 | −1.00 | −1.00 | +0.38 | −0.30 | +0.18 |
+| 133 | Kassadin | −0.67 | −0.70 | −1.00 | −1.00 | +0.06 | – | +0.33 |
+| 134 | Nami | −0.67 | −0.78 | −0.78 | −0.92 | +0.04 | −0.93 | −0.17 |
+| 135 | Twitch | −0.70 | −0.93 | −0.72 | −1.00 | +0.14 | −1.00 | −0.20 |
+| 136 | Sona | −0.71 | −1.00 | −0.65 | −1.00 | +0.04 | −1.00 | −0.01 |
+| 137 | Akali | −0.71 | −0.80 | −0.98 | −1.00 | +0.02 | – | −0.02 |
+| 138 | Cassiopeia | −0.72 | −1.00 | −0.74 | −1.00 | +0.06 | −1.00 | +0.21 |
+| 139 | Sylas | −0.73 | −1.00 | −1.00 | −1.00 | +0.24 | – | +0.21 |
+| 140 | Viktor | −0.73 | −1.00 | −1.00 | −0.80 | +0.04 | −0.64 | −0.27 |
+| 141 | Zoe | −0.74 | −0.98 | −0.82 | −1.00 | +0.05 | −0.98 | +0.03 |
+| 142 | Mel | −0.74 | −1.00 | −0.84 | −1.00 | +0.08 | −0.98 | +0.06 |
+| 143 | Varus | −0.74 | −0.91 | −0.91 | −1.00 | +0.03 | −0.99 | +0.10 |
+| 144 | Nautilus | −0.75 | −1.00 | −1.00 | −1.00 | +0.08 | – | +0.17 |
+| 145 | Kha'Zix | −0.76 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.43 |
+| 146 | Naafiri | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.13 |
+| 147 | Blitzcrank | −0.77 | −1.00 | −1.00 | −1.00 | +0.06 | – | −0.10 |
+| 148 | Evelynn | −0.78 | −1.00 | −1.00 | −1.00 | +0.18 | – | −0.48 |
+| 149 | Akshan | −0.78 | −0.99 | −0.99 | −0.94 | +0.06 | −0.93 | −0.11 |
+| 150 | Nunu & Willump | −0.78 | −1.00 | −1.00 | −1.00 | +0.08 | – | −0.20 |
+| 151 | Hecarim | −0.78 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.09 |
+| 152 | Swain | −0.78 | −0.99 | −0.96 | −0.99 | +0.04 | −0.99 | −0.04 |
+| 153 | Ahri | −0.78 | −1.00 | −0.99 | −1.00 | +0.03 | −0.97 | +0.12 |
+| 154 | Taliyah | −0.78 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.06 |
+| 155 | Senna | −0.79 | −0.99 | −0.99 | −0.99 | +0.08 | −0.99 | −0.15 |
+| 156 | Locke | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.21 |
+| 157 | Lissandra | −0.79 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | +0.29 |
+| 158 | Renata Glasc | −0.79 | −0.95 | −0.95 | −1.00 | +0.08 | −1.00 | −0.56 |
+| 159 | Qiyana | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.15 |
+| 160 | Thresh | −0.79 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | +0.02 |
+| 161 | Ekko | −0.79 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.16 |
+| 162 | Talon | −0.79 | −1.00 | −1.00 | −1.00 | +0.00 | – | −0.30 |
+| 163 | Seraphine | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.01 |
+| 164 | Kindred | −0.80 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.13 |
+| 165 | LeBlanc | −0.80 | −1.00 | −0.99 | −1.00 | +0.02 | −1.00 | −0.03 |
+| 166 | Xerath | −0.80 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.08 |
+| 167 | Katarina | −0.80 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.32 |
+| 168 | Yuumi | −0.80 | −0.98 | −0.99 | −0.98 | +0.02 | −0.99 | −0.41 |
+| 169 | Vladimir | −0.81 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | −0.06 |
+| 170 | Fiddlesticks | −0.82 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.30 |
+| 171 | Nidalee | −0.82 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.32 |
+| 172 | Pyke | −0.83 | −1.00 | −1.00 | −1.00 | −0.12 | – | −0.50 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Leona's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,70 +189,70 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Leona` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Sivir (net +1.67)
+#### 1. Sivir (net +1.67)
 
 - **0.80** spell shield: Spell Shield's spell shield blocks Leona's Solar Flare. Spell shield for 1.5 s, long enough to use ahead of Solar Flare. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Leona R Solar Flare)
 - **0.60** spell shield: Spell Shield's spell shield blocks Leona's Zenith Blade. Spell shield for 1.5 s, long enough to use ahead of Zenith Blade. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Leona E Zenith Blade)
 - **0.47** range: Sivir's basic attacks reach 375 units farther than Leona's (500 vs 125 attack range). Leona closes the gap with Zenith Blade. (Sivir basic attacks → Leona basic attacks)
 
-### 2. Udyr (net +1.56)
+#### 2. Udyr (net +1.56)
 
 - **1.00** cc immunity: Blazing Stampede makes Udyr immune to Leona's Zenith Blade (root). Immune for 1.5 s, long enough to use ahead of Zenith Blade. (Udyr E Blazing Stampede → Leona E Zenith Blade)
 - **0.80** cc immunity: Blazing Stampede makes Udyr immune to Leona's Solar Flare (slow, stun). Immune for 1.5 s, long enough to use ahead of Solar Flare. (Udyr E Blazing Stampede → Leona R Solar Flare)
 - **0.63** cc immunity: Blazing Stampede makes Udyr immune to Leona's Shield of Daybreak (stun). Immune for 1.5 s, long enough to use ahead of Shield of Daybreak. (Udyr E Blazing Stampede → Leona Q Shield of Daybreak)
 
-### 3. Morgana (net +1.41)
+#### 3. Morgana (net +1.41)
 
 - **0.80** cc immunity: Black Shield makes Morgana immune to Leona's Solar Flare (slow, stun). Immune for 5 s, long enough to use ahead of Solar Flare. (Morgana E Black Shield → Leona R Solar Flare)
 - **0.63** cc immunity: Black Shield makes Morgana immune to Leona's Zenith Blade (root). Immune for 5 s, long enough to use ahead of Zenith Blade. (Morgana E Black Shield → Leona E Zenith Blade)
 - **0.41** cc immunity: Black Shield makes Morgana immune to Leona's Shield of Daybreak (stun). Immune for 5 s, long enough to use ahead of Shield of Daybreak. (Morgana E Black Shield → Leona Q Shield of Daybreak)
 
-### 4. Fiora (net +1.36)
+#### 4. Fiora (net +1.36)
 
 - **0.90** parry: Riposte parries Leona's Solar Flare and stuns back. Parry for 0.75 s; Solar Flare takes 0.25 s to land, enough to react. Negating Solar Flare's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Leona R Solar Flare)
 - **0.73** parry: Riposte parries Leona's Zenith Blade and stuns back. Parry for 0.75 s; Zenith Blade takes 0.7 s to land, enough to react. Negating Zenith Blade's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Leona E Zenith Blade)
 - **0.35** parry: Riposte parries Leona's Shield of Daybreak and stuns back. Parry for 0.75 s; Shield of Daybreak lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Negating Shield of Daybreak's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Leona Q Shield of Daybreak)
 
-### 5. Bard (net +1.34)
+#### 5. Bard (net +1.34)
 
 - **0.68** untargetable: Tempered Fate makes Bard untargetable, dodging Leona's Solar Flare. Untargetable for 2.5 s, long enough to use ahead of Solar Flare. (Bard R Tempered Fate → Leona R Solar Flare)
 - **0.45** untargetable: Tempered Fate makes Bard untargetable, dodging Leona's Zenith Blade. Untargetable for 2.5 s, long enough to use ahead of Zenith Blade. (Bard R Tempered Fate → Leona E Zenith Blade)
 - **0.36** range: Bard's basic attacks reach 375 units farther than Leona's (500 vs 125 attack range). Leona closes the gap with Zenith Blade. (Bard basic attacks → Leona basic attacks)
 
-### 6. Fizz (net +1.33)
+#### 6. Fizz (net +1.33)
 
 - **0.85** untargetable: Playful makes Fizz untargetable, dodging Leona's Zenith Blade. Untargetable for 0.75 s; Zenith Blade takes 0.7 s to land, enough to react. (Fizz E Playful → Leona E Zenith Blade)
 - **0.80** untargetable: Playful makes Fizz untargetable, dodging Leona's Solar Flare. Untargetable for 0.75 s; Solar Flare takes 0.25 s to land, enough to react. (Fizz E Playful → Leona R Solar Flare)
 - **0.33** untargetable: Playful makes Fizz untargetable, dodging Leona's Shield of Daybreak. Untargetable for 0.75 s; Shield of Daybreak lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fizz E Playful → Leona Q Shield of Daybreak)
 
-### 7. Xayah (net +1.29)
+#### 7. Xayah (net +1.29)
 
 - **0.61** untargetable: Featherstorm makes Xayah untargetable, dodging Leona's Solar Flare. Untargetable for 1.5 s, long enough to use ahead of Solar Flare. (Xayah R Featherstorm → Leona R Solar Flare)
 - **0.44** untargetable: Featherstorm makes Xayah untargetable, dodging Leona's Zenith Blade. Untargetable for 1.5 s, long enough to use ahead of Zenith Blade. (Xayah R Featherstorm → Leona E Zenith Blade)
 - **0.38** range: Xayah's basic attacks reach 400 units farther than Leona's (525 vs 125 attack range). Leona closes the gap with Zenith Blade. (Xayah basic attacks → Leona basic attacks)
 
-### 8. Nocturne (net +1.26)
+#### 8. Nocturne (net +1.26)
 
 - **0.80** spell shield: Shroud of Darkness's spell shield blocks Leona's Solar Flare. Spell shield for 1.5 s, long enough to use ahead of Solar Flare. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Leona R Solar Flare)
 - **0.70** spell shield: Shroud of Darkness's spell shield blocks Leona's Zenith Blade. Spell shield for 1.5 s, long enough to use ahead of Zenith Blade. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Leona E Zenith Blade)
 - **0.45** spell shield: Shroud of Darkness's spell shield blocks Leona's Shield of Daybreak. Spell shield for 1.5 s, long enough to use ahead of Shield of Daybreak. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Leona Q Shield of Daybreak)
 
-### 9. Maokai (net +1.25)
+#### 9. Maokai (net +1.25)
 
 - **0.80** untargetable: Twisted Advance makes Maokai untargetable, dodging Leona's Solar Flare. Untargetable for 1.4 s; Solar Flare takes 0.25 s to land, enough to react. (Maokai W Twisted Advance → Leona R Solar Flare)
 - **0.76** untargetable: Twisted Advance makes Maokai untargetable, dodging Leona's Zenith Blade. Untargetable for 1.4 s; Zenith Blade takes 0.7 s to land, enough to react. (Maokai W Twisted Advance → Leona E Zenith Blade)
 - **0.29** untargetable: Twisted Advance makes Maokai untargetable, dodging Leona's Shield of Daybreak. Untargetable for 1.4 s; Shield of Daybreak lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Maokai W Twisted Advance → Leona Q Shield of Daybreak)
 
-### 10. Vladimir (net +1.24)
+#### 10. Vladimir (net +1.24)
 
 - **0.80** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Leona's Solar Flare. Untargetable for 2 s, long enough to use ahead of Solar Flare. (Vladimir W Sanguine Pool → Leona R Solar Flare)
 - **0.63** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Leona's Zenith Blade. Untargetable for 2 s, long enough to use ahead of Zenith Blade. (Vladimir W Sanguine Pool → Leona E Zenith Blade)
 - **0.41** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Leona's Shield of Daybreak. Untargetable for 2 s, long enough to use ahead of Shield of Daybreak. (Vladimir W Sanguine Pool → Leona Q Shield of Daybreak)
 - Watch out: Shield of Daybreak's stun interrupts Vladimir's Tides of Blood (charge-up).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

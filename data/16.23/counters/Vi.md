@@ -1,5 +1,186 @@
 # Counters to Vi (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Vi: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Vi wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Vi --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Cassiopeia | +0.87 | +1.00 | +1.00 | +1.00 | +0.34 | +1.00 | +0.39 |
+| 2 | Aphelios | +0.87 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | +0.60 |
+| 3 | Vayne | +0.86 | +1.00 | +1.00 | +1.00 | +0.27 | +1.00 | +0.43 |
+| 4 | K'Sante | +0.86 | +1.00 | +1.00 | +1.00 | +0.33 | – | +0.47 |
+| 5 | Yorick | +0.85 | +1.00 | +1.00 | +1.00 | +0.18 | – | +0.81 |
+| 6 | Kog'Maw | +0.85 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.63 |
+| 7 | Nasus | +0.84 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.76 |
+| 8 | Morgana | +0.84 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.30 |
+| 9 | Neeko | +0.83 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | +0.06 |
+| 10 | Fiora | +0.83 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.71 |
+| 11 | Garen | +0.83 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.69 |
+| 12 | Darius | +0.83 | +1.00 | +1.00 | +1.00 | +0.39 | – | −0.24 |
+| 13 | Gangplank | +0.83 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.64 |
+| 14 | Zaahen | +0.83 | +1.00 | +1.00 | +1.00 | +0.19 | – | +0.33 |
+| 15 | Wukong | +0.83 | +1.00 | +1.00 | +1.00 | +0.27 | – | +0.09 |
+| 16 | Kalista | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.09 |
+| 17 | Twisted Fate | +0.82 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.09 |
+| 18 | Riven | +0.82 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.50 |
+| 19 | Cho'Gath | +0.82 | +1.00 | +1.00 | +1.00 | +0.20 | – | +0.18 |
+| 20 | Yasuo | +0.82 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.38 |
+| 21 | Malphite | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.31 |
+| 22 | Poppy | +0.82 | +1.00 | +1.00 | +1.00 | +0.27 | – | −0.08 |
+| 23 | Taric | +0.82 | +1.00 | +1.00 | +1.00 | +0.15 | – | +0.23 |
+| 24 | Olaf | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.55 |
+| 25 | Jax | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.48 |
+| 26 | Trundle | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.45 |
+| 27 | Shyvana | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.47 |
+| 28 | Brand | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.10 |
+| 29 | Tryndamere | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.23 |
+| 30 | Warwick | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.34 |
+| 31 | Viego | +0.80 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.18 |
+| 32 | Ivern | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | −0.15 |
+| 33 | Volibear | +0.80 | +1.00 | +1.00 | +1.00 | −0.00 | – | +0.44 |
+| 34 | Aatrox | +0.80 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.02 |
+| 35 | Nocturne | +0.80 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.61 |
+| 36 | Karma | +0.80 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.14 |
+| 37 | Sett | +0.80 | +1.00 | +1.00 | +1.00 | +0.12 | – | −0.00 |
+| 38 | Maokai | +0.79 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.04 |
+| 39 | Renekton | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.28 |
+| 40 | Kled | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.32 |
+| 41 | Diana | +0.79 | +1.00 | +1.00 | +1.00 | +0.08 | – | −0.07 |
+| 42 | Alistar | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.08 |
+| 43 | Dr. Mundo | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.20 |
+| 44 | Xin Zhao | +0.78 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.01 |
+| 45 | Tahm Kench | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.07 |
+| 46 | Braum | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.05 |
+| 47 | Illaoi | +0.74 | +0.86 | +1.00 | +1.00 | +0.05 | – | −0.13 |
+| 48 | Quinn | +0.61 | +1.00 | +1.00 | +0.88 | +0.30 | −1.00 | −0.20 |
+| 49 | Lulu | +0.59 | +1.00 | +1.00 | +1.00 | −0.01 | −1.00 | −0.09 |
+| 50 | Ashe | +0.57 | +0.02 | +1.00 | +1.00 | +0.06 | +1.00 | +0.09 |
+| 51 | Mordekaiser | +0.53 | +0.42 | +0.79 | +0.72 | +0.13 | – | +0.17 |
+| 52 | Gnar | +0.40 | +0.98 | +1.00 | −1.00 | +0.01 | +1.00 | +0.11 |
+| 53 | Xayah | +0.31 | +1.00 | −0.50 | +1.00 | +0.07 | −0.50 | +0.42 |
+| 54 | Sion | +0.30 | +1.00 | +0.00 | +0.00 | −0.01 | – | +0.36 |
+| 55 | Yunara | +0.29 | −1.00 | +1.00 | +1.00 | +0.03 | +0.99 | −0.24 |
+| 56 | Zilean | +0.29 | −1.00 | +1.00 | +1.00 | −0.07 | +1.00 | −0.07 |
+| 57 | Kennen | +0.28 | −0.92 | +1.00 | +1.00 | +0.10 | +0.39 | +0.16 |
+| 58 | Yone | +0.24 | +1.00 | −1.00 | +1.00 | +0.04 | – | +0.24 |
+| 59 | Heimerdinger | +0.24 | −1.00 | +0.68 | +1.00 | +0.15 | +0.82 | +0.25 |
+| 60 | Ezreal | +0.22 | −0.87 | +0.85 | +0.58 | −0.01 | +1.00 | +0.21 |
+| 61 | Bel'Veth | +0.13 | −1.00 | +1.00 | +0.50 | +0.13 | – | −0.03 |
+| 62 | Ornn | +0.11 | +0.46 | −1.00 | +1.00 | +0.15 | – | +0.17 |
+| 63 | Zac | +0.08 | −0.13 | +0.52 | −0.13 | −0.04 | – | +0.10 |
+| 64 | Rammus | +0.07 | +1.00 | +0.00 | −1.00 | +0.03 | – | +0.27 |
+| 65 | Singed | +0.04 | +0.09 | +0.03 | +0.08 | −0.09 | – | +0.04 |
+| 66 | Elise | +0.03 | +0.17 | +1.00 | −1.00 | +0.10 | −1.00 | +0.47 |
+| 67 | Lee Sin | +0.03 | +1.00 | −1.00 | +0.00 | +0.03 | – | +0.36 |
+| 68 | Anivia | −0.03 | −0.01 | +0.00 | −0.12 | −0.04 | +0.10 | −0.15 |
+| 69 | Zeri | −0.05 | +1.00 | −1.00 | −1.00 | +0.07 | +1.00 | +0.81 |
+| 70 | Sivir | −0.09 | −1.00 | +1.00 | −1.00 | −0.05 | +1.00 | +0.38 |
+| 71 | Kai'Sa | −0.09 | −1.00 | +1.00 | −1.00 | +0.01 | +1.00 | +0.12 |
+| 72 | Camille | −0.18 | +1.00 | −1.00 | −1.00 | +0.15 | – | +0.21 |
+| 73 | Jayce | −0.20 | +1.00 | −1.00 | −1.00 | +0.04 | – | +0.34 |
+| 74 | Pantheon | −0.20 | +1.00 | −1.00 | −1.00 | +0.17 | – | −0.17 |
+| 75 | Lillia | −0.21 | −1.00 | −1.00 | +0.87 | +0.02 | +1.00 | +0.21 |
+| 76 | Vel'Koz | −0.24 | +1.00 | −1.00 | −1.00 | +0.42 | −1.00 | −0.05 |
+| 77 | Nilah | −0.26 | +1.00 | −1.00 | −1.00 | +0.13 | −1.00 | +0.36 |
+| 78 | Gwen | −0.28 | −1.00 | −1.00 | +1.00 | +0.13 | – | +0.55 |
+| 79 | Milio | −0.28 | +1.00 | −1.00 | −1.00 | +0.24 | −1.00 | −0.39 |
+| 80 | Udyr | −0.29 | −1.00 | −1.00 | +1.00 | −0.03 | – | +0.97 |
+| 81 | Annie | −0.29 | +1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.11 |
+| 82 | Rumble | −0.32 | −1.00 | −1.00 | +1.00 | −0.02 | – | +0.33 |
+| 83 | Leona | −0.32 | +0.66 | −1.00 | −1.00 | −0.05 | – | +0.06 |
+| 84 | Bard | −0.33 | +0.01 | −1.00 | −1.00 | +0.10 | +1.00 | +0.01 |
+| 85 | Jinx | −0.34 | −1.00 | −1.00 | +0.55 | +0.01 | +0.61 | −0.21 |
+| 86 | Teemo | −0.38 | −1.00 | −1.00 | +1.00 | +0.09 | −1.00 | +0.16 |
+| 87 | Malzahar | −0.40 | −1.00 | −1.00 | +1.00 | +0.06 | −1.00 | −0.10 |
+| 88 | Vex | −0.44 | −1.00 | −1.00 | +0.74 | +0.12 | −1.00 | −0.01 |
+| 89 | Fizz | −0.47 | +0.00 | −1.00 | −1.00 | +0.04 | – | +0.36 |
+| 90 | Lux | −0.52 | +0.15 | −1.00 | −1.00 | +0.02 | −1.00 | −0.20 |
+| 91 | Briar | −0.52 | −0.02 | −1.00 | −1.00 | +0.04 | – | −0.45 |
+| 92 | Rakan | −0.55 | −1.00 | −1.00 | −1.00 | +0.25 | +1.00 | +0.23 |
+| 93 | Corki | −0.56 | −1.00 | −1.00 | +0.00 | +0.12 | −1.00 | +0.43 |
+| 94 | Master Yi | −0.57 | −1.00 | −1.00 | −1.00 | +0.01 | +1.00 | +0.56 |
+| 95 | Lucian | −0.58 | −1.00 | −1.00 | −1.00 | +0.04 | +1.00 | +0.36 |
+| 96 | Irelia | −0.58 | −1.00 | −1.00 | −0.27 | +0.06 | – | +0.40 |
+| 97 | Hwei | −0.59 | −1.00 | −1.00 | +0.00 | +0.01 | −1.00 | +0.22 |
+| 98 | Rell | −0.59 | −1.00 | −1.00 | −1.00 | +0.14 | +1.00 | −0.17 |
+| 99 | Smolder | −0.59 | −1.00 | −1.00 | −1.00 | +0.12 | +1.00 | −0.21 |
+| 100 | Kayle | −0.61 | −0.33 | −1.00 | −1.00 | +0.11 | −1.00 | +0.07 |
+| 101 | Rengar | −0.69 | −1.00 | −1.00 | −1.00 | +0.48 | – | +0.16 |
+| 102 | Jarvan IV | −0.74 | −1.00 | −1.00 | −1.00 | +0.18 | – | +0.14 |
+| 103 | Ambessa | −0.74 | −1.00 | −1.00 | −1.00 | +0.22 | – | +0.02 |
+| 104 | Aurelion Sol | −0.74 | −1.00 | −1.00 | −1.00 | +0.46 | −1.00 | −0.26 |
+| 105 | Naafiri | −0.74 | −1.00 | −1.00 | −1.00 | +0.06 | – | +0.42 |
+| 106 | Hecarim | −0.75 | −1.00 | −1.00 | −1.00 | +0.08 | – | +0.22 |
+| 107 | Shen | −0.76 | −1.00 | −1.00 | −1.00 | +0.11 | – | +0.02 |
+| 108 | Akali | −0.76 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.36 |
+| 109 | Amumu | −0.76 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.11 |
+| 110 | Sejuani | −0.76 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.08 |
+| 111 | Kha'Zix | −0.76 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.60 |
+| 112 | Zed | −0.76 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.42 |
+| 113 | Sylas | −0.76 | −1.00 | −1.00 | −1.00 | +0.11 | – | −0.07 |
+| 114 | Kayn | −0.77 | −1.00 | −1.00 | −1.00 | +0.08 | – | −0.02 |
+| 115 | Evelynn | −0.77 | −1.00 | −1.00 | −1.00 | +0.10 | – | −0.13 |
+| 116 | Rek'Sai | −0.77 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.23 |
+| 117 | Shaco | −0.77 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.16 |
+| 118 | Skarner | −0.77 | −1.00 | −1.00 | −1.00 | +0.11 | – | −0.24 |
+| 119 | Jhin | −0.77 | −1.00 | −1.00 | −1.00 | +0.11 | −0.94 | +0.06 |
+| 120 | Nunu & Willump | −0.77 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.00 |
+| 121 | Ziggs | −0.77 | −1.00 | −1.00 | −1.00 | +0.23 | −1.00 | −0.17 |
+| 122 | Kassadin | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.01 |
+| 123 | Galio | −0.78 | −1.00 | −1.00 | −1.00 | −0.05 | – | +0.19 |
+| 124 | Gragas | −0.78 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.02 |
+| 125 | Akshan | −0.78 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | +0.24 |
+| 126 | Taliyah | −0.78 | −1.00 | −1.00 | −1.00 | +0.21 | −1.00 | −0.15 |
+| 127 | Nautilus | −0.78 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | +0.14 |
+| 128 | Sona | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | +0.43 |
+| 129 | Tristana | −0.78 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | +0.26 |
+| 130 | Pyke | −0.78 | −1.00 | −1.00 | −1.00 | −0.05 | – | +0.04 |
+| 131 | Seraphine | −0.78 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −0.18 |
+| 132 | Locke | −0.79 | −1.00 | −1.00 | −1.00 | −0.09 | – | +0.13 |
+| 133 | Veigar | −0.79 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.02 |
+| 134 | Aurora | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | +0.11 |
+| 135 | Soraka | −0.79 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | +0.01 |
+| 136 | Swain | −0.79 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | −0.25 |
+| 137 | Janna | −0.79 | −1.00 | −1.00 | −1.00 | +0.21 | −1.00 | −0.38 |
+| 138 | Zyra | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | +0.06 |
+| 139 | Renata Glasc | −0.79 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.13 |
+| 140 | Nami | −0.79 | −1.00 | −0.87 | −1.00 | −0.04 | −0.96 | −0.39 |
+| 141 | Orianna | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.14 |
+| 142 | Katarina | −0.79 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.05 |
+| 143 | Lissandra | −0.79 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | +0.14 |
+| 144 | Zoe | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.07 |
+| 145 | Draven | −0.80 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −0.38 |
+| 146 | Qiyana | −0.80 | −1.00 | −1.00 | −1.00 | −0.00 | – | −0.32 |
+| 147 | Fiddlesticks | −0.80 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.22 |
+| 148 | LeBlanc | −0.80 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | +0.14 |
+| 149 | Ahri | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.03 |
+| 150 | Karthus | −0.80 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.06 |
+| 151 | Ryze | −0.80 | −1.00 | −1.00 | −1.00 | +0.21 | −1.00 | −0.57 |
+| 152 | Samira | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.20 |
+| 153 | Urgot | −0.80 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.35 |
+| 154 | Twitch | −0.80 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.24 |
+| 155 | Viktor | −0.80 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | +0.00 |
+| 156 | Senna | −0.80 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.02 |
+| 157 | Syndra | −0.80 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −0.53 |
+| 158 | Vladimir | −0.80 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | +0.01 |
+| 159 | Ekko | −0.81 | −1.00 | −1.00 | −1.00 | −0.13 | – | −0.09 |
+| 160 | Kindred | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.31 |
+| 161 | Graves | −0.81 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.39 |
+| 162 | Azir | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.09 |
+| 163 | Varus | −0.81 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.05 |
+| 164 | Mel | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.26 |
+| 165 | Xerath | −0.81 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.10 |
+| 166 | Talon | −0.81 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.32 |
+| 167 | Yuumi | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.09 |
+| 168 | Blitzcrank | −0.81 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.37 |
+| 169 | Miss Fortune | −0.82 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.37 |
+| 170 | Thresh | −0.82 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.31 |
+| 171 | Nidalee | −0.82 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | −0.24 |
+| 172 | Caitlyn | −0.82 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.39 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Vi's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,76 +189,76 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Vi` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Nocturne (net +2.01)
+#### 1. Nocturne (net +2.01)
 
 - **1.00** spell shield: Shroud of Darkness's spell shield blocks Vi's Cease and Desist. Spell shield for 1.5 s, long enough to use ahead of Cease and Desist. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Vi R Cease and Desist)
 - **0.70** spell shield: Shroud of Darkness's spell shield blocks Vi's Vault Breaker. Spell shield for 1.5 s, long enough to use ahead of Vault Breaker. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Vi Q Vault Breaker)
 - **0.36** interrupt: Unspeakable Horror's fear interrupts Vi's Vault Breaker (movement channel). Unspeakable Horror must land during the channel. (Nocturne E Unspeakable Horror → Vi Q Vault Breaker)
 
-### 2. Zaahen (net +1.81)
+#### 2. Zaahen (net +1.81)
 
 - **1.00** cc immunity: Grim Deliverance makes Zaahen immune to Vi's Cease and Desist (airborne, stun). Immune for ?; Cease and Desist takes 1.25 s to land, enough to react. (Zaahen R Grim Deliverance → Vi R Cease and Desist)
 - **0.50** interrupt: The Darkin Glaive's airborne interrupts Vi's Vault Breaker (movement channel). The Darkin Glaive must land during the channel. (Zaahen Q The Darkin Glaive → Vi Q Vault Breaker)
 - **0.35** interrupt: Dreaded Return's airborne interrupts Vi's Vault Breaker (movement channel). Dreaded Return must land during the channel. (Zaahen W Dreaded Return → Vi Q Vault Breaker)
 - Watch out: Cease and Desist is displacement immune, ignoring Zaahen's The Darkin Glaive (airborne) during it.
 
-### 3. Maokai (net +1.72)
+#### 3. Maokai (net +1.72)
 
 - **1.00** untargetable: Twisted Advance makes Maokai untargetable, dodging Vi's Cease and Desist. Untargetable for 1.4 s; Cease and Desist takes 1.25 s to land, enough to react. (Maokai W Twisted Advance → Vi R Cease and Desist)
 - **0.50** interrupt: Bramble Smash's airborne interrupts Vi's Vault Breaker (movement channel). Bramble Smash must land during the channel. (Maokai Q Bramble Smash → Vi Q Vault Breaker)
 - **0.46** untargetable: Twisted Advance makes Maokai untargetable, dodging Vi's Vault Breaker. Untargetable for 1.4 s; Vault Breaker lands within 0.17 s, faster than a 0.25 s reaction, so it needs prediction. (Maokai W Twisted Advance → Vi Q Vault Breaker)
 - Watch out: Cease and Desist is displacement immune, ignoring Maokai's Bramble Smash (airborne) during it.
 
-### 4. Rek'Sai (net +1.65)
+#### 4. Rek'Sai (net +1.65)
 
 - **1.00** untargetable: Void Rush makes Rek'Sai untargetable, dodging Vi's Cease and Desist. Untargetable for 1.5 s, long enough to use ahead of Cease and Desist. (Rek'Sai R Void Rush → Vi R Cease and Desist)
 - **0.50** interrupt: Unburrow's airborne interrupts Vi's Vault Breaker (movement channel). Unburrow must land during the channel. (Rek'Sai W Unburrow → Vi Q Vault Breaker)
 - **0.45** untargetable: Void Rush makes Rek'Sai untargetable, dodging Vi's Vault Breaker. Untargetable for 1.5 s, long enough to use ahead of Vault Breaker. (Rek'Sai R Void Rush → Vi Q Vault Breaker)
 - Watch out: Cease and Desist is displacement immune, ignoring Rek'Sai's Unburrow (airborne) during it.
 
-### 5. Sivir (net +1.65)
+#### 5. Sivir (net +1.65)
 
 - **1.00** spell shield: Spell Shield's spell shield blocks Vi's Cease and Desist. Spell shield for 1.5 s, long enough to use ahead of Cease and Desist. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Vi R Cease and Desist)
 - **0.60** spell shield: Spell Shield's spell shield blocks Vi's Vault Breaker. Spell shield for 1.5 s, long enough to use ahead of Vault Breaker. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Vi Q Vault Breaker)
 - **0.31** range: Sivir's basic attacks reach 375 units farther than Vi's (500 vs 125 attack range). Vi closes the gap with Cease and Desist, Vault Breaker. (Sivir basic attacks → Vi basic attacks)
 
-### 6. Udyr (net +1.63)
+#### 6. Udyr (net +1.63)
 
 - **1.00** cc immunity: Blazing Stampede makes Udyr immune to Vi's Cease and Desist (airborne, stun). Immune for 1.5 s, long enough to use ahead of Cease and Desist. (Udyr E Blazing Stampede → Vi R Cease and Desist)
 - **1.00** cc immunity: Blazing Stampede makes Udyr immune to Vi's Vault Breaker (airborne). Immune for 1.5 s, long enough to use ahead of Vault Breaker. (Udyr E Blazing Stampede → Vi Q Vault Breaker)
 - **0.50** interrupt: Blazing Stampede's stun interrupts Vi's Vault Breaker (movement channel). Blazing Stampede must land during the channel. (Udyr E Blazing Stampede → Vi Q Vault Breaker)
 
-### 7. Alistar (net +1.62)
+#### 7. Alistar (net +1.62)
 
 - **0.80** cleanse: Unbreakable Will cleanses Vi's Cease and Desist (airborne, stun) after it lands. 80 s cooldown; usable while crowd controlled. (Alistar R Unbreakable Will → Vi R Cease and Desist)
 - **0.38** interrupt: Pulverize's airborne interrupts Vi's Vault Breaker (movement channel). Pulverize must land during the channel. (Alistar Q Pulverize → Vi Q Vault Breaker)
 - **0.38** interrupt: Trample's stun interrupts Vi's Vault Breaker (movement channel). Trample must land during the channel. (Alistar E Trample → Vi Q Vault Breaker)
 - Watch out: Cease and Desist is displacement immune, ignoring Alistar's Headbutt (airborne) during it.
 
-### 8. Rell (net +1.52)
+#### 8. Rell (net +1.52)
 
 - **0.40** interrupt: Shattering Strike's stun interrupts Vi's Vault Breaker (movement channel). Shattering Strike must land during the channel. (Rell Q Shattering Strike → Vi Q Vault Breaker)
 - **0.38** interrupt: Ferromancy: Crash Down's airborne interrupts Vi's Vault Breaker (movement channel). Ferromancy: Crash Down must land during the channel. (Rell W Ferromancy: Crash Down → Vi Q Vault Breaker)
 - **0.38** interrupt: Ferromancy: Mount Up's airborne interrupts Vi's Vault Breaker (movement channel). Ferromancy: Mount Up must land during the channel. (Rell W Ferromancy: Mount Up → Vi Q Vault Breaker)
 - Watch out: Cease and Desist is displacement immune, ignoring Rell's Magnet Storm (airborne, kinematics) during it.
 
-### 9. Sion (net +1.47)
+#### 9. Sion (net +1.47)
 
 - **1.00** cc immunity: Unstoppable Onslaught makes Sion immune to Vi's Cease and Desist (airborne, stun). Immune for 8 s, long enough to use ahead of Cease and Desist. (Sion R Unstoppable Onslaught → Vi R Cease and Desist)
 - **0.50** interrupt: Decimating Smash's airborne interrupts Vi's Vault Breaker (movement channel). Decimating Smash must land during the channel. (Sion Q Decimating Smash → Vi Q Vault Breaker)
 - **0.46** cc immunity: Unstoppable Onslaught makes Sion immune to Vi's Vault Breaker (airborne). Immune for 8 s, long enough to use ahead of Vault Breaker. (Sion R Unstoppable Onslaught → Vi Q Vault Breaker)
 - Watch out: Vault Breaker's airborne interrupts Sion's Decimating Smash (charge-up).
 
-### 10. Bard (net +1.47)
+#### 10. Bard (net +1.47)
 
 - **1.00** untargetable: Tempered Fate makes Bard untargetable, dodging Vi's Cease and Desist. Untargetable for 2.5 s, long enough to use ahead of Cease and Desist. (Bard R Tempered Fate → Vi R Cease and Desist)
 - **0.45** untargetable: Tempered Fate makes Bard untargetable, dodging Vi's Vault Breaker. Untargetable for 2.5 s, long enough to use ahead of Vault Breaker. (Bard R Tempered Fate → Vi Q Vault Breaker)
 - **0.24** range: Bard's basic attacks reach 375 units farther than Vi's (500 vs 125 attack range). Vi closes the gap with Cease and Desist, Vault Breaker. (Bard basic attacks → Vi basic attacks)
 - Watch out: Cease and Desist is displacement immune, ignoring Bard's Tempered Fate (stasis) during it.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

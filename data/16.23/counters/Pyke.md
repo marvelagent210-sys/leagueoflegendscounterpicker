@@ -1,5 +1,186 @@
 # Counters to Pyke (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Pyke: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Pyke wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Pyke --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Rengar | +0.93 | +1.00 | +1.00 | +1.00 | +0.56 | +1.00 | +0.96 |
+| 2 | Fiora | +0.91 | +1.00 | +1.00 | +1.00 | +0.42 | +1.00 | +1.00 |
+| 3 | Nilah | +0.90 | +1.00 | +1.00 | +1.00 | +0.74 | – | −0.05 |
+| 4 | Graves | +0.90 | +1.00 | +1.00 | +1.00 | +0.70 | +1.00 | −0.14 |
+| 5 | Sion | +0.89 | +1.00 | +1.00 | +1.00 | +0.41 | +1.00 | +0.63 |
+| 6 | Riven | +0.89 | +1.00 | +1.00 | +1.00 | +0.35 | – | +0.96 |
+| 7 | Sylas | +0.89 | +1.00 | +1.00 | +1.00 | +0.41 | – | +0.77 |
+| 8 | Ambessa | +0.89 | +1.00 | +1.00 | +1.00 | +0.49 | – | +0.52 |
+| 9 | Vel'Koz | +0.89 | +1.00 | +1.00 | +1.00 | +0.38 | +1.00 | +0.60 |
+| 10 | Jayce | +0.88 | +1.00 | +1.00 | +1.00 | +0.43 | – | +0.57 |
+| 11 | Shyvana | +0.88 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | +0.97 |
+| 12 | Ashe | +0.88 | +1.00 | +1.00 | +1.00 | +0.41 | +1.00 | +0.39 |
+| 13 | Kayle | +0.88 | +1.00 | +1.00 | +1.00 | +0.55 | +1.00 | −0.04 |
+| 14 | Teemo | +0.88 | +1.00 | +1.00 | +1.00 | +0.38 | +1.00 | +0.46 |
+| 15 | Poppy | +0.88 | +1.00 | +1.00 | +1.00 | +0.34 | +1.00 | +0.56 |
+| 16 | Kled | +0.88 | +1.00 | +1.00 | +1.00 | +0.29 | +1.00 | +0.73 |
+| 17 | Kog'Maw | +0.88 | +1.00 | +1.00 | +1.00 | +0.42 | +1.00 | +0.31 |
+| 18 | Viego | +0.88 | +1.00 | +1.00 | +1.00 | +0.27 | +1.00 | +0.76 |
+| 19 | Bel'Veth | +0.88 | +1.00 | +1.00 | +1.00 | +0.58 | – | +0.03 |
+| 20 | Miss Fortune | +0.88 | +1.00 | +1.00 | +1.00 | +0.34 | +1.00 | +0.50 |
+| 21 | Malphite | +0.88 | +1.00 | +1.00 | +1.00 | +0.33 | – | +0.79 |
+| 22 | Jarvan IV | +0.88 | +1.00 | +1.00 | +1.00 | +0.27 | – | +0.95 |
+| 23 | Master Yi | +0.87 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.90 |
+| 24 | Yunara | +0.87 | +1.00 | +1.00 | +1.00 | +0.42 | +1.00 | +0.15 |
+| 25 | Lucian | +0.87 | +1.00 | +1.00 | +1.00 | +0.33 | +1.00 | +0.42 |
+| 26 | Heimerdinger | +0.87 | +1.00 | +1.00 | +1.00 | +0.43 | +1.00 | +0.05 |
+| 27 | Gwen | +0.87 | +1.00 | +1.00 | +1.00 | +0.32 | – | +0.64 |
+| 28 | Cassiopeia | +0.87 | +1.00 | +1.00 | +1.00 | +0.42 | +1.00 | +0.09 |
+| 29 | Warwick | +0.87 | +1.00 | +1.00 | +1.00 | +0.32 | – | +0.65 |
+| 30 | Rakan | +0.86 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | +0.70 |
+| 31 | Yorick | +0.86 | +1.00 | +1.00 | +1.00 | +0.19 | – | +0.98 |
+| 32 | Tryndamere | +0.86 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | +0.67 |
+| 33 | Mel | +0.86 | +1.00 | +1.00 | +1.00 | +0.38 | +1.00 | +0.12 |
+| 34 | Nasus | +0.86 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.98 |
+| 35 | Aphelios | +0.86 | +1.00 | +1.00 | +1.00 | +0.42 | +1.00 | −0.03 |
+| 36 | Udyr | +0.86 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.98 |
+| 37 | Neeko | +0.86 | +1.00 | +1.00 | +1.00 | +0.39 | +1.00 | +0.03 |
+| 38 | Akshan | +0.86 | +1.00 | +1.00 | +1.00 | +0.35 | +1.00 | +0.12 |
+| 39 | Zeri | +0.86 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.93 |
+| 40 | Garen | +0.86 | +1.00 | +1.00 | +1.00 | +0.43 | – | +0.13 |
+| 41 | Jax | +0.86 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.72 |
+| 42 | Smolder | +0.86 | +1.00 | +1.00 | +1.00 | +0.39 | +1.00 | −0.02 |
+| 43 | Twitch | +0.86 | +1.00 | +1.00 | +1.00 | +0.37 | +1.00 | +0.01 |
+| 44 | Ziggs | +0.86 | +1.00 | +1.00 | +1.00 | +0.29 | +1.00 | +0.25 |
+| 45 | Trundle | +0.86 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.96 |
+| 46 | Milio | +0.85 | +1.00 | +1.00 | +1.00 | +0.38 | +1.00 | −0.05 |
+| 47 | Zed | +0.85 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.75 |
+| 48 | Vayne | +0.85 | +1.00 | +1.00 | +1.00 | +0.26 | +1.00 | +0.30 |
+| 49 | Yasuo | +0.85 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | +0.49 |
+| 50 | Kha'Zix | +0.85 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.90 |
+| 51 | Diana | +0.85 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | +0.40 |
+| 52 | Lee Sin | +0.85 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.55 |
+| 53 | Camille | +0.85 | +1.00 | +1.00 | +1.00 | +0.11 | – | +1.00 |
+| 54 | Kalista | +0.85 | +1.00 | +1.00 | +1.00 | +0.35 | +1.00 | −0.04 |
+| 55 | Naafiri | +0.85 | +1.00 | +1.00 | +1.00 | +0.17 | – | +0.79 |
+| 56 | Sona | +0.85 | +1.00 | +1.00 | +1.00 | +0.25 | +1.00 | +0.25 |
+| 57 | Gangplank | +0.85 | +1.00 | +1.00 | +1.00 | +0.26 | +1.00 | +0.23 |
+| 58 | Hecarim | +0.85 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | +0.32 |
+| 59 | Pantheon | +0.85 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | +0.30 |
+| 60 | Nocturne | +0.85 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.96 |
+| 61 | Tristana | +0.85 | +1.00 | +1.00 | +1.00 | +0.30 | +1.00 | +0.07 |
+| 62 | Xin Zhao | +0.85 | +1.00 | +1.00 | +1.00 | +0.27 | +1.00 | +0.15 |
+| 63 | Nautilus | +0.85 | +1.00 | +1.00 | +1.00 | +0.27 | – | +0.47 |
+| 64 | Orianna | +0.85 | +1.00 | +1.00 | +1.00 | +0.32 | +1.00 | +0.00 |
+| 65 | Xayah | +0.85 | +1.00 | +1.00 | +1.00 | +0.33 | +1.00 | −0.05 |
+| 66 | Jhin | +0.85 | +1.00 | +1.00 | +1.00 | +0.31 | +1.00 | +0.01 |
+| 67 | Lulu | +0.85 | +1.00 | +1.00 | +1.00 | +0.31 | +1.00 | −0.01 |
+| 68 | Gnar | +0.85 | +1.00 | +1.00 | +1.00 | +0.33 | +1.00 | −0.08 |
+| 69 | Zaahen | +0.84 | +1.00 | +1.00 | +1.00 | +0.25 | +1.00 | +0.14 |
+| 70 | Lux | +0.84 | +1.00 | +1.00 | +1.00 | +0.26 | +1.00 | +0.10 |
+| 71 | Wukong | +0.84 | +1.00 | +1.00 | +1.00 | +0.33 | – | +0.19 |
+| 72 | Aurora | +0.84 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | +0.25 |
+| 73 | Morgana | +0.84 | +1.00 | +1.00 | +1.00 | +0.30 | +1.00 | −0.07 |
+| 74 | Senna | +0.84 | +1.00 | +1.00 | +1.00 | +0.24 | +1.00 | +0.12 |
+| 75 | Kennen | +0.84 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | +0.26 |
+| 76 | Rumble | +0.84 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.39 |
+| 77 | Sivir | +0.84 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | +0.13 |
+| 78 | Dr. Mundo | +0.84 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.44 |
+| 79 | Nunu & Willump | +0.84 | +1.00 | +1.00 | +1.00 | +0.24 | +1.00 | +0.09 |
+| 80 | Janna | +0.84 | +1.00 | +1.00 | +1.00 | +0.28 | +1.00 | −0.03 |
+| 81 | Lillia | +0.84 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.35 |
+| 82 | Rell | +0.84 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.28 |
+| 83 | Mordekaiser | +0.84 | +1.00 | +1.00 | +1.00 | +0.20 | – | +0.49 |
+| 84 | Annie | +0.84 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | +0.23 |
+| 85 | Irelia | +0.84 | +1.00 | +1.00 | +1.00 | +0.20 | – | +0.47 |
+| 86 | Kindred | +0.84 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | +0.07 |
+| 87 | K'Sante | +0.84 | +1.00 | +1.00 | +1.00 | +0.47 | – | −0.35 |
+| 88 | Kayn | +0.84 | +1.00 | +1.00 | +1.00 | +0.17 | – | +0.56 |
+| 89 | Volibear | +0.84 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.82 |
+| 90 | Draven | +0.84 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | +0.05 |
+| 91 | Corki | +0.84 | +1.00 | +1.00 | +1.00 | +0.27 | +1.00 | −0.09 |
+| 92 | Urgot | +0.84 | +1.00 | +1.00 | +1.00 | +0.30 | +1.00 | −0.18 |
+| 93 | Shaco | +0.84 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | +0.06 |
+| 94 | Varus | +0.84 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | +0.02 |
+| 95 | Ryze | +0.84 | +1.00 | +1.00 | +1.00 | +0.26 | +1.00 | −0.06 |
+| 96 | Maokai | +0.84 | +1.00 | +1.00 | +1.00 | +0.26 | – | +0.26 |
+| 97 | Gragas | +0.84 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.64 |
+| 98 | Amumu | +0.83 | +1.00 | +1.00 | +1.00 | +0.16 | – | +0.54 |
+| 99 | Illaoi | +0.83 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | +0.10 |
+| 100 | Karma | +0.83 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | +0.02 |
+| 101 | Ornn | +0.83 | +1.00 | +1.00 | +1.00 | +0.33 | – | +0.03 |
+| 102 | Samira | +0.83 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | −0.01 |
+| 103 | Brand | +0.83 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | −0.01 |
+| 104 | Viktor | +0.83 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | +0.02 |
+| 105 | Fizz | +0.83 | +1.00 | +1.00 | +1.00 | +0.17 | – | +0.47 |
+| 106 | Swain | +0.83 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | +0.00 |
+| 107 | Kassadin | +0.83 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.64 |
+| 108 | Tahm Kench | +0.83 | +1.00 | +1.00 | +1.00 | +0.31 | – | +0.02 |
+| 109 | Shen | +0.83 | +1.00 | +1.00 | +1.00 | +0.17 | – | +0.44 |
+| 110 | Cho'Gath | +0.83 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | −0.11 |
+| 111 | Yone | +0.83 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | +0.04 |
+| 112 | Azir | +0.83 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.06 |
+| 113 | Zyra | +0.83 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | +0.02 |
+| 114 | Vex | +0.83 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | +0.01 |
+| 115 | Aatrox | +0.83 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.02 |
+| 116 | Sejuani | +0.83 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.50 |
+| 117 | Hwei | +0.83 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | −0.01 |
+| 118 | Lissandra | +0.83 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | −0.06 |
+| 119 | Ahri | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.09 |
+| 120 | Sett | +0.83 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.47 |
+| 121 | Nami | +0.83 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.00 |
+| 122 | Twisted Fate | +0.83 | +1.00 | +1.00 | +1.00 | +0.25 | +1.00 | −0.23 |
+| 123 | Leona | +0.83 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.50 |
+| 124 | Ezreal | +0.82 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.00 |
+| 125 | Renekton | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.09 |
+| 126 | Quinn | +0.82 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | −0.07 |
+| 127 | Ivern | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.06 |
+| 128 | Veigar | +0.82 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | −0.02 |
+| 129 | Zoe | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.02 |
+| 130 | Jinx | +0.82 | +1.00 | +0.94 | +1.00 | +0.27 | +1.00 | −0.04 |
+| 131 | Soraka | +0.82 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.03 |
+| 132 | Olaf | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.01 |
+| 133 | Blitzcrank | +0.82 | +1.00 | +1.00 | +1.00 | +0.20 | – | +0.17 |
+| 134 | Nidalee | +0.82 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | −0.06 |
+| 135 | Elise | +0.82 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.04 |
+| 136 | Kai'Sa | +0.82 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | −0.07 |
+| 137 | Zilean | +0.82 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.00 |
+| 138 | Syndra | +0.82 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | −0.23 |
+| 139 | LeBlanc | +0.82 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | −0.02 |
+| 140 | Zac | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.29 |
+| 141 | Rammus | +0.82 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.68 |
+| 142 | Darius | +0.82 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.34 |
+| 143 | Briar | +0.81 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.23 |
+| 144 | Anivia | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.16 |
+| 145 | Ekko | +0.81 | +1.00 | +1.00 | +1.00 | +0.18 | – | +0.00 |
+| 146 | Bard | +0.81 | +0.98 | +1.00 | +1.00 | +0.12 | +1.00 | −0.10 |
+| 147 | Talon | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.34 |
+| 148 | Malzahar | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | −0.13 |
+| 149 | Galio | +0.80 | +1.00 | +1.00 | +1.00 | +0.15 | – | −0.02 |
+| 150 | Akali | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.06 |
+| 151 | Vladimir | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.08 |
+| 152 | Rek'Sai | +0.79 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.03 |
+| 153 | Taric | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.15 |
+| 154 | Alistar | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.09 |
+| 155 | Skarner | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.02 |
+| 156 | Braum | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.09 |
+| 157 | Vi | +0.78 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.04 |
+| 158 | Locke | +0.78 | +1.00 | +0.85 | +1.00 | +0.08 | – | +0.57 |
+| 159 | Seraphine | +0.76 | +1.00 | +1.00 | +1.00 | +0.43 | +0.00 | −0.09 |
+| 160 | Caitlyn | +0.64 | +1.00 | +0.85 | +1.00 | +0.24 | −0.60 | −0.04 |
+| 161 | Singed | +0.61 | +1.00 | +1.00 | +1.00 | +0.06 | −1.00 | +0.00 |
+| 162 | Thresh | +0.53 | +1.00 | +1.00 | −0.26 | +0.20 | +0.48 | −0.04 |
+| 163 | Xerath | +0.40 | −0.20 | +1.00 | +1.00 | +0.14 | −0.21 | −0.03 |
+| 164 | Renata Glasc | +0.36 | +0.98 | −0.84 | +1.00 | +0.23 | +1.00 | −0.16 |
+| 165 | Fiddlesticks | +0.34 | +1.00 | +1.00 | −1.00 | +0.17 | +0.00 | +0.19 |
+| 166 | Karthus | +0.28 | +1.00 | +0.00 | +0.00 | +0.21 | +0.00 | −0.01 |
+| 167 | Qiyana | +0.27 | +1.00 | −1.00 | +1.00 | +0.17 | – | +0.37 |
+| 168 | Taliyah | −0.03 | +1.00 | −0.83 | −1.00 | +0.19 | +1.00 | −0.06 |
+| 169 | Aurelion Sol | −0.54 | +0.00 | −1.00 | −1.00 | +0.05 | −1.00 | +0.03 |
+| 170 | Evelynn | −0.74 | −1.00 | −1.00 | −1.00 | +0.13 | – | +0.29 |
+| 171 | Katarina | −0.74 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.53 |
+| 172 | Yuumi | −0.76 | −1.00 | −1.00 | −1.00 | +0.23 | −1.00 | +0.04 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Pyke's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,71 +189,71 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Pyke` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Nocturne (net +1.76)
+#### 1. Nocturne (net +1.76)
 
 - **0.95** spell shield: Shroud of Darkness's spell shield blocks Pyke's Phantom Undertow. Spell shield for 1.5 s, long enough to use ahead of Phantom Undertow. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Pyke E Phantom Undertow)
 - **0.90** spell shield: Shroud of Darkness's spell shield blocks Pyke's Death from Below. Spell shield for 1.5 s, long enough to use ahead of Death from Below. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Pyke R Death from Below)
 - **0.56** spell shield: Shroud of Darkness's spell shield blocks Pyke's Bone Skewer. Spell shield for 1.5 s, long enough to use ahead of Bone Skewer. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Pyke Q Bone Skewer)
 
-### 2. Sivir (net +1.69)
+#### 2. Sivir (net +1.69)
 
 - **0.90** spell shield: Spell Shield's spell shield blocks Pyke's Death from Below. Spell shield for 1.5 s, long enough to use ahead of Death from Below. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Pyke R Death from Below)
 - **0.77** spell shield: Spell Shield's spell shield blocks Pyke's Phantom Undertow. Spell shield for 1.5 s, long enough to use ahead of Phantom Undertow. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Pyke E Phantom Undertow)
 - **0.47** spell shield: Spell Shield's spell shield blocks Pyke's Bone Skewer. Spell shield for 1.5 s, long enough to use ahead of Bone Skewer. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Pyke Q Bone Skewer)
 
-### 3. Fizz (net +1.55)
+#### 3. Fizz (net +1.55)
 
 - **0.90** untargetable: Playful makes Fizz untargetable, dodging Pyke's Death from Below. Untargetable for 0.75 s; Death from Below takes 0.5 s to land, enough to react. (Fizz E Playful → Pyke R Death from Below)
 - **0.70** untargetable: Playful makes Fizz untargetable, dodging Pyke's Bone Skewer. Untargetable for 0.75 s; Bone Skewer takes 0.25 s to land, enough to react. (Fizz E Playful → Pyke Q Bone Skewer)
 - **0.60** untargetable: Playful makes Fizz untargetable, dodging Pyke's Phantom Undertow. Untargetable for 0.75 s; Phantom Undertow lands within 0.18 s, faster than a 0.25 s reaction, so it needs prediction. (Fizz E Playful → Pyke E Phantom Undertow)
 
-### 4. Maokai (net +1.54)
+#### 4. Maokai (net +1.54)
 
 - **0.90** untargetable: Twisted Advance makes Maokai untargetable, dodging Pyke's Death from Below. Untargetable for 1.4 s; Death from Below takes 0.5 s to land, enough to react. (Maokai W Twisted Advance → Pyke R Death from Below)
 - **0.62** untargetable: Twisted Advance makes Maokai untargetable, dodging Pyke's Bone Skewer. Untargetable for 1.4 s; Bone Skewer takes 0.25 s to land, enough to react. (Maokai W Twisted Advance → Pyke Q Bone Skewer)
 - **0.60** untargetable: Twisted Advance makes Maokai untargetable, dodging Pyke's Phantom Undertow. Untargetable for 1.4 s; Phantom Undertow lands within 0.18 s, faster than a 0.25 s reaction, so it needs prediction. (Maokai W Twisted Advance → Pyke E Phantom Undertow)
 
-### 5. Zaahen (net +1.51)
+#### 5. Zaahen (net +1.51)
 
 - **0.72** death prevention: Cultivation of War allows Zaahen to resurrect after fatal damage from Pyke's Death from Below. Cultivation of War lasts 4 s on a ? cooldown. Only after taking fatal damage. (Zaahen I Cultivation of War → Pyke R Death from Below)
 - **0.32** cc immunity: Grim Deliverance makes Zaahen immune to Pyke's Bone Skewer (airborne, slow). Immune for ?; Bone Skewer takes 0.25 s to land, enough to react. (Zaahen R Grim Deliverance → Pyke Q Bone Skewer)
 - **0.29** cc immunity: Grim Deliverance makes Zaahen immune to Pyke's Phantom Undertow (stun). Immune for ?; Phantom Undertow lands within 0.18 s, faster than a 0.25 s reaction, so it needs prediction. (Zaahen R Grim Deliverance → Pyke E Phantom Undertow)
 
-### 6. Kayle (net +1.49)
+#### 6. Kayle (net +1.49)
 
 - **0.83** invulnerable: Divine Judgment makes Kayle invulnerable to Pyke's Death from Below. Invulnerable for 2.5 s, long enough to use ahead of Death from Below. (Kayle R Divine Judgment → Pyke R Death from Below)
 - **0.67** death prevention: Pyke's Death from Below can't execute Kayle during Divine Judgment (invulnerable). Divine Judgment lasts 2.5 s on a 80 s cooldown. (Kayle R Divine Judgment → Pyke R Death from Below)
 - **0.24** invulnerable: Divine Judgment makes Kayle invulnerable to Pyke's Phantom Undertow (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Phantom Undertow. (Kayle R Divine Judgment → Pyke E Phantom Undertow)
 
-### 7. Braum (net +1.41)
+#### 7. Braum (net +1.41)
 
 - **1.00** projectile block: Unbreakable blocks Pyke's Phantom Undertow, a projectile. Unbreakable for 4 s, long enough to use ahead of Phantom Undertow. (Braum E Unbreakable → Pyke E Phantom Undertow)
 - **0.35** projectile block: Unbreakable blocks part of Pyke's Bone Skewer, a projectile. Unbreakable for 4 s, long enough to use ahead of Bone Skewer. Only part of the ability is a projectile. Only the charged version of Bone Skewer will be intercepted. The following table refers for interactions while Pyke is locked out from the harpoon being in flight:
   - The lockout ends as soon as the missile fizzles from hitting a target or reaching maximum range, or being intercepted. (Braum E Unbreakable → Pyke Q Bone Skewer)
 - **0.15** interrupt: Concussive Blows's stun interrupts Pyke's Bone Skewer (charge-up). Concussive Blows must land during the charge-up. Pyke can release Bone Skewer early instead of charging it fully. (Braum I Concussive Blows → Pyke Q Bone Skewer)
 
-### 8. Udyr (net +1.40)
+#### 8. Udyr (net +1.40)
 
 - **1.00** cc immunity: Blazing Stampede makes Udyr immune to Pyke's Phantom Undertow (stun). Immune for 1.5 s, long enough to use ahead of Phantom Undertow. (Udyr E Blazing Stampede → Pyke E Phantom Undertow)
 - **0.70** cc immunity: Blazing Stampede makes Udyr immune to Pyke's Bone Skewer (airborne, slow). Immune for 1.5 s, long enough to use ahead of Bone Skewer. (Udyr E Blazing Stampede → Pyke Q Bone Skewer)
 - **0.18** interrupt: Blazing Stampede's stun interrupts Pyke's Bone Skewer (charge-up). Blazing Stampede must land during the charge-up. Pyke can release Bone Skewer early instead of charging it fully. (Udyr E Blazing Stampede → Pyke Q Bone Skewer)
 
-### 9. Bard (net +1.38)
+#### 9. Bard (net +1.38)
 
 - **0.83** untargetable: Tempered Fate makes Bard untargetable, dodging Pyke's Death from Below. Untargetable for 2.5 s, long enough to use ahead of Death from Below. (Bard R Tempered Fate → Pyke R Death from Below)
 - **0.48** untargetable: Tempered Fate makes Bard untargetable, dodging Pyke's Phantom Undertow. Untargetable for 2.5 s, long enough to use ahead of Phantom Undertow. (Bard R Tempered Fate → Pyke E Phantom Undertow)
 - **0.32** untargetable: Tempered Fate makes Bard untargetable, dodging Pyke's Bone Skewer. Untargetable for 2.5 s, long enough to use ahead of Bone Skewer. (Bard R Tempered Fate → Pyke Q Bone Skewer)
 
-### 10. Vladimir (net +1.37)
+#### 10. Vladimir (net +1.37)
 
 - **0.90** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Pyke's Death from Below. Untargetable for 2 s, long enough to use ahead of Death from Below. (Vladimir W Sanguine Pool → Pyke R Death from Below)
 - **0.81** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Pyke's Phantom Undertow. Untargetable for 2 s, long enough to use ahead of Phantom Undertow. (Vladimir W Sanguine Pool → Pyke E Phantom Undertow)
 - **0.49** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Pyke's Bone Skewer. Untargetable for 2 s, long enough to use ahead of Bone Skewer. (Vladimir W Sanguine Pool → Pyke Q Bone Skewer)
 - Watch out: Bone Skewer's airborne interrupts Vladimir's Tides of Blood (charge-up).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

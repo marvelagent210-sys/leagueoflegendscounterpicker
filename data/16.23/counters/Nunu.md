@@ -1,5 +1,186 @@
 # Counters to Nunu & Willump (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Nunu & Willump: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Nunu & Willump wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Nunu --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Vayne | +0.87 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | +0.83 |
+| 2 | Rengar | +0.85 | +1.00 | +1.00 | +1.00 | +0.42 | – | +0.01 |
+| 3 | Fiora | +0.85 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.90 |
+| 4 | Olaf | +0.84 | +1.00 | +1.00 | +1.00 | +0.16 | – | +0.70 |
+| 5 | Nasus | +0.82 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.73 |
+| 6 | Jarvan IV | +0.82 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.47 |
+| 7 | Gnar | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.10 |
+| 8 | Kled | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.26 |
+| 9 | Lillia | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.40 |
+| 10 | Jayce | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.46 |
+| 11 | Nocturne | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.61 |
+| 12 | Udyr | +0.81 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.92 |
+| 13 | Gangplank | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.41 |
+| 14 | Ambessa | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.39 |
+| 15 | Sion | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.38 |
+| 16 | Lucian | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.25 |
+| 17 | Master Yi | +0.81 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.83 |
+| 18 | Yorick | +0.81 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.74 |
+| 19 | Rakan | +0.80 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.40 |
+| 20 | Mel | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.08 |
+| 21 | Trundle | +0.80 | +1.00 | +1.00 | +1.00 | −0.14 | – | +0.87 |
+| 22 | Kog'Maw | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.02 |
+| 23 | Corki | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.02 |
+| 24 | Galio | +0.80 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.09 |
+| 25 | K'Sante | +0.80 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.38 |
+| 26 | Kassadin | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.42 |
+| 27 | Dr. Mundo | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.26 |
+| 28 | Cho'Gath | +0.80 | +1.00 | +1.00 | +1.00 | +0.19 | – | −0.25 |
+| 29 | Hecarim | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.15 |
+| 30 | Gragas | +0.79 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.20 |
+| 31 | Briar | +0.79 | +1.00 | +1.00 | +1.00 | +0.19 | – | −0.26 |
+| 32 | Zeri | +0.79 | +1.00 | +1.00 | +1.00 | −0.16 | +1.00 | +0.39 |
+| 33 | Shyvana | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.27 |
+| 34 | Miss Fortune | +0.79 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.25 |
+| 35 | Gwen | +0.79 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.38 |
+| 36 | Milio | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.10 |
+| 37 | Zed | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.38 |
+| 38 | Malphite | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.05 |
+| 39 | Urgot | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.21 |
+| 40 | Ashe | +0.79 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.11 |
+| 41 | Mordekaiser | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.17 |
+| 42 | Neeko | +0.79 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.06 |
+| 43 | Rell | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.22 |
+| 44 | Wukong | +0.79 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.38 |
+| 45 | Sejuani | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.22 |
+| 46 | Yasuo | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.29 |
+| 47 | Teemo | +0.79 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.02 |
+| 48 | Riven | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.18 |
+| 49 | Orianna | +0.79 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.10 |
+| 50 | Volibear | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.10 |
+| 51 | Zaahen | +0.78 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.27 |
+| 52 | Poppy | +0.78 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.32 |
+| 53 | Yone | +0.78 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.08 |
+| 54 | Ryze | +0.78 | +1.00 | +1.00 | +0.99 | −0.08 | +1.00 | −0.10 |
+| 55 | Varus | +0.78 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | −0.04 |
+| 56 | Garen | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.06 |
+| 57 | Rammus | +0.78 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.23 |
+| 58 | Aphelios | +0.78 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | −0.41 |
+| 59 | Amumu | +0.78 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.34 |
+| 60 | Morgana | +0.78 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | −0.12 |
+| 61 | Tryndamere | +0.78 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.27 |
+| 62 | Xayah | +0.78 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | −0.06 |
+| 63 | Nilah | +0.78 | +1.00 | +1.00 | +1.00 | −0.18 | +1.00 | +0.10 |
+| 64 | Kennen | +0.78 | +1.00 | +1.00 | +1.00 | −0.11 | +0.86 | +0.18 |
+| 65 | Alistar | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.02 |
+| 66 | Warwick | +0.78 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.13 |
+| 67 | Leona | +0.78 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.20 |
+| 68 | Jax | +0.78 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.25 |
+| 69 | Tristana | +0.77 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.33 |
+| 70 | Kalista | +0.77 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | −0.20 |
+| 71 | Twitch | +0.77 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | −0.26 |
+| 72 | Vi | +0.77 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.00 |
+| 73 | Shen | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.01 |
+| 74 | Lulu | +0.77 | +1.00 | +1.00 | +1.00 | −0.20 | +1.00 | +0.07 |
+| 75 | Jhin | +0.77 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | −0.29 |
+| 76 | Rek'Sai | +0.77 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.20 |
+| 77 | Pantheon | +0.77 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.12 |
+| 78 | Yunara | +0.77 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | −0.25 |
+| 79 | Skarner | +0.77 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.13 |
+| 80 | Viego | +0.77 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.14 |
+| 81 | Kayle | +0.77 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | −0.39 |
+| 82 | Rumble | +0.77 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.02 |
+| 83 | Ivern | +0.77 | +1.00 | +1.00 | +1.00 | −0.21 | +1.00 | +0.02 |
+| 84 | Jinx | +0.77 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | −0.25 |
+| 85 | Aurora | +0.77 | +1.00 | +1.00 | +1.00 | −0.33 | +1.00 | +0.36 |
+| 86 | Camille | +0.77 | +1.00 | +1.00 | +1.00 | −0.15 | – | +0.28 |
+| 87 | Azir | +0.77 | +1.00 | +1.00 | +1.00 | −0.20 | +1.00 | −0.03 |
+| 88 | Ekko | +0.77 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.11 |
+| 89 | Samira | +0.77 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | −0.31 |
+| 90 | Kindred | +0.77 | +1.00 | +1.00 | +1.00 | −0.16 | +1.00 | −0.21 |
+| 91 | Illaoi | +0.77 | +1.00 | +1.00 | +1.00 | −0.00 | – | −0.21 |
+| 92 | Bel'Veth | +0.77 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.17 |
+| 93 | Sona | +0.76 | +1.00 | +1.00 | +1.00 | −0.19 | +1.00 | −0.14 |
+| 94 | Bard | +0.76 | +1.00 | +1.00 | +1.00 | −0.17 | +1.00 | −0.22 |
+| 95 | Braum | +0.76 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.03 |
+| 96 | Diana | +0.76 | +1.00 | +1.00 | +1.00 | −0.06 | – | −0.13 |
+| 97 | Twisted Fate | +0.76 | +1.00 | +1.00 | +1.00 | −0.17 | +1.00 | −0.27 |
+| 98 | Kayn | +0.76 | +1.00 | +1.00 | +1.00 | −0.13 | – | +0.06 |
+| 99 | Graves | +0.76 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | −0.47 |
+| 100 | Zilean | +0.76 | +1.00 | +1.00 | +1.00 | −0.34 | +1.00 | +0.20 |
+| 101 | Zac | +0.76 | +1.00 | +1.00 | +1.00 | −0.14 | – | +0.06 |
+| 102 | Ezreal | +0.76 | +1.00 | +1.00 | +1.00 | −0.30 | +1.00 | +0.01 |
+| 103 | Kai'Sa | +0.76 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | −0.46 |
+| 104 | Lee Sin | +0.75 | +1.00 | +1.00 | +1.00 | −0.09 | – | −0.15 |
+| 105 | Sylas | +0.75 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.35 |
+| 106 | Smolder | +0.75 | +1.00 | +1.00 | +1.00 | −0.17 | +1.00 | −0.41 |
+| 107 | Renekton | +0.75 | +1.00 | +1.00 | +1.00 | −0.10 | – | −0.12 |
+| 108 | Kha'Zix | +0.75 | +1.00 | +1.00 | +1.00 | −0.25 | – | +0.30 |
+| 109 | Sett | +0.75 | +1.00 | +1.00 | +1.00 | −0.13 | – | −0.05 |
+| 110 | Draven | +0.75 | +1.00 | +1.00 | +1.00 | −0.23 | +1.00 | −0.27 |
+| 111 | Taric | +0.75 | +1.00 | +1.00 | +1.00 | −0.18 | – | +0.08 |
+| 112 | Irelia | +0.75 | +1.00 | +1.00 | +1.00 | −0.12 | – | −0.09 |
+| 113 | Darius | +0.75 | +1.00 | +1.00 | +1.00 | −0.12 | – | −0.12 |
+| 114 | Shaco | +0.75 | +1.00 | +1.00 | +1.00 | −0.13 | – | −0.15 |
+| 115 | Karma | +0.75 | +1.00 | +0.99 | +0.77 | +0.06 | +1.00 | −0.28 |
+| 116 | Talon | +0.74 | +1.00 | +1.00 | +1.00 | −0.17 | – | −0.10 |
+| 117 | Naafiri | +0.74 | +1.00 | +1.00 | +1.00 | −0.20 | – | −0.03 |
+| 118 | Caitlyn | +0.74 | +1.00 | +1.00 | +1.00 | −0.25 | +1.00 | −0.43 |
+| 119 | Maokai | +0.74 | +1.00 | +1.00 | +1.00 | −0.17 | – | −0.23 |
+| 120 | Xin Zhao | +0.73 | +1.00 | +1.00 | +1.00 | −0.15 | – | −0.31 |
+| 121 | Fizz | +0.73 | +1.00 | +1.00 | +1.00 | −0.28 | – | −0.01 |
+| 122 | Quinn | +0.73 | +1.00 | +1.00 | +1.00 | −0.32 | +1.00 | −0.46 |
+| 123 | Janna | +0.72 | +1.00 | +1.00 | +1.00 | −0.38 | +1.00 | −0.45 |
+| 124 | Nidalee | +0.72 | +1.00 | +1.00 | +1.00 | −0.32 | +0.87 | −0.36 |
+| 125 | Aatrox | +0.71 | +1.00 | +1.00 | +1.00 | −0.26 | – | −0.37 |
+| 126 | Elise | +0.70 | +1.00 | +1.00 | +1.00 | −0.14 | +0.19 | −0.02 |
+| 127 | Brand | +0.68 | +0.68 | +0.95 | +0.97 | −0.06 | +1.00 | −0.17 |
+| 128 | Lux | +0.66 | +0.62 | +0.96 | +0.88 | −0.07 | +1.00 | −0.04 |
+| 129 | Ornn | +0.58 | +0.18 | +0.97 | +1.00 | +0.23 | – | −0.05 |
+| 130 | Nautilus | +0.57 | +0.14 | +1.00 | +1.00 | −0.06 | +1.00 | −0.01 |
+| 131 | Renata Glasc | +0.55 | +1.00 | +1.00 | +0.00 | −0.21 | +1.00 | −0.38 |
+| 132 | Akshan | +0.49 | +0.18 | +1.00 | +1.00 | −0.07 | +0.11 | −0.13 |
+| 133 | Sivir | +0.36 | +1.00 | +1.00 | −1.00 | −0.34 | +1.00 | +0.28 |
+| 134 | Seraphine | +0.28 | −0.95 | +1.00 | +1.00 | −0.17 | +1.00 | −0.07 |
+| 135 | Hwei | +0.26 | +0.21 | +0.58 | +0.22 | −0.01 | +0.20 | +0.02 |
+| 136 | Tahm Kench | +0.24 | +0.31 | +0.32 | +0.32 | −0.08 | – | +0.16 |
+| 137 | Fiddlesticks | +0.23 | +0.26 | +0.34 | +0.34 | −0.12 | +0.22 | +0.17 |
+| 138 | Evelynn | +0.21 | −1.00 | +1.00 | +1.00 | −0.12 | – | +0.19 |
+| 139 | Ahri | +0.21 | +0.01 | +0.07 | +1.00 | −0.16 | +0.05 | +0.14 |
+| 140 | LeBlanc | +0.11 | +0.95 | −0.03 | −0.01 | −0.01 | −1.00 | −0.28 |
+| 141 | Blitzcrank | +0.11 | +0.10 | +0.01 | +0.01 | −0.03 | +0.95 | −0.20 |
+| 142 | Swain | +0.10 | +0.14 | +0.07 | +0.18 | +0.06 | +0.14 | −0.23 |
+| 143 | Singed | +0.06 | +0.06 | +0.06 | +0.13 | −0.07 | – | +0.05 |
+| 144 | Soraka | +0.05 | +0.09 | +0.07 | +0.07 | +0.04 | +0.08 | −0.25 |
+| 145 | Heimerdinger | +0.05 | −0.05 | +0.12 | +0.11 | +0.11 | −0.02 | +0.03 |
+| 146 | Viktor | +0.05 | +0.11 | +0.07 | +0.06 | −0.16 | +0.30 | −0.28 |
+| 147 | Zyra | +0.04 | +0.05 | +0.12 | +0.04 | −0.08 | +0.04 | −0.10 |
+| 148 | Zoe | +0.03 | +0.10 | +0.12 | −0.00 | −0.18 | +0.10 | −0.21 |
+| 149 | Nami | +0.02 | +0.06 | +0.17 | −0.08 | −0.12 | +0.14 | −0.23 |
+| 150 | Syndra | +0.02 | +0.09 | +0.01 | +0.01 | −0.01 | +0.01 | −0.09 |
+| 151 | Vex | +0.00 | +0.05 | +0.03 | +0.01 | −0.18 | −0.02 | +0.19 |
+| 152 | Annie | −0.02 | +0.01 | −0.04 | −0.04 | −0.05 | −0.05 | +0.09 |
+| 153 | Aurelion Sol | −0.03 | −0.08 | −0.04 | −0.04 | +0.02 | +0.05 | −0.02 |
+| 154 | Malzahar | −0.04 | −0.07 | −0.04 | −0.04 | +0.01 | +0.04 | −0.12 |
+| 155 | Cassiopeia | −0.05 | +0.03 | −0.13 | −0.17 | +0.07 | −0.01 | +0.05 |
+| 156 | Vel'Koz | −0.06 | +0.10 | −0.13 | −0.13 | −0.11 | −0.02 | −0.07 |
+| 157 | Anivia | −0.07 | −0.02 | −0.15 | −0.12 | −0.22 | +0.12 | +0.28 |
+| 158 | Lissandra | −0.09 | −0.20 | −0.09 | −0.10 | −0.00 | +0.04 | −0.06 |
+| 159 | Veigar | −0.11 | −0.18 | −0.07 | −0.07 | −0.11 | −0.14 | −0.07 |
+| 160 | Vladimir | −0.18 | −0.12 | −0.17 | −0.17 | −0.34 | −0.09 | −0.31 |
+| 161 | Karthus | −0.23 | −0.27 | −0.27 | −0.26 | −0.10 | −0.13 | −0.23 |
+| 162 | Senna | −0.27 | −0.17 | +0.01 | −1.00 | −0.11 | −0.02 | −0.24 |
+| 163 | Taliyah | −0.41 | −0.27 | −1.00 | −0.25 | −0.18 | −0.16 | +0.01 |
+| 164 | Akali | −0.50 | +0.05 | −1.00 | −1.00 | −0.09 | – | +0.08 |
+| 165 | Xerath | −0.53 | −0.14 | −1.00 | −1.00 | −0.23 | −0.08 | −0.09 |
+| 166 | Qiyana | −0.56 | −1.00 | −1.00 | +0.00 | −0.08 | – | +0.09 |
+| 167 | Yuumi | −0.67 | −1.00 | −1.00 | −1.00 | −0.29 | +1.00 | −0.45 |
+| 168 | Ziggs | −0.70 | −1.00 | −1.00 | −1.00 | +0.05 | −0.04 | +0.04 |
+| 169 | Locke | −0.79 | −1.00 | −1.00 | −1.00 | −0.11 | – | +0.04 |
+| 170 | Katarina | −0.82 | −1.00 | −1.00 | −1.00 | −0.18 | – | −0.21 |
+| 171 | Pyke | −0.84 | −1.00 | −1.00 | −1.00 | −0.24 | −1.00 | −0.09 |
+| 172 | Thresh | −0.86 | −1.00 | −1.00 | −1.00 | −0.28 | −1.00 | −0.33 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Nunu & Willump's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,21 +189,21 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Nunu` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Rell (net +2.33)
+#### 1. Rell (net +2.33)
 
 - **0.35** interrupt: Ferromancy: Crash Down's airborne interrupts Nunu & Willump's Biggest Snowball Ever! (movement channel). Ferromancy: Crash Down must land during the channel. (Rell W Ferromancy: Crash Down → Nunu & Willump W Biggest Snowball Ever!)
 - **0.35** interrupt: Ferromancy: Mount Up's airborne interrupts Nunu & Willump's Biggest Snowball Ever! (movement channel). Ferromancy: Mount Up must land during the channel. (Rell W Ferromancy: Mount Up → Nunu & Willump W Biggest Snowball Ever!)
 - **0.35** interrupt: Full Tilt's stun interrupts Nunu & Willump's Biggest Snowball Ever! (movement channel). Full Tilt must land during the channel. (Rell E Full Tilt → Nunu & Willump W Biggest Snowball Ever!)
 
-### 2. Sivir (net +1.99)
+#### 2. Sivir (net +1.99)
 
 - **0.94** range: Sivir's basic attacks reach 375 units farther than Nunu & Willump's (500 vs 125 attack range). Nunu & Willump has no dash or blink to close the gap. (Sivir basic attacks → Nunu & Willump basic attacks)
 - **0.61** spell shield: Spell Shield's spell shield blocks Nunu & Willump's Biggest Snowball Ever!. Spell shield for 1.5 s, long enough to use ahead of Biggest Snowball Ever!. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Nunu & Willump W Biggest Snowball Ever!)
 - **0.55** spell shield: Spell Shield's spell shield blocks Nunu & Willump's Absolute Zero. Spell shield for 1.5 s, long enough to use ahead of Absolute Zero. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Nunu & Willump R Absolute Zero)
 
-### 3. Yasuo (net +1.58)
+#### 3. Yasuo (net +1.58)
 
 - **0.53** projectile block: Wind Wall blocks Nunu & Willump's Snowball Barrage, a projectile. Wind Wall for 4 s, long enough to use ahead of Snowball Barrage. (Yasuo W Wind Wall → Nunu & Willump E Snowball Barrage)
 - **0.35** interrupt: Steel Tempest's airborne interrupts Nunu & Willump's Biggest Snowball Ever! (movement channel). Steel Tempest must land during the channel. (Yasuo Q Steel Tempest → Nunu & Willump W Biggest Snowball Ever!)
@@ -84,54 +265,54 @@ Run `npm run matchup -- <champion> Nunu` for the full ledger of a matchup, with 
 |flavorsound = {{sm2|Nunu Original W 2.ogg}} ''"This is gonna be the biggest snowball ever!"''
 }}. (Yasuo W Wind Wall → Nunu & Willump W Biggest Snowball Ever!)
 
-### 4. Xayah (net +1.57)
+#### 4. Xayah (net +1.57)
 
 - **0.77** range: Xayah's basic attacks reach 400 units farther than Nunu & Willump's (525 vs 125 attack range). Nunu & Willump has no dash or blink to close the gap. (Xayah basic attacks → Nunu & Willump basic attacks)
 - **0.52** untargetable: Featherstorm makes Xayah untargetable, dodging Nunu & Willump's Absolute Zero. Untargetable for 1.5 s, long enough to use ahead of Absolute Zero. (Xayah R Featherstorm → Nunu & Willump R Absolute Zero)
 - **0.34** untargetable: Featherstorm makes Xayah untargetable, dodging Nunu & Willump's Biggest Snowball Ever!. Untargetable for 1.5 s, long enough to use ahead of Biggest Snowball Ever!. (Xayah R Featherstorm → Nunu & Willump W Biggest Snowball Ever!)
 
-### 5. Nocturne (net +1.56)
+#### 5. Nocturne (net +1.56)
 
 - **0.70** spell shield: Shroud of Darkness's spell shield blocks Nunu & Willump's Biggest Snowball Ever!. Spell shield for 1.5 s, long enough to use ahead of Biggest Snowball Ever!. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Nunu & Willump W Biggest Snowball Ever!)
 - **0.63** spell shield: Shroud of Darkness's spell shield blocks Nunu & Willump's Snowball Barrage. Spell shield for 1.5 s, long enough to use ahead of Snowball Barrage. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Nunu & Willump E Snowball Barrage)
 - **0.55** spell shield: Shroud of Darkness's spell shield blocks Nunu & Willump's Absolute Zero. Spell shield for 1.5 s, long enough to use ahead of Absolute Zero. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Nunu & Willump R Absolute Zero)
 - Watch out: Biggest Snowball Ever! makes Nunu & Willump immune to Nocturne's Unspeakable Horror (slow).
 
-### 6. Milio (net +1.52)
+#### 6. Milio (net +1.52)
 
 - **0.77** range: Milio's basic attacks reach 400 units farther than Nunu & Willump's (525 vs 125 attack range). Nunu & Willump has no dash or blink to close the gap. (Milio basic attacks → Nunu & Willump basic attacks)
 - **0.35** interrupt: Ultra Mega Fire Kick's airborne interrupts Nunu & Willump's Biggest Snowball Ever! (movement channel). Ultra Mega Fire Kick must land during the channel. (Milio Q Ultra Mega Fire Kick → Nunu & Willump W Biggest Snowball Ever!)
 - **0.28** interrupt: Ultra Mega Fire Kick's airborne interrupts Nunu & Willump's Absolute Zero (normal channel). Ultra Mega Fire Kick must land during the channel. (Milio Q Ultra Mega Fire Kick → Nunu & Willump R Absolute Zero)
 - Watch out: Biggest Snowball Ever! makes Nunu & Willump immune to Milio's Ultra Mega Fire Kick (slow).
 
-### 7. Zaahen (net +1.52)
+#### 7. Zaahen (net +1.52)
 
 - **0.35** cc immunity: Grim Deliverance makes Zaahen immune to Nunu & Willump's Biggest Snowball Ever! (airborne, stun). Immune for ?; Biggest Snowball Ever! takes 1.76 s to land, enough to react. (Zaahen R Grim Deliverance → Nunu & Willump W Biggest Snowball Ever!)
 - **0.35** interrupt: Dreaded Return's airborne interrupts Nunu & Willump's Biggest Snowball Ever! (movement channel). Dreaded Return must land during the channel. (Zaahen W Dreaded Return → Nunu & Willump W Biggest Snowball Ever!)
 - **0.35** interrupt: The Darkin Glaive's airborne interrupts Nunu & Willump's Biggest Snowball Ever! (movement channel). The Darkin Glaive must land during the channel. (Zaahen Q The Darkin Glaive → Nunu & Willump W Biggest Snowball Ever!)
 
-### 8. Maokai (net +1.47)
+#### 8. Maokai (net +1.47)
 
 - **0.70** untargetable: Twisted Advance makes Maokai untargetable, dodging Nunu & Willump's Biggest Snowball Ever!. Untargetable for 1.4 s; Biggest Snowball Ever! takes 1.76 s to land, enough to react. (Maokai W Twisted Advance → Nunu & Willump W Biggest Snowball Ever!)
 - **0.70** untargetable: Twisted Advance makes Maokai untargetable, dodging Nunu & Willump's Snowball Barrage. Untargetable for 1.4 s; Snowball Barrage takes 0.35 s to land, enough to react. (Maokai W Twisted Advance → Nunu & Willump E Snowball Barrage)
 - **0.42** untargetable: Twisted Advance makes Maokai untargetable, dodging Nunu & Willump's Consume. Untargetable for 1.4 s; Consume takes 0.3 s to land, enough to react. (Maokai W Twisted Advance → Nunu & Willump Q Consume)
 - Watch out: Biggest Snowball Ever! makes Nunu & Willump immune to Maokai's Bramble Smash (slow).
 
-### 9. Bard (net +1.44)
+#### 9. Bard (net +1.44)
 
 - **0.72** range: Bard's basic attacks reach 375 units farther than Nunu & Willump's (500 vs 125 attack range). Nunu & Willump has no dash or blink to close the gap. (Bard basic attacks → Nunu & Willump basic attacks)
 - **0.55** untargetable: Tempered Fate makes Bard untargetable, dodging Nunu & Willump's Absolute Zero. Untargetable for 2.5 s, long enough to use ahead of Absolute Zero. (Bard R Tempered Fate → Nunu & Willump R Absolute Zero)
 - **0.35** untargetable: Tempered Fate makes Bard untargetable, dodging Nunu & Willump's Biggest Snowball Ever!. Untargetable for 2.5 s, long enough to use ahead of Biggest Snowball Ever!. (Bard R Tempered Fate → Nunu & Willump W Biggest Snowball Ever!)
 - Watch out: Biggest Snowball Ever! makes Nunu & Willump immune to Bard's Cosmic Binding (slow).
 
-### 10. Renata Glasc (net +1.44)
+#### 10. Renata Glasc (net +1.44)
 
 - **0.77** range: Renata Glasc's basic attacks reach 425 units farther than Nunu & Willump's (550 vs 125 attack range). Nunu & Willump has no dash or blink to close the gap. (Renata Glasc basic attacks → Nunu & Willump basic attacks)
 - **0.32** interrupt: Handshake's airborne interrupts Nunu & Willump's Biggest Snowball Ever! (movement channel). Handshake must land during the channel. (Renata Glasc Q Handshake → Nunu & Willump W Biggest Snowball Ever!)
 - **0.28** interrupt: Handshake's airborne interrupts Nunu & Willump's Absolute Zero (normal channel). Handshake must land during the channel. (Renata Glasc Q Handshake → Nunu & Willump R Absolute Zero)
 - Watch out: Biggest Snowball Ever! makes Nunu & Willump immune to Renata Glasc's Loyalty Program (slow).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

@@ -1,5 +1,186 @@
 # Counters to Xerath (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Xerath: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Xerath wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Xerath --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Jarvan IV | +0.86 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.68 |
+| 2 | Master Yi | +0.85 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +1.00 |
+| 3 | Fiora | +0.84 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.60 |
+| 4 | Vayne | +0.83 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.95 |
+| 5 | Camille | +0.83 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.54 |
+| 6 | Udyr | +0.83 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.66 |
+| 7 | Yasuo | +0.83 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.49 |
+| 8 | Yorick | +0.83 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.75 |
+| 9 | Gangplank | +0.83 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.35 |
+| 10 | Lillia | +0.83 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.45 |
+| 11 | Kassadin | +0.83 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.55 |
+| 12 | K'Sante | +0.83 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.77 |
+| 13 | Poppy | +0.83 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.31 |
+| 14 | Warwick | +0.82 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.12 |
+| 15 | Galio | +0.82 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.26 |
+| 16 | Jayce | +0.82 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.25 |
+| 17 | Malphite | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.14 |
+| 18 | Tryndamere | +0.82 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.46 |
+| 19 | Shyvana | +0.82 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.49 |
+| 20 | Kled | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.11 |
+| 21 | Jax | +0.82 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.37 |
+| 22 | Annie | +0.82 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.19 |
+| 23 | Ambessa | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.36 |
+| 24 | Nocturne | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.41 |
+| 25 | Nasus | +0.81 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.46 |
+| 26 | Irelia | +0.81 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.52 |
+| 27 | Nautilus | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.21 |
+| 28 | Olaf | +0.81 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.59 |
+| 29 | Zaahen | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.34 |
+| 30 | Diana | +0.81 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | −0.08 |
+| 31 | Zeri | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.55 |
+| 32 | Rammus | +0.81 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.39 |
+| 33 | Kha'Zix | +0.81 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.50 |
+| 34 | Trundle | +0.81 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.61 |
+| 35 | Hecarim | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.25 |
+| 36 | Tahm Kench | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.09 |
+| 37 | Amumu | +0.81 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.21 |
+| 38 | Vi | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.10 |
+| 39 | Shen | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.09 |
+| 40 | Viego | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.30 |
+| 41 | Nilah | +0.81 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.04 |
+| 42 | Rengar | +0.81 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.34 |
+| 43 | Zed | +0.81 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.46 |
+| 44 | Gragas | +0.81 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.34 |
+| 45 | Dr. Mundo | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.17 |
+| 46 | Wukong | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.25 |
+| 47 | Riven | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.05 |
+| 48 | Mordekaiser | +0.80 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.28 |
+| 49 | Rumble | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.21 |
+| 50 | Gwen | +0.80 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.31 |
+| 51 | Urgot | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.07 |
+| 52 | Sejuani | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.15 |
+| 53 | Garen | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.10 |
+| 54 | Tristana | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.18 |
+| 55 | Fizz | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.10 |
+| 56 | Rell | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.14 |
+| 57 | Sona | +0.80 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +0.03 |
+| 58 | Gnar | +0.80 | +0.99 | +1.00 | +1.00 | −0.01 | +1.00 | +0.04 |
+| 59 | Volibear | +0.80 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.15 |
+| 60 | Maokai | +0.80 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | −0.01 |
+| 61 | Ziggs | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.19 |
+| 62 | Braum | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.05 |
+| 63 | Leona | +0.80 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.08 |
+| 64 | Talon | +0.80 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | −0.08 |
+| 65 | Darius | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.03 |
+| 66 | Corki | +0.80 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.06 |
+| 67 | Kindred | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.06 |
+| 68 | Pantheon | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.08 |
+| 69 | Alistar | +0.80 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | −0.09 |
+| 70 | Graves | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.32 |
+| 71 | Rek'Sai | +0.79 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.03 |
+| 72 | Ahri | +0.79 | +1.00 | +0.99 | +1.00 | +0.01 | – | +0.26 |
+| 73 | Renekton | +0.79 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | −0.13 |
+| 74 | Xayah | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.16 |
+| 75 | Shaco | +0.79 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | −0.02 |
+| 76 | Sett | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | −0.10 |
+| 77 | Kayn | +0.79 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | −0.16 |
+| 78 | Sion | +0.79 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | −0.03 |
+| 79 | Singed | +0.79 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | −0.05 |
+| 80 | Orianna | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.19 |
+| 81 | Yunara | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.24 |
+| 82 | Swain | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.09 |
+| 83 | Heimerdinger | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.15 |
+| 84 | Naafiri | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.28 |
+| 85 | Kayle | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.23 |
+| 86 | Miss Fortune | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.29 |
+| 87 | Illaoi | +0.79 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | −0.20 |
+| 88 | Lee Sin | +0.78 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | −0.14 |
+| 89 | Aurora | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.08 |
+| 90 | Vel'Koz | +0.78 | +1.00 | +1.00 | +1.00 | +0.11 | – | −0.28 |
+| 91 | Ashe | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | −0.32 |
+| 92 | Bel'Veth | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.37 |
+| 93 | Sivir | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.13 |
+| 94 | Aphelios | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | −0.31 |
+| 95 | Zyra | +0.78 | +0.99 | +1.00 | +1.00 | −0.00 | – | +0.04 |
+| 96 | Jinx | +0.78 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | −0.39 |
+| 97 | Lucian | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.10 |
+| 98 | Yone | +0.78 | +1.00 | +1.00 | +1.00 | −0.15 | +1.00 | −0.01 |
+| 99 | Zilean | +0.78 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.21 |
+| 100 | Aatrox | +0.78 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | −0.15 |
+| 101 | Cho'Gath | +0.78 | +0.99 | +1.00 | +1.00 | −0.07 | +1.00 | −0.25 |
+| 102 | Azir | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.01 |
+| 103 | Zoe | +0.77 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.12 |
+| 104 | Karma | +0.77 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.10 |
+| 105 | Xin Zhao | +0.77 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | −0.28 |
+| 106 | Skarner | +0.77 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | −0.31 |
+| 107 | Briar | +0.77 | +1.00 | +1.00 | +1.00 | −0.19 | +1.00 | −0.03 |
+| 108 | Smolder | +0.77 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.16 |
+| 109 | Cassiopeia | +0.77 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.03 |
+| 110 | Lulu | +0.77 | +1.00 | +1.00 | +1.00 | −0.00 | – | −0.18 |
+| 111 | Teemo | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.10 |
+| 112 | Kog'Maw | +0.77 | +1.00 | +1.00 | +1.00 | −0.06 | – | −0.04 |
+| 113 | Jhin | +0.76 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.28 |
+| 114 | Neeko | +0.76 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.21 |
+| 115 | Ivern | +0.76 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.24 |
+| 116 | Twitch | +0.76 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.28 |
+| 117 | Caitlyn | +0.76 | +0.95 | +1.00 | +1.00 | −0.03 | +0.88 | −0.26 |
+| 118 | Kalista | +0.76 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.24 |
+| 119 | Draven | +0.76 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.28 |
+| 120 | Akshan | +0.76 | +1.00 | +1.00 | +1.00 | −0.10 | – | −0.11 |
+| 121 | Ornn | +0.75 | +0.94 | +1.00 | +1.00 | −0.01 | +0.75 | −0.07 |
+| 122 | Zac | +0.75 | +1.00 | +1.00 | +1.00 | −0.18 | +1.00 | −0.40 |
+| 123 | Twisted Fate | +0.75 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.35 |
+| 124 | Nidalee | +0.75 | +1.00 | +1.00 | +1.00 | −0.06 | – | −0.32 |
+| 125 | Mel | +0.75 | +1.00 | +0.93 | +1.00 | +0.02 | – | −0.21 |
+| 126 | Quinn | +0.75 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.41 |
+| 127 | Kai'Sa | +0.74 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.42 |
+| 128 | Sylas | +0.74 | +1.00 | +1.00 | +1.00 | +0.00 | +0.50 | −0.22 |
+| 129 | Akali | +0.73 | +0.99 | +0.88 | +0.79 | +0.01 | +1.00 | +0.04 |
+| 130 | Hwei | +0.70 | +0.77 | +1.00 | +1.00 | −0.02 | – | −0.13 |
+| 131 | Brand | +0.67 | +0.97 | +0.67 | +1.00 | −0.01 | – | −0.18 |
+| 132 | Taric | +0.65 | +1.00 | +0.40 | +1.00 | +0.02 | +1.00 | −0.10 |
+| 133 | Blitzcrank | +0.64 | +0.92 | +0.65 | +1.00 | +0.00 | +0.55 | −0.08 |
+| 134 | Varus | +0.63 | +0.50 | +1.00 | +1.00 | +0.02 | – | −0.18 |
+| 135 | Samira | +0.55 | +0.25 | +1.00 | +1.00 | −0.08 | – | −0.22 |
+| 136 | Milio | +0.54 | +1.00 | +1.00 | +0.00 | −0.02 | – | −0.14 |
+| 137 | Evelynn | +0.54 | +0.02 | +1.00 | +1.00 | −0.01 | +1.00 | −0.22 |
+| 138 | Nunu & Willump | +0.53 | +1.00 | +0.14 | +1.00 | +0.23 | +0.08 | +0.09 |
+| 139 | Ekko | +0.51 | +1.00 | −0.05 | +1.00 | −0.08 | +1.00 | −0.26 |
+| 140 | Morgana | +0.49 | +0.33 | +1.00 | +0.54 | +0.03 | – | −0.07 |
+| 141 | Rakan | +0.45 | +1.00 | −0.45 | +1.00 | +0.02 | +1.00 | +0.19 |
+| 142 | Seraphine | +0.36 | +0.06 | +0.46 | +1.00 | −0.08 | – | +0.05 |
+| 143 | Qiyana | +0.34 | +0.01 | +1.00 | +1.00 | −0.04 | −1.00 | −0.15 |
+| 144 | Kennen | +0.27 | −0.89 | +1.00 | +1.00 | −0.05 | – | +0.47 |
+| 145 | Aurelion Sol | +0.26 | +0.07 | +0.07 | +1.00 | −0.01 | – | +0.01 |
+| 146 | Locke | +0.20 | −1.00 | +0.99 | +1.00 | −0.10 | +0.13 | +0.09 |
+| 147 | Vladimir | +0.20 | −1.00 | +1.00 | +1.00 | −0.16 | – | +0.04 |
+| 148 | Ezreal | +0.19 | −0.47 | +0.46 | +1.00 | −0.03 | −0.05 | +0.02 |
+| 149 | Fiddlesticks | +0.18 | −0.79 | +0.77 | +1.00 | −0.04 | – | −0.49 |
+| 150 | Renata Glasc | +0.17 | −0.97 | +0.83 | +1.00 | −0.02 | – | −0.21 |
+| 151 | Anivia | +0.09 | +0.11 | +0.15 | +0.06 | −0.07 | +0.13 | +0.15 |
+| 152 | Ryze | −0.01 | −0.65 | −0.09 | +1.00 | −0.03 | – | −0.34 |
+| 153 | Bard | −0.02 | −0.89 | +0.14 | +1.00 | −0.04 | – | −0.42 |
+| 154 | LeBlanc | −0.05 | +0.01 | −0.73 | +0.70 | +0.02 | – | −0.17 |
+| 155 | Soraka | −0.12 | −0.21 | −0.76 | +1.00 | +0.01 | −0.59 | −0.29 |
+| 156 | Karthus | −0.13 | −0.17 | −0.13 | −0.18 | −0.02 | – | −0.14 |
+| 157 | Senna | −0.17 | −0.85 | +0.86 | −0.67 | +0.01 | – | −0.36 |
+| 158 | Taliyah | −0.18 | −0.90 | +1.00 | −1.00 | +0.03 | – | +0.10 |
+| 159 | Vex | −0.31 | −0.95 | −0.93 | +1.00 | −0.02 | – | −0.13 |
+| 160 | Lux | −0.31 | −0.90 | −1.00 | +1.00 | +0.01 | – | −0.18 |
+| 161 | Viktor | −0.33 | −1.00 | −1.00 | +1.00 | −0.02 | – | +0.18 |
+| 162 | Elise | −0.34 | −1.00 | −1.00 | +1.00 | −0.02 | – | +0.01 |
+| 163 | Nami | −0.39 | −0.99 | −1.00 | +0.78 | −0.00 | – | −0.28 |
+| 164 | Pyke | −0.40 | −1.00 | +0.20 | −1.00 | −0.14 | +0.21 | +0.03 |
+| 165 | Janna | −0.48 | −0.35 | −0.99 | −0.61 | +0.01 | −0.31 | +0.04 |
+| 166 | Lissandra | −0.54 | −1.00 | +0.00 | −1.00 | +0.05 | −1.00 | +0.02 |
+| 167 | Syndra | −0.72 | −0.78 | −1.00 | −0.99 | −0.01 | – | −0.09 |
+| 168 | Veigar | −0.77 | −1.00 | −1.00 | −0.90 | +0.00 | – | −0.26 |
+| 169 | Malzahar | −0.77 | −1.00 | −1.00 | −1.00 | −0.00 | – | +0.08 |
+| 170 | Katarina | −0.79 | −0.93 | −1.00 | −0.97 | −0.05 | −1.00 | −0.09 |
+| 171 | Thresh | −0.79 | −1.00 | −0.94 | −1.00 | −0.11 | – | −0.26 |
+| 172 | Yuumi | −0.83 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.46 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Xerath's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,79 +189,79 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Xerath` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Rell (net +1.43)
+#### 1. Rell (net +1.43)
 
 - **0.28** interrupt: Ferromancy: Crash Down's airborne interrupts Xerath's Rite of the Arcane (normal channel). Ferromancy: Crash Down must land during the channel. (Rell W Ferromancy: Crash Down → Xerath R Rite of the Arcane)
 - **0.28** interrupt: Ferromancy: Mount Up's airborne interrupts Xerath's Rite of the Arcane (normal channel). Ferromancy: Mount Up must land during the channel. (Rell W Ferromancy: Mount Up → Xerath R Rite of the Arcane)
 - **0.28** interrupt: Full Tilt's stun interrupts Xerath's Rite of the Arcane (normal channel). Full Tilt must land during the channel. (Rell E Full Tilt → Xerath R Rite of the Arcane)
 - Watch out: Xerath's basic attacks reach 350 units farther than Rell's (525 vs 175 attack range).
 
-### 2. Braum (net +1.24)
+#### 2. Braum (net +1.24)
 
 - **0.70** projectile block: Unbreakable blocks Xerath's Shocking Orb, a projectile. Unbreakable for 4 s, long enough to use ahead of Shocking Orb. (Braum E Unbreakable → Xerath E Shocking Orb)
 - **0.37** projectile block: Unbreakable blocks Xerath's basic attacks, which are projectiles. Unbreakable lasts 4 s on a 8 s cooldown. (Braum E Unbreakable → Xerath basic attacks)
 - **0.28** interrupt: Concussive Blows's stun interrupts Xerath's Rite of the Arcane (normal channel). Concussive Blows must land during the channel. (Braum I Concussive Blows → Xerath R Rite of the Arcane)
 - Watch out: Xerath's basic attacks reach 400 units farther than Braum's (525 vs 125 attack range).
 
-### 3. Yasuo (net +1.18)
+#### 3. Yasuo (net +1.18)
 
 - **0.55** projectile block: Wind Wall blocks Xerath's Shocking Orb, a projectile. Wind Wall for 4 s, long enough to use ahead of Shocking Orb. (Yasuo W Wind Wall → Xerath E Shocking Orb)
 - **0.29** projectile block: Wind Wall blocks Xerath's basic attacks, which are projectiles. Wind Wall lasts 4 s on a 17 s cooldown. (Yasuo W Wind Wall → Xerath basic attacks)
 - **0.28** interrupt: Last Breath's airborne interrupts Xerath's Rite of the Arcane (normal channel). Last Breath must land during the channel. (Yasuo R Last Breath → Xerath R Rite of the Arcane)
 - Watch out: Xerath's basic attacks reach 350 units farther than Yasuo's (525 vs 175 attack range).
 
-### 4. Fizz (net +1.05)
+#### 4. Fizz (net +1.05)
 
 - **0.70** untargetable: Playful makes Fizz untargetable, dodging Xerath's Shocking Orb. Untargetable for 0.75 s; Shocking Orb takes 1.05 s to land, enough to react. (Fizz E Playful → Xerath E Shocking Orb)
 - **0.33** untargetable: Playful makes Fizz untargetable, dodging Xerath's Rite of the Arcane. Untargetable for 0.75 s; Rite of the Arcane lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fizz E Playful → Xerath R Rite of the Arcane)
 - **0.28** interrupt: Chum the Waters's airborne interrupts Xerath's Rite of the Arcane (normal channel). Chum the Waters must land during the channel. (Fizz R Chum the Waters → Xerath R Rite of the Arcane)
 - Watch out: Xerath's basic attacks reach 350 units farther than Fizz's (525 vs 175 attack range).
 
-### 5. Nocturne (net +0.99)
+#### 5. Nocturne (net +0.99)
 
 - **0.66** spell shield: Shroud of Darkness's spell shield blocks Xerath's Shocking Orb. Spell shield for 1.5 s, long enough to use ahead of Shocking Orb. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Xerath E Shocking Orb)
 - **0.55** spell shield: Shroud of Darkness's spell shield blocks Xerath's Rite of the Arcane. Spell shield for 1.5 s, long enough to use ahead of Rite of the Arcane. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Xerath R Rite of the Arcane)
 - **0.28** interrupt: Unspeakable Horror's fear interrupts Xerath's Rite of the Arcane (normal channel). Unspeakable Horror must land during the channel. (Nocturne E Unspeakable Horror → Xerath R Rite of the Arcane)
 - Watch out: Xerath's basic attacks reach 400 units farther than Nocturne's (525 vs 125 attack range).
 
-### 6. Maokai (net +0.93)
+#### 6. Maokai (net +0.93)
 
 - **0.70** untargetable: Twisted Advance makes Maokai untargetable, dodging Xerath's Shocking Orb. Untargetable for 1.4 s; Shocking Orb takes 1.05 s to land, enough to react. (Maokai W Twisted Advance → Xerath E Shocking Orb)
 - **0.33** untargetable: Twisted Advance makes Maokai untargetable, dodging Xerath's Rite of the Arcane. Untargetable for 1.4 s; Rite of the Arcane lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Maokai W Twisted Advance → Xerath R Rite of the Arcane)
 - **0.28** interrupt: Bramble Smash's airborne interrupts Xerath's Rite of the Arcane (normal channel). Bramble Smash must land during the channel. (Maokai Q Bramble Smash → Xerath R Rite of the Arcane)
 - Watch out: Xerath's basic attacks reach 400 units farther than Maokai's (525 vs 125 attack range).
 
-### 7. Rek'Sai (net +0.90)
+#### 7. Rek'Sai (net +0.90)
 
 - **0.55** untargetable: Void Rush makes Rek'Sai untargetable, dodging Xerath's Rite of the Arcane. Untargetable for 1.5 s, long enough to use ahead of Rite of the Arcane. (Rek'Sai R Void Rush → Xerath R Rite of the Arcane)
 - **0.34** untargetable: Void Rush makes Rek'Sai untargetable, dodging Xerath's Shocking Orb. Untargetable for 1.5 s, long enough to use ahead of Shocking Orb. (Rek'Sai R Void Rush → Xerath E Shocking Orb)
 - **0.28** interrupt: Unburrow's airborne interrupts Xerath's Rite of the Arcane (normal channel). Unburrow must land during the channel. (Rek'Sai W Unburrow → Xerath R Rite of the Arcane)
 - Watch out: Xerath's basic attacks reach 350 units farther than Rek'Sai's (525 vs 175 attack range).
 
-### 8. Zaahen (net +0.85)
+#### 8. Zaahen (net +0.85)
 
 - **0.34** cc immunity: Grim Deliverance makes Zaahen immune to Xerath's Shocking Orb (stun). Immune for ?; Shocking Orb takes 1.05 s to land, enough to react. (Zaahen R Grim Deliverance → Xerath E Shocking Orb)
 - **0.28** interrupt: Dreaded Return's airborne interrupts Xerath's Rite of the Arcane (normal channel). Dreaded Return must land during the channel. (Zaahen W Dreaded Return → Xerath R Rite of the Arcane)
 - **0.28** interrupt: The Darkin Glaive's airborne interrupts Xerath's Rite of the Arcane (normal channel). The Darkin Glaive must land during the channel. (Zaahen Q The Darkin Glaive → Xerath R Rite of the Arcane)
 - Watch out: Xerath's basic attacks reach 350 units farther than Zaahen's (525 vs 175 attack range).
 
-### 9. Xin Zhao (net +0.84)
+#### 9. Xin Zhao (net +0.84)
 
 - **0.55** invulnerable: Crescent Guard makes Xin Zhao invulnerable to Xerath's Rite of the Arcane. Invulnerable for 4 s, long enough to use ahead of Rite of the Arcane. Only invulnerable to champions a certain distance away. (Xin Zhao R Crescent Guard → Xerath R Rite of the Arcane)
 - **0.28** interrupt: Crescent Guard's airborne interrupts Xerath's Rite of the Arcane (normal channel). Crescent Guard must land during the channel. (Xin Zhao R Crescent Guard → Xerath R Rite of the Arcane)
 - **0.28** interrupt: Three Talon Strike's airborne interrupts Xerath's Rite of the Arcane (normal channel). Three Talon Strike must land during the channel. (Xin Zhao Q Three Talon Strike → Xerath R Rite of the Arcane)
 - Watch out: Xerath's basic attacks reach 350 units farther than Xin Zhao's (525 vs 175 attack range).
 
-### 10. K'Sante (net +0.83)
+#### 10. K'Sante (net +0.83)
 
 - **0.28** interrupt: All Out's airborne interrupts Xerath's Rite of the Arcane (normal channel). All Out must land during the channel. (K'Sante R All Out → Xerath R Rite of the Arcane)
 - **0.28** interrupt: Ntofo Strikes's airborne interrupts Xerath's Rite of the Arcane (normal channel). Ntofo Strikes must land during the channel. (K'Sante Q Ntofo Strikes → Xerath R Rite of the Arcane)
 - **0.28** interrupt: Path Maker's airborne interrupts Xerath's Rite of the Arcane (normal channel). Path Maker must land during the channel. (K'Sante W Path Maker → Xerath R Rite of the Arcane)
 - Watch out: Xerath's basic attacks reach 375 units farther than K'Sante's (525 vs 150 attack range).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

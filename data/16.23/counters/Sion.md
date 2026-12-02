@@ -1,5 +1,186 @@
 # Counters to Sion (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Sion: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Sion wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Sion --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.83 | +1.00 | +1.00 | +1.00 | +0.47 | – | −0.55 |
+| 2 | Poppy | +0.82 | +0.95 | +1.00 | +1.00 | +0.29 | – | +0.19 |
+| 3 | Vayne | +0.80 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | −0.39 |
+| 4 | Taric | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.03 |
+| 5 | Illaoi | +0.78 | +1.00 | +1.00 | +1.00 | +0.09 | – | −0.19 |
+| 6 | K'Sante | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | −0.37 |
+| 7 | Yorick | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.06 |
+| 8 | Warwick | +0.77 | +1.00 | +1.00 | +1.00 | +0.12 | – | −0.42 |
+| 9 | Nasus | +0.76 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.18 |
+| 10 | Dr. Mundo | +0.76 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.12 |
+| 11 | Zaahen | +0.74 | +1.00 | +1.00 | +1.00 | −0.10 | – | −0.37 |
+| 12 | Ivern | +0.74 | +1.00 | +1.00 | +1.00 | −0.24 | +1.00 | −0.56 |
+| 13 | Aatrox | +0.73 | +1.00 | +1.00 | +1.00 | −0.09 | – | −0.60 |
+| 14 | Aphelios | +0.68 | +1.00 | +1.00 | +1.00 | +0.09 | +0.00 | −0.60 |
+| 15 | Trundle | +0.67 | +1.00 | +0.61 | +1.00 | −0.08 | – | +0.16 |
+| 16 | Jax | +0.66 | +1.00 | +1.00 | +0.50 | +0.03 | – | −0.16 |
+| 17 | Renekton | +0.62 | +0.50 | +1.00 | +1.00 | −0.01 | – | −0.24 |
+| 18 | Malphite | +0.61 | +0.84 | +0.50 | +1.00 | +0.10 | – | +0.07 |
+| 19 | Lulu | +0.61 | +1.00 | +1.00 | +1.00 | +0.08 | −1.00 | +0.00 |
+| 20 | Morgana | +0.59 | +0.98 | +0.99 | +0.00 | −0.05 | +1.00 | −0.01 |
+| 21 | Yasuo | +0.57 | +1.00 | +0.17 | +1.00 | +0.11 | – | +0.11 |
+| 22 | Shyvana | +0.54 | +1.00 | +1.00 | +0.00 | +0.05 | – | −0.41 |
+| 23 | Braum | +0.54 | +1.00 | +1.00 | +0.00 | −0.02 | – | −0.25 |
+| 24 | Darius | +0.53 | +0.11 | +1.00 | +1.00 | +0.15 | – | −0.43 |
+| 25 | Kled | +0.52 | +0.06 | +1.00 | +1.00 | +0.08 | – | −0.21 |
+| 26 | Udyr | +0.51 | +0.92 | +0.95 | +0.00 | −0.04 | – | −0.02 |
+| 27 | Sett | +0.49 | +0.00 | +1.00 | +1.00 | +0.04 | – | −0.21 |
+| 28 | Xin Zhao | +0.45 | +0.72 | +0.51 | +0.50 | +0.06 | – | −0.29 |
+| 29 | Sivir | +0.38 | +0.24 | +1.00 | −0.18 | +0.07 | +1.00 | −0.10 |
+| 30 | Kennen | +0.38 | +0.84 | +0.03 | +0.97 | +0.05 | −0.43 | −0.02 |
+| 31 | Zac | +0.36 | +0.40 | +0.62 | +0.63 | −0.35 | – | +0.00 |
+| 32 | Olaf | +0.36 | +0.43 | +0.50 | +0.50 | −0.03 | – | −0.05 |
+| 33 | Kog'Maw | +0.36 | +0.20 | +0.45 | +1.00 | +0.11 | +0.00 | −0.40 |
+| 34 | Heimerdinger | +0.35 | −0.20 | +0.32 | +1.00 | +0.18 | +0.99 | −0.01 |
+| 35 | Corki | +0.35 | +0.68 | +0.26 | +0.50 | +0.09 | +0.00 | +0.00 |
+| 36 | Volibear | +0.24 | +0.50 | +0.00 | +0.50 | +0.05 | – | −0.37 |
+| 37 | Pantheon | +0.22 | +0.39 | +0.39 | +0.00 | +0.15 | – | −0.29 |
+| 38 | Bel'Veth | +0.22 | +0.00 | +0.00 | +1.00 | +0.14 | – | −0.40 |
+| 39 | Teemo | +0.22 | +0.77 | +0.20 | −0.60 | +0.12 | +1.00 | −0.41 |
+| 40 | Anivia | +0.19 | +0.25 | +0.26 | +0.25 | −0.06 | +0.21 | −0.02 |
+| 41 | Quinn | +0.18 | +1.00 | +1.00 | −1.00 | +0.10 | −1.00 | −0.67 |
+| 42 | Cho'Gath | +0.17 | +0.23 | +0.00 | +0.50 | +0.04 | – | −0.14 |
+| 43 | Kayle | +0.16 | +0.57 | +0.72 | −1.00 | +0.22 | +0.33 | −0.60 |
+| 44 | Malzahar | +0.14 | −0.03 | −0.57 | +1.00 | +0.03 | +1.00 | −0.26 |
+| 45 | Brand | +0.11 | +0.16 | +0.18 | +0.14 | +0.02 | +0.12 | −0.37 |
+| 46 | Elise | +0.10 | +0.40 | +0.40 | +0.00 | +0.01 | −1.00 | +0.00 |
+| 47 | Jinx | +0.10 | −0.41 | +0.81 | −0.35 | +0.06 | +0.79 | −0.43 |
+| 48 | Tahm Kench | +0.08 | +0.08 | +0.12 | +0.14 | +0.03 | – | −0.27 |
+| 49 | Diana | +0.00 | +0.00 | +0.00 | +0.00 | +0.13 | – | −0.30 |
+| 50 | Hwei | +0.00 | −0.72 | +0.32 | +0.50 | −0.01 | +0.07 | +0.00 |
+| 51 | Tryndamere | −0.00 | +0.00 | +0.00 | +0.00 | −0.02 | – | +0.06 |
+| 52 | Mordekaiser | −0.02 | −0.43 | −0.22 | +0.66 | +0.03 | – | +0.10 |
+| 53 | Wukong | −0.03 | +0.00 | +0.08 | +0.00 | −0.20 | – | −0.25 |
+| 54 | Garen | −0.05 | +0.00 | +0.00 | +0.00 | −0.13 | – | −0.43 |
+| 55 | Zeri | −0.06 | +0.16 | −0.85 | +0.20 | −0.05 | +1.00 | −0.39 |
+| 56 | Xayah | −0.09 | −1.00 | +1.00 | −1.00 | +0.17 | +1.00 | −0.31 |
+| 57 | Nocturne | −0.15 | +0.00 | −0.50 | +0.00 | +0.02 | – | −0.29 |
+| 58 | Jayce | −0.17 | +0.00 | −0.68 | +0.00 | +0.17 | – | −0.27 |
+| 59 | Alistar | −0.18 | +0.00 | −0.69 | +0.00 | +0.07 | – | −0.06 |
+| 60 | Twisted Fate | −0.19 | −0.75 | −0.30 | +1.00 | −0.06 | −1.00 | −0.38 |
+| 61 | Annie | −0.19 | +0.14 | −0.38 | −0.41 | +0.11 | −0.65 | +0.02 |
+| 62 | Ornn | −0.22 | +0.02 | −0.04 | −1.00 | +0.11 | – | −0.14 |
+| 63 | Jarvan IV | −0.22 | +0.00 | −1.00 | +0.00 | +0.17 | – | +0.52 |
+| 64 | Rammus | −0.24 | +0.00 | +0.00 | −1.00 | −0.02 | – | −0.21 |
+| 65 | Camille | −0.24 | −0.25 | −0.48 | +0.00 | −0.02 | – | −0.61 |
+| 66 | Ambessa | −0.24 | −1.00 | +0.00 | +0.00 | +0.15 | – | +0.17 |
+| 67 | Orianna | −0.26 | −1.00 | −0.37 | +1.00 | +0.08 | −1.00 | −0.49 |
+| 68 | Maokai | −0.27 | +0.00 | −1.00 | +0.00 | +0.08 | – | −0.02 |
+| 69 | Rakan | −0.28 | −1.00 | +0.00 | −0.20 | +0.10 | −0.10 | +0.12 |
+| 70 | Karma | −0.28 | −0.28 | −0.17 | −0.11 | −0.14 | −0.94 | −0.63 |
+| 71 | Gangplank | −0.29 | −0.97 | +0.00 | +0.00 | +0.00 | – | −0.39 |
+| 72 | Lee Sin | −0.29 | +0.00 | −0.25 | −1.00 | +0.07 | – | −0.27 |
+| 73 | Vi | −0.30 | +0.00 | −1.00 | +0.00 | +0.01 | – | −0.36 |
+| 74 | Yunara | −0.32 | −0.72 | −0.51 | +0.44 | +0.06 | −0.90 | −0.46 |
+| 75 | Yone | −0.34 | −0.97 | −1.00 | +1.00 | +0.04 | – | −0.41 |
+| 76 | Lucian | −0.35 | −0.30 | −0.17 | −1.00 | +0.07 | −0.48 | +0.08 |
+| 77 | Azir | −0.36 | −0.02 | −0.25 | −1.00 | +0.05 | −1.00 | +0.03 |
+| 78 | Cassiopeia | −0.38 | −0.95 | −1.00 | +1.00 | +0.06 | −1.00 | +0.00 |
+| 79 | Kalista | −0.38 | −0.81 | −0.33 | −0.90 | +0.07 | +1.00 | −0.44 |
+| 80 | Smolder | −0.38 | −0.95 | −0.09 | −0.50 | +0.06 | +0.00 | −0.61 |
+| 81 | Gwen | −0.39 | −0.70 | −0.70 | +0.00 | −0.02 | – | +0.02 |
+| 82 | Caitlyn | −0.43 | −0.10 | −0.36 | −1.00 | +0.07 | −1.00 | −0.47 |
+| 83 | Singed | −0.43 | −0.30 | −0.96 | −0.30 | −0.05 | – | −0.13 |
+| 84 | Jhin | −0.44 | −0.97 | −0.03 | −0.92 | +0.06 | +0.00 | −0.31 |
+| 85 | Mel | −0.44 | −1.00 | +0.38 | −0.90 | +0.08 | −1.00 | −0.39 |
+| 86 | Milio | −0.45 | −0.27 | −1.00 | −0.23 | +0.11 | −0.97 | +0.00 |
+| 87 | Ezreal | −0.45 | −0.40 | −0.48 | −1.00 | +0.06 | −0.42 | +0.10 |
+| 88 | Amumu | −0.45 | −0.83 | −0.73 | +0.00 | −0.05 | – | −0.19 |
+| 89 | Riven | −0.50 | +0.00 | −1.00 | −1.00 | +0.18 | – | −0.48 |
+| 90 | Viego | −0.50 | −0.90 | −0.90 | +0.00 | +0.15 | – | −0.41 |
+| 91 | Rumble | −0.51 | −0.53 | −0.85 | −0.50 | +0.02 | – | −0.45 |
+| 92 | Neeko | −0.52 | −0.93 | −0.35 | −0.50 | +0.03 | −0.82 | −0.45 |
+| 93 | Fizz | −0.52 | −0.50 | −0.52 | −1.00 | +0.02 | – | −0.36 |
+| 94 | Master Yi | −0.54 | −1.00 | +0.00 | −1.00 | −0.13 | – | −0.25 |
+| 95 | Vel'Koz | −0.54 | −0.03 | −0.96 | −0.99 | +0.14 | −0.99 | −0.32 |
+| 96 | Shen | −0.55 | −1.00 | −1.00 | +0.00 | +0.10 | – | −0.14 |
+| 97 | Ashe | −0.55 | −0.53 | −0.48 | −1.00 | +0.10 | −0.93 | −0.38 |
+| 98 | Fiddlesticks | −0.55 | +0.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.03 |
+| 99 | Leona | −0.59 | −0.94 | −0.71 | −0.50 | +0.00 | – | −0.29 |
+| 100 | Kai'Sa | −0.62 | −0.65 | −0.93 | −0.50 | +0.04 | −1.00 | −0.62 |
+| 101 | Gnar | −0.63 | −0.75 | −0.75 | −1.00 | +0.13 | −0.80 | +0.04 |
+| 102 | Kayn | −0.67 | −0.53 | −1.00 | −1.00 | −0.13 | – | −0.09 |
+| 103 | Shaco | −0.68 | −0.97 | −0.63 | −1.00 | +0.08 | – | −0.50 |
+| 104 | Irelia | −0.69 | −1.00 | −0.67 | −1.00 | +0.10 | – | −0.34 |
+| 105 | Bard | −0.69 | −1.00 | −1.00 | −0.96 | +0.01 | +0.00 | +0.00 |
+| 106 | Hecarim | −0.70 | −0.65 | −1.00 | −1.00 | +0.09 | – | −0.65 |
+| 107 | Rell | −0.70 | −1.00 | −1.00 | −1.00 | +0.12 | +0.03 | −0.41 |
+| 108 | Rengar | −0.70 | −1.00 | −1.00 | −1.00 | +0.43 | – | +0.04 |
+| 109 | Janna | −0.73 | −0.70 | −0.97 | −1.00 | +0.09 | −0.99 | −0.42 |
+| 110 | Lux | −0.73 | −0.72 | −1.00 | −1.00 | +0.12 | −1.00 | −0.35 |
+| 111 | Graves | −0.73 | −1.00 | −1.00 | −0.50 | +0.02 | −1.00 | −0.70 |
+| 112 | Evelynn | −0.75 | −1.00 | −1.00 | −1.00 | +0.18 | – | +0.00 |
+| 113 | Nami | −0.76 | −0.98 | −0.98 | −0.91 | +0.09 | −0.96 | +0.00 |
+| 114 | Lillia | −0.76 | −1.00 | −1.00 | −1.00 | −0.00 | −0.51 | −0.17 |
+| 115 | Aurelion Sol | −0.76 | −1.00 | −1.00 | −1.00 | +0.31 | −0.97 | −0.23 |
+| 116 | Kassadin | −0.76 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.22 |
+| 117 | Sejuani | −0.77 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.05 |
+| 118 | Zed | −0.78 | −1.00 | −1.00 | −1.00 | −0.05 | – | +0.20 |
+| 119 | Lissandra | −0.78 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | +0.00 |
+| 120 | Qiyana | −0.78 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.12 |
+| 121 | Sylas | −0.78 | −1.00 | −1.00 | −1.00 | +0.13 | – | −0.49 |
+| 122 | Kha'Zix | −0.78 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.15 |
+| 123 | Gragas | −0.79 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | +0.04 |
+| 124 | Ziggs | −0.79 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | +0.03 |
+| 125 | Vex | −0.79 | −1.00 | −1.00 | −1.00 | +0.04 | −0.98 | +0.05 |
+| 126 | Zilean | −0.79 | −0.95 | −0.96 | −0.96 | +0.06 | −0.98 | −0.61 |
+| 127 | Xerath | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | +0.03 |
+| 128 | Veigar | −0.79 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | +0.04 |
+| 129 | Rek'Sai | −0.80 | −1.00 | −1.00 | −1.00 | −0.12 | – | +0.03 |
+| 130 | Nautilus | −0.80 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.20 |
+| 131 | Aurora | −0.80 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.25 |
+| 132 | Skarner | −0.80 | −1.00 | −1.00 | −1.00 | −0.10 | – | −0.11 |
+| 133 | Galio | −0.80 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.56 |
+| 134 | Ekko | −0.80 | −1.00 | −0.99 | −1.00 | −0.11 | – | −0.15 |
+| 135 | Karthus | −0.80 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.29 |
+| 136 | Seraphine | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.18 |
+| 137 | Twitch | −0.80 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.45 |
+| 138 | Swain | −0.81 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.43 |
+| 139 | Varus | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | −0.94 | −0.32 |
+| 140 | Nilah | −0.81 | −0.99 | −0.95 | −1.00 | +0.00 | – | −0.83 |
+| 141 | Talon | −0.81 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.31 |
+| 142 | Ahri | −0.81 | −1.00 | −0.96 | −1.00 | −0.15 | −0.94 | +0.00 |
+| 143 | Zoe | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.35 |
+| 144 | Urgot | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.34 |
+| 145 | Naafiri | −0.81 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.51 |
+| 146 | Nunu & Willump | −0.81 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.38 |
+| 147 | Miss Fortune | −0.81 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.53 |
+| 148 | Zyra | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.32 |
+| 149 | Akali | −0.81 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.41 |
+| 150 | Blitzcrank | −0.82 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.28 |
+| 151 | Locke | −0.82 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.48 |
+| 152 | Samira | −0.82 | −1.00 | −0.99 | −1.00 | +0.04 | −1.00 | −0.51 |
+| 153 | Tristana | −0.82 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.61 |
+| 154 | Soraka | −0.82 | −1.00 | −0.99 | −1.00 | −0.02 | −1.00 | −0.37 |
+| 155 | Akshan | −0.82 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.50 |
+| 156 | Sona | −0.82 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.60 |
+| 157 | Katarina | −0.82 | −1.00 | −1.00 | −1.00 | −0.11 | – | −0.45 |
+| 158 | Draven | −0.82 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.41 |
+| 159 | Senna | −0.82 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.59 |
+| 160 | Nidalee | −0.82 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.51 |
+| 161 | LeBlanc | −0.82 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.52 |
+| 162 | Kindred | −0.82 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.45 |
+| 163 | Viktor | −0.83 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.62 |
+| 164 | Ryze | −0.83 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.68 |
+| 165 | Taliyah | −0.83 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.20 |
+| 166 | Vladimir | −0.84 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | −0.33 |
+| 167 | Syndra | −0.85 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | −0.43 |
+| 168 | Thresh | −0.85 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.88 |
+| 169 | Yuumi | −0.86 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | −0.97 |
+| 170 | Briar | −0.86 | −1.00 | −1.00 | −1.00 | −0.28 | – | −0.63 |
+| 171 | Renata Glasc | −0.87 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | −0.97 |
+| 172 | Pyke | −0.89 | −1.00 | −1.00 | −1.00 | −0.41 | −1.00 | −0.63 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Sion's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,75 +189,75 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Sion` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Sivir (net +1.82)
+#### 1. Sivir (net +1.82)
 
 - **0.81** range: Sivir's basic attacks reach 325 units farther than Sion's (500 vs 175 attack range). Sion has no dash or blink to close the gap. (Sivir basic attacks → Sion basic attacks)
 - **0.80** spell shield: Spell Shield's spell shield blocks Sion's Unstoppable Onslaught. Spell shield for 1.5 s, long enough to use ahead of Unstoppable Onslaught. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Sion R Unstoppable Onslaught)
 - **0.42** spell shield: Spell Shield's spell shield blocks Sion's Decimating Smash. Spell shield for 1.5 s, long enough to use ahead of Decimating Smash. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Sion Q Decimating Smash)
 
-### 2. Vladimir (net +1.12)
+#### 2. Vladimir (net +1.12)
 
 - **0.80** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Sion's Unstoppable Onslaught. Untargetable for 2 s, long enough to use ahead of Unstoppable Onslaught. (Vladimir W Sanguine Pool → Sion R Unstoppable Onslaught)
 - **0.44** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Sion's Decimating Smash. Untargetable for 2 s, long enough to use ahead of Decimating Smash. (Vladimir W Sanguine Pool → Sion Q Decimating Smash)
 - **0.30** range: Vladimir's basic attacks reach 275 units farther than Sion's (450 vs 175 attack range). Sion has no dash or blink to close the gap. (Vladimir basic attacks → Sion basic attacks)
 - Watch out: Decimating Smash's airborne interrupts Vladimir's Tides of Blood (charge-up).
 
-### 3. Xayah (net +1.10)
+#### 3. Xayah (net +1.10)
 
 - **0.67** range: Xayah's basic attacks reach 350 units farther than Sion's (525 vs 175 attack range). Sion has no dash or blink to close the gap. (Xayah basic attacks → Sion basic attacks)
 - **0.61** untargetable: Featherstorm makes Xayah untargetable, dodging Sion's Unstoppable Onslaught. Untargetable for 1.5 s, long enough to use ahead of Unstoppable Onslaught. (Xayah R Featherstorm → Sion R Unstoppable Onslaught)
 - **0.31** untargetable: Featherstorm makes Xayah untargetable, dodging Sion's Decimating Smash. Untargetable for 1.5 s, long enough to use ahead of Decimating Smash. (Xayah R Featherstorm → Sion Q Decimating Smash)
 - Watch out: Unstoppable Onslaught makes Sion immune to Xayah's Bladecaller (root).
 
-### 4. Kayle (net +1.09)
+#### 4. Kayle (net +1.09)
 
 - **0.72** range: Kayle's basic attacks reach 450 units farther than Sion's (625 vs 175 attack range). Sion has no dash or blink to close the gap. (Kayle basic attacks → Sion basic attacks)
 - **0.34** invulnerable: Divine Judgment makes Kayle invulnerable to Sion's Unstoppable Onslaught (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Unstoppable Onslaught. (Kayle R Divine Judgment → Sion R Unstoppable Onslaught)
 - **0.16** invulnerable: Divine Judgment makes Kayle invulnerable to Sion's Decimating Smash (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Decimating Smash. (Kayle R Divine Judgment → Sion Q Decimating Smash)
 - Watch out: Unstoppable Onslaught makes Sion immune to Kayle's Radiant Blast (slow).
 
-### 5. Milio (net +1.08)
+#### 5. Milio (net +1.08)
 
 - **0.67** range: Milio's basic attacks reach 350 units farther than Sion's (525 vs 175 attack range). Sion has no dash or blink to close the gap. (Milio basic attacks → Sion basic attacks)
 - **0.43** cleanse: Breath of Life cleanses Sion's Unstoppable Onslaught (slow, stun) after it lands. 130 s cooldown; usable while crowd controlled. Doesn't remove airborne. (Milio R Breath of Life → Sion R Unstoppable Onslaught)
 - **0.24** cleanse: Breath of Life cleanses Sion's Decimating Smash (slow, stun) after it lands. 130 s cooldown; usable while crowd controlled. Doesn't remove airborne. (Milio R Breath of Life → Sion Q Decimating Smash)
 - Watch out: Unstoppable Onslaught makes Sion immune to Milio's Ultra Mega Fire Kick (airborne, slow, stun).
 
-### 6. Nocturne (net +0.81)
+#### 6. Nocturne (net +0.81)
 
 - **0.80** spell shield: Shroud of Darkness's spell shield blocks Sion's Unstoppable Onslaught. Spell shield for 1.5 s, long enough to use ahead of Unstoppable Onslaught. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Sion R Unstoppable Onslaught)
 - **0.49** spell shield: Shroud of Darkness's spell shield blocks Sion's Decimating Smash. Spell shield for 1.5 s, long enough to use ahead of Decimating Smash. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Sion Q Decimating Smash)
 - **0.13** interrupt: Unspeakable Horror's fear interrupts Sion's Decimating Smash (charge-up). Unspeakable Horror must land during the charge-up. Sion can release Decimating Smash early instead of charging it fully. (Nocturne E Unspeakable Horror → Sion Q Decimating Smash)
 - Watch out: Unstoppable Onslaught makes Sion immune to Nocturne's Unspeakable Horror (fear, slow).
 
-### 7. Aurora (net +0.80)
+#### 7. Aurora (net +0.80)
 
 - **0.54** range: Aurora's basic attacks reach 375 units farther than Sion's (550 vs 175 attack range). Sion has no dash or blink to close the gap. (Aurora basic attacks → Sion basic attacks)
 - **0.36** untargetable: Between Worlds makes Aurora untargetable, dodging Sion's Unstoppable Onslaught. Untargetable for 0.4 s; Unstoppable Onslaught lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles. (Aurora R Between Worlds → Sion R Unstoppable Onslaught)
 - **0.18** untargetable: Between Worlds makes Aurora untargetable, dodging Sion's Decimating Smash. Untargetable for 0.4 s; Decimating Smash lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles. (Aurora R Between Worlds → Sion Q Decimating Smash)
 - Watch out: Unstoppable Onslaught makes Sion immune to Aurora's Between Worlds (slow).
 
-### 8. Olaf (net +0.79)
+#### 8. Olaf (net +0.79)
 
 - **0.68** cc immunity: Ragnarok makes Olaf immune to Sion's Unstoppable Onslaught (airborne, slow, stun). Immune for 3 s, long enough to use ahead of Unstoppable Onslaught. (Olaf R Ragnarok → Sion R Unstoppable Onslaught)
 - **0.31** cc immunity: Ragnarok makes Olaf immune to Sion's Decimating Smash (airborne, slow, stun). Immune for 3 s, long enough to use ahead of Decimating Smash. (Olaf R Ragnarok → Sion Q Decimating Smash)
 - **0.05** cc immunity: Ragnarok makes Olaf immune to Sion's Roar of the Slayer (slow). Immune for 3 s, long enough to use ahead of Roar of the Slayer. (Olaf R Ragnarok → Sion E Roar of the Slayer)
 - Watch out: Unstoppable Onslaught makes Sion immune to Olaf's Undertow (slow).
 
-### 9. Zeri (net +0.78)
+#### 9. Zeri (net +0.78)
 
 - **0.83** range: Zeri's basic attacks reach 375 units farther than Sion's (550 vs 175 attack range). Sion has no dash or blink to close the gap. (Zeri basic attacks → Sion basic attacks)
 - Watch out: Unstoppable Onslaught makes Sion immune to Zeri's Ultrashock Laser (slow).
 
-### 10. Teemo (net +0.76)
+#### 10. Teemo (net +0.76)
 
 - **0.59** range: Teemo's basic attacks reach 325 units farther than Sion's (500 vs 175 attack range). Sion has no dash or blink to close the gap. (Teemo basic attacks → Sion basic attacks)
 - **0.35** blind: Blinding Dart's blind makes Sion's basic attacks miss for 3 s. Blind for 3 s on a 7 s cooldown. (Teemo Q Blinding Dart → Sion basic attacks)
 - Watch out: Unstoppable Onslaught makes Sion immune to Teemo's Blinding Dart (blind).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

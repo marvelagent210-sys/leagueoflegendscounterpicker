@@ -1,5 +1,186 @@
 # Counters to Yuumi (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Yuumi: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Yuumi wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Yuumi --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Rengar | +0.92 | +1.00 | +1.00 | +1.00 | +0.56 | +1.00 | +0.78 |
+| 2 | Sylas | +0.91 | +1.00 | +1.00 | +1.00 | +0.45 | +1.00 | +0.85 |
+| 3 | Ashe | +0.91 | +1.00 | +1.00 | +1.00 | +0.42 | +1.00 | +0.85 |
+| 4 | Jarvan IV | +0.89 | +1.00 | +1.00 | +1.00 | +0.32 | +1.00 | +0.88 |
+| 5 | Aurelion Sol | +0.88 | +1.00 | +1.00 | +1.00 | +0.57 | +1.00 | −0.02 |
+| 6 | Kled | +0.88 | +1.00 | +1.00 | +1.00 | +0.27 | +1.00 | +0.71 |
+| 7 | Poppy | +0.87 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | +0.86 |
+| 8 | Tahm Kench | +0.87 | +1.00 | +1.00 | +1.00 | +0.32 | +1.00 | +0.52 |
+| 9 | Kayle | +0.87 | +1.00 | +1.00 | +1.00 | +0.56 | +1.00 | −0.25 |
+| 10 | Master Yi | +0.87 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.88 |
+| 11 | Skarner | +0.86 | +1.00 | +1.00 | +1.00 | +0.34 | +1.00 | +0.23 |
+| 12 | Zeri | +0.86 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.70 |
+| 13 | Sion | +0.86 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.97 |
+| 14 | Vel'Koz | +0.86 | +1.00 | +1.00 | +1.00 | +0.30 | +1.00 | +0.21 |
+| 15 | Nautilus | +0.86 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.65 |
+| 16 | Jayce | +0.85 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.84 |
+| 17 | Nilah | +0.85 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.84 |
+| 18 | Ambessa | +0.85 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.81 |
+| 19 | Camille | +0.85 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.79 |
+| 20 | Ziggs | +0.85 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | +0.29 |
+| 21 | Xin Zhao | +0.85 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | +0.27 |
+| 22 | Lillia | +0.85 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.51 |
+| 23 | Diana | +0.84 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.41 |
+| 24 | Rakan | +0.84 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.86 |
+| 25 | Udyr | +0.84 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.98 |
+| 26 | Fiora | +0.84 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.65 |
+| 27 | Yorick | +0.84 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.95 |
+| 28 | Aphelios | +0.84 | +1.00 | +1.00 | +1.00 | +0.38 | +1.00 | −0.30 |
+| 29 | Shyvana | +0.84 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.76 |
+| 30 | Yunara | +0.84 | +1.00 | +1.00 | +1.00 | +0.28 | +1.00 | −0.02 |
+| 31 | Kassadin | +0.84 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.89 |
+| 32 | Nasus | +0.84 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.93 |
+| 33 | Riven | +0.84 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.74 |
+| 34 | Irelia | +0.84 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.47 |
+| 35 | Jax | +0.84 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.65 |
+| 36 | Volibear | +0.84 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.69 |
+| 37 | Miss Fortune | +0.84 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.28 |
+| 38 | Trundle | +0.84 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.97 |
+| 39 | Kennen | +0.84 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.53 |
+| 40 | Gragas | +0.84 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.68 |
+| 41 | Viego | +0.84 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.64 |
+| 42 | Annie | +0.84 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.32 |
+| 43 | Rell | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.27 |
+| 44 | Cassiopeia | +0.83 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | +0.15 |
+| 45 | Yasuo | +0.83 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.41 |
+| 46 | K'Sante | +0.83 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.59 |
+| 47 | Sona | +0.83 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.45 |
+| 48 | Kog'Maw | +0.83 | +1.00 | +1.00 | +1.00 | +0.23 | – | +0.30 |
+| 49 | Tristana | +0.83 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | −0.02 |
+| 50 | Garen | +0.83 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | +0.05 |
+| 51 | Naafiri | +0.83 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.25 |
+| 52 | Rammus | +0.83 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.55 |
+| 53 | Sejuani | +0.83 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.45 |
+| 54 | Qiyana | +0.83 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.45 |
+| 55 | Nocturne | +0.83 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.78 |
+| 56 | Milio | +0.83 | +1.00 | +1.00 | +1.00 | +0.24 | +1.00 | −0.13 |
+| 57 | Malphite | +0.83 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.48 |
+| 58 | Draven | +0.83 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.20 |
+| 59 | Kalista | +0.83 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.20 |
+| 60 | Pantheon | +0.83 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.67 |
+| 61 | Zilean | +0.83 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.46 |
+| 62 | Locke | +0.83 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.38 |
+| 63 | Xerath | +0.83 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.46 |
+| 64 | Smolder | +0.83 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | −0.02 |
+| 65 | Lee Sin | +0.83 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.67 |
+| 66 | Teemo | +0.82 | +1.00 | +1.00 | +1.00 | +0.33 | – | −0.15 |
+| 67 | Kha'Zix | +0.82 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.34 |
+| 68 | Kayn | +0.82 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +0.49 |
+| 69 | Evelynn | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.22 |
+| 70 | Shen | +0.82 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.34 |
+| 71 | Vayne | +0.82 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.01 |
+| 72 | Neeko | +0.82 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | −0.02 |
+| 73 | Senna | +0.82 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.12 |
+| 74 | Syndra | +0.82 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.14 |
+| 75 | Twitch | +0.82 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | −0.14 |
+| 76 | Mordekaiser | +0.82 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.53 |
+| 77 | Katarina | +0.82 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.28 |
+| 78 | Akali | +0.82 | +0.97 | +1.00 | +0.98 | −0.03 | +1.00 | +0.69 |
+| 79 | Renata Glasc | +0.82 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | −0.20 |
+| 80 | Mel | +0.82 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.00 |
+| 81 | Janna | +0.82 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.00 |
+| 82 | Lissandra | +0.82 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.37 |
+| 83 | Samira | +0.82 | +1.00 | +1.00 | +1.00 | +0.26 | – | −0.08 |
+| 84 | Aurora | +0.82 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.24 |
+| 85 | Gangplank | +0.82 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.00 |
+| 86 | Lulu | +0.82 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.05 |
+| 87 | Varus | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.09 |
+| 88 | Alistar | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.09 |
+| 89 | Heimerdinger | +0.81 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.06 |
+| 90 | Galio | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.23 |
+| 91 | Tryndamere | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.34 |
+| 92 | Vex | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.14 |
+| 93 | Warwick | +0.81 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.42 |
+| 94 | Zac | +0.81 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | −0.23 |
+| 95 | Orianna | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.07 |
+| 96 | Hwei | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.04 |
+| 97 | Karma | +0.81 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.09 |
+| 98 | Darius | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.35 |
+| 99 | Sett | +0.81 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.45 |
+| 100 | Dr. Mundo | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.32 |
+| 101 | Ahri | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.12 |
+| 102 | Zed | +0.81 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.54 |
+| 103 | Braum | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.24 |
+| 104 | Vi | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.09 |
+| 105 | Gwen | +0.81 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.45 |
+| 106 | Maokai | +0.81 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.18 |
+| 107 | Fiddlesticks | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.45 |
+| 108 | Elise | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | −0.02 |
+| 109 | Talon | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.24 |
+| 110 | Rumble | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.26 |
+| 111 | Lucian | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.45 |
+| 112 | Wukong | +0.81 | +1.00 | +1.00 | +1.00 | −0.17 | +1.00 | +0.64 |
+| 113 | Jhin | +0.81 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | −0.11 |
+| 114 | Xayah | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.16 |
+| 115 | Azir | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.02 |
+| 116 | Jinx | +0.81 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.22 |
+| 117 | Lux | +0.81 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.05 |
+| 118 | Nami | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | −0.17 |
+| 119 | Shaco | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.01 |
+| 120 | Swain | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.11 |
+| 121 | Leona | +0.80 | +0.99 | +0.98 | +0.98 | −0.02 | +0.99 | +0.41 |
+| 122 | Ryze | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.06 |
+| 123 | Singed | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.10 |
+| 124 | Seraphine | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.04 |
+| 125 | Zoe | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | −0.11 |
+| 126 | Zyra | +0.80 | +1.00 | +1.00 | +1.00 | +0.09 | +0.89 | +0.00 |
+| 127 | Twisted Fate | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.07 |
+| 128 | Ivern | +0.80 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.10 |
+| 129 | Bel'Veth | +0.80 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +0.04 |
+| 130 | Gnar | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.08 |
+| 131 | Illaoi | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.13 |
+| 132 | Corki | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | −0.20 |
+| 133 | LeBlanc | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +0.98 | −0.12 |
+| 134 | Brand | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.16 |
+| 135 | Zaahen | +0.80 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.24 |
+| 136 | Fizz | +0.80 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.28 |
+| 137 | Viktor | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.16 |
+| 138 | Renekton | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.06 |
+| 139 | Rek'Sai | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | −0.01 |
+| 140 | Amumu | +0.80 | +0.93 | +0.93 | +1.00 | −0.01 | +0.98 | +0.63 |
+| 141 | Kai'Sa | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.31 |
+| 142 | Yone | +0.79 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.10 |
+| 143 | Caitlyn | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.18 |
+| 144 | Ezreal | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.12 |
+| 145 | Akshan | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.06 |
+| 146 | Morgana | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.01 |
+| 147 | Quinn | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.34 |
+| 148 | Urgot | +0.79 | +1.00 | +1.00 | +1.00 | +0.10 | – | −0.09 |
+| 149 | Malzahar | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.04 |
+| 150 | Bard | +0.78 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.08 |
+| 151 | Olaf | +0.78 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.04 |
+| 152 | Graves | +0.78 | +1.00 | +1.00 | +1.00 | +0.17 | – | −0.43 |
+| 153 | Ekko | +0.78 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | −0.18 |
+| 154 | Nidalee | +0.78 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | −0.31 |
+| 155 | Thresh | +0.78 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.05 |
+| 156 | Kindred | +0.78 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.08 |
+| 157 | Briar | +0.77 | +1.00 | +1.00 | +1.00 | −0.21 | +1.00 | +0.09 |
+| 158 | Anivia | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | +0.51 | +0.48 |
+| 159 | Sivir | +0.77 | +1.00 | +1.00 | +1.00 | +0.02 | – | −0.20 |
+| 160 | Vladimir | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.11 |
+| 161 | Pyke | +0.76 | +1.00 | +1.00 | +1.00 | −0.23 | +1.00 | −0.04 |
+| 162 | Ornn | +0.67 | +0.91 | +0.91 | +0.72 | +0.02 | +0.72 | −0.01 |
+| 163 | Nunu & Willump | +0.67 | +1.00 | +1.00 | +1.00 | +0.29 | −1.00 | +0.45 |
+| 164 | Taric | +0.58 | +0.63 | +1.00 | +0.64 | +0.05 | +0.26 | +0.16 |
+| 165 | Karthus | +0.55 | +1.00 | +1.00 | −0.01 | +0.02 | – | −0.15 |
+| 166 | Veigar | +0.44 | +0.04 | +0.55 | +0.94 | +0.06 | +1.00 | −0.03 |
+| 167 | Soraka | +0.36 | +0.21 | +0.23 | +1.00 | +0.01 | +0.48 | −0.01 |
+| 168 | Hecarim | +0.34 | −1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.58 |
+| 169 | Cho'Gath | +0.34 | +0.25 | +0.25 | +1.00 | −0.04 | +0.23 | −0.01 |
+| 170 | Aatrox | +0.34 | +0.59 | −0.34 | +1.00 | −0.08 | +0.94 | −0.07 |
+| 171 | Taliyah | +0.29 | +0.06 | +0.04 | +0.72 | +0.16 | +0.90 | +0.17 |
+| 172 | Blitzcrank | −0.28 | −1.00 | −1.00 | +0.89 | +0.03 | +0.28 | +0.22 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Yuumi's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,69 +189,69 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Yuumi` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Braum (net +0.64)
+#### 1. Braum (net +0.64)
 
 - **0.60** projectile block: Unbreakable blocks Yuumi's basic attacks, which are projectiles. Unbreakable lasts 4 s on a 8 s cooldown. (Braum E Unbreakable → Yuumi basic attacks)
 - **0.55** projectile block: Unbreakable blocks Yuumi's Final Chapter, a projectile. Unbreakable for 4 s, long enough to use ahead of Final Chapter. (Braum E Unbreakable → Yuumi R Final Chapter)
 - **0.40** projectile block: Unbreakable blocks Yuumi's Prowling Projectile, a projectile. Unbreakable for 4 s, long enough to use ahead of Prowling Projectile. (Braum E Unbreakable → Yuumi Q Prowling Projectile)
 - Watch out: You and Me! makes Yuumi untargetable, dodging Braum's Glacial Fissure.
 
-### 2. Sivir (net +0.37)
+#### 2. Sivir (net +0.37)
 
 - **0.28** spell shield: Spell Shield's spell shield blocks part of Yuumi's Final Chapter. Spell shield for 1.5 s, long enough to use ahead of Final Chapter. A spell shield blocks only the first enemy ability that reaches it. Spell shield will only block a single instance of damage. (Sivir E Spell Shield → Yuumi R Final Chapter)
 - **0.09** range: Sivir's basic attacks reach 75 units farther than Yuumi's (500 vs 425 attack range). Yuumi closes the gap with You and Me!. (Sivir basic attacks → Yuumi basic attacks)
 
-### 3. Lulu (net +0.31)
+#### 3. Lulu (net +0.31)
 
 - **0.40** disarm: Whimsy disarms Yuumi for 2 s: no basic attacks. Disarm for 2 s on a 18 s cooldown. (Lulu W Whimsy → Yuumi basic attacks)
 - **0.28** interrupt: Whimsy's polymorph interrupts Yuumi's Final Chapter (normal channel). Whimsy must land during the channel. (Lulu W Whimsy → Yuumi R Final Chapter)
 - **0.28** interrupt: Wild Growth's airborne interrupts Yuumi's Final Chapter (normal channel). Wild Growth must land during the channel. (Lulu R Wild Growth → Yuumi R Final Chapter)
 - Watch out: You and Me! makes Yuumi untargetable, dodging Lulu's Wild Growth.
 
-### 4. Aurora (net +0.22)
+#### 4. Aurora (net +0.22)
 
 - **0.55** untargetable: Between Worlds makes Aurora untargetable, dodging Yuumi's Final Chapter. Untargetable for 0.4 s; Final Chapter takes 0.37 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Yuumi R Final Chapter)
 - **0.09** range: Aurora's basic attacks reach 125 units farther than Yuumi's (550 vs 425 attack range). Yuumi closes the gap with You and Me!. (Aurora basic attacks → Yuumi basic attacks)
 - Watch out: You and Me! makes Yuumi untargetable, dodging Aurora's Between Worlds.
 
-### 5. Kayle (net +0.19)
+#### 5. Kayle (net +0.19)
 
 - **0.28** invulnerable: Divine Judgment makes Kayle invulnerable to Yuumi's Final Chapter (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Final Chapter. (Kayle R Divine Judgment → Yuumi R Final Chapter)
 - **0.18** range: Kayle's basic attacks reach 200 units farther than Yuumi's (625 vs 425 attack range). Yuumi closes the gap with You and Me!. (Kayle basic attacks → Yuumi basic attacks)
 - Watch out: You and Me! makes Yuumi untargetable, dodging Kayle's Starfire Spellblade.
 
-### 6. Rell (net +0.14)
+#### 6. Rell (net +0.14)
 
 - **0.28** interrupt: Ferromancy: Crash Down's airborne interrupts Yuumi's Final Chapter (normal channel). Ferromancy: Crash Down must land during the channel. (Rell W Ferromancy: Crash Down → Yuumi R Final Chapter)
 - **0.28** interrupt: Ferromancy: Mount Up's airborne interrupts Yuumi's Final Chapter (normal channel). Ferromancy: Mount Up must land during the channel. (Rell W Ferromancy: Mount Up → Yuumi R Final Chapter)
 - **0.28** interrupt: Full Tilt's stun interrupts Yuumi's Final Chapter (normal channel). Full Tilt must land during the channel. (Rell E Full Tilt → Yuumi R Final Chapter)
 - Watch out: You and Me! makes Yuumi untargetable, dodging Rell's Ferromancy: Crash Down.
 
-### 7. Yunara (net +0.14)
+#### 7. Yunara (net +0.14)
 
 - **0.14** range: Yunara's basic attacks reach 150 units farther than Yuumi's (575 vs 425 attack range). Yuumi closes the gap with You and Me!. (Yunara basic attacks → Yuumi basic attacks)
 
-### 8. Malzahar (net +0.13)
+#### 8. Malzahar (net +0.13)
 
 - **0.28** interrupt: Call of the Void's silence interrupts Yuumi's Final Chapter (normal channel). Call of the Void must land during the channel. (Malzahar Q Call of the Void → Yuumi R Final Chapter)
 - **0.28** interrupt: Nether Grasp's suppression interrupts Yuumi's Final Chapter (normal channel). Nether Grasp must land during the channel. (Malzahar R Nether Grasp → Yuumi R Final Chapter)
 - **0.23** interrupt: Call of the Void's silence interrupts Yuumi's Prowling Projectile (normal channel). Call of the Void must land during the channel. (Malzahar Q Call of the Void → Yuumi Q Prowling Projectile)
 - Watch out: You and Me! makes Yuumi untargetable, dodging Malzahar's Nether Grasp.
 
-### 9. Twitch (net +0.13)
+#### 9. Twitch (net +0.13)
 
 - **0.13** range: Twitch's basic attacks reach 125 units farther than Yuumi's (550 vs 425 attack range). Yuumi closes the gap with You and Me!. (Twitch basic attacks → Yuumi basic attacks)
 
-### 10. Twisted Fate (net +0.12)
+#### 10. Twisted Fate (net +0.12)
 
 - **0.28** interrupt: Pick a Card's stun interrupts Yuumi's Final Chapter (normal channel). Pick a Card must land during the channel. (Twisted Fate W Pick a Card → Yuumi R Final Chapter)
 - **0.23** interrupt: Pick a Card's stun interrupts Yuumi's Prowling Projectile (normal channel). Pick a Card must land during the channel. (Twisted Fate W Pick a Card → Yuumi Q Prowling Projectile)
 - **0.14** interrupt: Pick a Card's stun interrupts Yuumi's You and Me! (movement channel). Pick a Card must land during the channel. (Twisted Fate W Pick a Card → Yuumi W You and Me!)
 - Watch out: You and Me! makes Yuumi untargetable, dodging Twisted Fate's Pick a Card.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

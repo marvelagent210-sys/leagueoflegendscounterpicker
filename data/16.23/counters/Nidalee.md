@@ -1,5 +1,186 @@
 # Counters to Nidalee (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Nidalee: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Nidalee wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Nidalee --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.91 | +1.00 | +1.00 | +1.00 | +0.45 | +1.00 | +0.87 |
+| 2 | Rengar | +0.90 | +1.00 | +1.00 | +1.00 | +0.44 | +1.00 | +0.61 |
+| 3 | Poppy | +0.88 | +1.00 | +1.00 | +1.00 | +0.43 | +1.00 | +0.40 |
+| 4 | Wukong | +0.88 | +1.00 | +1.00 | +1.00 | +0.31 | +1.00 | +0.61 |
+| 5 | Jarvan IV | +0.87 | +1.00 | +1.00 | +1.00 | +0.24 | +1.00 | +0.63 |
+| 6 | Tryndamere | +0.85 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | +0.46 |
+| 7 | Master Yi | +0.85 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +1.00 |
+| 8 | K'Sante | +0.85 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +1.00 |
+| 9 | Tahm Kench | +0.85 | +1.00 | +1.00 | +1.00 | +0.27 | +1.00 | +0.22 |
+| 10 | Gragas | +0.85 | +1.00 | +1.00 | +1.00 | +0.25 | +1.00 | +0.28 |
+| 11 | Gangplank | +0.85 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.89 |
+| 12 | Jayce | +0.85 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.73 |
+| 13 | Camille | +0.85 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.95 |
+| 14 | Nasus | +0.85 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +1.00 |
+| 15 | Zaahen | +0.85 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.47 |
+| 16 | Irelia | +0.85 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.53 |
+| 17 | Udyr | +0.85 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +1.00 |
+| 18 | Garen | +0.85 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.64 |
+| 19 | Jax | +0.85 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.69 |
+| 20 | Graves | +0.85 | +1.00 | +1.00 | +1.00 | +0.27 | +1.00 | +0.10 |
+| 21 | Yorick | +0.84 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +1.00 |
+| 22 | Trundle | +0.84 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +1.00 |
+| 23 | Vayne | +0.84 | +1.00 | +1.00 | +1.00 | +0.05 | – | +1.00 |
+| 24 | Volibear | +0.84 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.74 |
+| 25 | Yasuo | +0.84 | +1.00 | +1.00 | +0.99 | +0.14 | +1.00 | +0.47 |
+| 26 | Viego | +0.84 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.71 |
+| 27 | Kled | +0.84 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.48 |
+| 28 | Gwen | +0.84 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.56 |
+| 29 | Riven | +0.84 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.60 |
+| 30 | Shyvana | +0.84 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.96 |
+| 31 | Galio | +0.84 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.27 |
+| 32 | Zeri | +0.84 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.91 |
+| 33 | Skarner | +0.83 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.21 |
+| 34 | Rell | +0.83 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.13 |
+| 35 | Shen | +0.83 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.31 |
+| 36 | Diana | +0.83 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.14 |
+| 37 | Nocturne | +0.83 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.72 |
+| 38 | Rammus | +0.83 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.57 |
+| 39 | Kalista | +0.83 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.71 |
+| 40 | Malphite | +0.83 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.50 |
+| 41 | Tristana | +0.83 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.41 |
+| 42 | Ashe | +0.83 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.67 |
+| 43 | Zac | +0.83 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.08 |
+| 44 | Renekton | +0.83 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.42 |
+| 45 | Dr. Mundo | +0.83 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.53 |
+| 46 | Kayle | +0.83 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.31 |
+| 47 | Rumble | +0.83 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.58 |
+| 48 | Sejuani | +0.83 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.34 |
+| 49 | Mordekaiser | +0.83 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.60 |
+| 50 | Olaf | +0.83 | +1.00 | +1.00 | +1.00 | −0.16 | +1.00 | +1.00 |
+| 51 | Leona | +0.82 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.32 |
+| 52 | Sion | +0.82 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.51 |
+| 53 | Xayah | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.58 |
+| 54 | Singed | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.38 |
+| 55 | Rek'Sai | +0.82 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.33 |
+| 56 | Sett | +0.82 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.38 |
+| 57 | Xin Zhao | +0.82 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.03 |
+| 58 | Vel'Koz | +0.82 | +0.99 | +0.99 | +0.99 | +0.29 | – | +0.07 |
+| 59 | Ambessa | +0.82 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.37 |
+| 60 | Darius | +0.82 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +0.42 |
+| 61 | Kennen | +0.82 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.55 |
+| 62 | Vi | +0.82 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.24 |
+| 63 | Maokai | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.29 |
+| 64 | Aphelios | +0.82 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.55 |
+| 65 | Braum | +0.82 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.40 |
+| 66 | Pantheon | +0.82 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.19 |
+| 67 | Lee Sin | +0.82 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.45 |
+| 68 | Orianna | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.46 |
+| 69 | Gnar | +0.82 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.29 |
+| 70 | Alistar | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.24 |
+| 71 | Teemo | +0.82 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.57 |
+| 72 | Amumu | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | +0.98 | +0.26 |
+| 73 | Kayn | +0.81 | +0.94 | +1.00 | +1.00 | +0.03 | +1.00 | +0.49 |
+| 74 | Zed | +0.81 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.46 |
+| 75 | Warwick | +0.81 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.48 |
+| 76 | Taric | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.16 |
+| 77 | Kog'Maw | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.54 |
+| 78 | Annie | +0.81 | +1.00 | +1.00 | +0.95 | +0.08 | +1.00 | +0.20 |
+| 79 | Kassadin | +0.81 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.51 |
+| 80 | Miss Fortune | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.32 |
+| 81 | Kindred | +0.81 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.39 |
+| 82 | Smolder | +0.81 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.21 |
+| 83 | Aurora | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.34 |
+| 84 | Quinn | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.42 |
+| 85 | Bel'Veth | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.08 |
+| 86 | Yunara | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.25 |
+| 87 | Lulu | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.29 |
+| 88 | Cassiopeia | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.18 |
+| 89 | Fiddlesticks | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.34 |
+| 90 | Azir | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.24 |
+| 91 | Yone | +0.80 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.25 |
+| 92 | Cho'Gath | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.02 |
+| 93 | Neeko | +0.80 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.09 |
+| 94 | Ivern | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.37 |
+| 95 | Samira | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.16 |
+| 96 | Kai'Sa | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.03 |
+| 97 | Aatrox | +0.79 | +1.00 | +1.00 | +1.00 | −0.08 | +0.96 | +0.06 |
+| 98 | Corki | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.07 |
+| 99 | Jhin | +0.79 | +0.98 | +0.98 | +1.00 | +0.12 | – | +0.03 |
+| 100 | Milio | +0.78 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.04 |
+| 101 | Malzahar | +0.77 | +1.00 | +0.99 | +1.00 | +0.01 | – | −0.08 |
+| 102 | Twisted Fate | +0.77 | +1.00 | +1.00 | +1.00 | −0.00 | – | −0.12 |
+| 103 | Zilean | +0.77 | +0.85 | +1.00 | +1.00 | +0.08 | – | +0.34 |
+| 104 | Ezreal | +0.76 | +0.99 | +0.99 | +0.95 | +0.00 | – | +0.04 |
+| 105 | Illaoi | +0.76 | +1.00 | +1.00 | +1.00 | −0.01 | +0.54 | +0.08 |
+| 106 | Urgot | +0.75 | +1.00 | +1.00 | +1.00 | +0.02 | +0.46 | +0.01 |
+| 107 | Varus | +0.73 | +0.86 | +0.86 | +1.00 | +0.03 | – | +0.44 |
+| 108 | Jinx | +0.68 | +1.00 | +1.00 | +0.50 | +0.08 | – | +0.03 |
+| 109 | Hwei | +0.67 | +0.85 | +0.75 | +0.97 | +0.04 | – | +0.10 |
+| 110 | Caitlyn | +0.67 | +0.90 | +0.96 | +0.56 | +0.10 | +0.97 | −0.29 |
+| 111 | Heimerdinger | +0.66 | +1.00 | +1.00 | +0.42 | +0.04 | – | +0.13 |
+| 112 | Nilah | +0.60 | +0.19 | +1.00 | +1.00 | +0.06 | +0.60 | +0.64 |
+| 113 | Ornn | +0.58 | +1.00 | +0.46 | +1.00 | −0.03 | +0.06 | +0.19 |
+| 114 | Lillia | +0.54 | +0.44 | +0.44 | +0.89 | +0.06 | +1.00 | +0.59 |
+| 115 | Senna | +0.44 | +0.87 | +0.87 | −0.31 | +0.07 | – | +0.21 |
+| 116 | Nautilus | +0.42 | +1.00 | +1.00 | −1.00 | +0.09 | +1.00 | +0.22 |
+| 117 | Twitch | +0.39 | +1.00 | +1.00 | −0.97 | +0.19 | – | +0.30 |
+| 118 | Fizz | +0.32 | +1.00 | −1.00 | +1.00 | +0.01 | +1.00 | +0.43 |
+| 119 | Draven | +0.32 | +1.00 | +0.89 | −1.00 | +0.04 | – | +0.21 |
+| 120 | Shaco | +0.32 | +1.00 | −1.00 | +1.00 | −0.02 | +1.00 | +0.36 |
+| 121 | Ekko | +0.31 | +1.00 | −1.00 | +1.00 | −0.02 | +1.00 | +0.18 |
+| 122 | Karma | +0.29 | +0.94 | +0.86 | −1.00 | +0.03 | – | +0.17 |
+| 123 | Ziggs | +0.28 | +0.79 | +0.91 | −1.00 | +0.16 | – | +0.05 |
+| 124 | Mel | +0.26 | +0.84 | +0.84 | −1.00 | +0.07 | – | +0.12 |
+| 125 | Zoe | +0.22 | +0.27 | +0.74 | −0.33 | +0.04 | – | +0.11 |
+| 126 | Ryze | +0.20 | +0.34 | +0.21 | +0.18 | +0.05 | – | +0.01 |
+| 127 | Anivia | +0.19 | +0.25 | +0.24 | +0.17 | −0.03 | – | +0.33 |
+| 128 | Renata Glasc | +0.17 | +0.66 | +0.66 | −1.00 | +0.07 | – | +0.18 |
+| 129 | Akshan | +0.09 | +0.12 | +0.12 | +0.04 | +0.01 | – | +0.30 |
+| 130 | Brand | +0.01 | +0.17 | +0.34 | −0.61 | +0.01 | – | +0.12 |
+| 131 | Elise | −0.05 | −0.55 | −0.48 | +1.00 | +0.08 | – | +0.06 |
+| 132 | Sylas | −0.05 | +0.78 | −1.00 | −1.00 | +0.52 | +1.00 | +0.50 |
+| 133 | Naafiri | −0.14 | −0.88 | −1.00 | +1.00 | +0.06 | +1.00 | +0.49 |
+| 134 | Morgana | −0.14 | +0.13 | +0.14 | −0.98 | −0.05 | – | +0.11 |
+| 135 | Talon | −0.18 | −1.00 | −1.00 | +1.00 | +0.01 | +1.00 | +0.38 |
+| 136 | Karthus | −0.18 | −0.27 | −0.24 | −0.27 | +0.08 | – | +0.12 |
+| 137 | Swain | −0.24 | +0.41 | −0.56 | −1.00 | +0.08 | – | +0.15 |
+| 138 | Syndra | −0.26 | −0.85 | −1.00 | +1.00 | +0.08 | – | +0.30 |
+| 139 | Lucian | −0.27 | −1.00 | −0.87 | +1.00 | +0.03 | – | +0.36 |
+| 140 | Viktor | −0.31 | −1.00 | −1.00 | +1.00 | +0.02 | – | +0.31 |
+| 141 | Vex | −0.32 | −1.00 | −1.00 | +1.00 | −0.00 | – | +0.24 |
+| 142 | Briar | −0.32 | −0.86 | −0.86 | +0.07 | −0.16 | +1.00 | +0.43 |
+| 143 | Rakan | −0.32 | −0.06 | −1.00 | +0.00 | +0.04 | −0.88 | +0.49 |
+| 144 | Sona | −0.35 | −1.00 | +0.45 | −1.00 | +0.05 | – | +0.26 |
+| 145 | Sivir | −0.52 | −1.00 | −1.00 | +0.06 | +0.01 | – | +0.46 |
+| 146 | Hecarim | −0.56 | −1.00 | −0.91 | −1.00 | +0.02 | +1.00 | +0.36 |
+| 147 | Bard | −0.57 | −0.77 | −0.50 | −1.00 | −0.00 | – | +0.12 |
+| 148 | Kha'Zix | −0.57 | −1.00 | −1.00 | −1.00 | +0.01 | +0.93 | +0.65 |
+| 149 | Soraka | −0.68 | −0.91 | −0.74 | −1.00 | +0.02 | – | −0.02 |
+| 150 | Aurelion Sol | −0.71 | −1.00 | −1.00 | −1.00 | +0.40 | – | −0.01 |
+| 151 | Nunu & Willump | −0.72 | −1.00 | −1.00 | −1.00 | +0.32 | −0.87 | +0.36 |
+| 152 | Taliyah | −0.74 | −1.00 | −1.00 | −1.00 | +0.15 | – | +0.20 |
+| 153 | Xerath | −0.75 | −1.00 | −1.00 | −1.00 | +0.06 | – | +0.32 |
+| 154 | Lux | −0.76 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.32 |
+| 155 | Lissandra | −0.76 | −1.00 | −1.00 | −1.00 | +0.00 | – | +0.33 |
+| 156 | Evelynn | −0.76 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | +0.30 |
+| 157 | Veigar | −0.76 | −1.00 | −0.96 | −1.00 | +0.02 | – | +0.04 |
+| 158 | Janna | −0.76 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.15 |
+| 159 | Zyra | −0.76 | −1.00 | −1.00 | −1.00 | +0.06 | – | +0.07 |
+| 160 | Ahri | −0.76 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.19 |
+| 161 | Nami | −0.77 | −0.99 | −0.99 | −1.00 | +0.04 | – | +0.00 |
+| 162 | Qiyana | −0.77 | −1.00 | −1.00 | −1.00 | +0.10 | −0.99 | +0.31 |
+| 163 | Seraphine | −0.77 | −1.00 | −1.00 | −1.00 | −0.00 | – | +0.14 |
+| 164 | Locke | −0.77 | −1.00 | −1.00 | −1.00 | −0.04 | −0.80 | +0.29 |
+| 165 | LeBlanc | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.05 |
+| 166 | Akali | −0.77 | −0.99 | −1.00 | −1.00 | +0.00 | −0.97 | +0.43 |
+| 167 | Yuumi | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | +0.31 |
+| 168 | Vladimir | −0.78 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.17 |
+| 169 | Katarina | −0.79 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | +0.36 |
+| 170 | Blitzcrank | −0.79 | −1.00 | −1.00 | −1.00 | +0.04 | −0.99 | +0.11 |
+| 171 | Thresh | −0.79 | −1.00 | −1.00 | −1.00 | −0.11 | – | +0.08 |
+| 172 | Pyke | −0.82 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | +0.06 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Nidalee's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,64 +189,64 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Nidalee` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Sivir (net +0.50)
+#### 1. Sivir (net +0.50)
 
 - **0.36** spell shield: Spell Shield's spell shield blocks Nidalee's Pounce. Spell shield for 1.5 s, long enough to use ahead of Pounce. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Nidalee W Pounce)
 - **0.27** spell shield: Spell Shield's spell shield blocks Nidalee's Takedown. Spell shield for 1.5 s, long enough to use ahead of Takedown. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Nidalee Q Takedown)
 
-### 2. Kayle (net +0.46)
+#### 2. Kayle (net +0.46)
 
 - **0.27** invulnerable: Divine Judgment makes Kayle invulnerable to Nidalee's Pounce. Invulnerable for 2.5 s, long enough to use ahead of Pounce. (Kayle R Divine Judgment → Nidalee W Pounce)
 - **0.20** invulnerable: Divine Judgment makes Kayle invulnerable to Nidalee's Takedown. Invulnerable for 2.5 s, long enough to use ahead of Takedown. (Kayle R Divine Judgment → Nidalee Q Takedown)
 - **0.09** range: Kayle's basic attacks reach 100 units farther than Nidalee's (625 vs 525 attack range). Nidalee closes the gap with Pounce. (Kayle basic attacks → Nidalee basic attacks)
 
-### 3. Yuumi (net +0.42)
+#### 3. Yuumi (net +0.42)
 
 - **0.36** untargetable: You and Me! makes Yuumi untargetable, dodging Nidalee's Pounce. Untargetable for ?; Pounce lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Nidalee W Pounce)
 - **0.27** untargetable: You and Me! makes Yuumi untargetable, dodging Nidalee's Takedown. Untargetable for ?; Takedown lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Nidalee Q Takedown)
 - Watch out: Nidalee's basic attacks reach 100 units farther than Yuumi's (525 vs 425 attack range).
 
-### 4. Vladimir (net +0.41)
+#### 4. Vladimir (net +0.41)
 
 - **0.38** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Nidalee's Pounce. Untargetable for 2 s, long enough to use ahead of Pounce. (Vladimir W Sanguine Pool → Nidalee W Pounce)
 - **0.28** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Nidalee's Takedown. Untargetable for 2 s, long enough to use ahead of Takedown. (Vladimir W Sanguine Pool → Nidalee Q Takedown)
 - Watch out: Nidalee's basic attacks reach 75 units farther than Vladimir's (525 vs 450 attack range).
 
-### 5. Lissandra (net +0.40)
+#### 5. Lissandra (net +0.40)
 
 - **0.27** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Nidalee's Pounce. Untargetable for 2.5 s, long enough to use ahead of Pounce. (Lissandra R Frozen Tomb → Nidalee W Pounce)
 - **0.20** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Nidalee's Takedown. Untargetable for 2.5 s, long enough to use ahead of Takedown. (Lissandra R Frozen Tomb → Nidalee Q Takedown)
 - **0.13** dash stop: Frozen Tomb's knockdown can stop Nidalee's Pounce mid-dash. Must land during the dash. Fails if the dashing unit is crowd control immune, displacement immune, untargetable or spell shielded. (Lissandra R Frozen Tomb → Nidalee W Pounce)
 
-### 6. Bard (net +0.37)
+#### 6. Bard (net +0.37)
 
 - **0.27** untargetable: Tempered Fate makes Bard untargetable, dodging Nidalee's Pounce. Untargetable for 2.5 s, long enough to use ahead of Pounce. (Bard R Tempered Fate → Nidalee W Pounce)
 - **0.20** untargetable: Tempered Fate makes Bard untargetable, dodging Nidalee's Takedown. Untargetable for 2.5 s, long enough to use ahead of Takedown. (Bard R Tempered Fate → Nidalee Q Takedown)
 
-### 7. Xayah (net +0.36)
+#### 7. Xayah (net +0.36)
 
 - **0.26** untargetable: Featherstorm makes Xayah untargetable, dodging Nidalee's Pounce. Untargetable for 1.5 s, long enough to use ahead of Pounce. (Xayah R Featherstorm → Nidalee W Pounce)
 - **0.20** untargetable: Featherstorm makes Xayah untargetable, dodging Nidalee's Takedown. Untargetable for 1.5 s, long enough to use ahead of Takedown. (Xayah R Featherstorm → Nidalee Q Takedown)
 
-### 8. Pantheon (net +0.32)
+#### 8. Pantheon (net +0.32)
 
 - **0.36** invulnerable: Aegis Assault makes Pantheon invulnerable to Nidalee's Pounce. Invulnerable for 1.5 s, long enough to use ahead of Pounce. Only invulnerable to non-turret damage coming from a specific direction. (Pantheon E Aegis Assault → Nidalee W Pounce)
 - **0.27** invulnerable: Aegis Assault makes Pantheon invulnerable to Nidalee's Takedown. Invulnerable for 1.5 s, long enough to use ahead of Takedown. Only invulnerable to non-turret damage coming from a specific direction. (Pantheon E Aegis Assault → Nidalee Q Takedown)
 - Watch out: Nidalee's basic attacks reach 350 units farther than Pantheon's (525 vs 175 attack range).
 
-### 9. Samira (net +0.32)
+#### 9. Samira (net +0.32)
 
 - **0.25** projectile block: Blade Whirl blocks Nidalee's Javelin Toss, a projectile. Blade Whirl for 0.75 s; Javelin Toss takes 1.4 s to land, enough to react. (Samira W Blade Whirl → Nidalee Q Javelin Toss)
 - **0.13** projectile block: Blade Whirl blocks Nidalee's basic attacks, which are projectiles (in Nidalee). Blade Whirl lasts 0.75 s on a 22 s cooldown. (Samira W Blade Whirl → Nidalee basic attacks)
 
-### 10. Teemo (net +0.31)
+#### 10. Teemo (net +0.31)
 
 - **0.39** blind: Blinding Dart's blind makes Nidalee's basic attacks miss for 3 s. Blind for 3 s on a 7 s cooldown. (Teemo Q Blinding Dart → Nidalee basic attacks)
 - Watch out: Prowl reveals Teemo through Guerrilla Warfare's stealth.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

@@ -1,5 +1,186 @@
 # Counters to Malphite (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Malphite: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Malphite wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Malphite --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.84 | +1.00 | +1.00 | +0.96 | +0.08 | – | +1.00 |
+| 2 | Cassiopeia | +0.83 | +1.00 | +1.00 | +1.00 | +0.27 | +1.00 | −0.18 |
+| 3 | Vayne | +0.83 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.05 |
+| 4 | Kog'Maw | +0.83 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | −0.15 |
+| 5 | K'Sante | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.23 |
+| 6 | Trundle | +0.80 | +1.00 | +1.00 | +1.00 | −0.17 | +1.00 | +0.42 |
+| 7 | Gwen | +0.79 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.11 |
+| 8 | Twisted Fate | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.33 |
+| 9 | Nasus | +0.79 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.13 |
+| 10 | Yorick | +0.78 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.14 |
+| 11 | Jax | +0.78 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | −0.11 |
+| 12 | Rumble | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.04 |
+| 13 | Udyr | +0.77 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | −0.25 |
+| 14 | Maokai | +0.77 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.29 |
+| 15 | Braum | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.04 |
+| 16 | Taric | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.09 |
+| 17 | Yasuo | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.13 |
+| 18 | Olaf | +0.77 | +1.00 | +1.00 | +1.00 | −0.17 | +1.00 | −0.16 |
+| 19 | Diana | +0.76 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.24 |
+| 20 | Warwick | +0.76 | +1.00 | +1.00 | +1.00 | −0.09 | – | −0.06 |
+| 21 | Morgana | +0.76 | +1.00 | +1.00 | +1.00 | −0.06 | +0.85 | −0.37 |
+| 22 | Cho'Gath | +0.75 | +1.00 | +1.00 | +0.99 | −0.04 | – | −0.35 |
+| 23 | Volibear | +0.75 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.40 |
+| 24 | Darius | +0.75 | +1.00 | +1.00 | +1.00 | −0.11 | – | −0.23 |
+| 25 | Syndra | +0.74 | +1.00 | +1.00 | +1.00 | −0.24 | +1.00 | −0.45 |
+| 26 | Ivern | +0.74 | +1.00 | +0.99 | +1.00 | −0.21 | +1.00 | −0.52 |
+| 27 | Karma | +0.74 | +1.00 | +1.00 | +1.00 | −0.30 | +1.00 | −0.28 |
+| 28 | Aatrox | +0.74 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.54 |
+| 29 | Dr. Mundo | +0.74 | +1.00 | +1.00 | +1.00 | −0.19 | – | −0.12 |
+| 30 | Tahm Kench | +0.74 | +1.00 | +1.00 | +1.00 | −0.17 | – | −0.24 |
+| 31 | Mordekaiser | +0.74 | +0.97 | +0.97 | +0.98 | −0.14 | – | +0.07 |
+| 32 | Kled | +0.74 | +1.00 | +1.00 | +1.00 | −0.13 | – | −0.35 |
+| 33 | Hwei | +0.73 | +0.88 | +1.00 | +0.80 | +0.09 | +0.94 | −0.16 |
+| 34 | Annie | +0.71 | +1.00 | +1.00 | +0.56 | +0.07 | +1.00 | −0.18 |
+| 35 | Ezreal | +0.71 | +1.00 | +1.00 | +0.63 | +0.06 | +0.98 | −0.53 |
+| 36 | Zac | +0.70 | +1.00 | +1.00 | +1.00 | −0.43 | – | −0.20 |
+| 37 | Neeko | +0.69 | +0.92 | +0.92 | +0.92 | −0.17 | +0.91 | −0.30 |
+| 38 | Zaahen | +0.67 | +1.00 | +1.00 | +0.77 | −0.09 | – | −0.68 |
+| 39 | Vel'Koz | +0.63 | +0.84 | +0.84 | +0.83 | −0.12 | +0.68 | −0.20 |
+| 40 | Lulu | +0.61 | +1.00 | +1.00 | +1.00 | +0.11 | −1.00 | −0.07 |
+| 41 | Shyvana | +0.58 | +1.00 | +1.00 | +1.00 | −0.02 | −1.00 | −0.33 |
+| 42 | Shen | +0.49 | +1.00 | +0.00 | +1.00 | −0.02 | – | −0.19 |
+| 43 | Brand | +0.46 | +0.19 | +0.72 | +0.81 | +0.01 | +0.90 | −0.45 |
+| 44 | Ashe | +0.41 | +1.00 | +1.00 | −1.00 | +0.09 | +1.00 | −0.15 |
+| 45 | Aphelios | +0.38 | +1.00 | +1.00 | −1.00 | +0.06 | +1.00 | −0.69 |
+| 46 | Master Yi | +0.35 | +0.00 | +1.00 | +0.00 | −0.12 | +1.00 | +0.46 |
+| 47 | Teemo | +0.30 | −1.00 | +1.00 | +1.00 | +0.08 | +1.00 | −0.26 |
+| 48 | Heimerdinger | +0.29 | −1.00 | +0.93 | +0.99 | +0.13 | +1.00 | −0.11 |
+| 49 | Milio | +0.25 | +0.20 | +0.27 | +0.41 | −0.08 | +0.68 | −0.22 |
+| 50 | Corki | +0.19 | +1.00 | +1.00 | −1.00 | +0.15 | −1.00 | −0.64 |
+| 51 | Elise | +0.18 | +1.00 | +1.00 | −1.00 | −0.07 | −1.00 | −0.26 |
+| 52 | Varus | +0.18 | +1.00 | +1.00 | −1.00 | −0.09 | −1.00 | −0.21 |
+| 53 | Bard | +0.17 | +0.24 | +0.24 | +0.21 | +0.01 | +0.10 | −0.15 |
+| 54 | Jinx | +0.13 | +0.16 | +0.16 | +0.46 | +0.02 | −0.22 | −0.36 |
+| 55 | Poppy | +0.05 | +1.00 | +0.00 | −1.00 | −0.01 | – | −0.04 |
+| 56 | Anivia | +0.01 | +0.02 | −0.13 | +0.26 | −0.12 | +0.01 | −0.02 |
+| 57 | Soraka | −0.03 | −0.16 | +0.06 | +0.14 | −0.09 | −0.07 | −0.22 |
+| 58 | Gnar | −0.04 | −0.22 | +0.51 | −1.00 | +0.08 | +1.00 | −0.48 |
+| 59 | Lissandra | −0.04 | +0.14 | +0.10 | −0.44 | −0.02 | −0.06 | −0.14 |
+| 60 | Quinn | −0.05 | −0.66 | +1.00 | −0.01 | +0.00 | −1.00 | −0.71 |
+| 61 | Nami | −0.11 | −0.11 | −0.11 | −0.06 | −0.05 | −0.18 | −0.40 |
+| 62 | Janna | −0.18 | −0.11 | −0.13 | −0.02 | +0.00 | −1.00 | −0.38 |
+| 63 | Lux | −0.23 | −0.15 | −0.15 | −0.17 | −0.06 | −1.00 | −0.24 |
+| 64 | Bel'Veth | −0.27 | +1.00 | −1.00 | −1.00 | −0.10 | – | −0.54 |
+| 65 | Ornn | −0.28 | −0.07 | −0.11 | −1.00 | +0.03 | – | −0.23 |
+| 66 | Azir | −0.30 | −1.00 | +1.00 | −1.00 | +0.08 | −1.00 | −0.27 |
+| 67 | Gangplank | −0.35 | −1.00 | −1.00 | +1.00 | −0.12 | – | −0.02 |
+| 68 | Zyra | −0.36 | −1.00 | −0.05 | −0.04 | −0.08 | −0.57 | −0.30 |
+| 69 | Illaoi | −0.36 | +0.17 | −1.00 | −0.32 | −0.26 | −0.32 | −0.31 |
+| 70 | Orianna | −0.39 | −1.00 | −1.00 | +1.00 | +0.14 | −1.00 | −0.21 |
+| 71 | Zilean | −0.42 | −1.00 | −0.18 | −0.01 | +0.05 | −1.00 | −0.52 |
+| 72 | Kai'Sa | −0.50 | −1.00 | −1.00 | +0.81 | −0.15 | −1.00 | −0.70 |
+| 73 | Kayle | −0.53 | −1.00 | +0.00 | −1.00 | +0.28 | −1.00 | −0.49 |
+| 74 | Aurora | −0.58 | −1.00 | −1.00 | −1.00 | +0.13 | +1.00 | −0.04 |
+| 75 | Veigar | −0.59 | −1.00 | −0.11 | −1.00 | +0.06 | −1.00 | −0.50 |
+| 76 | Rell | −0.60 | −1.00 | −1.00 | −1.00 | +0.08 | +1.00 | −0.22 |
+| 77 | Senna | −0.60 | −0.51 | −0.51 | −1.00 | −0.15 | −1.00 | −0.43 |
+| 78 | Zeri | −0.61 | −1.00 | −1.00 | −1.00 | +0.01 | +1.00 | −0.15 |
+| 79 | Lillia | −0.61 | −1.00 | −1.00 | −1.00 | −0.06 | +1.00 | +0.01 |
+| 80 | Sion | −0.61 | −0.50 | −0.84 | −1.00 | −0.10 | – | −0.07 |
+| 81 | Kalista | −0.64 | −1.00 | −1.00 | −1.00 | −0.07 | +0.97 | −0.58 |
+| 82 | Aurelion Sol | −0.74 | −1.00 | −1.00 | −1.00 | +0.43 | −1.00 | −0.12 |
+| 83 | Rengar | −0.75 | −1.00 | −0.95 | −1.00 | +0.15 | – | −0.19 |
+| 84 | Galio | −0.77 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.04 |
+| 85 | Gragas | −0.78 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.22 |
+| 86 | Kassadin | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.15 |
+| 87 | Ziggs | −0.78 | −1.00 | −1.00 | −1.00 | +0.21 | −1.00 | −0.20 |
+| 88 | Sejuani | −0.79 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.10 |
+| 89 | Jarvan IV | −0.79 | −1.00 | −1.00 | −1.00 | −0.11 | – | +0.14 |
+| 90 | Kennen | −0.79 | −1.00 | −1.00 | −1.00 | −0.09 | −0.76 | −0.07 |
+| 91 | Nunu & Willump | −0.79 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.05 |
+| 92 | Nautilus | −0.79 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.03 |
+| 93 | Akali | −0.80 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.14 |
+| 94 | Fiddlesticks | −0.80 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.05 |
+| 95 | Evelynn | −0.80 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.55 |
+| 96 | Alistar | −0.80 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.14 |
+| 97 | Skarner | −0.80 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.13 |
+| 98 | Fizz | −0.80 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.18 |
+| 99 | Twitch | −0.80 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.42 |
+| 100 | Rakan | −0.80 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.04 |
+| 101 | Sett | −0.80 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.21 |
+| 102 | Yunara | −0.80 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −0.55 |
+| 103 | Camille | −0.80 | −1.00 | −1.00 | −1.00 | −0.13 | – | −0.04 |
+| 104 | Leona | −0.80 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.27 |
+| 105 | Xayah | −0.80 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.45 |
+| 106 | Locke | −0.80 | −1.00 | −1.00 | −1.00 | −0.12 | – | −0.13 |
+| 107 | Jayce | −0.81 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.36 |
+| 108 | Amumu | −0.81 | −1.00 | −1.00 | −1.00 | −0.18 | – | +0.03 |
+| 109 | Singed | −0.81 | −1.00 | −1.00 | −1.00 | −0.13 | – | −0.13 |
+| 110 | Viktor | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.21 |
+| 111 | Rammus | −0.81 | −1.00 | −1.00 | −1.00 | −0.12 | – | −0.16 |
+| 112 | Renekton | −0.81 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.29 |
+| 113 | Karthus | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.29 |
+| 114 | Swain | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.31 |
+| 115 | Sona | −0.81 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.21 |
+| 116 | Rek'Sai | −0.81 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.35 |
+| 117 | Vex | −0.81 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.23 |
+| 118 | Zoe | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.29 |
+| 119 | Malzahar | −0.81 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.26 |
+| 120 | Shaco | −0.81 | −1.00 | −1.00 | −1.00 | −0.13 | – | −0.27 |
+| 121 | Irelia | −0.81 | −1.00 | −1.00 | −1.00 | −0.11 | – | −0.33 |
+| 122 | Sylas | −0.82 | −1.00 | −1.00 | −1.00 | −0.24 | – | +0.05 |
+| 123 | Vi | −0.82 | −1.00 | −1.00 | −1.00 | −0.14 | – | −0.31 |
+| 124 | Xerath | −0.82 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.14 |
+| 125 | Seraphine | −0.82 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.31 |
+| 126 | Mel | −0.82 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.51 |
+| 127 | LeBlanc | −0.82 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | −0.41 |
+| 128 | Akshan | −0.82 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.40 |
+| 129 | Miss Fortune | −0.82 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.63 |
+| 130 | Nocturne | −0.82 | −1.00 | −1.00 | −1.00 | −0.22 | – | −0.14 |
+| 131 | Yone | −0.82 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.56 |
+| 132 | Zed | −0.82 | −1.00 | −1.00 | −1.00 | −0.19 | – | −0.26 |
+| 133 | Tristana | −0.83 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.56 |
+| 134 | Blitzcrank | −0.83 | −1.00 | −1.00 | −1.00 | −0.21 | – | −0.24 |
+| 135 | Urgot | −0.83 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.53 |
+| 136 | Tryndamere | −0.83 | −1.00 | −1.00 | −1.00 | −0.14 | – | −0.46 |
+| 137 | Taliyah | −0.83 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.19 |
+| 138 | Qiyana | −0.83 | −1.00 | −1.00 | −1.00 | −0.18 | – | −0.33 |
+| 139 | Ambessa | −0.83 | −1.00 | −1.00 | −1.00 | −0.12 | – | −0.56 |
+| 140 | Ryze | −0.83 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.67 |
+| 141 | Yuumi | −0.83 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.48 |
+| 142 | Nidalee | −0.83 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.50 |
+| 143 | Katarina | −0.83 | −1.00 | −1.00 | −1.00 | −0.16 | – | −0.45 |
+| 144 | Lee Sin | −0.83 | −1.00 | −1.00 | −1.00 | −0.16 | – | −0.46 |
+| 145 | Pantheon | −0.83 | −1.00 | −1.00 | −1.00 | −0.14 | – | −0.52 |
+| 146 | Ekko | −0.83 | −1.00 | −1.00 | −1.00 | −0.15 | – | −0.48 |
+| 147 | Vladimir | −0.83 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | −0.21 |
+| 148 | Riven | −0.83 | −1.00 | −1.00 | −1.00 | −0.15 | – | −0.51 |
+| 149 | Garen | −0.83 | −1.00 | −1.00 | −1.00 | −0.15 | – | −0.54 |
+| 150 | Naafiri | −0.83 | −1.00 | −1.00 | −1.00 | −0.14 | – | −0.55 |
+| 151 | Ahri | −0.83 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | −0.05 |
+| 152 | Lucian | −0.83 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | −0.52 |
+| 153 | Hecarim | −0.84 | −1.00 | −1.00 | −1.00 | −0.18 | – | −0.55 |
+| 154 | Smolder | −0.84 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | −0.82 |
+| 155 | Samira | −0.84 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.47 |
+| 156 | Kayn | −0.84 | −1.00 | −1.00 | −1.00 | −0.20 | – | −0.56 |
+| 157 | Sivir | −0.84 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.75 |
+| 158 | Kindred | −0.84 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.69 |
+| 159 | Kha'Zix | −0.84 | −1.00 | −1.00 | −1.00 | −0.24 | – | −0.49 |
+| 160 | Thresh | −0.84 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.57 |
+| 161 | Wukong | −0.85 | −1.00 | −1.00 | −1.00 | −0.15 | – | −0.77 |
+| 162 | Jhin | −0.85 | −1.00 | −1.00 | −1.00 | −0.21 | −1.00 | −0.32 |
+| 163 | Talon | −0.85 | −1.00 | −1.00 | −1.00 | −0.20 | – | −0.69 |
+| 164 | Caitlyn | −0.85 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.63 |
+| 165 | Briar | −0.85 | −1.00 | −1.00 | −1.00 | −0.28 | – | −0.49 |
+| 166 | Nilah | −0.85 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | −0.51 |
+| 167 | Xin Zhao | −0.86 | −1.00 | −1.00 | −1.00 | −0.20 | – | −0.79 |
+| 168 | Graves | −0.87 | −1.00 | −1.00 | −1.00 | −0.21 | −1.00 | −0.76 |
+| 169 | Draven | −0.87 | −1.00 | −1.00 | −1.00 | −0.31 | −1.00 | −0.53 |
+| 170 | Pyke | −0.88 | −1.00 | −1.00 | −1.00 | −0.33 | – | −0.79 |
+| 171 | Renata Glasc | −0.88 | −1.00 | −1.00 | −1.00 | −0.26 | −1.00 | −0.79 |
+| 172 | Viego | −0.88 | −1.00 | −1.00 | −1.00 | −0.37 | – | −0.70 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Malphite's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,79 +189,79 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Malphite` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Xayah (net +1.28)
+#### 1. Xayah (net +1.28)
 
 - **1.00** untargetable: Featherstorm makes Xayah untargetable, dodging Malphite's Unstoppable Force. Untargetable for 1.5 s, long enough to use ahead of Unstoppable Force. (Xayah R Featherstorm → Malphite R Unstoppable Force)
 - **0.38** range: Xayah's basic attacks reach 400 units farther than Malphite's (525 vs 125 attack range). Malphite closes the gap with Unstoppable Force. (Xayah basic attacks → Malphite basic attacks)
 - **0.20** untargetable: Featherstorm makes Xayah untargetable, dodging Malphite's Seismic Shard. Untargetable for 1.5 s, long enough to use ahead of Seismic Shard. (Xayah R Featherstorm → Malphite Q Seismic Shard)
 - Watch out: Ground Slam cuts Xayah's attack speed by 50% for 3 s.
 
-### 2. Aurora (net +1.27)
+#### 2. Aurora (net +1.27)
 
 - **1.00** untargetable: Between Worlds makes Aurora untargetable, dodging Malphite's Unstoppable Force. Untargetable for 0.4 s; Unstoppable Force takes 0.67 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Malphite R Unstoppable Force)
 - **0.29** range: Aurora's basic attacks reach 425 units farther than Malphite's (550 vs 125 attack range). Malphite closes the gap with Unstoppable Force. (Aurora basic attacks → Malphite basic attacks)
 - **0.20** cc immunity: Between Worlds is displacement immune, ignoring Malphite's Unstoppable Force (airborne) during it. Only during Between Worlds (0.4 s). (Aurora R Between Worlds → Malphite R Unstoppable Force)
 - Watch out: Ground Slam cuts Aurora's attack speed by 50% for 3 s.
 
-### 3. Vladimir (net +1.23)
+#### 3. Vladimir (net +1.23)
 
 - **1.00** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Malphite's Unstoppable Force. Untargetable for 2 s, long enough to use ahead of Unstoppable Force. (Vladimir W Sanguine Pool → Malphite R Unstoppable Force)
 - **0.32** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Malphite's Seismic Shard. Untargetable for 2 s, long enough to use ahead of Seismic Shard. (Vladimir W Sanguine Pool → Malphite Q Seismic Shard)
 - **0.32** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Malphite's Thunderclap. Untargetable for 2 s, long enough to use ahead of Thunderclap. (Vladimir W Sanguine Pool → Malphite W Thunderclap)
 - Watch out: Ground Slam cuts Vladimir's attack speed by 50% for 3 s.
 
-### 4. Sivir (net +1.22)
+#### 4. Sivir (net +1.22)
 
 - **1.00** spell shield: Spell Shield's spell shield blocks Malphite's Unstoppable Force. Spell shield for 1.5 s, long enough to use ahead of Unstoppable Force. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Malphite R Unstoppable Force)
 - **0.47** range: Sivir's basic attacks reach 375 units farther than Malphite's (500 vs 125 attack range). Malphite closes the gap with Unstoppable Force. (Sivir basic attacks → Malphite basic attacks)
 - **0.15** spell shield: Spell Shield's spell shield blocks part of Malphite's Seismic Shard. Spell shield for 1.5 s, long enough to use ahead of Seismic Shard. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Malphite Q Seismic Shard)
 - Watch out: Ground Slam cuts Sivir's attack speed by 50% for 3 s.
 
-### 5. Bard (net +1.19)
+#### 5. Bard (net +1.19)
 
 - **1.00** untargetable: Tempered Fate makes Bard untargetable, dodging Malphite's Unstoppable Force. Untargetable for 2.5 s, long enough to use ahead of Unstoppable Force. (Bard R Tempered Fate → Malphite R Unstoppable Force)
 - **0.36** range: Bard's basic attacks reach 375 units farther than Malphite's (500 vs 125 attack range). Malphite closes the gap with Unstoppable Force. (Bard basic attacks → Malphite basic attacks)
 - **0.21** untargetable: Tempered Fate makes Bard untargetable, dodging Malphite's Seismic Shard. Untargetable for 2.5 s, long enough to use ahead of Seismic Shard. (Bard R Tempered Fate → Malphite Q Seismic Shard)
 - Watch out: Ground Slam cuts Bard's attack speed by 50% for 3 s.
 
-### 6. Lissandra (net +1.19)
+#### 6. Lissandra (net +1.19)
 
 - **1.00** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Malphite's Unstoppable Force. Untargetable for 2.5 s, long enough to use ahead of Unstoppable Force. (Lissandra R Frozen Tomb → Malphite R Unstoppable Force)
 - **0.22** range: Lissandra's basic attacks reach 425 units farther than Malphite's (550 vs 125 attack range). Malphite closes the gap with Unstoppable Force. (Lissandra basic attacks → Malphite basic attacks)
 - **0.21** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Malphite's Seismic Shard. Untargetable for 2.5 s, long enough to use ahead of Seismic Shard. (Lissandra R Frozen Tomb → Malphite Q Seismic Shard)
 - Watch out: Ground Slam cuts Lissandra's attack speed by 50% for 3 s.
 
-### 7. Morgana (net +1.09)
+#### 7. Morgana (net +1.09)
 
 - **1.00** cc immunity: Black Shield makes Morgana immune to Malphite's Unstoppable Force (airborne). Immune for 5 s, long enough to use ahead of Unstoppable Force. (Morgana E Black Shield → Malphite R Unstoppable Force)
 - **0.19** range: Morgana's basic attacks reach 325 units farther than Malphite's (450 vs 125 attack range). Malphite closes the gap with Unstoppable Force. (Morgana basic attacks → Malphite basic attacks)
 - **0.08** cc immunity: Black Shield makes Morgana immune to Malphite's Seismic Shard (slow). Immune for 5 s, long enough to use ahead of Seismic Shard. (Morgana E Black Shield → Malphite Q Seismic Shard)
 - Watch out: Ground Slam cuts Morgana's attack speed by 50% for 3 s.
 
-### 8. Nocturne (net +1.04)
+#### 8. Nocturne (net +1.04)
 
 - **1.00** spell shield: Shroud of Darkness's spell shield blocks Malphite's Unstoppable Force. Spell shield for 1.5 s, long enough to use ahead of Unstoppable Force. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Malphite R Unstoppable Force)
 - **0.20** cc immunity: Paranoia is displacement immune, ignoring Malphite's Unstoppable Force (airborne) during it. Only during Paranoia. (Nocturne R Paranoia → Malphite R Unstoppable Force)
 - **0.18** spell shield: Shroud of Darkness's spell shield blocks part of Malphite's Seismic Shard. Spell shield for 1.5 s, long enough to use ahead of Seismic Shard. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Malphite Q Seismic Shard)
 - Watch out: Ground Slam cuts Nocturne's attack speed by 50% for 3 s.
 
-### 9. Fizz (net +1.03)
+#### 9. Fizz (net +1.03)
 
 - **1.00** untargetable: Playful makes Fizz untargetable, dodging Malphite's Unstoppable Force. Untargetable for 0.75 s; Unstoppable Force takes 0.67 s to land, enough to react. (Fizz E Playful → Malphite R Unstoppable Force)
 - **0.45** untargetable: Playful makes Fizz untargetable, dodging Malphite's Seismic Shard. Untargetable for 0.75 s; Seismic Shard takes 0.77 s to land, enough to react. (Fizz E Playful → Malphite Q Seismic Shard)
 - **0.27** untargetable: Playful makes Fizz untargetable, dodging Malphite's Thunderclap. Untargetable for 0.75 s; Thunderclap lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fizz E Playful → Malphite W Thunderclap)
 - Watch out: Ground Slam cuts Fizz's attack speed by 50% for 3 s.
 
-### 10. Maokai (net +1.01)
+#### 10. Maokai (net +1.01)
 
 - **1.00** untargetable: Twisted Advance makes Maokai untargetable, dodging Malphite's Unstoppable Force. Untargetable for 1.4 s; Unstoppable Force takes 0.67 s to land, enough to react. (Maokai W Twisted Advance → Malphite R Unstoppable Force)
 - **0.40** untargetable: Twisted Advance makes Maokai untargetable, dodging Malphite's Seismic Shard. Untargetable for 1.4 s; Seismic Shard takes 0.77 s to land, enough to react. (Maokai W Twisted Advance → Malphite Q Seismic Shard)
 - **0.24** untargetable: Twisted Advance makes Maokai untargetable, dodging Malphite's Thunderclap. Untargetable for 1.4 s; Thunderclap lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Maokai W Twisted Advance → Malphite W Thunderclap)
 - Watch out: Ground Slam cuts Maokai's attack speed by 50% for 3 s.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

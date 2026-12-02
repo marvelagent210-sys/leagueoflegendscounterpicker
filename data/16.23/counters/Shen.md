@@ -1,5 +1,186 @@
 # Counters to Shen (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Shen: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Shen wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Shen --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.89 | +1.00 | +1.00 | +1.00 | +0.36 | – | +0.97 |
+| 2 | Vayne | +0.86 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | +0.54 |
+| 3 | K'Sante | +0.84 | +1.00 | +1.00 | +1.00 | +0.18 | – | +0.54 |
+| 4 | Udyr | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.57 |
+| 5 | Master Yi | +0.83 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.74 |
+| 6 | Teemo | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.11 |
+| 7 | Yorick | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.58 |
+| 8 | Lulu | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.02 |
+| 9 | Zilean | +0.80 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | −0.15 |
+| 10 | Corki | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.00 |
+| 11 | Ashe | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.10 |
+| 12 | Poppy | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.17 |
+| 13 | Nasus | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.52 |
+| 14 | Twisted Fate | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.17 |
+| 15 | Gwen | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.30 |
+| 16 | Milio | +0.80 | +1.00 | +1.00 | +0.91 | +0.10 | +1.00 | +0.00 |
+| 17 | Kog'Maw | +0.79 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | −0.16 |
+| 18 | Lillia | +0.79 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.10 |
+| 19 | Camille | +0.79 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.41 |
+| 20 | Neeko | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.17 |
+| 21 | Yasuo | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.24 |
+| 22 | Sivir | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.26 |
+| 23 | Kalista | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.38 |
+| 24 | Warwick | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.16 |
+| 25 | Yunara | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.30 |
+| 26 | Trundle | +0.78 | +1.00 | +1.00 | +1.00 | −0.12 | – | +0.46 |
+| 27 | Quinn | +0.78 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | −0.38 |
+| 28 | Braum | +0.78 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.05 |
+| 29 | Xin Zhao | +0.78 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.03 |
+| 30 | Ornn | +0.78 | +1.00 | +1.00 | +1.00 | −0.00 | – | +0.00 |
+| 31 | Olaf | +0.78 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.21 |
+| 32 | Aphelios | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.42 |
+| 33 | Sett | +0.78 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.02 |
+| 34 | Illaoi | +0.78 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.03 |
+| 35 | Shyvana | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.00 |
+| 36 | Darius | +0.78 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.18 |
+| 37 | Zaahen | +0.78 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.12 |
+| 38 | Bel'Veth | +0.77 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.29 |
+| 39 | Taric | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.00 |
+| 40 | Mordekaiser | +0.77 | +1.00 | +1.00 | +0.95 | −0.01 | – | +0.11 |
+| 41 | Volibear | +0.77 | +1.00 | +1.00 | +1.00 | −0.06 | – | +0.07 |
+| 42 | Aatrox | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.10 |
+| 43 | Lee Sin | +0.77 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.05 |
+| 44 | Jax | +0.77 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.14 |
+| 45 | Smolder | +0.77 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | −0.33 |
+| 46 | Jinx | +0.77 | +1.00 | +0.98 | +0.93 | −0.02 | +0.99 | −0.24 |
+| 47 | Dr. Mundo | +0.77 | +1.00 | +1.00 | +1.00 | −0.15 | – | +0.23 |
+| 48 | Tryndamere | +0.77 | +1.00 | +1.00 | +1.00 | −0.13 | – | +0.17 |
+| 49 | Rumble | +0.76 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.02 |
+| 50 | Diana | +0.76 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.18 |
+| 51 | Viego | +0.76 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.12 |
+| 52 | Cho'Gath | +0.76 | +1.00 | +1.00 | +1.00 | −0.06 | – | −0.18 |
+| 53 | Vi | +0.76 | +1.00 | +1.00 | +1.00 | −0.11 | – | −0.02 |
+| 54 | Kled | +0.75 | +1.00 | +1.00 | +1.00 | −0.12 | – | −0.06 |
+| 55 | Karma | +0.75 | +0.98 | +1.00 | +0.82 | +0.01 | +1.00 | −0.15 |
+| 56 | Ezreal | +0.75 | +1.00 | +0.99 | +0.83 | −0.02 | +1.00 | −0.21 |
+| 57 | Zac | +0.75 | +1.00 | +1.00 | +1.00 | −0.20 | – | +0.05 |
+| 58 | Wukong | +0.74 | +1.00 | +1.00 | +1.00 | −0.14 | – | −0.35 |
+| 59 | Nilah | +0.72 | +1.00 | +1.00 | +1.00 | +0.14 | +0.00 | +0.00 |
+| 60 | Ivern | +0.72 | +1.00 | +1.00 | +0.61 | −0.02 | +1.00 | −0.07 |
+| 61 | Morgana | +0.70 | +0.65 | +1.00 | +0.95 | +0.06 | +0.98 | −0.23 |
+| 62 | Ambessa | +0.56 | +1.00 | +1.00 | +0.00 | +0.03 | – | +0.02 |
+| 63 | Sion | +0.55 | +1.00 | +1.00 | +0.00 | −0.10 | – | +0.14 |
+| 64 | Pantheon | +0.54 | +1.00 | +1.00 | +0.00 | −0.03 | – | −0.20 |
+| 65 | Varus | +0.49 | +1.00 | +1.00 | −0.50 | −0.04 | +1.00 | −0.12 |
+| 66 | Gnar | +0.48 | +1.00 | +1.00 | −0.59 | −0.03 | +1.00 | +0.01 |
+| 67 | Kayle | +0.40 | +1.00 | +1.00 | −1.00 | +0.07 | +1.00 | −0.18 |
+| 68 | Renekton | +0.40 | +0.51 | +1.00 | +0.01 | −0.09 | – | −0.15 |
+| 69 | Orianna | +0.39 | +1.00 | +1.00 | −1.00 | −0.03 | +1.00 | −0.07 |
+| 70 | Rengar | +0.39 | +1.00 | +1.00 | −1.00 | +0.27 | – | +0.22 |
+| 71 | Rammus | +0.31 | +1.00 | +1.00 | −1.00 | −0.11 | – | −0.05 |
+| 72 | Rell | +0.30 | +1.00 | −1.00 | +1.00 | +0.04 | +1.00 | −0.04 |
+| 73 | Irelia | +0.30 | +0.36 | +1.00 | −0.27 | −0.04 | – | −0.15 |
+| 74 | Heimerdinger | +0.29 | +0.05 | +0.20 | +1.00 | +0.03 | +0.21 | +0.00 |
+| 75 | Xayah | +0.28 | −1.00 | +1.00 | +1.00 | −0.03 | +1.00 | −0.37 |
+| 76 | Kai'Sa | +0.25 | −1.00 | +1.00 | +0.97 | −0.16 | +1.00 | −0.38 |
+| 77 | Gangplank | +0.25 | −1.00 | +1.00 | +1.00 | +0.05 | – | +0.34 |
+| 78 | Brand | +0.24 | +0.22 | +0.59 | +0.19 | −0.09 | +0.21 | −0.21 |
+| 79 | Malzahar | +0.24 | −0.05 | +1.00 | +0.00 | +0.01 | +0.04 | −0.15 |
+| 80 | Garen | +0.23 | +0.00 | +0.00 | +1.00 | +0.03 | – | +0.08 |
+| 81 | Elise | +0.21 | +0.96 | +0.95 | −1.00 | −0.02 | −0.57 | −0.08 |
+| 82 | Yone | +0.20 | +1.00 | +0.52 | −1.00 | +0.01 | – | −0.05 |
+| 83 | Twitch | +0.19 | +1.00 | +1.00 | −1.00 | −0.02 | −1.00 | −0.25 |
+| 84 | Janna | +0.18 | +0.30 | +0.15 | +0.20 | +0.06 | +0.22 | −0.15 |
+| 85 | Graves | +0.13 | +0.00 | +1.00 | −1.00 | +0.03 | +1.00 | −0.56 |
+| 86 | Hwei | +0.10 | +0.14 | +0.12 | +0.08 | −0.01 | +0.25 | −0.08 |
+| 87 | Aurora | +0.10 | −1.00 | +1.00 | +0.00 | −0.02 | +1.00 | −0.02 |
+| 88 | Samira | +0.07 | +0.17 | −1.00 | +1.00 | −0.04 | +1.00 | −0.25 |
+| 89 | Rakan | +0.07 | +0.09 | +0.07 | −0.01 | +0.02 | +0.23 | +0.17 |
+| 90 | Nami | +0.05 | +0.17 | +0.09 | +0.03 | −0.03 | −0.05 | −0.16 |
+| 91 | Soraka | +0.04 | +0.02 | +0.12 | −0.02 | +0.03 | +0.04 | −0.09 |
+| 92 | Tahm Kench | +0.03 | −0.03 | +0.01 | +0.18 | −0.03 | – | −0.04 |
+| 93 | Kennen | +0.02 | +0.04 | +0.94 | −1.00 | −0.17 | +0.05 | −0.01 |
+| 94 | Singed | +0.01 | +0.06 | −0.04 | +0.11 | −0.10 | – | −0.01 |
+| 95 | Swain | +0.01 | +0.06 | +0.06 | −0.08 | +0.02 | +0.06 | −0.24 |
+| 96 | Viktor | +0.01 | +0.07 | −0.06 | +0.05 | −0.05 | +0.11 | −0.14 |
+| 97 | Rek'Sai | +0.01 | −1.00 | +1.00 | +0.00 | −0.01 | – | +0.13 |
+| 98 | Senna | +0.00 | +0.04 | +0.08 | −0.01 | −0.16 | +0.08 | −0.19 |
+| 99 | Lux | −0.00 | +0.01 | +0.06 | −0.07 | −0.03 | +0.06 | −0.13 |
+| 100 | Jayce | −0.01 | +1.00 | −1.00 | +0.00 | −0.07 | – | +0.07 |
+| 101 | Caitlyn | −0.02 | +0.18 | +1.00 | −1.00 | −0.00 | −1.00 | −0.26 |
+| 102 | Bard | −0.02 | −0.00 | −0.00 | −0.04 | −0.06 | +0.01 | −0.11 |
+| 103 | Zyra | −0.03 | −0.01 | +0.03 | −0.08 | −0.10 | +0.04 | −0.17 |
+| 104 | Veigar | −0.09 | −0.16 | −0.06 | −0.09 | +0.02 | −0.09 | −0.22 |
+| 105 | Draven | −0.11 | +1.00 | −1.00 | −1.00 | +0.01 | +1.00 | −0.26 |
+| 106 | Anivia | −0.13 | −0.12 | −0.23 | −0.12 | −0.07 | +0.04 | −0.30 |
+| 107 | Mel | −0.14 | +1.00 | −1.00 | −0.12 | +0.00 | −1.00 | −0.26 |
+| 108 | Syndra | −0.14 | +0.08 | +0.15 | −1.00 | +0.02 | +0.14 | −0.26 |
+| 109 | Jhin | −0.20 | +0.11 | −0.91 | −0.45 | −0.03 | +1.00 | −0.19 |
+| 110 | Akshan | −0.23 | −0.07 | +0.00 | −1.00 | +0.00 | +0.00 | −0.24 |
+| 111 | Lissandra | −0.24 | −0.23 | −0.24 | −0.60 | +0.07 | −0.13 | −0.07 |
+| 112 | Fizz | −0.25 | −1.00 | +1.00 | −1.00 | −0.08 | – | −0.19 |
+| 113 | Annie | −0.32 | −0.02 | −0.06 | −1.00 | +0.04 | −1.00 | −0.07 |
+| 114 | Lucian | −0.35 | −1.00 | +0.00 | −1.00 | −0.03 | +1.00 | +0.16 |
+| 115 | Vex | −0.37 | −0.14 | −1.00 | −0.48 | +0.01 | +0.07 | +0.11 |
+| 116 | Karthus | −0.39 | −0.26 | −0.32 | −0.62 | −0.10 | −1.00 | −0.18 |
+| 117 | Zeri | −0.40 | −1.00 | −1.00 | +0.00 | −0.08 | +1.00 | +0.15 |
+| 118 | Tristana | −0.43 | −1.00 | −1.00 | +0.00 | −0.08 | +1.00 | −0.30 |
+| 119 | Malphite | −0.49 | +0.00 | −1.00 | −1.00 | +0.02 | – | +0.19 |
+| 120 | Cassiopeia | −0.50 | −1.00 | −0.13 | −1.00 | +0.03 | −0.13 | −0.09 |
+| 121 | Zed | −0.52 | +0.00 | −1.00 | −1.00 | −0.12 | – | +0.06 |
+| 122 | Leona | −0.52 | −0.92 | −0.04 | −1.00 | −0.09 | – | −0.31 |
+| 123 | Urgot | −0.55 | +0.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.26 |
+| 124 | Vel'Koz | −0.55 | +0.03 | −1.00 | −1.00 | +0.01 | −1.00 | −0.12 |
+| 125 | Nautilus | −0.56 | −0.04 | −1.00 | −1.00 | +0.00 | −1.00 | −0.02 |
+| 126 | Riven | −0.56 | −1.00 | −1.00 | +0.00 | −0.03 | – | −0.07 |
+| 127 | LeBlanc | −0.58 | −1.00 | −0.10 | −1.00 | −0.03 | −1.00 | −0.10 |
+| 128 | Briar | −0.60 | −0.64 | −0.64 | −0.82 | −0.33 | – | −0.05 |
+| 129 | Kayn | −0.61 | −1.00 | −1.00 | −0.19 | −0.10 | – | +0.09 |
+| 130 | Ahri | −0.70 | −1.00 | −1.00 | −1.00 | +0.10 | −0.16 | +0.06 |
+| 131 | Fiddlesticks | −0.72 | −1.00 | −0.61 | −1.00 | −0.12 | −1.00 | +0.10 |
+| 132 | Seraphine | −0.72 | −1.00 | −1.00 | −1.00 | −0.02 | −0.04 | −0.24 |
+| 133 | Aurelion Sol | −0.76 | −1.00 | −1.00 | −1.00 | +0.29 | −1.00 | −0.06 |
+| 134 | Jarvan IV | −0.76 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.26 |
+| 135 | Nunu & Willump | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.01 |
+| 136 | Gragas | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.09 |
+| 137 | Galio | −0.78 | −1.00 | −1.00 | −1.00 | −0.00 | – | +0.02 |
+| 138 | Amumu | −0.78 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.17 |
+| 139 | Maokai | −0.78 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.03 |
+| 140 | Kindred | −0.78 | −1.00 | −1.00 | −1.00 | −0.12 | −0.50 | −0.27 |
+| 141 | Nocturne | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.02 |
+| 142 | Evelynn | −0.78 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.20 |
+| 143 | Alistar | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.01 |
+| 144 | Kassadin | −0.78 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.09 |
+| 145 | Naafiri | −0.79 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.01 |
+| 146 | Sejuani | −0.79 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.01 |
+| 147 | Hecarim | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.23 |
+| 148 | Kha'Zix | −0.79 | −1.00 | −1.00 | −1.00 | −0.16 | – | +0.30 |
+| 149 | Sylas | −0.79 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.12 |
+| 150 | Akali | −0.79 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.09 |
+| 151 | Taliyah | −0.80 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.15 |
+| 152 | Locke | −0.80 | −1.00 | −1.00 | −1.00 | −0.13 | – | −0.01 |
+| 153 | Ziggs | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.12 |
+| 154 | Qiyana | −0.80 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.15 |
+| 155 | Skarner | −0.81 | −1.00 | −1.00 | −1.00 | −0.11 | – | −0.16 |
+| 156 | Thresh | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.11 |
+| 157 | Shaco | −0.81 | −1.00 | −1.00 | −1.00 | −0.14 | – | −0.11 |
+| 158 | Azir | −0.81 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.17 |
+| 159 | Sona | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.13 |
+| 160 | Ekko | −0.81 | −1.00 | −1.00 | −1.00 | −0.16 | – | −0.09 |
+| 161 | Katarina | −0.81 | −1.00 | −1.00 | −1.00 | −0.15 | – | −0.13 |
+| 162 | Xerath | −0.81 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.09 |
+| 163 | Blitzcrank | −0.81 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.08 |
+| 164 | Talon | −0.81 | −1.00 | −1.00 | −1.00 | −0.18 | – | −0.11 |
+| 165 | Zoe | −0.81 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.21 |
+| 166 | Miss Fortune | −0.81 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.23 |
+| 167 | Renata Glasc | −0.82 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.53 |
+| 168 | Yuumi | −0.82 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.34 |
+| 169 | Pyke | −0.83 | −1.00 | −1.00 | −1.00 | −0.17 | – | −0.44 |
+| 170 | Nidalee | −0.83 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | −0.31 |
+| 171 | Ryze | −0.84 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | −0.44 |
+| 172 | Vladimir | −0.85 | −1.00 | −1.00 | −1.00 | −0.27 | −1.00 | −0.11 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Shen's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,79 +189,79 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Shen` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Maokai (net +1.28)
+#### 1. Maokai (net +1.28)
 
 - **1.00** untargetable: Twisted Advance makes Maokai untargetable, dodging Shen's Shadow Dash. Untargetable for 1.4 s; Shadow Dash takes 0.38 s to land, enough to react. (Maokai W Twisted Advance → Shen E Shadow Dash)
 - **0.45** interrupt: Bramble Smash's airborne interrupts Shen's Stand United (movement channel). Bramble Smash must land during the channel. (Maokai Q Bramble Smash → Shen R Stand United)
 - **0.19** untargetable: Twisted Advance makes Maokai untargetable, dodging Shen's Twilight Assault. Untargetable for 1.4 s; Twilight Assault lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Maokai W Twisted Advance → Shen Q Twilight Assault)
 - Watch out: Spirit's Refuge blocks Maokai's basic attacks (with Sap Magic).
 
-### 2. Nocturne (net +1.11)
+#### 2. Nocturne (net +1.11)
 
 - **0.90** spell shield: Shroud of Darkness's spell shield blocks Shen's Shadow Dash. Spell shield for 1.5 s, long enough to use ahead of Shadow Dash. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Shen E Shadow Dash)
 - **0.45** interrupt: Unspeakable Horror's fear interrupts Shen's Stand United (movement channel). Unspeakable Horror must land during the channel. (Nocturne E Unspeakable Horror → Shen R Stand United)
 - **0.29** spell shield: Shroud of Darkness's spell shield blocks Shen's Twilight Assault. Spell shield for 1.5 s, long enough to use ahead of Twilight Assault. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Shen Q Twilight Assault)
 - Watch out: Spirit's Refuge blocks Nocturne's basic attacks (with Umbra Blades).
 
-### 3. Cassiopeia (net +1.08)
+#### 3. Cassiopeia (net +1.08)
 
 - **0.48** grounding: Miasma grounds Shen, who then can't cast Shadow Dash. Grounded while in the area; 16 s cooldown. (Cassiopeia W Miasma → Shen E Shadow Dash)
 - **0.45** interrupt: Petrifying Gaze's stun interrupts Shen's Stand United (movement channel). Petrifying Gaze must land during the channel. (Cassiopeia R Petrifying Gaze → Shen R Stand United)
 - **0.43** grounding: Miasma grounds Shen, who then can't cast Stand United. Grounded while in the area; 16 s cooldown. (Cassiopeia W Miasma → Shen R Stand United)
 - Watch out: Spirit's Refuge blocks Cassiopeia's basic attacks.
 
-### 4. Rell (net +1.07)
+#### 4. Rell (net +1.07)
 
 - **0.45** interrupt: Ferromancy: Crash Down's airborne interrupts Shen's Stand United (movement channel). Ferromancy: Crash Down must land during the channel. (Rell W Ferromancy: Crash Down → Shen R Stand United)
 - **0.45** interrupt: Ferromancy: Mount Up's airborne interrupts Shen's Stand United (movement channel). Ferromancy: Mount Up must land during the channel. (Rell W Ferromancy: Mount Up → Shen R Stand United)
 - **0.45** interrupt: Full Tilt's stun interrupts Shen's Stand United (movement channel). Full Tilt must land during the channel. (Rell E Full Tilt → Shen R Stand United)
 - Watch out: Spirit's Refuge blocks Rell's Ferromancy: Mount Up, an empowered attack.
 
-### 5. Malzahar (net +1.07)
+#### 5. Malzahar (net +1.07)
 
 - **0.50** cc immunity: Void Shift makes Malzahar immune to Shen's Shadow Dash (taunt). Void Shift is up on its own and ends on the first damage or crowd control it takes. (Malzahar I Void Shift → Shen E Shadow Dash)
 - **0.45** interrupt: Call of the Void's silence interrupts Shen's Stand United (movement channel). Call of the Void must land during the channel. (Malzahar Q Call of the Void → Shen R Stand United)
 - **0.45** interrupt: Nether Grasp's suppression interrupts Shen's Stand United (movement channel). Nether Grasp must land during the channel. (Malzahar R Nether Grasp → Shen R Stand United)
 - Watch out: Shadow Dash's taunt interrupts Malzahar's Nether Grasp (normal channel).
 
-### 6. Sejuani (net +1.02)
+#### 6. Sejuani (net +1.02)
 
 - **0.45** interrupt: Arctic Assault's airborne interrupts Shen's Stand United (movement channel). Arctic Assault must land during the channel. (Sejuani Q Arctic Assault → Shen R Stand United)
 - **0.45** interrupt: Glacial Prison's stun interrupts Shen's Stand United (movement channel). Glacial Prison must land during the channel. (Sejuani R Glacial Prison → Shen R Stand United)
 - **0.45** interrupt: Permafrost's airborne interrupts Shen's Stand United (movement channel). Permafrost must land during the channel. (Sejuani E Permafrost → Shen R Stand United)
 - Watch out: Spirit's Refuge blocks Sejuani's basic attacks (with Fury of the North).
 
-### 7. Lulu (net +0.96)
+#### 7. Lulu (net +0.96)
 
 - **0.45** interrupt: Whimsy's polymorph interrupts Shen's Stand United (movement channel). Whimsy must land during the channel. (Lulu W Whimsy → Shen R Stand United)
 - **0.45** interrupt: Wild Growth's airborne interrupts Shen's Stand United (movement channel). Wild Growth must land during the channel. (Lulu R Wild Growth → Shen R Stand United)
 - **0.36** disarm: Whimsy disarms Shen for 2 s: no basic attacks. Disarm for 2 s on a 18 s cooldown. (Lulu W Whimsy → Shen basic attacks)
 - Watch out: Spirit's Refuge blocks Lulu's basic attacks (with Pix, Faerie Companion).
 
-### 8. K'Sante (net +0.92)
+#### 8. K'Sante (net +0.92)
 
 - **0.45** interrupt: All Out's airborne interrupts Shen's Stand United (movement channel). All Out must land during the channel. (K'Sante R All Out → Shen R Stand United)
 - **0.45** interrupt: Ntofo Strikes's airborne interrupts Shen's Stand United (movement channel). Ntofo Strikes must land during the channel. (K'Sante Q Ntofo Strikes → Shen R Stand United)
 - **0.45** interrupt: Path Maker's airborne interrupts Shen's Stand United (movement channel). Path Maker must land during the channel. (K'Sante W Path Maker → Shen R Stand United)
 - Watch out: Spirit's Refuge blocks K'Sante's basic attacks (with Dauntless Instinct).
 
-### 9. Singed (net +0.89)
+#### 9. Singed (net +0.89)
 
 - **0.49** grounding: Mega Adhesive grounds Shen, who then can't cast Shadow Dash. Grounded while in the area; 13 s cooldown. (Singed W Mega Adhesive → Shen E Shadow Dash)
 - **0.45** interrupt: Fling's airborne interrupts Shen's Stand United (movement channel). Fling must land during the channel. (Singed E Fling → Shen R Stand United)
 - **0.44** grounding: Mega Adhesive grounds Shen, who then can't cast Stand United. Grounded while in the area; 13 s cooldown. (Singed W Mega Adhesive → Shen R Stand United)
 - Watch out: Spirit's Refuge blocks Singed's basic attacks.
 
-### 10. Heimerdinger (net +0.88)
+#### 10. Heimerdinger (net +0.88)
 
 - **0.45** interrupt: CH-2 Electron Storm Grenade's stun interrupts Shen's Stand United (movement channel). CH-2 Electron Storm Grenade must land during the channel. (Heimerdinger E CH-2 Electron Storm Grenade → Shen R Stand United)
 - **0.45** interrupt: CH-3X Lightning Grenade's stun interrupts Shen's Stand United (movement channel). CH-3X Lightning Grenade must land during the channel. (Heimerdinger E CH-3X Lightning Grenade → Shen R Stand United)
 - **0.13** range: Heimerdinger's basic attacks reach 425 units farther than Shen's (550 vs 125 attack range). Shen closes the gap with Shadow Dash, Stand United. (Heimerdinger basic attacks → Shen basic attacks)
 - Watch out: Spirit's Refuge blocks Heimerdinger's basic attacks.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

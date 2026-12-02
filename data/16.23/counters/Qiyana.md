@@ -1,5 +1,186 @@
 # Counters to Qiyana (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Qiyana: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Qiyana wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Qiyana --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Rengar | +0.88 | +1.00 | +1.00 | +1.00 | +0.44 | – | +0.47 |
+| 2 | K'Sante | +0.87 | +1.00 | +1.00 | +1.00 | +0.43 | – | +0.43 |
+| 3 | Gangplank | +0.87 | +1.00 | +1.00 | +1.00 | +0.32 | – | +0.73 |
+| 4 | Udyr | +0.86 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.72 |
+| 5 | Ambessa | +0.86 | +1.00 | +1.00 | +1.00 | +0.32 | – | +0.47 |
+| 6 | Xayah | +0.85 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | +0.50 |
+| 7 | Kog'Maw | +0.85 | +1.00 | +1.00 | +1.00 | +0.31 | +1.00 | +0.11 |
+| 8 | Bel'Veth | +0.85 | +1.00 | +1.00 | +1.00 | +0.54 | – | −0.27 |
+| 9 | Darius | +0.85 | +1.00 | +1.00 | +1.00 | +0.47 | – | −0.07 |
+| 10 | Olaf | +0.85 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.55 |
+| 11 | Shyvana | +0.85 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.67 |
+| 12 | Poppy | +0.84 | +1.00 | +1.00 | +1.00 | +0.32 | – | +0.21 |
+| 13 | Master Yi | +0.84 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.72 |
+| 14 | Vayne | +0.84 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | +0.16 |
+| 15 | Kayle | +0.84 | +1.00 | +1.00 | +1.00 | +0.30 | +1.00 | −0.14 |
+| 16 | Orianna | +0.84 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | +0.16 |
+| 17 | Sivir | +0.84 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.36 |
+| 18 | Urgot | +0.84 | +1.00 | +1.00 | +1.00 | +0.36 | +1.00 | −0.33 |
+| 19 | Gnar | +0.84 | +1.00 | +1.00 | +1.00 | +0.29 | +1.00 | −0.11 |
+| 20 | Jarvan IV | +0.84 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.78 |
+| 21 | Ashe | +0.84 | +1.00 | +1.00 | +1.00 | +0.35 | +1.00 | −0.33 |
+| 22 | Mel | +0.84 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | +0.05 |
+| 23 | Ahri | +0.84 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.27 |
+| 24 | Sylas | +0.84 | +1.00 | +1.00 | +1.00 | +0.20 | – | +0.45 |
+| 25 | Aphelios | +0.84 | +1.00 | +1.00 | +1.00 | +0.34 | +1.00 | −0.33 |
+| 26 | Nilah | +0.83 | +1.00 | +1.00 | +1.00 | +0.48 | – | −0.42 |
+| 27 | Nasus | +0.83 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.29 |
+| 28 | Annie | +0.83 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | +0.06 |
+| 29 | Morgana | +0.83 | +1.00 | +1.00 | +1.00 | +0.24 | +1.00 | −0.14 |
+| 30 | Zeri | +0.83 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.69 |
+| 31 | Malphite | +0.83 | +1.00 | +1.00 | +1.00 | +0.18 | – | +0.33 |
+| 32 | Lulu | +0.83 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | −0.04 |
+| 33 | Yorick | +0.83 | +1.00 | +1.00 | +1.00 | +0.18 | – | +0.33 |
+| 34 | Tristana | +0.83 | +1.00 | +1.00 | +1.00 | +0.27 | +1.00 | −0.30 |
+| 35 | Jax | +0.83 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.21 |
+| 36 | Draven | +0.82 | +1.00 | +1.00 | +1.00 | +0.26 | +1.00 | −0.31 |
+| 37 | Akshan | +0.82 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | −0.05 |
+| 38 | Rakan | +0.82 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.14 |
+| 39 | Neeko | +0.82 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | −0.14 |
+| 40 | Quinn | +0.82 | +1.00 | +1.00 | +1.00 | +0.26 | +1.00 | −0.34 |
+| 41 | Camille | +0.82 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.75 |
+| 42 | Nocturne | +0.82 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.84 |
+| 43 | Lux | +0.82 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | −0.24 |
+| 44 | LeBlanc | +0.82 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.23 |
+| 45 | Vel'Koz | +0.82 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | −0.19 |
+| 46 | Riven | +0.82 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.47 |
+| 47 | Warwick | +0.82 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.41 |
+| 48 | Trundle | +0.82 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.69 |
+| 49 | Milio | +0.82 | +1.00 | +1.00 | +0.98 | +0.25 | +1.00 | −0.30 |
+| 50 | Gwen | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.49 |
+| 51 | Yunara | +0.82 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | −0.13 |
+| 52 | Corki | +0.82 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | −0.06 |
+| 53 | Cassiopeia | +0.82 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.05 |
+| 54 | Illaoi | +0.82 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | −0.06 |
+| 55 | Aurelion Sol | +0.82 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | −0.04 |
+| 56 | Zed | +0.82 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.62 |
+| 57 | Kalista | +0.82 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | −0.26 |
+| 58 | Twisted Fate | +0.81 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | −0.19 |
+| 59 | Lucian | +0.81 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.05 |
+| 60 | Lillia | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.33 |
+| 61 | Janna | +0.81 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | −0.21 |
+| 62 | Volibear | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.55 |
+| 63 | Lissandra | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.20 |
+| 64 | Yone | +0.81 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.19 |
+| 65 | Swain | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.11 |
+| 66 | Zoe | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.10 |
+| 67 | Karma | +0.81 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.12 |
+| 68 | Malzahar | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.03 |
+| 69 | Twitch | +0.81 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | −0.17 |
+| 70 | Tahm Kench | +0.81 | +1.00 | +1.00 | +1.00 | +0.16 | – | +0.09 |
+| 71 | Kindred | +0.81 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.13 |
+| 72 | Nautilus | +0.81 | +1.00 | +1.00 | +1.00 | +0.15 | – | +0.10 |
+| 73 | Fiora | +0.81 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.77 |
+| 74 | Zilean | +0.81 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | −0.32 |
+| 75 | Kha'Zix | +0.81 | +1.00 | +1.00 | +1.00 | −0.06 | – | +0.72 |
+| 76 | Teemo | +0.81 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | −0.32 |
+| 77 | Samira | +0.81 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.08 |
+| 78 | Amumu | +0.81 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.36 |
+| 79 | Jhin | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.17 |
+| 80 | Hwei | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.09 |
+| 81 | Ivern | +0.81 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | −0.24 |
+| 82 | Ryze | +0.80 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | −0.29 |
+| 83 | Garen | +0.80 | +1.00 | +1.00 | +1.00 | +0.25 | – | −0.27 |
+| 84 | Seraphine | +0.80 | +0.98 | +1.00 | +1.00 | +0.06 | +1.00 | −0.00 |
+| 85 | Wukong | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.33 |
+| 86 | Kayn | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.32 |
+| 87 | Diana | +0.80 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.13 |
+| 88 | Syndra | +0.80 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | −0.35 |
+| 89 | Yasuo | +0.80 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.09 |
+| 90 | Shen | +0.80 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.15 |
+| 91 | Aurora | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.17 |
+| 92 | Rell | +0.80 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.26 |
+| 93 | Vex | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.14 |
+| 94 | Kennen | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.14 |
+| 95 | Skarner | +0.80 | +1.00 | +1.00 | +1.00 | +0.17 | – | −0.12 |
+| 96 | Rek'Sai | +0.80 | +1.00 | +1.00 | +1.00 | +0.15 | – | −0.07 |
+| 97 | Dr. Mundo | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.28 |
+| 98 | Miss Fortune | +0.80 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | −0.27 |
+| 99 | Gragas | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.19 |
+| 100 | Varus | +0.80 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | −0.03 |
+| 101 | Smolder | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.12 |
+| 102 | Graves | +0.80 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.39 |
+| 103 | Blitzcrank | +0.80 | +1.00 | +1.00 | +1.00 | +0.14 | – | −0.09 |
+| 104 | Vi | +0.80 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.32 |
+| 105 | Mordekaiser | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.22 |
+| 106 | Tryndamere | +0.79 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.55 |
+| 107 | Taric | +0.79 | +1.00 | +1.00 | +1.00 | +0.10 | – | −0.01 |
+| 108 | Ezreal | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.31 |
+| 109 | Jinx | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.31 |
+| 110 | Brand | +0.79 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | −0.15 |
+| 111 | Viktor | +0.79 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | −0.15 |
+| 112 | Sejuani | +0.79 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.24 |
+| 113 | Leona | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.15 |
+| 114 | Kled | +0.79 | +1.00 | +1.00 | +1.00 | +0.13 | – | −0.16 |
+| 115 | Jayce | +0.79 | +1.00 | +1.00 | +1.00 | +0.12 | – | −0.13 |
+| 116 | Pantheon | +0.79 | +1.00 | +1.00 | +1.00 | +0.10 | – | −0.11 |
+| 117 | Heimerdinger | +0.79 | +0.92 | +1.00 | +1.00 | +0.24 | +0.74 | −0.06 |
+| 118 | Lee Sin | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.06 |
+| 119 | Azir | +0.79 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | −0.02 |
+| 120 | Zac | +0.79 | +1.00 | +1.00 | +1.00 | +0.09 | – | −0.12 |
+| 121 | Ornn | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.08 |
+| 122 | Alistar | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.08 |
+| 123 | Maokai | +0.78 | +1.00 | +1.00 | +1.00 | +0.08 | – | −0.11 |
+| 124 | Viego | +0.78 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.04 |
+| 125 | Xin Zhao | +0.78 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.06 |
+| 126 | Sett | +0.78 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.18 |
+| 127 | Aatrox | +0.78 | +1.00 | +1.00 | +1.00 | +0.14 | – | −0.31 |
+| 128 | Sion | +0.78 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.12 |
+| 129 | Briar | +0.78 | +1.00 | +1.00 | +1.00 | +0.10 | – | −0.23 |
+| 130 | Irelia | +0.78 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.07 |
+| 131 | Zaahen | +0.78 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.10 |
+| 132 | Galio | +0.78 | +1.00 | +1.00 | +1.00 | +0.08 | – | −0.21 |
+| 133 | Kai'Sa | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | −0.32 |
+| 134 | Soraka | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | +0.86 | −0.16 |
+| 135 | Hecarim | +0.78 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.23 |
+| 136 | Renekton | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.04 |
+| 137 | Kassadin | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.04 |
+| 138 | Singed | +0.77 | +0.98 | +1.00 | +1.00 | +0.03 | – | −0.04 |
+| 139 | Cho'Gath | +0.77 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.25 |
+| 140 | Rumble | +0.77 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.17 |
+| 141 | Nidalee | +0.77 | +1.00 | +1.00 | +1.00 | −0.10 | +0.99 | −0.31 |
+| 142 | Fizz | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.20 |
+| 143 | Braum | +0.76 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.11 |
+| 144 | Shaco | +0.76 | +1.00 | +1.00 | +1.00 | −0.06 | – | −0.10 |
+| 145 | Naafiri | +0.76 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.31 |
+| 146 | Talon | +0.76 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.17 |
+| 147 | Rammus | +0.76 | +1.00 | +1.00 | +1.00 | −0.09 | – | −0.09 |
+| 148 | Ekko | +0.75 | +1.00 | +1.00 | +1.00 | −0.10 | – | −0.24 |
+| 149 | Bard | +0.74 | +0.96 | +1.00 | +0.96 | +0.14 | +0.49 | −0.17 |
+| 150 | Akali | +0.73 | +1.00 | +1.00 | +1.00 | −0.22 | – | −0.18 |
+| 151 | Elise | +0.63 | +1.00 | +1.00 | +1.00 | +0.29 | −1.00 | −0.30 |
+| 152 | Nunu & Willump | +0.56 | +1.00 | +1.00 | +0.00 | +0.08 | – | −0.09 |
+| 153 | Anivia | +0.52 | +0.82 | +0.99 | +0.35 | −0.11 | +0.10 | +0.08 |
+| 154 | Caitlyn | +0.47 | +1.00 | +1.00 | −0.65 | +0.13 | +1.00 | −0.33 |
+| 155 | Sona | +0.40 | +1.00 | +1.00 | −1.00 | +0.01 | +1.00 | −0.00 |
+| 156 | Nami | +0.40 | −0.14 | +0.84 | +0.78 | +0.03 | +0.76 | −0.34 |
+| 157 | Senna | +0.36 | +0.94 | +0.94 | −1.00 | +0.08 | +0.83 | −0.15 |
+| 158 | Ziggs | +0.31 | +1.00 | −1.00 | +1.00 | +0.07 | +1.00 | −0.03 |
+| 159 | Evelynn | +0.25 | +0.00 | +0.03 | +1.00 | +0.10 | – | +0.01 |
+| 160 | Katarina | +0.18 | +1.00 | −1.00 | +1.00 | −0.15 | – | −0.23 |
+| 161 | Renata Glasc | +0.16 | +1.00 | +1.00 | −1.00 | +0.05 | −1.00 | −0.84 |
+| 162 | Zyra | −0.04 | +0.04 | +1.00 | −1.00 | +0.10 | −1.00 | −0.17 |
+| 163 | Karthus | −0.12 | −0.12 | −0.15 | −0.18 | −0.00 | −0.09 | −0.09 |
+| 164 | Pyke | −0.27 | +1.00 | −1.00 | −1.00 | −0.17 | – | −0.37 |
+| 165 | Xerath | −0.34 | −1.00 | −0.01 | −1.00 | +0.04 | +1.00 | +0.15 |
+| 166 | Veigar | −0.36 | −0.53 | −0.82 | −0.66 | +0.08 | +1.00 | −0.10 |
+| 167 | Vladimir | −0.57 | −1.00 | +0.00 | −1.00 | −0.09 | −1.00 | −0.03 |
+| 168 | Fiddlesticks | −0.61 | −1.00 | −1.00 | −1.00 | −0.03 | +1.00 | −0.14 |
+| 169 | Thresh | −0.69 | −0.95 | −0.70 | −1.00 | +0.11 | −0.80 | −0.20 |
+| 170 | Taliyah | −0.78 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.03 |
+| 171 | Locke | −0.79 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.05 |
+| 172 | Yuumi | −0.83 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | −0.45 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Qiyana's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,69 +189,69 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Qiyana` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Fizz (net +1.53)
+#### 1. Fizz (net +1.53)
 
 - **0.80** untargetable: Playful makes Fizz untargetable, dodging Qiyana's Supreme Display of Talent. Untargetable for 0.75 s; Supreme Display of Talent takes 0.69 s to land, enough to react. (Fizz E Playful → Qiyana R Supreme Display of Talent)
 - **0.74** untargetable: Playful makes Fizz untargetable, dodging Qiyana's Audacity. Untargetable for 0.75 s; Audacity takes 1.08 s to land, enough to react. (Fizz E Playful → Qiyana E Audacity)
 - **0.70** untargetable: Playful makes Fizz untargetable, dodging Qiyana's Elemental Wrath. Untargetable for 0.75 s; Elemental Wrath takes 0.54 s to land, enough to react. (Fizz E Playful → Qiyana Q Elemental Wrath)
 
-### 2. Sivir (net +1.47)
+#### 2. Sivir (net +1.47)
 
 - **0.80** spell shield: Spell Shield's spell shield blocks Qiyana's Supreme Display of Talent. Spell shield for 1.5 s, long enough to use ahead of Supreme Display of Talent. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Qiyana R Supreme Display of Talent)
 - **0.51** spell shield: Spell Shield's spell shield blocks Qiyana's Audacity. Spell shield for 1.5 s, long enough to use ahead of Audacity. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Qiyana E Audacity)
 - **0.51** spell shield: Spell Shield's spell shield blocks Qiyana's Elemental Wrath. Spell shield for 1.5 s, long enough to use ahead of Elemental Wrath. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Qiyana Q Elemental Wrath)
 
-### 3. Kled (net +1.44)
+#### 3. Kled (net +1.44)
 
 - **0.80** cc immunity: Chaaaaaaaarge!!! makes Kled immune to Qiyana's Supreme Display of Talent (airborne, stun). Immune for ?; Supreme Display of Talent takes 0.69 s to land, enough to react. (Kled R Chaaaaaaaarge!!! → Qiyana R Supreme Display of Talent)
 - **0.32** cc immunity: Chaaaaaaaarge!!! makes Kled immune to Qiyana's Elemental Wrath (slow, root). Immune for ?; Elemental Wrath takes 0.54 s to land, enough to react. (Kled R Chaaaaaaaarge!!! → Qiyana Q Elemental Wrath)
 - **0.18** reveal: Bear Trap on a Rope reveals Qiyana through Elemental Wrath's stealth. (Kled Q Bear Trap on a Rope → Qiyana Q Elemental Wrath)
 
-### 4. Morgana (net +1.37)
+#### 4. Morgana (net +1.37)
 
 - **0.80** cc immunity: Black Shield makes Morgana immune to Qiyana's Supreme Display of Talent (airborne, stun). Immune for 5 s, long enough to use ahead of Supreme Display of Talent. (Morgana E Black Shield → Qiyana R Supreme Display of Talent)
 - **0.54** cc immunity: Black Shield makes Morgana immune to Qiyana's Elemental Wrath (slow, root). Immune for 5 s, long enough to use ahead of Elemental Wrath. (Morgana E Black Shield → Qiyana Q Elemental Wrath)
 - **0.18** reveal: Soul Shackles reveals Qiyana through Elemental Wrath's stealth. (Morgana R Soul Shackles → Qiyana Q Elemental Wrath)
 
-### 5. Fiora (net +1.36)
+#### 5. Fiora (net +1.36)
 
 - **0.90** parry: Riposte parries Qiyana's Supreme Display of Talent and stuns back. Parry for 0.75 s; Supreme Display of Talent takes 0.69 s to land, enough to react. Negating Supreme Display of Talent's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Qiyana R Supreme Display of Talent)
 - **0.64** parry: Riposte parries Qiyana's Elemental Wrath and stuns back. Parry for 0.75 s; Elemental Wrath takes 0.54 s to land, enough to react. Negating Elemental Wrath's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Qiyana Q Elemental Wrath)
 - **0.53** parry: Riposte parries Qiyana's Audacity. Parry for 0.75 s; Audacity takes 1.08 s to land, enough to react. (Fiora W Riposte → Qiyana E Audacity)
 
-### 6. Nocturne (net +1.35)
+#### 6. Nocturne (net +1.35)
 
 - **0.80** spell shield: Shroud of Darkness's spell shield blocks Qiyana's Supreme Display of Talent. Spell shield for 1.5 s, long enough to use ahead of Supreme Display of Talent. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Qiyana R Supreme Display of Talent)
 - **0.63** spell shield: Shroud of Darkness's spell shield blocks Qiyana's Elemental Wrath. Spell shield for 1.5 s, long enough to use ahead of Elemental Wrath. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Qiyana Q Elemental Wrath)
 - **0.60** spell shield: Shroud of Darkness's spell shield blocks Qiyana's Audacity. Spell shield for 1.5 s, long enough to use ahead of Audacity. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Qiyana E Audacity)
 
-### 7. Maokai (net +1.32)
+#### 7. Maokai (net +1.32)
 
 - **0.80** untargetable: Twisted Advance makes Maokai untargetable, dodging Qiyana's Supreme Display of Talent. Untargetable for 1.4 s; Supreme Display of Talent takes 0.69 s to land, enough to react. (Maokai W Twisted Advance → Qiyana R Supreme Display of Talent)
 - **0.70** untargetable: Twisted Advance makes Maokai untargetable, dodging Qiyana's Elemental Wrath. Untargetable for 1.4 s; Elemental Wrath takes 0.54 s to land, enough to react. (Maokai W Twisted Advance → Qiyana Q Elemental Wrath)
 - **0.66** untargetable: Twisted Advance makes Maokai untargetable, dodging Qiyana's Audacity. Untargetable for 1.4 s; Audacity takes 1.08 s to land, enough to react. (Maokai W Twisted Advance → Qiyana E Audacity)
 
-### 8. Xayah (net +1.30)
+#### 8. Xayah (net +1.30)
 
 - **0.80** untargetable: Featherstorm makes Xayah untargetable, dodging Qiyana's Supreme Display of Talent. Untargetable for 1.5 s, long enough to use ahead of Supreme Display of Talent. (Xayah R Featherstorm → Qiyana R Supreme Display of Talent)
 - **0.35** untargetable: Featherstorm makes Xayah untargetable, dodging Qiyana's Audacity. Untargetable for 1.5 s, long enough to use ahead of Audacity. (Xayah R Featherstorm → Qiyana E Audacity)
 - **0.32** untargetable: Featherstorm makes Xayah untargetable, dodging Qiyana's Elemental Wrath. Untargetable for 1.5 s, long enough to use ahead of Elemental Wrath. (Xayah R Featherstorm → Qiyana Q Elemental Wrath)
 
-### 9. Bard (net +1.28)
+#### 9. Bard (net +1.28)
 
 - **0.80** untargetable: Tempered Fate makes Bard untargetable, dodging Qiyana's Supreme Display of Talent. Untargetable for 2.5 s, long enough to use ahead of Supreme Display of Talent. (Bard R Tempered Fate → Qiyana R Supreme Display of Talent)
 - **0.36** untargetable: Tempered Fate makes Bard untargetable, dodging Qiyana's Audacity. Untargetable for 2.5 s, long enough to use ahead of Audacity. (Bard R Tempered Fate → Qiyana E Audacity)
 - **0.33** untargetable: Tempered Fate makes Bard untargetable, dodging Qiyana's Elemental Wrath. Untargetable for 2.5 s, long enough to use ahead of Elemental Wrath. (Bard R Tempered Fate → Qiyana Q Elemental Wrath)
 
-### 10. Rengar (net +1.28)
+#### 10. Rengar (net +1.28)
 
 - **0.64** cleanse: Battle Roar cleanses Qiyana's Supreme Display of Talent (airborne, stun) after it lands. 10 s cooldown; usable while crowd controlled. (Rengar W Battle Roar → Qiyana R Supreme Display of Talent)
 - **0.56** cleanse: Battle Roar cleanses Qiyana's Elemental Wrath (slow, root) after it lands. 10 s cooldown; usable while crowd controlled. (Rengar W Battle Roar → Qiyana Q Elemental Wrath)
 - **0.18** reveal: Bola Strike reveals Qiyana through Elemental Wrath's stealth. (Rengar E Bola Strike → Qiyana Q Elemental Wrath)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

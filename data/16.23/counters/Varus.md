@@ -1,5 +1,186 @@
 # Counters to Varus (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Varus: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Varus wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Varus --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Jarvan IV | +0.86 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.90 |
+| 2 | Master Yi | +0.85 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.99 |
+| 3 | K'Sante | +0.85 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.82 |
+| 4 | Fiora | +0.85 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.95 |
+| 5 | Udyr | +0.84 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.86 |
+| 6 | Olaf | +0.84 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.94 |
+| 7 | Tristana | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.21 |
+| 8 | Yorick | +0.83 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.81 |
+| 9 | Poppy | +0.83 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.22 |
+| 10 | Xayah | +0.82 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.62 |
+| 11 | Camille | +0.82 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.30 |
+| 12 | Yasuo | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.21 |
+| 13 | Vel'Koz | +0.82 | +1.00 | +1.00 | +1.00 | +0.25 | – | +0.02 |
+| 14 | Dr. Mundo | +0.82 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.44 |
+| 15 | Wukong | +0.82 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.34 |
+| 16 | Nocturne | +0.82 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | +0.77 |
+| 17 | Sylas | +0.82 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | −0.11 |
+| 18 | Riven | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.11 |
+| 19 | Kassadin | +0.81 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.58 |
+| 20 | Vi | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.05 |
+| 21 | Sion | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | +0.94 | +0.32 |
+| 22 | Galio | +0.81 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.12 |
+| 23 | Jax | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.12 |
+| 24 | Trundle | +0.80 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.30 |
+| 25 | Shyvana | +0.80 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | +0.40 |
+| 26 | Orianna | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.20 |
+| 27 | Azir | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.21 |
+| 28 | Zeri | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.15 |
+| 29 | Tahm Kench | +0.80 | +1.00 | +1.00 | +0.96 | −0.03 | +0.99 | +0.18 |
+| 30 | Lee Sin | +0.80 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.14 |
+| 31 | Mel | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.17 |
+| 32 | Gragas | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.07 |
+| 33 | Rammus | +0.79 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | +0.31 |
+| 34 | Maokai | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.07 |
+| 35 | Miss Fortune | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.22 |
+| 36 | Rumble | +0.79 | +0.98 | +0.98 | +1.00 | −0.07 | +1.00 | +0.26 |
+| 37 | Nasus | +0.79 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | −0.10 |
+| 38 | Heimerdinger | +0.78 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.03 |
+| 39 | Vayne | +0.78 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.06 |
+| 40 | Corki | +0.78 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.07 |
+| 41 | Cassiopeia | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.07 |
+| 42 | Jinx | +0.78 | +0.98 | +0.98 | +1.00 | +0.05 | – | +0.05 |
+| 43 | Kayle | +0.78 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.12 |
+| 44 | Gangplank | +0.78 | +1.00 | +1.00 | +1.00 | −0.06 | +0.62 | +0.47 |
+| 45 | Anivia | +0.78 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.20 |
+| 46 | Yunara | +0.78 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.05 |
+| 47 | Lulu | +0.78 | +1.00 | +1.00 | +1.00 | +0.02 | – | −0.12 |
+| 48 | Kog'Maw | +0.77 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.06 |
+| 49 | Jhin | +0.77 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.25 |
+| 50 | Bel'Veth | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | +0.89 | −0.34 |
+| 51 | Ashe | +0.77 | +1.00 | +1.00 | +1.00 | +0.02 | – | −0.20 |
+| 52 | Aphelios | +0.77 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.21 |
+| 53 | Draven | +0.76 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.19 |
+| 54 | Kai'Sa | +0.76 | +1.00 | +1.00 | +1.00 | −0.08 | – | −0.14 |
+| 55 | Twisted Fate | +0.76 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.26 |
+| 56 | Volibear | +0.75 | +1.00 | +1.00 | +1.00 | −0.02 | +0.41 | +0.33 |
+| 57 | Smolder | +0.75 | +1.00 | +1.00 | +1.00 | −0.10 | – | −0.16 |
+| 58 | Leona | +0.74 | +0.91 | +0.91 | +1.00 | −0.03 | +0.99 | −0.10 |
+| 59 | Sett | +0.72 | +1.00 | +0.68 | +1.00 | −0.01 | +1.00 | +0.13 |
+| 60 | Braum | +0.68 | +0.66 | +0.91 | +1.00 | −0.02 | +0.99 | −0.07 |
+| 61 | Xin Zhao | +0.64 | +1.00 | +0.30 | +1.00 | +0.06 | +1.00 | +0.17 |
+| 62 | Zac | +0.64 | +0.73 | +0.73 | +1.00 | −0.01 | +1.00 | −0.51 |
+| 63 | Gwen | +0.64 | +0.19 | +1.00 | +1.00 | +0.19 | +1.00 | +0.19 |
+| 64 | Zed | +0.61 | +1.00 | +1.00 | +1.00 | −0.06 | −1.00 | +0.34 |
+| 65 | Diana | +0.61 | +1.00 | +1.00 | +1.00 | +0.05 | −1.00 | −0.04 |
+| 66 | Ivern | +0.57 | +1.00 | +1.00 | +1.00 | −0.16 | −1.00 | −0.05 |
+| 67 | Hwei | +0.57 | +0.61 | +0.64 | +1.00 | +0.07 | – | −0.19 |
+| 68 | Twitch | +0.53 | +1.00 | +1.00 | +0.00 | −0.03 | – | −0.36 |
+| 69 | Zaahen | +0.47 | −0.21 | +1.00 | +1.00 | −0.16 | +1.00 | −0.03 |
+| 70 | Pantheon | +0.42 | −0.54 | +1.00 | +1.00 | −0.04 | +1.00 | +0.14 |
+| 71 | Viego | +0.39 | +0.56 | +0.57 | +1.00 | −0.08 | −0.80 | +0.10 |
+| 72 | Naafiri | +0.39 | +1.00 | +1.00 | −1.00 | +0.01 | +1.00 | −0.24 |
+| 73 | Fizz | +0.35 | +1.00 | −0.83 | +1.00 | −0.04 | +1.00 | +0.22 |
+| 74 | Ziggs | +0.34 | +1.00 | +1.00 | −1.00 | +0.10 | – | −0.15 |
+| 75 | Alistar | +0.33 | +1.00 | −0.11 | +0.00 | −0.01 | +1.00 | +0.07 |
+| 76 | Aurora | +0.32 | +1.00 | +1.00 | −1.00 | +0.00 | – | −0.22 |
+| 77 | Warwick | +0.32 | −1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.31 |
+| 78 | Kennen | +0.32 | −0.78 | +1.00 | +1.00 | +0.01 | – | +0.58 |
+| 79 | Kalista | +0.31 | +1.00 | +1.00 | −1.00 | −0.07 | – | −0.15 |
+| 80 | Tryndamere | +0.31 | +1.00 | −1.00 | +1.00 | −0.04 | +1.00 | +0.34 |
+| 81 | Renekton | +0.29 | −1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.13 |
+| 82 | Kayn | +0.29 | −0.96 | +0.97 | +1.00 | −0.02 | +0.81 | +0.07 |
+| 83 | Cho'Gath | +0.28 | +1.00 | −0.29 | +0.77 | −0.04 | −0.23 | −0.48 |
+| 84 | Mordekaiser | +0.27 | −0.48 | +0.87 | +0.98 | −0.11 | −0.12 | +0.13 |
+| 85 | Irelia | +0.24 | −1.00 | +0.98 | +0.85 | +0.01 | +0.79 | −0.03 |
+| 86 | Caitlyn | +0.24 | +0.39 | +0.71 | −0.18 | −0.01 | – | −0.39 |
+| 87 | Zilean | +0.23 | −0.99 | +1.00 | +1.00 | −0.05 | – | +0.20 |
+| 88 | Amumu | +0.22 | −0.33 | +0.09 | +1.00 | +0.03 | +0.70 | +0.20 |
+| 89 | Rengar | +0.20 | −0.93 | +1.00 | +1.00 | +0.45 | −1.00 | +0.39 |
+| 90 | Darius | +0.19 | −0.77 | +1.00 | +1.00 | −0.03 | −0.73 | +0.24 |
+| 91 | Garen | +0.17 | −1.00 | +1.00 | +1.00 | +0.11 | −0.38 | −0.10 |
+| 92 | Samira | +0.13 | −1.00 | +0.68 | +1.00 | −0.07 | – | +0.17 |
+| 93 | Graves | +0.13 | +1.00 | +0.69 | −0.97 | +0.05 | −1.00 | −0.17 |
+| 94 | Quinn | +0.11 | −1.00 | +1.00 | +0.57 | −0.00 | – | −0.34 |
+| 95 | Evelynn | +0.09 | +0.73 | +0.73 | −1.00 | +0.09 | −0.94 | +0.09 |
+| 96 | Yone | +0.07 | +0.85 | +0.07 | −0.46 | −0.14 | −0.46 | −0.04 |
+| 97 | Aatrox | +0.07 | −0.32 | −0.46 | +1.00 | −0.10 | +1.00 | −0.49 |
+| 98 | Briar | +0.05 | +0.48 | +0.48 | −0.74 | −0.26 | −0.06 | +0.14 |
+| 99 | Fiddlesticks | +0.05 | +0.03 | +1.00 | −1.00 | −0.01 | – | −0.21 |
+| 100 | Milio | −0.06 | +1.00 | −0.42 | −1.00 | +0.02 | – | +0.01 |
+| 101 | Shaco | −0.10 | −0.83 | −0.08 | +1.00 | −0.02 | −0.62 | −0.14 |
+| 102 | Nilah | −0.10 | −0.71 | −0.21 | +1.00 | −0.03 | −0.95 | +0.59 |
+| 103 | Aurelion Sol | −0.11 | −0.84 | +1.00 | −1.00 | +0.43 | – | −0.07 |
+| 104 | Swain | −0.15 | −0.92 | +0.39 | −0.03 | +0.09 | – | −0.20 |
+| 105 | Malphite | −0.18 | −1.00 | −1.00 | +1.00 | +0.09 | +1.00 | +0.21 |
+| 106 | Sejuani | −0.20 | −1.00 | −0.96 | +1.00 | −0.10 | +1.00 | +0.05 |
+| 107 | Brand | −0.21 | −0.92 | −0.57 | +1.00 | −0.03 | – | −0.19 |
+| 108 | Urgot | −0.21 | −1.00 | −1.00 | +1.00 | −0.08 | +1.00 | +0.06 |
+| 109 | Ornn | −0.25 | −1.00 | −0.02 | +0.60 | −0.02 | −1.00 | −0.25 |
+| 110 | Annie | −0.32 | −1.00 | −1.00 | +1.00 | +0.05 | – | +0.17 |
+| 111 | Ahri | −0.32 | −1.00 | −0.90 | +0.89 | −0.04 | – | +0.25 |
+| 112 | Kindred | −0.34 | −1.00 | −1.00 | +1.00 | −0.02 | – | −0.14 |
+| 113 | Elise | −0.36 | −1.00 | −1.00 | +1.00 | −0.06 | – | −0.25 |
+| 114 | Jayce | −0.38 | −0.95 | −0.12 | −1.00 | +0.09 | +0.53 | +0.30 |
+| 115 | Rek'Sai | −0.39 | −1.00 | −1.00 | +1.00 | +0.03 | −1.00 | +0.03 |
+| 116 | Illaoi | −0.39 | −1.00 | −0.95 | +1.00 | −0.03 | −1.00 | −0.04 |
+| 117 | Gnar | −0.40 | −0.91 | −0.25 | −0.01 | −0.00 | −1.00 | −0.19 |
+| 118 | Skarner | −0.40 | −1.00 | −1.00 | +1.00 | +0.12 | −1.00 | −0.43 |
+| 119 | Ekko | −0.43 | −1.00 | −1.00 | +1.00 | −0.08 | −1.00 | −0.37 |
+| 120 | Ezreal | −0.45 | −1.00 | −1.00 | +0.46 | +0.00 | – | +0.06 |
+| 121 | Teemo | −0.46 | +0.08 | −1.00 | −0.95 | +0.02 | – | +0.14 |
+| 122 | Ryze | −0.46 | −1.00 | +0.19 | −1.00 | −0.00 | – | −0.14 |
+| 123 | Neeko | −0.47 | +0.01 | −0.89 | −1.00 | −0.02 | – | −0.04 |
+| 124 | Shen | −0.49 | −1.00 | −1.00 | +0.50 | +0.04 | −1.00 | +0.12 |
+| 125 | Rakan | −0.52 | −1.00 | −1.00 | +0.00 | −0.01 | −0.21 | +0.06 |
+| 126 | Lillia | −0.54 | −0.52 | −0.52 | −0.93 | −0.00 | −1.00 | +0.23 |
+| 127 | Karthus | −0.54 | −1.00 | +0.00 | −1.00 | +0.01 | −0.88 | −0.07 |
+| 128 | Taric | −0.54 | −1.00 | −1.00 | +0.00 | +0.03 | −0.42 | −0.03 |
+| 129 | Rell | −0.54 | +0.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.14 |
+| 130 | Zoe | −0.57 | −1.00 | −0.22 | −1.00 | −0.02 | – | −0.08 |
+| 131 | Ambessa | −0.60 | −1.00 | −1.00 | −1.00 | −0.11 | +1.00 | +0.24 |
+| 132 | Xerath | −0.63 | −1.00 | −0.50 | −1.00 | −0.02 | – | +0.18 |
+| 133 | Sona | −0.66 | −1.00 | −0.58 | −1.00 | −0.00 | – | +0.12 |
+| 134 | Karma | −0.67 | −0.90 | −0.75 | −1.00 | −0.03 | – | +0.17 |
+| 135 | Nidalee | −0.73 | −0.86 | −0.86 | −1.00 | −0.03 | – | −0.44 |
+| 136 | Lux | −0.73 | −0.90 | −0.90 | −1.00 | +0.01 | – | −0.25 |
+| 137 | Taliyah | −0.74 | −1.00 | −1.00 | −1.00 | +0.15 | – | +0.20 |
+| 138 | Lucian | −0.75 | −1.00 | −0.89 | −1.00 | −0.01 | – | −0.03 |
+| 139 | Akali | −0.76 | −1.00 | −1.00 | −1.00 | −0.01 | −0.63 | +0.04 |
+| 140 | LeBlanc | −0.76 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.28 |
+| 141 | Syndra | −0.77 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.03 |
+| 142 | Lissandra | −0.77 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.28 |
+| 143 | Janna | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.02 |
+| 144 | Kled | −0.78 | −0.96 | −0.96 | −1.00 | −0.00 | −1.00 | +0.02 |
+| 145 | Sivir | −0.78 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.23 |
+| 146 | Vex | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.10 |
+| 147 | Nunu & Willump | −0.78 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | +0.04 |
+| 148 | Malzahar | −0.78 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.09 |
+| 149 | Viktor | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.01 |
+| 150 | Nami | −0.78 | −1.00 | −1.00 | −1.00 | −0.00 | – | −0.10 |
+| 151 | Nautilus | −0.78 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | +0.05 |
+| 152 | Senna | −0.79 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.36 |
+| 153 | Zyra | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.07 |
+| 154 | Veigar | −0.79 | −1.00 | −1.00 | −0.99 | −0.03 | – | −0.08 |
+| 155 | Soraka | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.33 |
+| 156 | Kha'Zix | −0.79 | −1.00 | −1.00 | −1.00 | −0.22 | −0.69 | +0.22 |
+| 157 | Talon | −0.79 | −1.00 | −0.92 | −1.00 | −0.04 | −1.00 | −0.14 |
+| 158 | Singed | −0.79 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | +0.02 |
+| 159 | Renata Glasc | −0.79 | −0.98 | −0.98 | −1.00 | −0.02 | – | −0.39 |
+| 160 | Blitzcrank | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.01 |
+| 161 | Seraphine | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.25 |
+| 162 | Qiyana | −0.80 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | +0.03 |
+| 163 | Hecarim | −0.80 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.22 |
+| 164 | Katarina | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.13 |
+| 165 | Morgana | −0.80 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.15 |
+| 166 | Bard | −0.81 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.22 |
+| 167 | Akshan | −0.81 | −1.00 | −1.00 | −1.00 | −0.12 | – | −0.21 |
+| 168 | Yuumi | −0.81 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | −0.09 |
+| 169 | Locke | −0.82 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.06 |
+| 170 | Thresh | −0.82 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | −0.21 |
+| 171 | Vladimir | −0.83 | −1.00 | −1.00 | −1.00 | −0.27 | −1.00 | +0.22 |
+| 172 | Pyke | −0.84 | −1.00 | −1.00 | −1.00 | −0.23 | −1.00 | −0.02 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Varus's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,70 +189,70 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Varus` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Yasuo (net +1.11)
+#### 1. Yasuo (net +1.11)
 
 - **0.80** projectile block: Wind Wall blocks Varus's Chain of Corruption, a projectile. Wind Wall for 4 s, long enough to use ahead of Chain of Corruption. (Yasuo W Wind Wall → Varus R Chain of Corruption)
 - **0.37** projectile block: Wind Wall blocks Varus's Piercing Arrow, a projectile. Wind Wall for 4 s, long enough to use ahead of Piercing Arrow. (Yasuo W Wind Wall → Varus Q Piercing Arrow)
 - **0.34** projectile block: Wind Wall blocks Varus's Hail of Arrows, a projectile. Wind Wall for 4 s, long enough to use ahead of Hail of Arrows. (Yasuo W Wind Wall → Varus E Hail of Arrows)
 - Watch out: Varus's basic attacks reach 400 units farther than Yasuo's (575 vs 175 attack range).
 
-### 2. Braum (net +1.07)
+#### 2. Braum (net +1.07)
 
 - **0.80** projectile block: Unbreakable blocks Varus's Chain of Corruption, a projectile. Unbreakable for 4 s, long enough to use ahead of Chain of Corruption. (Braum E Unbreakable → Varus R Chain of Corruption)
 - **0.45** projectile block: Unbreakable blocks Varus's Hail of Arrows, a projectile. Unbreakable for 4 s, long enough to use ahead of Hail of Arrows. (Braum E Unbreakable → Varus E Hail of Arrows)
 - **0.45** projectile block: Unbreakable blocks Varus's Piercing Arrow, a projectile. Unbreakable for 4 s, long enough to use ahead of Piercing Arrow. (Braum E Unbreakable → Varus Q Piercing Arrow)
 - Watch out: Varus's basic attacks reach 450 units farther than Braum's (575 vs 125 attack range).
 
-### 3. Mel (net +1.04)
+#### 3. Mel (net +1.04)
 
 - **0.80** projectile block: Rebuttal blocks Varus's Chain of Corruption, a projectile. Rebuttal for ?; Chain of Corruption takes 1.16 s to land, enough to react. (Mel W Rebuttal → Varus R Chain of Corruption)
 - **0.32** projectile block: Rebuttal blocks Varus's Piercing Arrow, a projectile. Rebuttal for ?; Piercing Arrow takes 0.47 s to land, enough to react. (Mel W Rebuttal → Varus Q Piercing Arrow)
 - **0.21** projectile block: Rebuttal blocks Varus's basic attacks, which are projectiles. Rebuttal lasts ? on a 24 s cooldown. (Mel W Rebuttal → Varus basic attacks)
 
-### 4. Fizz (net +0.73)
+#### 4. Fizz (net +0.73)
 
 - **0.80** untargetable: Playful makes Fizz untargetable, dodging Varus's Chain of Corruption. Untargetable for 0.75 s; Chain of Corruption takes 1.16 s to land, enough to react. (Fizz E Playful → Varus R Chain of Corruption)
 - **0.06** interrupt: Chum the Waters's airborne interrupts Varus's Piercing Arrow (charge-up). Chum the Waters must land during the charge-up. Varus can release Piercing Arrow early instead of charging it fully. (Fizz R Chum the Waters → Varus Q Piercing Arrow)
 - Watch out: Varus's basic attacks reach 400 units farther than Fizz's (575 vs 175 attack range).
 
-### 5. Samira (net +0.63)
+#### 5. Samira (net +0.63)
 
 - **0.80** projectile block: Blade Whirl blocks Varus's Chain of Corruption, a projectile. Blade Whirl for 0.75 s; Chain of Corruption takes 1.16 s to land, enough to react. (Samira W Blade Whirl → Varus R Chain of Corruption)
 - **0.33** projectile block: Blade Whirl blocks Varus's Piercing Arrow, a projectile. Blade Whirl for 0.75 s; Piercing Arrow takes 0.47 s to land, enough to react. (Samira W Blade Whirl → Varus Q Piercing Arrow)
 - **0.22** projectile block: Blade Whirl blocks Varus's basic attacks, which are projectiles. Blade Whirl lasts 0.75 s on a 22 s cooldown. (Samira W Blade Whirl → Varus basic attacks)
 - Watch out: Hail of Arrows's Grievous Wounds cuts Samira's healing from Flair by 40%.
 
-### 6. Xayah (net +0.61)
+#### 6. Xayah (net +0.61)
 
 - **0.61** untargetable: Featherstorm makes Xayah untargetable, dodging Varus's Chain of Corruption. Untargetable for 1.5 s, long enough to use ahead of Chain of Corruption. (Xayah R Featherstorm → Varus R Chain of Corruption)
 
-### 7. Shaco (net +0.60)
+#### 7. Shaco (net +0.60)
 
 - **0.68** untargetable: Hallucinate makes Shaco untargetable, dodging Varus's Chain of Corruption. Untargetable for 0.5 s; Chain of Corruption takes 1.16 s to land, enough to react. (Shaco R Hallucinate → Varus R Chain of Corruption)
 - **0.10** interrupt: Jack in the Box's fear interrupts Varus's Piercing Arrow (charge-up). Jack in the Box must land during the charge-up. Varus can release Piercing Arrow early instead of charging it fully. (Shaco W Jack in the Box → Varus Q Piercing Arrow)
 - Watch out: Varus's basic attacks reach 450 units farther than Shaco's (575 vs 125 attack range).
 
-### 8. Morgana (net +0.56)
+#### 8. Morgana (net +0.56)
 
 - **0.80** cc immunity: Black Shield makes Morgana immune to Varus's Chain of Corruption (root). Immune for 5 s, long enough to use ahead of Chain of Corruption. (Morgana E Black Shield → Varus R Chain of Corruption)
 - **0.09** cc immunity: Black Shield makes Morgana immune to Varus's Hail of Arrows (slow). Immune for 5 s, long enough to use ahead of Hail of Arrows. (Morgana E Black Shield → Varus E Hail of Arrows)
 - Watch out: Varus's basic attacks reach 125 units farther than Morgana's (575 vs 450 attack range).
 
-### 9. Maokai (net +0.52)
+#### 9. Maokai (net +0.52)
 
 - **0.80** untargetable: Twisted Advance makes Maokai untargetable, dodging Varus's Chain of Corruption. Untargetable for 1.4 s; Chain of Corruption takes 1.16 s to land, enough to react. (Maokai W Twisted Advance → Varus R Chain of Corruption)
 - **0.11** interrupt: Bramble Smash's airborne interrupts Varus's Piercing Arrow (charge-up). Bramble Smash must land during the charge-up. Varus can release Piercing Arrow early instead of charging it fully. (Maokai Q Bramble Smash → Varus Q Piercing Arrow)
 - Watch out: Varus's basic attacks reach 450 units farther than Maokai's (575 vs 125 attack range).
 
-### 10. Nocturne (net +0.52)
+#### 10. Nocturne (net +0.52)
 
 - **0.80** spell shield: Shroud of Darkness's spell shield blocks Varus's Chain of Corruption. Spell shield for 1.5 s, long enough to use ahead of Chain of Corruption. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Varus R Chain of Corruption)
 - **0.11** interrupt: Unspeakable Horror's fear interrupts Varus's Piercing Arrow (charge-up). Unspeakable Horror must land during the charge-up. Varus can release Piercing Arrow early instead of charging it fully. (Nocturne E Unspeakable Horror → Varus Q Piercing Arrow)
 - Watch out: Varus's basic attacks reach 450 units farther than Nocturne's (575 vs 125 attack range).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

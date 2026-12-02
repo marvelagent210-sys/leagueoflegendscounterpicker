@@ -1,5 +1,186 @@
 # Counters to Katarina (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Katarina: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Katarina wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Katarina --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Rengar | +0.89 | +1.00 | +1.00 | +1.00 | +0.54 | – | +0.42 |
+| 2 | Vayne | +0.89 | +1.00 | +1.00 | +1.00 | +0.34 | +1.00 | +0.70 |
+| 3 | Aurelion Sol | +0.88 | +1.00 | +1.00 | +1.00 | +0.52 | +1.00 | −0.05 |
+| 4 | Kayle | +0.87 | +1.00 | +1.00 | +1.00 | +0.48 | +1.00 | −0.08 |
+| 5 | K'Sante | +0.87 | +1.00 | +1.00 | +1.00 | +0.36 | – | +0.53 |
+| 6 | Udyr | +0.86 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.93 |
+| 7 | Shyvana | +0.86 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | +0.60 |
+| 8 | Nilah | +0.86 | +1.00 | +1.00 | +1.00 | +0.32 | +1.00 | +0.32 |
+| 9 | Yorick | +0.86 | +1.00 | +1.00 | +1.00 | +0.22 | – | +0.88 |
+| 10 | Trundle | +0.86 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.89 |
+| 11 | Nasus | +0.86 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.75 |
+| 12 | Olaf | +0.86 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.61 |
+| 13 | Heimerdinger | +0.85 | +0.99 | +1.00 | +1.00 | +0.34 | +1.00 | +0.03 |
+| 14 | Master Yi | +0.85 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.81 |
+| 15 | Jayce | +0.85 | +1.00 | +1.00 | +1.00 | +0.24 | – | +0.53 |
+| 16 | Urgot | +0.85 | +1.00 | +1.00 | +1.00 | +0.39 | +1.00 | −0.23 |
+| 17 | Gangplank | +0.85 | +1.00 | +1.00 | +1.00 | +0.23 | – | +0.54 |
+| 18 | Rakan | +0.85 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.55 |
+| 19 | Poppy | +0.84 | +1.00 | +1.00 | +1.00 | +0.25 | – | +0.46 |
+| 20 | Zeri | +0.84 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.50 |
+| 21 | Jarvan IV | +0.84 | +1.00 | +1.00 | +1.00 | +0.16 | – | +0.67 |
+| 22 | Lillia | +0.84 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.36 |
+| 23 | Garen | +0.84 | +1.00 | +1.00 | +1.00 | +0.27 | – | +0.26 |
+| 24 | Tahm Kench | +0.84 | +1.00 | +1.00 | +1.00 | +0.29 | – | +0.18 |
+| 25 | Ashe | +0.83 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.44 |
+| 26 | Ziggs | +0.83 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.12 |
+| 27 | Annie | +0.83 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.15 |
+| 28 | Ambessa | +0.83 | +1.00 | +1.00 | +1.00 | +0.23 | – | +0.24 |
+| 29 | Malphite | +0.83 | +1.00 | +1.00 | +1.00 | +0.16 | – | +0.45 |
+| 30 | Jax | +0.83 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.30 |
+| 31 | Fiddlesticks | +0.83 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.07 |
+| 32 | Kassadin | +0.83 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.52 |
+| 33 | Fiora | +0.83 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.56 |
+| 34 | Bel'Veth | +0.83 | +1.00 | +1.00 | +1.00 | +0.35 | – | −0.20 |
+| 35 | Lulu | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.09 |
+| 36 | Viego | +0.82 | +1.00 | +1.00 | +1.00 | +0.18 | – | +0.28 |
+| 37 | Yasuo | +0.82 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.52 |
+| 38 | Nautilus | +0.82 | +1.00 | +1.00 | +1.00 | +0.19 | – | +0.24 |
+| 39 | Teemo | +0.82 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.14 |
+| 40 | Ahri | +0.82 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.14 |
+| 41 | Sion | +0.82 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.45 |
+| 42 | Cassiopeia | +0.82 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.03 |
+| 43 | Zed | +0.82 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.60 |
+| 44 | Mel | +0.82 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.10 |
+| 45 | Vel'Koz | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | −0.02 |
+| 46 | Tristana | +0.82 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | −0.29 |
+| 47 | Kog'Maw | +0.82 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.08 |
+| 48 | Nunu & Willump | +0.82 | +1.00 | +1.00 | +1.00 | +0.18 | – | +0.21 |
+| 49 | Gwen | +0.82 | +1.00 | +1.00 | +1.00 | +0.17 | – | +0.22 |
+| 50 | Rell | +0.82 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.14 |
+| 51 | Volibear | +0.82 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.45 |
+| 52 | Kalista | +0.82 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | −0.32 |
+| 53 | Camille | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.59 |
+| 54 | Orianna | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.06 |
+| 55 | Pantheon | +0.81 | +1.00 | +1.00 | +1.00 | +0.17 | – | +0.15 |
+| 56 | Hwei | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.00 |
+| 57 | Fizz | +0.81 | +1.00 | +1.00 | +1.00 | +0.16 | – | +0.18 |
+| 58 | Skarner | +0.81 | +1.00 | +1.00 | +1.00 | +0.20 | – | +0.04 |
+| 59 | Ornn | +0.81 | +1.00 | +1.00 | +1.00 | +0.21 | – | +0.01 |
+| 60 | Aurora | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.23 |
+| 61 | Amumu | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.45 |
+| 62 | Rammus | +0.81 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.38 |
+| 63 | Lucian | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | −0.01 |
+| 64 | Hecarim | +0.81 | +1.00 | +1.00 | +1.00 | +0.15 | – | +0.16 |
+| 65 | Dr. Mundo | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.43 |
+| 66 | Smolder | +0.81 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | −0.24 |
+| 67 | Mordekaiser | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.30 |
+| 68 | Samira | +0.81 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | −0.26 |
+| 69 | Aphelios | +0.81 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | −0.43 |
+| 70 | Shen | +0.81 | +1.00 | +1.00 | +1.00 | +0.15 | – | +0.13 |
+| 71 | Diana | +0.81 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.25 |
+| 72 | Janna | +0.81 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.14 |
+| 73 | Morgana | +0.81 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.14 |
+| 74 | Kha'Zix | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.65 |
+| 75 | Azir | +0.81 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.02 |
+| 76 | Blitzcrank | +0.81 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.18 |
+| 77 | Neeko | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.16 |
+| 78 | Zilean | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.17 |
+| 79 | Kennen | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.12 |
+| 80 | Soraka | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.01 |
+| 81 | Braum | +0.81 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.16 |
+| 82 | Ivern | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.08 |
+| 83 | Lux | +0.81 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | −0.12 |
+| 84 | Karma | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.02 |
+| 85 | Gragas | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.24 |
+| 86 | Sett | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.33 |
+| 87 | Nocturne | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.40 |
+| 88 | Twitch | +0.80 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.26 |
+| 89 | Illaoi | +0.80 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | −0.18 |
+| 90 | Lee Sin | +0.80 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.12 |
+| 91 | Darius | +0.80 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.09 |
+| 92 | Gnar | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.06 |
+| 93 | Miss Fortune | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | −0.13 |
+| 94 | Warwick | +0.80 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.01 |
+| 95 | Galio | +0.80 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.05 |
+| 96 | Irelia | +0.80 | +1.00 | +1.00 | +1.00 | +0.14 | – | −0.01 |
+| 97 | Singed | +0.80 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.15 |
+| 98 | Swain | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | −0.19 |
+| 99 | Riven | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.22 |
+| 100 | Leona | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.32 |
+| 101 | Varus | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.13 |
+| 102 | Tryndamere | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.24 |
+| 103 | Zoe | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.20 |
+| 104 | Draven | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.12 |
+| 105 | Naafiri | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.14 |
+| 106 | Kled | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.20 |
+| 107 | Yone | +0.80 | +1.00 | +1.00 | +1.00 | +0.15 | – | −0.08 |
+| 108 | Caitlyn | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.16 |
+| 109 | Akshan | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.12 |
+| 110 | Kindred | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.14 |
+| 111 | Ezreal | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.15 |
+| 112 | Kayn | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.20 |
+| 113 | Brand | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.18 |
+| 114 | Maokai | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.19 |
+| 115 | Sejuani | +0.80 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.06 |
+| 116 | Briar | +0.79 | +1.00 | +1.00 | +1.00 | +0.11 | – | −0.03 |
+| 117 | Zac | +0.79 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.02 |
+| 118 | Kai'Sa | +0.79 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | −0.40 |
+| 119 | Sivir | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | −0.02 |
+| 120 | Taric | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.07 |
+| 121 | Alistar | +0.79 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.01 |
+| 122 | Xayah | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.33 |
+| 123 | Zaahen | +0.79 | +1.00 | +1.00 | +1.00 | +0.12 | – | −0.09 |
+| 124 | Jhin | +0.79 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | −0.39 |
+| 125 | Xin Zhao | +0.79 | +1.00 | +1.00 | +1.00 | +0.15 | – | −0.18 |
+| 126 | Twisted Fate | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.24 |
+| 127 | Rek'Sai | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.15 |
+| 128 | Jinx | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.30 |
+| 129 | Vi | +0.79 | +1.00 | +1.00 | +1.00 | +0.10 | – | −0.05 |
+| 130 | Yunara | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.27 |
+| 131 | Quinn | +0.79 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | −0.50 |
+| 132 | Xerath | +0.79 | +1.00 | +0.93 | +0.97 | +0.05 | +1.00 | +0.09 |
+| 133 | Rumble | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.04 |
+| 134 | Graves | +0.79 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | −0.74 |
+| 135 | Nidalee | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.36 |
+| 136 | Ekko | +0.78 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.11 |
+| 137 | Milio | +0.78 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.47 |
+| 138 | Corki | +0.78 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | −0.32 |
+| 139 | Bard | +0.78 | +1.00 | +0.95 | +1.00 | +0.10 | +1.00 | −0.38 |
+| 140 | Wukong | +0.78 | +1.00 | +1.00 | +1.00 | +0.08 | – | −0.17 |
+| 141 | Shaco | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.09 |
+| 142 | Evelynn | +0.78 | +1.00 | +1.00 | +1.00 | +0.02 | – | −0.06 |
+| 143 | Cho'Gath | +0.78 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.24 |
+| 144 | Renekton | +0.77 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.15 |
+| 145 | Talon | +0.77 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.01 |
+| 146 | Aatrox | +0.76 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.47 |
+| 147 | Nami | +0.76 | +1.00 | +1.00 | +0.88 | +0.04 | +0.90 | −0.27 |
+| 148 | Pyke | +0.74 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.53 |
+| 149 | Seraphine | +0.68 | +1.00 | +1.00 | +1.00 | −0.00 | +0.00 | −0.32 |
+| 150 | Anivia | +0.66 | +1.00 | +1.00 | +0.35 | −0.10 | +1.00 | +0.13 |
+| 151 | Elise | +0.62 | +1.00 | +1.00 | +1.00 | +0.19 | −1.00 | −0.14 |
+| 152 | Vex | +0.62 | +0.22 | +1.00 | +1.00 | +0.01 | +1.00 | +0.23 |
+| 153 | Akali | +0.62 | +0.43 | +1.00 | +1.00 | −0.05 | – | +0.07 |
+| 154 | Syndra | +0.61 | +1.00 | +1.00 | +1.00 | +0.10 | −1.00 | −0.04 |
+| 155 | Lissandra | +0.61 | +1.00 | +1.00 | +1.00 | +0.00 | −1.00 | +0.14 |
+| 156 | Renata Glasc | +0.59 | +1.00 | +1.00 | +1.00 | +0.04 | −1.00 | −0.40 |
+| 157 | LeBlanc | +0.41 | +1.00 | +0.59 | +0.59 | +0.03 | −1.00 | −0.22 |
+| 158 | Viktor | +0.21 | +1.00 | −1.00 | +1.00 | +0.04 | +0.00 | −0.00 |
+| 159 | Karthus | −0.06 | −0.16 | −0.06 | −0.06 | +0.12 | −0.06 | −0.13 |
+| 160 | Sona | −0.07 | +1.00 | −0.50 | −0.50 | +0.01 | −1.00 | +0.07 |
+| 161 | Senna | −0.09 | +1.00 | −1.00 | −1.00 | +0.12 | +1.00 | −0.07 |
+| 162 | Ryze | −0.17 | +1.00 | −0.75 | −0.75 | +0.03 | −0.75 | −0.20 |
+| 163 | Sylas | −0.18 | +1.00 | −1.00 | −1.00 | +0.23 | – | +0.09 |
+| 164 | Qiyana | −0.18 | +1.00 | −1.00 | −1.00 | +0.15 | – | +0.23 |
+| 165 | Locke | −0.22 | +0.99 | −1.00 | −1.00 | +0.02 | – | +0.01 |
+| 166 | Zyra | −0.31 | +1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.26 |
+| 167 | Thresh | −0.44 | +0.50 | −1.00 | −1.00 | +0.01 | −1.00 | −0.31 |
+| 168 | Taliyah | −0.79 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | +0.11 |
+| 169 | Malzahar | −0.80 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.09 |
+| 170 | Veigar | −0.81 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.12 |
+| 171 | Vladimir | −0.81 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.20 |
+| 172 | Yuumi | −0.82 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.28 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Katarina's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,69 +189,69 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Katarina` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Rell (net +1.32)
+#### 1. Rell (net +1.32)
 
 - **0.28** interrupt: Ferromancy: Crash Down's airborne interrupts Katarina's Death Lotus (normal channel). Ferromancy: Crash Down must land during the channel. (Rell W Ferromancy: Crash Down → Katarina R Death Lotus)
 - **0.28** interrupt: Ferromancy: Mount Up's airborne interrupts Katarina's Death Lotus (normal channel). Ferromancy: Mount Up must land during the channel. (Rell W Ferromancy: Mount Up → Katarina R Death Lotus)
 - **0.28** interrupt: Full Tilt's stun interrupts Katarina's Death Lotus (normal channel). Full Tilt must land during the channel. (Rell E Full Tilt → Katarina R Death Lotus)
 
-### 2. Yasuo (net +1.26)
+#### 2. Yasuo (net +1.26)
 
 - **0.55** projectile block: Wind Wall blocks Katarina's Death Lotus, a projectile. Wind Wall for 4 s, long enough to use ahead of Death Lotus. (Yasuo W Wind Wall → Katarina R Death Lotus)
 - **0.29** projectile block: Wind Wall blocks Katarina's Bouncing Blade, a projectile. Wind Wall for 4 s, long enough to use ahead of Bouncing Blade. (Yasuo W Wind Wall → Katarina Q Bouncing Blade)
 - **0.28** interrupt: Last Breath's airborne interrupts Katarina's Death Lotus (normal channel). Last Breath must land during the channel. (Yasuo R Last Breath → Katarina R Death Lotus)
 
-### 3. Braum (net +1.22)
+#### 3. Braum (net +1.22)
 
 - **0.55** projectile block: Unbreakable blocks Katarina's Death Lotus, a projectile. Unbreakable for 4 s, long enough to use ahead of Death Lotus. (Braum E Unbreakable → Katarina R Death Lotus)
 - **0.42** projectile block: Unbreakable blocks Katarina's Bouncing Blade, a projectile. Unbreakable for 4 s, long enough to use ahead of Bouncing Blade. (Braum E Unbreakable → Katarina Q Bouncing Blade)
 - **0.28** interrupt: Concussive Blows's stun interrupts Katarina's Death Lotus (normal channel). Concussive Blows must land during the channel. (Braum I Concussive Blows → Katarina R Death Lotus)
 
-### 4. Lulu (net +1.00)
+#### 4. Lulu (net +1.00)
 
 - **0.36** range: Lulu's basic attacks reach 425 units farther than Katarina's (550 vs 125 attack range). Katarina closes the gap with Shunpo. (Lulu basic attacks → Katarina basic attacks)
 - **0.30** disarm: Whimsy disarms Katarina for 2 s: no basic attacks. Disarm for 2 s on a 18 s cooldown. (Lulu W Whimsy → Katarina basic attacks)
 - **0.28** interrupt: Whimsy's polymorph interrupts Katarina's Death Lotus (normal channel). Whimsy must land during the channel. (Lulu W Whimsy → Katarina R Death Lotus)
 
-### 5. Taliyah (net +1.00)
+#### 5. Taliyah (net +1.00)
 
 - **0.28** interrupt: Seismic Shove's airborne interrupts Katarina's Death Lotus (normal channel). Seismic Shove must land during the channel. (Taliyah W Seismic Shove → Katarina R Death Lotus)
 - **0.28** interrupt: Unraveled Earth's stun interrupts Katarina's Death Lotus (normal channel). Unraveled Earth must land during the channel. (Taliyah E Unraveled Earth → Katarina R Death Lotus)
 - **0.27** range: Taliyah's basic attacks reach 400 units farther than Katarina's (525 vs 125 attack range). Katarina closes the gap with Shunpo. (Taliyah basic attacks → Katarina basic attacks)
 
-### 6. Gnar (net +0.89)
+#### 6. Gnar (net +0.89)
 
 - **0.33** range: Gnar's basic attacks reach 386.765 units farther than Katarina's (511.765 vs 125 attack range). Katarina closes the gap with Shunpo. (Gnar basic attacks → Katarina basic attacks)
 - **0.28** interrupt: GNAR!'s airborne interrupts Katarina's Death Lotus (normal channel). GNAR! must land during the channel. (Gnar R GNAR! → Katarina R Death Lotus)
 - **0.28** interrupt: Wallop's stun interrupts Katarina's Death Lotus (normal channel). Wallop must land during the channel. (Gnar W Wallop → Katarina R Death Lotus)
 
-### 7. Rammus (net +0.88)
+#### 7. Rammus (net +0.88)
 
 - **0.32** attack reflect: Defensive Ball Curl deals damage back to Katarina for each basic attack. Defensive Ball Curl lasts 7 s on a 7 s cooldown. (Rammus W Defensive Ball Curl → Katarina basic attacks)
 - **0.28** interrupt: Frenzying Taunt's taunt interrupts Katarina's Death Lotus (normal channel). Frenzying Taunt must land during the channel. (Rammus E Frenzying Taunt → Katarina R Death Lotus)
 - **0.28** interrupt: Powerball's airborne interrupts Katarina's Death Lotus (normal channel). Powerball must land during the channel. (Rammus Q Powerball → Katarina R Death Lotus)
 
-### 8. Xayah (net +0.85)
+#### 8. Xayah (net +0.85)
 
 - **0.38** range: Xayah's basic attacks reach 400 units farther than Katarina's (525 vs 125 attack range). Katarina closes the gap with Shunpo. (Xayah basic attacks → Katarina basic attacks)
 - **0.37** untargetable: Featherstorm makes Xayah untargetable, dodging Katarina's Death Lotus. Untargetable for 1.5 s, long enough to use ahead of Death Lotus. (Xayah R Featherstorm → Katarina R Death Lotus)
 - **0.20** untargetable: Featherstorm makes Xayah untargetable, dodging Katarina's Bouncing Blade. Untargetable for 1.5 s, long enough to use ahead of Bouncing Blade. (Xayah R Featherstorm → Katarina Q Bouncing Blade)
 
-### 9. Blitzcrank (net +0.84)
+#### 9. Blitzcrank (net +0.84)
 
 - **0.28** interrupt: Power Fist's airborne interrupts Katarina's Death Lotus (normal channel). Power Fist must land during the channel. (Blitzcrank E Power Fist → Katarina R Death Lotus)
 - **0.28** interrupt: Rocket Grab's airborne interrupts Katarina's Death Lotus (normal channel). Rocket Grab must land during the channel. (Blitzcrank Q Rocket Grab → Katarina R Death Lotus)
 - **0.28** interrupt: Static Field's silence interrupts Katarina's Death Lotus (normal channel). Static Field must land during the channel. (Blitzcrank R Static Field → Katarina R Death Lotus)
 
-### 10. Renata Glasc (net +0.84)
+#### 10. Renata Glasc (net +0.84)
 
 - **0.38** range: Renata Glasc's basic attacks reach 425 units farther than Katarina's (550 vs 125 attack range). Katarina closes the gap with Shunpo. (Renata Glasc basic attacks → Katarina basic attacks)
 - **0.28** interrupt: Handshake's airborne interrupts Katarina's Death Lotus (normal channel). Handshake must land during the channel. (Renata Glasc Q Handshake → Katarina R Death Lotus)
 - **0.18** interrupt: Hostile Takeover's berserk interrupts Katarina's Death Lotus (normal channel). Hostile Takeover must land during the channel. (Renata Glasc R Hostile Takeover → Katarina R Death Lotus)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

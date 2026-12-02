@@ -1,5 +1,186 @@
 # Counters to Rengar (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Rengar: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Rengar wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Rengar --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Vayne | +0.88 | +1.00 | +1.00 | +1.00 | +0.29 | +1.00 | +0.75 |
+| 2 | Nilah | +0.80 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | −0.24 |
+| 3 | K'Sante | +0.79 | +1.00 | +1.00 | +1.00 | −0.19 | +1.00 | +0.31 |
+| 4 | Morgana | +0.79 | +0.99 | +0.97 | +1.00 | +0.09 | +1.00 | −0.32 |
+| 5 | Graves | +0.79 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | −0.68 |
+| 6 | Yorick | +0.78 | +1.00 | +1.00 | +1.00 | −0.19 | – | +0.56 |
+| 7 | Corki | +0.77 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | −0.94 |
+| 8 | Ornn | +0.76 | +0.99 | +1.00 | +1.00 | −0.03 | – | −0.11 |
+| 9 | Tahm Kench | +0.76 | +1.00 | +1.00 | +1.00 | −0.17 | – | +0.15 |
+| 10 | Poppy | +0.76 | +1.00 | +1.00 | +1.00 | −0.23 | – | +0.31 |
+| 11 | Dr. Mundo | +0.75 | +1.00 | +1.00 | +1.00 | −0.11 | – | −0.10 |
+| 12 | Malphite | +0.75 | +0.95 | +1.00 | +1.00 | −0.15 | – | +0.19 |
+| 13 | Rammus | +0.75 | +1.00 | +1.00 | +1.00 | −0.17 | – | +0.02 |
+| 14 | Nasus | +0.74 | +1.00 | +1.00 | +1.00 | −0.38 | – | +0.55 |
+| 15 | Ashe | +0.74 | +1.00 | +1.00 | +1.00 | −0.36 | +1.00 | −0.07 |
+| 16 | Teemo | +0.74 | +1.00 | +1.00 | +1.00 | −0.39 | +1.00 | +0.01 |
+| 17 | Kog'Maw | +0.74 | +1.00 | +1.00 | +1.00 | −0.28 | +1.00 | −0.35 |
+| 18 | Cassiopeia | +0.74 | +0.98 | +0.89 | +0.96 | +0.10 | +0.80 | −0.31 |
+| 19 | Udyr | +0.73 | +1.00 | +1.00 | +1.00 | −0.31 | – | +0.12 |
+| 20 | Nocturne | +0.73 | +1.00 | +1.00 | +1.00 | −0.50 | – | +0.65 |
+| 21 | Aphelios | +0.73 | +1.00 | +1.00 | +1.00 | −0.28 | +1.00 | −0.58 |
+| 22 | Kayle | +0.73 | +1.00 | +1.00 | +1.00 | −0.24 | +1.00 | −0.72 |
+| 23 | Xayah | +0.73 | +1.00 | +1.00 | +1.00 | −0.43 | +1.00 | −0.13 |
+| 24 | Volibear | +0.73 | +1.00 | +1.00 | +1.00 | −0.33 | – | +0.07 |
+| 25 | Darius | +0.73 | +1.00 | +1.00 | +1.00 | −0.31 | – | +0.00 |
+| 26 | Master Yi | +0.73 | +1.00 | +1.00 | +1.00 | −0.42 | – | +0.32 |
+| 27 | Xin Zhao | +0.73 | +1.00 | +1.00 | +1.00 | −0.25 | – | −0.19 |
+| 28 | Rell | +0.72 | +1.00 | +1.00 | +1.00 | −0.41 | +1.00 | −0.28 |
+| 29 | Jax | +0.72 | +1.00 | +1.00 | +1.00 | −0.37 | – | +0.09 |
+| 30 | Taric | +0.72 | +1.00 | +1.00 | +1.00 | −0.28 | – | −0.18 |
+| 31 | Garen | +0.72 | +1.00 | +1.00 | +1.00 | −0.11 | – | −0.70 |
+| 32 | Fiora | +0.72 | +1.00 | +1.00 | +1.00 | −0.38 | – | +0.10 |
+| 33 | Trundle | +0.72 | +1.00 | +1.00 | +1.00 | −0.44 | – | +0.28 |
+| 34 | Bel'Veth | +0.72 | +1.00 | +1.00 | +1.00 | −0.13 | – | −0.75 |
+| 35 | Pantheon | +0.72 | +1.00 | +1.00 | +1.00 | −0.45 | – | +0.22 |
+| 36 | Sett | +0.71 | +1.00 | +1.00 | +1.00 | −0.37 | – | −0.10 |
+| 37 | Lulu | +0.71 | +1.00 | +1.00 | +1.00 | −0.44 | +1.00 | −0.49 |
+| 38 | Shyvana | +0.71 | +1.00 | +1.00 | +1.00 | −0.41 | – | −0.02 |
+| 39 | Wukong | +0.71 | +1.00 | +1.00 | +1.00 | −0.28 | – | −0.39 |
+| 40 | Viego | +0.71 | +1.00 | +1.00 | +1.00 | −0.42 | – | −0.01 |
+| 41 | Gwen | +0.71 | +1.00 | +1.00 | +1.00 | −0.41 | – | −0.04 |
+| 42 | Gangplank | +0.71 | +1.00 | +1.00 | +1.00 | −0.29 | – | −0.42 |
+| 43 | Sion | +0.70 | +1.00 | +1.00 | +1.00 | −0.43 | – | −0.04 |
+| 44 | Yasuo | +0.70 | +1.00 | +1.00 | +1.00 | −0.43 | – | −0.05 |
+| 45 | Camille | +0.70 | +1.00 | +1.00 | +1.00 | −0.51 | – | +0.18 |
+| 46 | Skarner | +0.70 | +1.00 | +1.00 | +1.00 | −0.37 | – | −0.33 |
+| 47 | Renekton | +0.70 | +1.00 | +1.00 | +1.00 | −0.49 | – | −0.01 |
+| 48 | Warwick | +0.69 | +1.00 | +1.00 | +1.00 | −0.34 | – | −0.50 |
+| 49 | Braum | +0.69 | +1.00 | +1.00 | +1.00 | −0.49 | – | −0.04 |
+| 50 | Lee Sin | +0.69 | +1.00 | +1.00 | +1.00 | −0.41 | – | −0.32 |
+| 51 | Diana | +0.69 | +1.00 | +1.00 | +1.00 | −0.45 | – | −0.22 |
+| 52 | Irelia | +0.69 | +1.00 | +1.00 | +1.00 | −0.41 | – | −0.31 |
+| 53 | Fizz | +0.69 | +1.00 | +1.00 | +1.00 | −0.44 | – | −0.26 |
+| 54 | Vi | +0.69 | +1.00 | +1.00 | +1.00 | −0.48 | – | −0.16 |
+| 55 | Zaahen | +0.69 | +1.00 | +1.00 | +1.00 | −0.30 | – | −0.73 |
+| 56 | Yone | +0.69 | +1.00 | +1.00 | +1.00 | −0.43 | – | −0.37 |
+| 57 | Kai'Sa | +0.68 | +1.00 | +1.00 | +1.00 | −0.45 | +1.00 | −0.98 |
+| 58 | Alistar | +0.68 | +1.00 | +1.00 | +1.00 | −0.43 | – | −0.42 |
+| 59 | Cho'Gath | +0.68 | +1.00 | +1.00 | +1.00 | −0.42 | – | −0.45 |
+| 60 | Tryndamere | +0.68 | +1.00 | +1.00 | +1.00 | −0.49 | – | −0.36 |
+| 61 | Kled | +0.68 | +1.00 | +1.00 | +1.00 | −0.54 | – | −0.20 |
+| 62 | Ivern | +0.67 | +1.00 | +1.00 | +0.94 | −0.46 | +0.91 | −0.80 |
+| 63 | Olaf | +0.67 | +1.00 | +1.00 | +1.00 | −0.42 | – | −0.72 |
+| 64 | Mordekaiser | +0.67 | +0.87 | +1.00 | +1.00 | −0.46 | – | +0.03 |
+| 65 | Tristana | +0.66 | +1.00 | +1.00 | +1.00 | −0.15 | +0.08 | −0.41 |
+| 66 | Aatrox | +0.64 | +1.00 | +1.00 | +1.00 | −0.56 | – | −0.89 |
+| 67 | Gnar | +0.63 | +1.00 | +1.00 | +1.00 | −0.39 | +0.04 | −0.30 |
+| 68 | Urgot | +0.61 | +1.00 | +1.00 | +1.00 | +0.12 | −1.00 | −0.19 |
+| 69 | Kalista | +0.61 | +1.00 | +1.00 | +1.00 | −0.41 | +0.01 | −0.63 |
+| 70 | Elise | +0.54 | +1.00 | +1.00 | +1.00 | −0.22 | −1.00 | −0.57 |
+| 71 | Heimerdinger | +0.53 | +1.00 | +1.00 | +1.00 | −0.32 | −1.00 | −0.41 |
+| 72 | Illaoi | +0.52 | +0.41 | +1.00 | +1.00 | −0.42 | – | −0.39 |
+| 73 | Jhin | +0.50 | +0.91 | +1.00 | +1.00 | −0.39 | −1.00 | −0.40 |
+| 74 | Kayn | +0.43 | +1.00 | +1.00 | −0.13 | −0.46 | – | −0.42 |
+| 75 | Draven | +0.43 | +0.56 | +1.00 | +1.00 | −0.23 | −1.00 | −0.57 |
+| 76 | Amumu | +0.43 | +0.55 | +0.55 | +0.90 | −0.50 | – | +0.08 |
+| 77 | Twisted Fate | +0.34 | +1.00 | +1.00 | −1.00 | −0.37 | +1.00 | −0.05 |
+| 78 | Yunara | +0.34 | +0.25 | +0.25 | +1.00 | −0.41 | +1.00 | −0.53 |
+| 79 | Quinn | +0.32 | +1.00 | +1.00 | −1.00 | +0.09 | +0.49 | −0.85 |
+| 80 | Samira | +0.30 | −0.60 | +1.00 | +1.00 | −0.47 | +1.00 | −0.56 |
+| 81 | Jayce | +0.26 | +1.00 | −0.64 | +1.00 | −0.40 | – | +0.03 |
+| 82 | Zeri | +0.23 | +1.00 | −1.00 | +1.00 | −0.48 | +1.00 | +0.04 |
+| 83 | Maokai | +0.20 | +0.00 | +1.00 | +0.00 | −0.34 | – | −0.39 |
+| 84 | Riven | +0.16 | +1.00 | −1.00 | +1.00 | −0.28 | – | −0.29 |
+| 85 | Jarvan IV | +0.16 | −1.00 | +1.00 | +1.00 | −0.36 | – | −0.13 |
+| 86 | Kassadin | +0.14 | +1.00 | −1.00 | +1.00 | −0.47 | – | +0.01 |
+| 87 | Anivia | +0.14 | +0.06 | +0.01 | +1.00 | −0.50 | +0.03 | −0.12 |
+| 88 | Sejuani | +0.14 | −1.00 | +1.00 | +1.00 | −0.47 | – | −0.16 |
+| 89 | Zac | −0.00 | −1.00 | +0.54 | +0.92 | −0.41 | – | −0.26 |
+| 90 | Neeko | −0.06 | +0.89 | +0.39 | −1.00 | −0.39 | −1.00 | −0.48 |
+| 91 | Zed | −0.10 | +1.00 | −1.00 | +0.00 | −0.54 | – | −0.17 |
+| 92 | Varus | −0.20 | −1.00 | +0.93 | −1.00 | −0.45 | +1.00 | −0.39 |
+| 93 | Malzahar | −0.29 | −0.03 | +0.40 | −1.00 | −0.43 | −1.00 | −0.27 |
+| 94 | Gragas | −0.33 | −0.78 | −0.81 | +1.00 | −0.20 | −1.00 | −0.05 |
+| 95 | Ekko | −0.34 | +1.00 | −1.00 | −1.00 | −0.49 | – | −0.61 |
+| 96 | Vel'Koz | −0.37 | −1.00 | −1.00 | +0.85 | −0.36 | +0.25 | −0.26 |
+| 97 | Azir | −0.39 | −1.00 | +1.00 | −1.00 | −0.48 | −1.00 | −0.26 |
+| 98 | Leona | −0.39 | −0.48 | +0.20 | −1.00 | −0.46 | – | −0.19 |
+| 99 | Shen | −0.39 | −1.00 | −1.00 | +1.00 | −0.27 | – | −0.22 |
+| 100 | Ambessa | −0.41 | −1.00 | −1.00 | +1.00 | −0.32 | – | −0.39 |
+| 101 | Caitlyn | −0.43 | +0.81 | −1.00 | −1.00 | −0.43 | −0.87 | −0.56 |
+| 102 | Rakan | −0.45 | −1.00 | −1.00 | +1.00 | −0.40 | −1.00 | +0.13 |
+| 103 | Kennen | −0.46 | −1.00 | −1.00 | +1.00 | −0.39 | −1.00 | −0.05 |
+| 104 | Kindred | −0.48 | −1.00 | −1.00 | +1.00 | −0.41 | −1.00 | −0.34 |
+| 105 | Miss Fortune | −0.48 | −1.00 | −1.00 | +1.00 | −0.43 | −1.00 | −0.32 |
+| 106 | Lucian | −0.49 | −1.00 | −1.00 | +1.00 | −0.46 | −1.00 | −0.41 |
+| 107 | Orianna | −0.49 | −1.00 | −0.99 | +1.00 | −0.45 | −1.00 | −0.51 |
+| 108 | Jinx | −0.53 | −0.52 | −0.39 | −1.00 | −0.40 | −0.13 | −0.68 |
+| 109 | Smolder | −0.55 | +0.00 | −1.00 | −0.50 | −0.44 | −1.00 | −0.68 |
+| 110 | Kha'Zix | −0.59 | +0.00 | −1.00 | −1.00 | −0.56 | – | +0.14 |
+| 111 | Fiddlesticks | −0.59 | +0.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.51 |
+| 112 | Rek'Sai | −0.62 | −1.00 | +0.00 | −1.00 | −0.45 | – | −0.89 |
+| 113 | Ezreal | −0.65 | −0.99 | −0.78 | −0.36 | +0.04 | −0.95 | −0.81 |
+| 114 | Brand | −0.70 | −1.00 | −1.00 | −0.58 | −0.51 | +0.10 | −0.44 |
+| 115 | Aurelion Sol | −0.75 | −1.00 | −1.00 | −1.00 | +0.51 | −1.00 | −0.47 |
+| 116 | Singed | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.28 |
+| 117 | Karma | −0.79 | −1.00 | −0.87 | −0.96 | −0.13 | −1.00 | −0.29 |
+| 118 | Veigar | −0.80 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.22 |
+| 119 | Syndra | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.28 |
+| 120 | Xerath | −0.81 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.34 |
+| 121 | Hwei | −0.82 | −1.00 | −0.71 | −1.00 | −0.52 | −1.00 | −0.21 |
+| 122 | Milio | −0.82 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | −0.83 |
+| 123 | Sylas | −0.83 | −1.00 | −1.00 | −1.00 | −0.28 | – | −0.18 |
+| 124 | Zoe | −0.83 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.51 |
+| 125 | Senna | −0.84 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | −0.48 |
+| 126 | LeBlanc | −0.84 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.59 |
+| 127 | Shaco | −0.85 | −1.00 | −1.00 | −1.00 | −0.27 | – | −0.42 |
+| 128 | Nunu & Willump | −0.85 | −1.00 | −1.00 | −1.00 | −0.42 | – | −0.01 |
+| 129 | Lillia | −0.86 | −1.00 | −1.00 | −1.00 | −0.49 | −1.00 | +0.34 |
+| 130 | Ahri | −0.86 | −1.00 | −1.00 | −1.00 | −0.41 | −1.00 | +0.08 |
+| 131 | Taliyah | −0.86 | −1.00 | −1.00 | −1.00 | −0.34 | −1.00 | −0.16 |
+| 132 | Nautilus | −0.86 | −1.00 | −1.00 | −1.00 | −0.40 | −1.00 | −0.08 |
+| 133 | Karthus | −0.87 | −1.00 | −1.00 | −1.00 | −0.37 | −1.00 | −0.27 |
+| 134 | Naafiri | −0.87 | −1.00 | −1.00 | −1.00 | −0.41 | – | −0.38 |
+| 135 | Swain | −0.87 | −1.00 | −1.00 | −1.00 | −0.39 | −1.00 | −0.21 |
+| 136 | Briar | −0.87 | −1.00 | −1.00 | −1.00 | −0.39 | – | −0.47 |
+| 137 | Locke | −0.87 | −1.00 | −1.00 | −1.00 | −0.51 | – | −0.13 |
+| 138 | Annie | −0.87 | −1.00 | −1.00 | −1.00 | −0.44 | −1.00 | −0.12 |
+| 139 | Blitzcrank | −0.87 | −1.00 | −1.00 | −1.00 | −0.40 | −1.00 | −0.24 |
+| 140 | Akali | −0.87 | −1.00 | −1.00 | −1.00 | −0.43 | – | −0.42 |
+| 141 | Ziggs | −0.87 | −1.00 | −1.00 | −1.00 | −0.38 | −1.00 | −0.34 |
+| 142 | Qiyana | −0.88 | −1.00 | −1.00 | −1.00 | −0.44 | – | −0.47 |
+| 143 | Mel | −0.88 | −1.00 | −1.00 | −1.00 | −0.41 | −1.00 | −0.32 |
+| 144 | Ryze | −0.88 | −1.00 | −1.00 | −1.00 | −0.48 | −1.00 | −0.14 |
+| 145 | Evelynn | −0.88 | −1.00 | −1.00 | −1.00 | −0.43 | – | −0.57 |
+| 146 | Hecarim | −0.88 | −1.00 | −1.00 | −1.00 | −0.36 | – | −0.78 |
+| 147 | Zyra | −0.88 | −1.00 | −1.00 | −1.00 | −0.45 | −1.00 | −0.29 |
+| 148 | Lissandra | −0.88 | −1.00 | −1.00 | −1.00 | −0.48 | −1.00 | −0.21 |
+| 149 | Talon | −0.88 | −1.00 | −1.00 | −1.00 | −0.53 | – | −0.32 |
+| 150 | Vex | −0.88 | −1.00 | −1.00 | −1.00 | −0.51 | −0.99 | −0.20 |
+| 151 | Viktor | −0.89 | −1.00 | −1.00 | −1.00 | −0.45 | −1.00 | −0.37 |
+| 152 | Twitch | −0.89 | −1.00 | −1.00 | −1.00 | −0.44 | −1.00 | −0.41 |
+| 153 | Sona | −0.89 | −1.00 | −1.00 | −1.00 | −0.48 | −1.00 | −0.30 |
+| 154 | Akshan | −0.89 | −1.00 | −1.00 | −1.00 | −0.43 | −1.00 | −0.48 |
+| 155 | Galio | −0.89 | −1.00 | −1.00 | −1.00 | −0.47 | – | −0.60 |
+| 156 | Aurora | −0.89 | −1.00 | −1.00 | −1.00 | −0.47 | −1.00 | −0.38 |
+| 157 | Rumble | −0.89 | −1.00 | −1.00 | −1.00 | −0.49 | – | −0.54 |
+| 158 | Lux | −0.89 | −1.00 | −1.00 | −1.00 | −0.45 | −1.00 | −0.46 |
+| 159 | Katarina | −0.89 | −1.00 | −1.00 | −1.00 | −0.54 | – | −0.42 |
+| 160 | Vladimir | −0.90 | −1.00 | −1.00 | −1.00 | −0.52 | −1.00 | −0.34 |
+| 161 | Janna | −0.90 | −1.00 | −1.00 | −1.00 | −0.34 | −1.00 | −0.89 |
+| 162 | Nidalee | −0.90 | −1.00 | −1.00 | −1.00 | −0.44 | −1.00 | −0.61 |
+| 163 | Nami | −0.90 | −1.00 | −1.00 | −1.00 | −0.49 | −1.00 | −0.49 |
+| 164 | Renata Glasc | −0.90 | −1.00 | −1.00 | −1.00 | −0.43 | −1.00 | −0.68 |
+| 165 | Bard | −0.90 | −1.00 | −1.00 | −1.00 | −0.41 | −1.00 | −0.74 |
+| 166 | Sivir | −0.90 | −1.00 | −1.00 | −1.00 | −0.51 | −1.00 | −0.47 |
+| 167 | Soraka | −0.91 | −1.00 | −1.00 | −1.00 | −0.54 | −1.00 | −0.51 |
+| 168 | Seraphine | −0.91 | −1.00 | −1.00 | −1.00 | −0.46 | −1.00 | −0.75 |
+| 169 | Thresh | −0.91 | −1.00 | −1.00 | −1.00 | −0.40 | −1.00 | −0.95 |
+| 170 | Zilean | −0.91 | −1.00 | −1.00 | −1.00 | −0.54 | −1.00 | −0.58 |
+| 171 | Yuumi | −0.92 | −1.00 | −1.00 | −1.00 | −0.56 | −1.00 | −0.78 |
+| 172 | Pyke | −0.93 | −1.00 | −1.00 | −1.00 | −0.56 | −1.00 | −0.96 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Rengar's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,35 +189,35 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Rengar` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Sivir (net +1.45)
+#### 1. Sivir (net +1.45)
 
 - **0.94** range: Sivir's basic attacks reach 375 units farther than Rengar's (500 vs 125 attack range). Rengar has no dash or blink to close the gap. (Sivir basic attacks → Rengar basic attacks)
 - **0.51** spell shield: Spell Shield's spell shield blocks Rengar's Bola Strike. Spell shield for 1.5 s, long enough to use ahead of Bola Strike. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Rengar E Bola Strike)
 
-### 2. Yuumi (net +1.36)
+#### 2. Yuumi (net +1.36)
 
 - **0.70** untargetable: You and Me! makes Yuumi untargetable, dodging Rengar's Bola Strike. Untargetable for ?; Bola Strike takes 0.92 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Rengar E Bola Strike)
 - **0.64** range: Yuumi's basic attacks reach 300 units farther than Rengar's (425 vs 125 attack range). Rengar has no dash or blink to close the gap. (Yuumi basic attacks → Rengar basic attacks)
 - **0.33** untargetable: You and Me! makes Yuumi untargetable, dodging Rengar's Thrill of the Hunt. Untargetable for ?; Thrill of the Hunt lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Rengar R Thrill of the Hunt)
 - Watch out: Battle Roar cleanses Yuumi's Final Chapter (slow) after it lands.
 
-### 3. Vladimir (net +1.06)
+#### 3. Vladimir (net +1.06)
 
 - **0.55** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Rengar's Thrill of the Hunt. Untargetable for 2 s, long enough to use ahead of Thrill of the Hunt. (Vladimir W Sanguine Pool → Rengar R Thrill of the Hunt)
 - **0.54** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Rengar's Bola Strike. Untargetable for 2 s, long enough to use ahead of Bola Strike. (Vladimir W Sanguine Pool → Rengar E Bola Strike)
 - **0.36** range: Vladimir's basic attacks reach 325 units farther than Rengar's (450 vs 125 attack range). Rengar has no dash or blink to close the gap. (Vladimir basic attacks → Rengar basic attacks)
 - Watch out: Battle Roar cleanses Vladimir's Sanguine Pool (slow) after it lands.
 
-### 4. Kayle (net +1.01)
+#### 4. Kayle (net +1.01)
 
 - **0.72** range: Kayle's basic attacks reach 500 units farther than Rengar's (625 vs 125 attack range). Rengar has no dash or blink to close the gap. (Kayle basic attacks → Rengar basic attacks)
 - **0.28** invulnerable: Divine Judgment makes Kayle invulnerable to Rengar's Thrill of the Hunt (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Thrill of the Hunt. (Kayle R Divine Judgment → Rengar R Thrill of the Hunt)
 - **0.17** invulnerable: Divine Judgment makes Kayle invulnerable to Rengar's Bola Strike (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Bola Strike. (Kayle R Divine Judgment → Rengar E Bola Strike)
 - Watch out: Battle Roar cleanses Kayle's Radiant Blast (slow) after it lands.
 
-### 5. Teemo (net +0.96)
+#### 5. Teemo (net +0.96)
 
 - **0.68** range: Teemo's basic attacks reach 375 units farther than Rengar's (500 vs 125 attack range). Rengar has no dash or blink to close the gap. (Teemo basic attacks → Rengar basic attacks)
 - **0.50** blind: Blinding Dart's blind makes Rengar's basic attacks miss for 3 s. Blind for 3 s on a 7 s cooldown. (Teemo Q Blinding Dart → Rengar basic attacks)
@@ -45,35 +226,35 @@ Run `npm run matchup -- <champion> Rengar` for the full ledger of a matchup, wit
     - The mark will however still linger for a very short period after that, allowing Rengar to consume it with a quick basic attack. [https://github.com/ArdaSenyurek/Rengar-Bugs/issues/108]. (Teemo Q Blinding Dart → Rengar R Thrill of the Hunt)
 - Watch out: Battle Roar cleanses Teemo's Blinding Dart (blind) after it lands.
 
-### 6. Xayah (net +0.92)
+#### 6. Xayah (net +0.92)
 
 - **0.77** range: Xayah's basic attacks reach 400 units farther than Rengar's (525 vs 125 attack range). Rengar has no dash or blink to close the gap. (Xayah basic attacks → Rengar basic attacks)
 - **0.48** untargetable: Featherstorm makes Xayah untargetable, dodging Rengar's Thrill of the Hunt. Untargetable for 1.5 s, long enough to use ahead of Thrill of the Hunt. (Xayah R Featherstorm → Rengar R Thrill of the Hunt)
 - **0.32** untargetable: Featherstorm makes Xayah untargetable, dodging Rengar's Bola Strike. Untargetable for 1.5 s, long enough to use ahead of Bola Strike. (Xayah R Featherstorm → Rengar E Bola Strike)
 - Watch out: Battle Roar cleanses Xayah's Bladecaller (root) after it lands.
 
-### 7. Kindred (net +0.86)
+#### 7. Kindred (net +0.86)
 
 - **0.94** range: Kindred's basic attacks reach 375 units farther than Rengar's (500 vs 125 attack range). Rengar has no dash or blink to close the gap. (Kindred basic attacks → Rengar basic attacks)
 - Watch out: Battle Roar cleanses Kindred's Mounting Dread (slow) after it lands.
 
-### 8. Zeri (net +0.80)
+#### 8. Zeri (net +0.80)
 
 - **0.88** range: Zeri's basic attacks reach 425 units farther than Rengar's (550 vs 125 attack range). Rengar has no dash or blink to close the gap. (Zeri basic attacks → Rengar basic attacks)
 - Watch out: Battle Roar cleanses Zeri's Ultrashock Laser (slow) after it lands.
 
-### 9. Master Yi (net +0.79)
+#### 9. Master Yi (net +0.79)
 
 - **0.51** untargetable: Alpha Strike makes Master Yi untargetable, dodging Rengar's Bola Strike. Untargetable for ?; Bola Strike takes 0.92 s to land, enough to react. (Master Yi Q Alpha Strike → Rengar E Bola Strike)
 - **0.33** untargetable: Alpha Strike makes Master Yi untargetable, dodging Rengar's Thrill of the Hunt. Untargetable for ?; Thrill of the Hunt lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Master Yi Q Alpha Strike → Rengar R Thrill of the Hunt)
 - **0.08** cc immunity: Highlander makes Master Yi immune to Rengar's Bola Strike (slow). Highlander lasts 7 s on a 85 s cooldown. (Master Yi R Highlander → Rengar E Bola Strike)
 
-### 10. Nidalee (net +0.74)
+#### 10. Nidalee (net +0.74)
 
 - **0.60** range: Nidalee's basic attacks reach 400 units farther than Rengar's (525 vs 125 attack range). Rengar has no dash or blink to close the gap. (Nidalee basic attacks → Rengar basic attacks)
 - **0.14** reveal: Prowl reveals Rengar through Thrill of the Hunt's stealth. (Nidalee I Prowl → Rengar R Thrill of the Hunt)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

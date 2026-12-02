@@ -1,5 +1,186 @@
 # Counters to Evelynn (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Evelynn: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Evelynn wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Evelynn --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Rengar | +0.88 | +1.00 | +1.00 | +1.00 | +0.43 | – | +0.57 |
+| 2 | Jax | +0.86 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | +0.52 |
+| 3 | Master Yi | +0.85 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.92 |
+| 4 | Trundle | +0.85 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +1.00 |
+| 5 | Zeri | +0.85 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.67 |
+| 6 | Udyr | +0.84 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +1.00 |
+| 7 | Olaf | +0.84 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.85 |
+| 8 | Jarvan IV | +0.84 | +1.00 | +1.00 | +1.00 | +0.15 | – | +0.72 |
+| 9 | Gangplank | +0.84 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.97 |
+| 10 | Miss Fortune | +0.83 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.36 |
+| 11 | Teemo | +0.83 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.34 |
+| 12 | Orianna | +0.83 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.31 |
+| 13 | Yorick | +0.83 | +1.00 | +1.00 | +1.00 | −0.03 | – | +1.00 |
+| 14 | Kennen | +0.83 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.24 |
+| 15 | Tryndamere | +0.83 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.51 |
+| 16 | Poppy | +0.83 | +1.00 | +1.00 | +1.00 | +0.16 | – | +0.42 |
+| 17 | Heimerdinger | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.09 |
+| 18 | Rakan | +0.82 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.57 |
+| 19 | Zilean | +0.82 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.33 |
+| 20 | Tristana | +0.82 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.08 |
+| 21 | Xayah | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.31 |
+| 22 | Fizz | +0.82 | +1.00 | +1.00 | +1.00 | +0.17 | – | +0.25 |
+| 23 | Kindred | +0.82 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.09 |
+| 24 | Kayle | +0.82 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.11 |
+| 25 | Mel | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.05 |
+| 26 | Samira | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.20 |
+| 27 | Cassiopeia | +0.81 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.00 |
+| 28 | Lucian | +0.81 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.21 |
+| 29 | Shaco | +0.81 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.26 |
+| 30 | Viktor | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.09 |
+| 31 | Zed | +0.81 | +1.00 | +1.00 | +1.00 | −0.06 | – | +0.74 |
+| 32 | Wukong | +0.81 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.51 |
+| 33 | Diana | +0.81 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.21 |
+| 34 | Gnar | +0.81 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.17 |
+| 35 | Rammus | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.54 |
+| 36 | Lulu | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.09 |
+| 37 | Quinn | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.03 |
+| 38 | Janna | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.03 |
+| 39 | Ivern | +0.80 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.33 |
+| 40 | Rell | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | −0.12 |
+| 41 | Kassadin | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.54 |
+| 42 | Syndra | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.00 |
+| 43 | Ryze | +0.80 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +0.04 |
+| 44 | Zoe | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.10 |
+| 45 | Swain | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.09 |
+| 46 | Kog'Maw | +0.80 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.34 |
+| 47 | Annie | +0.80 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.13 |
+| 48 | Galio | +0.80 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.15 |
+| 49 | Azir | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.16 |
+| 50 | Corki | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.15 |
+| 51 | Morgana | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.00 |
+| 52 | Jinx | +0.80 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | −0.04 |
+| 53 | Kalista | +0.80 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.28 |
+| 54 | Bard | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.04 |
+| 55 | Ahri | +0.80 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.11 |
+| 56 | Skarner | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.12 |
+| 57 | Malphite | +0.80 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.55 |
+| 58 | Renekton | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.29 |
+| 59 | Aphelios | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.22 |
+| 60 | Fiora | +0.80 | +1.00 | +1.00 | +1.00 | −0.16 | – | +0.80 |
+| 61 | Smolder | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.13 |
+| 62 | Nocturne | +0.79 | +1.00 | +1.00 | +1.00 | −0.15 | – | +0.74 |
+| 63 | Twitch | +0.79 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | −0.03 |
+| 64 | Pantheon | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.43 |
+| 65 | Alistar | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.09 |
+| 66 | Garen | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.35 |
+| 67 | Karma | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.00 |
+| 68 | Yasuo | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.13 |
+| 69 | Rumble | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.33 |
+| 70 | Mordekaiser | +0.79 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.49 |
+| 71 | Sejuani | +0.79 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.49 |
+| 72 | Ezreal | +0.79 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | −0.20 |
+| 73 | Draven | +0.79 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.01 |
+| 74 | Warwick | +0.79 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.51 |
+| 75 | Sivir | +0.79 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.02 |
+| 76 | Brand | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | −0.18 |
+| 77 | Talon | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.08 |
+| 78 | Nasus | +0.79 | +1.00 | +1.00 | +1.00 | −0.21 | +1.00 | +0.35 |
+| 79 | Singed | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.22 |
+| 80 | Hecarim | +0.79 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.40 |
+| 81 | Yunara | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.32 |
+| 82 | Ashe | +0.78 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | −0.09 |
+| 83 | Sett | +0.78 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.17 |
+| 84 | Jhin | +0.78 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | −0.27 |
+| 85 | Akshan | +0.78 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | −0.04 |
+| 86 | Kled | +0.78 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.16 |
+| 87 | Twisted Fate | +0.78 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.00 |
+| 88 | Vayne | +0.78 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | −0.08 |
+| 89 | Shen | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.20 |
+| 90 | Maokai | +0.78 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.06 |
+| 91 | Riven | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.16 |
+| 92 | Ornn | +0.78 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.01 |
+| 93 | Rek'Sai | +0.78 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.32 |
+| 94 | Ekko | +0.78 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.10 |
+| 95 | Neeko | +0.78 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | −0.04 |
+| 96 | Milio | +0.78 | +1.00 | +1.00 | +1.00 | −0.16 | +1.00 | +0.04 |
+| 97 | Urgot | +0.78 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.27 |
+| 98 | Jayce | +0.78 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.10 |
+| 99 | Fiddlesticks | +0.78 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | −0.14 |
+| 100 | Vel'Koz | +0.78 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | −0.08 |
+| 101 | Leona | +0.78 | +1.00 | +1.00 | +1.00 | −0.18 | – | +0.48 |
+| 102 | Taric | +0.78 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.02 |
+| 103 | Ambessa | +0.77 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.00 |
+| 104 | Nautilus | +0.77 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.07 |
+| 105 | Bel'Veth | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.01 |
+| 106 | Hwei | +0.77 | +1.00 | +1.00 | +1.00 | −0.17 | +1.00 | −0.04 |
+| 107 | Nami | +0.77 | +0.99 | +0.99 | +1.00 | −0.11 | +0.90 | +0.01 |
+| 108 | Graves | +0.77 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | −0.44 |
+| 109 | Sylas | +0.77 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.12 |
+| 110 | Dr. Mundo | +0.77 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.02 |
+| 111 | Illaoi | +0.77 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | −0.21 |
+| 112 | Vi | +0.77 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.13 |
+| 113 | Gwen | +0.77 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.05 |
+| 114 | Irelia | +0.77 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.06 |
+| 115 | Volibear | +0.77 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.11 |
+| 116 | Kayn | +0.77 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.06 |
+| 117 | Blitzcrank | +0.76 | +1.00 | +1.00 | +1.00 | −0.13 | – | +0.13 |
+| 118 | Lee Sin | +0.76 | +1.00 | +1.00 | +1.00 | −0.16 | – | +0.20 |
+| 119 | Darius | +0.76 | +1.00 | +1.00 | +1.00 | −0.08 | – | −0.03 |
+| 120 | Viego | +0.76 | +1.00 | +1.00 | +1.00 | −0.10 | – | −0.00 |
+| 121 | Shyvana | +0.76 | +1.00 | +1.00 | +1.00 | −0.20 | +1.00 | −0.20 |
+| 122 | Nidalee | +0.76 | +1.00 | +1.00 | +1.00 | −0.17 | +1.00 | −0.30 |
+| 123 | Braum | +0.76 | +1.00 | +1.00 | +1.00 | −0.10 | – | −0.03 |
+| 124 | Aatrox | +0.76 | +1.00 | +1.00 | +1.00 | −0.10 | – | −0.06 |
+| 125 | Nilah | +0.76 | +1.00 | +1.00 | +1.00 | −0.25 | +1.00 | −0.08 |
+| 126 | Tahm Kench | +0.75 | +1.00 | +1.00 | +1.00 | −0.09 | – | −0.16 |
+| 127 | Kha'Zix | +0.75 | +1.00 | +1.00 | +1.00 | −0.15 | – | +0.02 |
+| 128 | Amumu | +0.75 | +1.00 | +1.00 | +1.00 | −0.14 | – | −0.05 |
+| 129 | Yone | +0.75 | +1.00 | +1.00 | +1.00 | −0.13 | – | −0.13 |
+| 130 | Sion | +0.75 | +1.00 | +1.00 | +1.00 | −0.18 | – | +0.00 |
+| 131 | Camille | +0.75 | +1.00 | +1.00 | +1.00 | −0.16 | – | −0.07 |
+| 132 | Cho'Gath | +0.75 | +1.00 | +1.00 | +1.00 | −0.15 | – | −0.11 |
+| 133 | Pyke | +0.74 | +1.00 | +1.00 | +1.00 | −0.13 | – | −0.29 |
+| 134 | Kai'Sa | +0.74 | +1.00 | +1.00 | +1.00 | −0.25 | +1.00 | −0.43 |
+| 135 | Gragas | +0.74 | +1.00 | +1.00 | +1.00 | −0.27 | – | +0.12 |
+| 136 | Zaahen | +0.74 | +1.00 | +1.00 | +1.00 | −0.16 | – | −0.26 |
+| 137 | Xin Zhao | +0.72 | +1.00 | +1.00 | +1.00 | −0.18 | – | −0.41 |
+| 138 | K'Sante | +0.72 | +1.00 | +1.00 | +1.00 | −0.13 | – | −0.70 |
+| 139 | Zac | +0.72 | +1.00 | +1.00 | +1.00 | −0.34 | – | −0.09 |
+| 140 | Briar | +0.71 | +1.00 | +1.00 | +1.00 | −0.28 | – | −0.38 |
+| 141 | Aurelion Sol | +0.68 | +1.00 | +1.00 | +1.00 | +0.51 | −1.00 | +0.03 |
+| 142 | Elise | +0.59 | +1.00 | +1.00 | +1.00 | −0.04 | −1.00 | −0.04 |
+| 143 | Senna | +0.59 | +1.00 | +1.00 | +1.00 | −0.04 | −1.00 | −0.08 |
+| 144 | Lissandra | +0.57 | +0.56 | +0.50 | +1.00 | −0.07 | +0.99 | +0.24 |
+| 145 | Anivia | +0.46 | +0.96 | +0.05 | +1.00 | −0.05 | +0.02 | +0.29 |
+| 146 | Lillia | +0.44 | +0.28 | +0.28 | +1.00 | −0.20 | +1.00 | +0.64 |
+| 147 | Akali | +0.41 | +0.96 | −0.32 | +1.00 | −0.01 | – | +0.24 |
+| 148 | Ziggs | +0.30 | +1.00 | −1.00 | +1.00 | +0.00 | +1.00 | +0.03 |
+| 149 | Aurora | +0.29 | +1.00 | −1.00 | +1.00 | −0.08 | +1.00 | +0.07 |
+| 150 | Naafiri | +0.24 | −1.00 | +1.00 | +1.00 | +0.05 | – | +0.26 |
+| 151 | Caitlyn | +0.24 | −0.11 | +0.52 | +1.00 | +0.05 | −0.56 | −0.20 |
+| 152 | Malzahar | +0.22 | +0.05 | +0.00 | +1.00 | +0.02 | +0.08 | +0.01 |
+| 153 | Soraka | +0.22 | +0.69 | −1.00 | +1.00 | +0.02 | +0.96 | −0.04 |
+| 154 | Thresh | −0.02 | +1.00 | −1.00 | +0.59 | −0.21 | −1.00 | −0.11 |
+| 155 | LeBlanc | −0.02 | −1.00 | −0.10 | +1.00 | −0.01 | +0.67 | −0.19 |
+| 156 | Karthus | −0.03 | −0.00 | −0.06 | −0.02 | +0.00 | −0.08 | −0.07 |
+| 157 | Varus | −0.09 | −0.73 | −0.73 | +1.00 | −0.09 | +0.94 | −0.09 |
+| 158 | Vladimir | −0.11 | −1.00 | +1.00 | −1.00 | −0.07 | +1.00 | −0.05 |
+| 159 | Nunu & Willump | −0.21 | −1.00 | +1.00 | −1.00 | +0.12 | – | −0.19 |
+| 160 | Sona | −0.22 | −1.00 | −1.00 | +1.00 | −0.02 | +1.00 | −0.28 |
+| 161 | Lux | −0.24 | −1.00 | −1.00 | +0.91 | −0.12 | +1.00 | +0.00 |
+| 162 | Qiyana | −0.25 | −0.03 | +0.00 | −1.00 | −0.10 | – | −0.01 |
+| 163 | Vex | −0.40 | −1.00 | −1.00 | +1.00 | −0.19 | −0.85 | +0.19 |
+| 164 | Renata Glasc | −0.41 | −1.00 | −1.00 | +1.00 | −0.02 | −1.00 | −0.12 |
+| 165 | Seraphine | −0.44 | −1.00 | −1.00 | +1.00 | −0.24 | −1.00 | −0.00 |
+| 166 | Veigar | −0.49 | −0.87 | −1.00 | −0.60 | +0.03 | +0.90 | +0.04 |
+| 167 | Xerath | −0.54 | −1.00 | −0.02 | −1.00 | +0.01 | −1.00 | +0.22 |
+| 168 | Katarina | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.06 |
+| 169 | Zyra | −0.79 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.06 |
+| 170 | Locke | −0.80 | −1.00 | −1.00 | −1.00 | −0.21 | – | +0.30 |
+| 171 | Taliyah | −0.80 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.03 |
+| 172 | Yuumi | −0.82 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.22 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Evelynn's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,78 +189,78 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Evelynn` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Sivir (net +1.61)
+#### 1. Sivir (net +1.61)
 
 - **0.90** spell shield: Spell Shield's spell shield blocks Evelynn's Last Caress. Spell shield for 1.5 s, long enough to use ahead of Last Caress. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Evelynn R Last Caress)
 - **0.59** spell shield: Spell Shield's spell shield blocks Evelynn's Empowered Whiplash. Spell shield for 1.5 s, long enough to use ahead of Empowered Whiplash. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Evelynn E Empowered Whiplash)
 - **0.31** range: Sivir's basic attacks reach 375 units farther than Evelynn's (500 vs 125 attack range). Evelynn closes the gap with Empowered Whiplash, Last Caress. (Sivir basic attacks → Evelynn basic attacks)
 
-### 2. Kayle (net +1.28)
+#### 2. Kayle (net +1.28)
 
 - **0.90** invulnerable: Divine Judgment makes Kayle invulnerable to Evelynn's Last Caress. Invulnerable for 2.5 s, long enough to use ahead of Last Caress. (Kayle R Divine Judgment → Evelynn R Last Caress)
 - **0.38** invulnerable: Divine Judgment makes Kayle invulnerable to Evelynn's Empowered Whiplash. Invulnerable for 2.5 s, long enough to use ahead of Empowered Whiplash. (Kayle R Divine Judgment → Evelynn E Empowered Whiplash)
 - **0.24** range: Kayle's basic attacks reach 500 units farther than Evelynn's (625 vs 125 attack range). Evelynn closes the gap with Empowered Whiplash, Last Caress. (Kayle basic attacks → Evelynn basic attacks)
 - Watch out: Last Caress makes Evelynn untargetable, dodging Kayle's Starfire Spellblade.
 
-### 3. Fiora (net +1.14)
+#### 3. Fiora (net +1.14)
 
 - **0.90** parry: Riposte parries Evelynn's Last Caress. Parry for 0.75 s; Last Caress takes 0.35 s to land, enough to react. (Fiora W Riposte → Evelynn R Last Caress)
 - **0.67** parry: Riposte parries Evelynn's Allure and stuns back. Parry for 0.75 s; Allure takes 0.25 s to land, enough to react. Negating Allure's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Evelynn W Allure)
 - **0.62** parry: Riposte parries Evelynn's Empowered Whiplash. Parry for 0.75 s, timed to Empowered Whiplash. (Fiora W Riposte → Evelynn E Empowered Whiplash)
 - Watch out: Last Caress makes Evelynn untargetable, dodging Fiora's Riposte.
 
-### 4. Master Yi (net +1.01)
+#### 4. Master Yi (net +1.01)
 
 - **0.90** untargetable: Alpha Strike makes Master Yi untargetable, dodging Evelynn's Last Caress. Untargetable for ?; Last Caress takes 0.35 s to land, enough to react. (Master Yi Q Alpha Strike → Evelynn R Last Caress)
 - **0.59** untargetable: Alpha Strike makes Master Yi untargetable, dodging Evelynn's Empowered Whiplash. Untargetable for ?, timed to Empowered Whiplash. (Master Yi Q Alpha Strike → Evelynn E Empowered Whiplash)
 - **0.54** untargetable: Alpha Strike makes Master Yi untargetable, dodging Evelynn's Allure. Untargetable for ?; Allure takes 0.25 s to land, enough to react. (Master Yi Q Alpha Strike → Evelynn W Allure)
 - Watch out: Last Caress makes Evelynn untargetable, dodging Master Yi's Alpha Strike.
 
-### 5. Vladimir (net +1.00)
+#### 5. Vladimir (net +1.00)
 
 - **0.90** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Evelynn's Last Caress. Untargetable for 2 s, long enough to use ahead of Last Caress. (Vladimir W Sanguine Pool → Evelynn R Last Caress)
 - **0.62** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Evelynn's Empowered Whiplash. Untargetable for 2 s, long enough to use ahead of Empowered Whiplash. (Vladimir W Sanguine Pool → Evelynn E Empowered Whiplash)
 - **0.57** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Evelynn's Allure. Untargetable for 2 s, long enough to use ahead of Allure. (Vladimir W Sanguine Pool → Evelynn W Allure)
 - Watch out: Last Caress makes Evelynn untargetable, dodging Vladimir's Hemoplague.
 
-### 6. Xayah (net +0.91)
+#### 6. Xayah (net +0.91)
 
 - **0.79** untargetable: Featherstorm makes Xayah untargetable, dodging Evelynn's Last Caress. Untargetable for 1.5 s, long enough to use ahead of Last Caress. (Xayah R Featherstorm → Evelynn R Last Caress)
 - **0.37** untargetable: Featherstorm makes Xayah untargetable, dodging Evelynn's Empowered Whiplash. Untargetable for 1.5 s, long enough to use ahead of Empowered Whiplash. (Xayah R Featherstorm → Evelynn E Empowered Whiplash)
 - **0.33** untargetable: Featherstorm makes Xayah untargetable, dodging Evelynn's Allure. Untargetable for 1.5 s, long enough to use ahead of Allure. (Xayah R Featherstorm → Evelynn W Allure)
 - Watch out: Last Caress makes Evelynn untargetable, dodging Xayah's Featherstorm.
 
-### 7. Aurora (net +0.85)
+#### 7. Aurora (net +0.85)
 
 - **0.79** untargetable: Between Worlds makes Aurora untargetable, dodging Evelynn's Last Caress. Untargetable for 0.4 s; Last Caress takes 0.35 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Evelynn R Last Caress)
 - **0.37** untargetable: Between Worlds makes Aurora untargetable, dodging Evelynn's Empowered Whiplash. Untargetable for 0.4 s, timed to Empowered Whiplash. Does not destroy inbound projectiles. (Aurora R Between Worlds → Evelynn E Empowered Whiplash)
 - **0.33** untargetable: Between Worlds makes Aurora untargetable, dodging Evelynn's Allure. Untargetable for 0.4 s; Allure takes 0.25 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Evelynn W Allure)
 - Watch out: Last Caress makes Evelynn untargetable, dodging Aurora's Between Worlds.
 
-### 8. Gwen (net +0.82)
+#### 8. Gwen (net +0.82)
 
 - **0.90** untargetable: Hallowed Mist makes Gwen untargetable, dodging Evelynn's Last Caress. Untargetable for ?; Last Caress takes 0.35 s to land, enough to react. Does not destroy inbound projectiles for non-champion missiles but does so for champion missiles that attempt to pass through the mist, special cased to be targetable to turrets and monsters as well as enemies inside the mist. (Gwen W Hallowed Mist → Evelynn R Last Caress)
 - **0.59** untargetable: Hallowed Mist makes Gwen untargetable, dodging Evelynn's Empowered Whiplash. Untargetable for ?, timed to Empowered Whiplash. Does not destroy inbound projectiles for non-champion missiles but does so for champion missiles that attempt to pass through the mist, special cased to be targetable to turrets and monsters as well as enemies inside the mist. (Gwen W Hallowed Mist → Evelynn E Empowered Whiplash)
 - **0.54** untargetable: Hallowed Mist makes Gwen untargetable, dodging Evelynn's Allure. Untargetable for ?; Allure takes 0.25 s to land, enough to react. Does not destroy inbound projectiles for non-champion missiles but does so for champion missiles that attempt to pass through the mist, special cased to be targetable to turrets and monsters as well as enemies inside the mist. (Gwen W Hallowed Mist → Evelynn W Allure)
 - Watch out: Last Caress makes Evelynn untargetable, dodging Gwen's Needlework.
 
-### 9. Yuumi (net +0.79)
+#### 9. Yuumi (net +0.79)
 
 - **0.90** untargetable: You and Me! makes Yuumi untargetable, dodging Evelynn's Last Caress. Untargetable for ?; Last Caress takes 0.35 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Evelynn R Last Caress)
 - **0.80** untargetable: You and Me! makes Yuumi untargetable, dodging Evelynn's Empowered Whiplash. Untargetable for ?, timed to Empowered Whiplash. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Evelynn E Empowered Whiplash)
 - **0.70** untargetable: You and Me! makes Yuumi untargetable, dodging Evelynn's Allure. Untargetable for ?; Allure takes 0.25 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Evelynn W Allure)
 - Watch out: Last Caress makes Evelynn untargetable, dodging Yuumi's Final Chapter.
 
-### 10. Fizz (net +0.67)
+#### 10. Fizz (net +0.67)
 
 - **0.90** untargetable: Playful makes Fizz untargetable, dodging Evelynn's Last Caress. Untargetable for 0.75 s; Last Caress takes 0.35 s to land, enough to react. (Fizz E Playful → Evelynn R Last Caress)
 - **0.80** untargetable: Playful makes Fizz untargetable, dodging Evelynn's Empowered Whiplash. Untargetable for 0.75 s, timed to Empowered Whiplash. (Fizz E Playful → Evelynn E Empowered Whiplash)
 - **0.70** untargetable: Playful makes Fizz untargetable, dodging Evelynn's Allure. Untargetable for 0.75 s; Allure takes 0.25 s to land, enough to react. (Fizz E Playful → Evelynn W Allure)
 - Watch out: Last Caress makes Evelynn untargetable, dodging Fizz's Chum the Waters.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

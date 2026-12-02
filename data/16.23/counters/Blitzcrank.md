@@ -1,5 +1,186 @@
 # Counters to Blitzcrank (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Blitzcrank: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Blitzcrank wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Blitzcrank --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.92 | +1.00 | +1.00 | +1.00 | +0.45 | +1.00 | +1.00 |
+| 2 | Gwen | +0.88 | +1.00 | +1.00 | +1.00 | +0.34 | +1.00 | +0.60 |
+| 3 | Rengar | +0.87 | +1.00 | +1.00 | +1.00 | +0.40 | +1.00 | +0.24 |
+| 4 | Gangplank | +0.85 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.66 |
+| 5 | Kayle | +0.85 | +1.00 | +1.00 | +1.00 | +0.25 | +1.00 | +0.17 |
+| 6 | Wukong | +0.84 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.51 |
+| 7 | Vayne | +0.84 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.40 |
+| 8 | Olaf | +0.84 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.73 |
+| 9 | Nilah | +0.84 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.33 |
+| 10 | Nasus | +0.84 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.81 |
+| 11 | Yorick | +0.84 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.79 |
+| 12 | Master Yi | +0.83 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.81 |
+| 13 | Trundle | +0.83 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.77 |
+| 14 | Teemo | +0.83 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.23 |
+| 15 | Poppy | +0.83 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.38 |
+| 16 | Shyvana | +0.83 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.63 |
+| 17 | Lee Sin | +0.83 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.34 |
+| 18 | Riven | +0.83 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.25 |
+| 19 | Graves | +0.83 | +1.00 | +1.00 | +1.00 | +0.27 | +1.00 | −0.25 |
+| 20 | Udyr | +0.83 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +0.54 |
+| 21 | Nocturne | +0.83 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.54 |
+| 22 | Malphite | +0.83 | +1.00 | +1.00 | +1.00 | +0.21 | – | +0.24 |
+| 23 | Kog'Maw | +0.83 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.45 |
+| 24 | Vel'Koz | +0.83 | +1.00 | +1.00 | +1.00 | +0.16 | +0.96 | +0.09 |
+| 25 | Yone | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.05 |
+| 26 | Zeri | +0.82 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.42 |
+| 27 | Morgana | +0.82 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | −0.20 |
+| 28 | Sett | +0.82 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.30 |
+| 29 | Urgot | +0.82 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.05 |
+| 30 | Yasuo | +0.82 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.39 |
+| 31 | Sylas | +0.82 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.29 |
+| 32 | Zaahen | +0.82 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.09 |
+| 33 | Diana | +0.82 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.10 |
+| 34 | Twitch | +0.82 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.13 |
+| 35 | Xayah | +0.82 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.15 |
+| 36 | Sion | +0.82 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.28 |
+| 37 | Dr. Mundo | +0.82 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.38 |
+| 38 | Aphelios | +0.82 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.27 |
+| 39 | Ashe | +0.82 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.39 |
+| 40 | Ambessa | +0.82 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.48 |
+| 41 | Miss Fortune | +0.82 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.01 |
+| 42 | Warwick | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.35 |
+| 43 | Kayn | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.18 |
+| 44 | Orianna | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.29 |
+| 45 | Sivir | +0.81 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.03 |
+| 46 | Fizz | +0.81 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.28 |
+| 47 | Taric | +0.81 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.09 |
+| 48 | Renekton | +0.81 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +0.25 |
+| 49 | K'Sante | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.48 |
+| 50 | Zed | +0.81 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.44 |
+| 51 | Galio | +0.81 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.09 |
+| 52 | Kassadin | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.44 |
+| 53 | Mel | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.07 |
+| 54 | Bel'Veth | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.32 |
+| 55 | Jarvan IV | +0.81 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.38 |
+| 56 | Kled | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.27 |
+| 57 | Vi | +0.81 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.37 |
+| 58 | Lucian | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.01 |
+| 59 | Shen | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.08 |
+| 60 | Swain | +0.81 | +1.00 | +0.99 | +1.00 | +0.05 | +1.00 | +0.11 |
+| 61 | Zilean | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.02 |
+| 62 | Rakan | +0.81 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.40 |
+| 63 | Ahri | +0.81 | +1.00 | +1.00 | +0.94 | +0.06 | +1.00 | +0.24 |
+| 64 | Sejuani | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.24 |
+| 65 | Milio | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.14 |
+| 66 | Volibear | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.23 |
+| 67 | Lillia | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.20 |
+| 68 | Sona | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.22 |
+| 69 | Lux | +0.81 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.09 |
+| 70 | Rumble | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.19 |
+| 71 | Aurora | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.09 |
+| 72 | Neeko | +0.81 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.13 |
+| 73 | Jayce | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.25 |
+| 74 | Kalista | +0.81 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.02 |
+| 75 | Bard | +0.81 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.10 |
+| 76 | Darius | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.09 |
+| 77 | Shaco | +0.81 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.07 |
+| 78 | Lulu | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.08 |
+| 79 | Annie | +0.81 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.04 |
+| 80 | Naafiri | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.11 |
+| 81 | Karma | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.04 |
+| 82 | Smolder | +0.80 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | −0.17 |
+| 83 | Kindred | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.10 |
+| 84 | Ivern | +0.80 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.04 |
+| 85 | Akshan | +0.80 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.04 |
+| 86 | Camille | +0.80 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.20 |
+| 87 | Syndra | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.10 |
+| 88 | Gnar | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.20 |
+| 89 | Jhin | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.10 |
+| 90 | Viktor | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.12 |
+| 91 | Mordekaiser | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.37 |
+| 92 | Azir | +0.80 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +0.01 |
+| 93 | Jax | +0.80 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.36 |
+| 94 | Hwei | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.04 |
+| 95 | Maokai | +0.80 | +1.00 | +1.00 | +1.00 | +0.13 | – | −0.02 |
+| 96 | Samira | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.17 |
+| 97 | Cho'Gath | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.01 |
+| 98 | Ornn | +0.80 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.04 |
+| 99 | Jinx | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.05 |
+| 100 | Varus | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.01 |
+| 101 | Illaoi | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.04 |
+| 102 | Twisted Fate | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | −0.05 |
+| 103 | Ryze | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.16 |
+| 104 | Tryndamere | +0.79 | +1.00 | +1.00 | +1.00 | −0.17 | +1.00 | +0.39 |
+| 105 | Viego | +0.79 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.04 |
+| 106 | Tahm Kench | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.13 |
+| 107 | Brand | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | +0.96 | −0.01 |
+| 108 | Yunara | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.17 |
+| 109 | Braum | +0.79 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.35 |
+| 110 | Corki | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.27 |
+| 111 | Ezreal | +0.79 | +1.00 | +1.00 | +0.99 | +0.00 | +1.00 | −0.16 |
+| 112 | Xin Zhao | +0.79 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.17 |
+| 113 | Ekko | +0.79 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.07 |
+| 114 | Nidalee | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | +0.99 | −0.11 |
+| 115 | Tristana | +0.79 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | −0.09 |
+| 116 | Garen | +0.79 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.11 |
+| 117 | Gragas | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.26 |
+| 118 | Amumu | +0.79 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.29 |
+| 119 | Alistar | +0.78 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.06 |
+| 120 | Pantheon | +0.78 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.03 |
+| 121 | Aatrox | +0.78 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | −0.28 |
+| 122 | Kai'Sa | +0.78 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.19 |
+| 123 | Quinn | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | −0.30 |
+| 124 | Rammus | +0.78 | +1.00 | +1.00 | +1.00 | −0.12 | – | +0.35 |
+| 125 | Irelia | +0.78 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.19 |
+| 126 | Kennen | +0.78 | +1.00 | +1.00 | +1.00 | −0.16 | +1.00 | −0.00 |
+| 127 | Leona | +0.77 | +1.00 | +1.00 | +1.00 | −0.06 | – | +0.10 |
+| 128 | Talon | +0.77 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.05 |
+| 129 | Rell | +0.77 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.03 |
+| 130 | Zac | +0.76 | +1.00 | +1.00 | +1.00 | −0.27 | +1.00 | +0.05 |
+| 131 | Skarner | +0.76 | +1.00 | +1.00 | +1.00 | −0.10 | – | −0.02 |
+| 132 | Elise | +0.75 | +1.00 | +1.00 | +1.00 | +0.07 | +0.43 | −0.02 |
+| 133 | Rek'Sai | +0.71 | +1.00 | +1.00 | +1.00 | +0.03 | +0.00 | +0.17 |
+| 134 | Janna | +0.68 | +1.00 | +1.00 | +1.00 | +0.00 | −0.06 | −0.19 |
+| 135 | Briar | +0.59 | +1.00 | +1.00 | +1.00 | −0.29 | −0.67 | −0.04 |
+| 136 | Zoe | +0.48 | +0.26 | +0.93 | +0.79 | +0.02 | +0.26 | +0.01 |
+| 137 | Draven | +0.43 | +1.00 | +1.00 | −0.80 | −0.02 | +1.00 | −0.08 |
+| 138 | Ziggs | +0.43 | +1.00 | +1.00 | −0.96 | +0.12 | +1.00 | +0.11 |
+| 139 | Akali | +0.41 | +0.99 | −0.20 | +0.99 | +0.04 | −0.02 | +0.19 |
+| 140 | Nami | +0.38 | +0.34 | +0.54 | +0.44 | −0.00 | +0.79 | −0.02 |
+| 141 | Heimerdinger | +0.35 | +0.15 | +0.27 | +1.00 | +0.05 | +0.38 | −0.03 |
+| 142 | Yuumi | +0.28 | +1.00 | +1.00 | −0.89 | −0.03 | −0.28 | −0.22 |
+| 143 | Malzahar | +0.26 | +0.08 | +0.08 | +1.00 | +0.04 | +0.17 | −0.03 |
+| 144 | Caitlyn | +0.19 | +1.00 | +1.00 | −1.00 | −0.07 | −0.98 | −0.12 |
+| 145 | Singed | +0.14 | +0.07 | +0.09 | +0.07 | −0.05 | +1.00 | −0.02 |
+| 146 | Vex | +0.13 | −0.11 | −0.56 | +1.00 | −0.05 | +1.00 | +0.13 |
+| 147 | Zyra | +0.12 | +0.14 | +0.16 | +0.16 | +0.05 | +0.13 | −0.04 |
+| 148 | Soraka | +0.10 | +0.09 | +0.16 | +0.24 | −0.09 | +0.10 | −0.12 |
+| 149 | Anivia | +0.09 | +0.12 | +0.11 | +0.15 | −0.09 | +0.14 | +0.01 |
+| 150 | Lissandra | +0.09 | −0.13 | −0.13 | +0.19 | +0.13 | +0.97 | −0.03 |
+| 151 | Cassiopeia | −0.00 | −0.59 | −0.03 | +0.17 | +0.04 | +1.00 | +0.22 |
+| 152 | Renata Glasc | −0.02 | +0.41 | +0.39 | −1.00 | +0.05 | −0.18 | −0.13 |
+| 153 | Seraphine | −0.05 | −0.12 | −0.14 | +0.50 | −0.01 | −0.81 | −0.08 |
+| 154 | Nunu & Willump | −0.11 | −0.01 | −0.10 | −0.01 | +0.03 | −0.95 | +0.20 |
+| 155 | Karthus | −0.12 | −0.16 | −0.15 | −0.15 | +0.03 | −0.15 | +0.01 |
+| 156 | Senna | −0.17 | +0.23 | +0.23 | −1.00 | +0.02 | −0.88 | +0.02 |
+| 157 | LeBlanc | −0.21 | −0.95 | −1.00 | +0.90 | −0.04 | +1.00 | +0.14 |
+| 158 | Hecarim | −0.21 | −1.00 | −1.00 | +1.00 | −0.01 | +1.00 | −0.09 |
+| 159 | Aurelion Sol | −0.27 | −0.13 | −0.14 | −1.00 | +0.03 | −0.01 | −0.08 |
+| 160 | Nautilus | −0.32 | −1.00 | −1.00 | +1.00 | +0.01 | – | +0.19 |
+| 161 | Veigar | −0.46 | −0.19 | −0.46 | −1.00 | −0.01 | −0.98 | −0.02 |
+| 162 | Vladimir | −0.57 | −1.00 | −0.01 | −1.00 | −0.19 | −1.00 | +0.14 |
+| 163 | Kha'Zix | −0.60 | −1.00 | −1.00 | −1.00 | −0.09 | +1.00 | +0.27 |
+| 164 | Xerath | −0.64 | −0.65 | −0.92 | −1.00 | −0.00 | −0.55 | +0.08 |
+| 165 | Evelynn | −0.76 | −1.00 | −1.00 | −1.00 | +0.13 | – | −0.13 |
+| 166 | Taliyah | −0.77 | −1.00 | −1.00 | −1.00 | +0.04 | −0.75 | +0.03 |
+| 167 | Qiyana | −0.80 | −1.00 | −1.00 | −1.00 | −0.14 | – | +0.09 |
+| 168 | Locke | −0.80 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.24 |
+| 169 | Thresh | −0.80 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.02 |
+| 170 | Katarina | −0.81 | −1.00 | −1.00 | −1.00 | −0.12 | – | −0.18 |
+| 171 | Fiddlesticks | −0.81 | −1.00 | −1.00 | −1.00 | −0.09 | −0.95 | −0.12 |
+| 172 | Pyke | −0.82 | −1.00 | −1.00 | −1.00 | −0.20 | – | −0.17 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Blitzcrank's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,21 +189,21 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Blitzcrank` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Sivir (net +1.97)
+#### 1. Sivir (net +1.97)
 
 - **0.94** range: Sivir's basic attacks reach 375 units farther than Blitzcrank's (500 vs 125 attack range). Blitzcrank has no dash or blink to close the gap. (Sivir basic attacks → Blitzcrank basic attacks)
 - **0.65** spell shield: Spell Shield's spell shield blocks Blitzcrank's Rocket Grab. Spell shield for 1.5 s, long enough to use ahead of Rocket Grab. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Blitzcrank Q Rocket Grab)
 - **0.55** spell shield: Spell Shield's spell shield blocks Blitzcrank's Static Field. Spell shield for 1.5 s, long enough to use ahead of Static Field. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Blitzcrank R Static Field)
 
-### 2. Morgana (net +1.38)
+#### 2. Morgana (net +1.38)
 
 - **0.70** cc immunity: Black Shield makes Morgana immune to Blitzcrank's Rocket Grab (airborne, stun). Immune for 5 s, long enough to use ahead of Rocket Grab. (Morgana E Black Shield → Blitzcrank Q Rocket Grab)
 - **0.41** cc immunity: Black Shield makes Morgana immune to Blitzcrank's Power Fist (airborne). Immune for 5 s, long enough to use ahead of Power Fist. (Morgana E Black Shield → Blitzcrank E Power Fist)
 - **0.39** range: Morgana's basic attacks reach 325 units farther than Blitzcrank's (450 vs 125 attack range). Blitzcrank has no dash or blink to close the gap. (Morgana basic attacks → Blitzcrank basic attacks)
 
-### 3. Teemo (net +1.38)
+#### 3. Teemo (net +1.38)
 
 - **0.68** range: Teemo's basic attacks reach 375 units farther than Blitzcrank's (500 vs 125 attack range). Blitzcrank has no dash or blink to close the gap. (Teemo basic attacks → Blitzcrank basic attacks)
 - **0.47** blind: Blinding Dart's blind makes Blitzcrank's basic attacks miss for 3 s. Blind for 3 s on a 7 s cooldown. (Teemo Q Blinding Dart → Blitzcrank basic attacks)
@@ -55,49 +236,49 @@ Run `npm run matchup -- <champion> Blitzcrank` for the full ledger of a matchup,
 * The target is displaced a short distance during the {{tip|airborne|knockup}} in a random direction.
 }}. (Teemo Q Blinding Dart → Blitzcrank E Power Fist)
 
-### 4. Xayah (net +1.30)
+#### 4. Xayah (net +1.30)
 
 - **0.77** range: Xayah's basic attacks reach 400 units farther than Blitzcrank's (525 vs 125 attack range). Blitzcrank has no dash or blink to close the gap. (Xayah basic attacks → Blitzcrank basic attacks)
 - **0.35** untargetable: Featherstorm makes Xayah untargetable, dodging Blitzcrank's Rocket Grab. Untargetable for 1.5 s, long enough to use ahead of Rocket Grab. (Xayah R Featherstorm → Blitzcrank Q Rocket Grab)
 - **0.29** untargetable: Featherstorm makes Xayah untargetable, dodging Blitzcrank's Static Field. Untargetable for 1.5 s, long enough to use ahead of Static Field. (Xayah R Featherstorm → Blitzcrank R Static Field)
 
-### 5. Bard (net +1.27)
+#### 5. Bard (net +1.27)
 
 - **0.72** range: Bard's basic attacks reach 375 units farther than Blitzcrank's (500 vs 125 attack range). Blitzcrank has no dash or blink to close the gap. (Bard basic attacks → Blitzcrank basic attacks)
 - **0.36** untargetable: Tempered Fate makes Bard untargetable, dodging Blitzcrank's Rocket Grab. Untargetable for 2.5 s, long enough to use ahead of Rocket Grab. (Bard R Tempered Fate → Blitzcrank Q Rocket Grab)
 - **0.30** untargetable: Tempered Fate makes Bard untargetable, dodging Blitzcrank's Static Field. Untargetable for 2.5 s, long enough to use ahead of Static Field. (Bard R Tempered Fate → Blitzcrank R Static Field)
 
-### 6. Nocturne (net +1.26)
+#### 6. Nocturne (net +1.26)
 
 - **0.70** spell shield: Shroud of Darkness's spell shield blocks Blitzcrank's Rocket Grab. Spell shield for 1.5 s, long enough to use ahead of Rocket Grab. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Blitzcrank Q Rocket Grab)
 - **0.55** spell shield: Shroud of Darkness's spell shield blocks Blitzcrank's Static Field. Spell shield for 1.5 s, long enough to use ahead of Static Field. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Blitzcrank R Static Field)
 - **0.45** spell shield: Shroud of Darkness's spell shield blocks Blitzcrank's Power Fist. Spell shield for 1.5 s, long enough to use ahead of Power Fist. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Blitzcrank E Power Fist)
 
-### 7. Samira (net +1.20)
+#### 7. Samira (net +1.20)
 
 - **0.61** range: Samira's basic attacks reach 375 units farther than Blitzcrank's (500 vs 125 attack range). Blitzcrank has no dash or blink to close the gap. (Samira basic attacks → Blitzcrank basic attacks)
 - **0.59** projectile block: Blade Whirl blocks Blitzcrank's Rocket Grab, a projectile. Blade Whirl for 0.75 s; Rocket Grab takes 0.87 s to land, enough to react. (Samira W Blade Whirl → Blitzcrank Q Rocket Grab)
 
-### 8. Milio (net +1.18)
+#### 8. Milio (net +1.18)
 
 - **0.77** range: Milio's basic attacks reach 400 units farther than Blitzcrank's (525 vs 125 attack range). Blitzcrank has no dash or blink to close the gap. (Milio basic attacks → Blitzcrank basic attacks)
 - **0.27** cleanse: Breath of Life cleanses Blitzcrank's Rocket Grab (stun) after it lands. 130 s cooldown; usable while crowd controlled. Doesn't remove airborne. (Milio R Breath of Life → Blitzcrank Q Rocket Grab)
 - **0.19** tenacity: Breath of Life's 65% tenacity shortens Blitzcrank's Rocket Grab (stun). Breath of Life lasts 3 s on a 130 s cooldown. (Milio R Breath of Life → Blitzcrank Q Rocket Grab)
 
-### 9. Fiora (net +1.17)
+#### 9. Fiora (net +1.17)
 
 - **0.80** parry: Riposte parries Blitzcrank's Rocket Grab and stuns back. Parry for 0.75 s; Rocket Grab takes 0.87 s to land, enough to react. Negating Rocket Grab's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Blitzcrank Q Rocket Grab)
 - **0.55** parry: Riposte parries Blitzcrank's Static Field. Parry for 0.75 s; Static Field takes 0.25 s to land, enough to react. (Fiora W Riposte → Blitzcrank R Static Field)
 - **0.35** parry: Riposte parries Blitzcrank's Power Fist and stuns back. Parry for 0.75 s; Power Fist lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Negating Power Fist's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Blitzcrank E Power Fist)
 
-### 10. Vladimir (net +1.15)
+#### 10. Vladimir (net +1.15)
 
 - **0.70** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Blitzcrank's Rocket Grab. Untargetable for 2 s, long enough to use ahead of Rocket Grab. (Vladimir W Sanguine Pool → Blitzcrank Q Rocket Grab)
 - **0.55** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Blitzcrank's Static Field. Untargetable for 2 s, long enough to use ahead of Static Field. (Vladimir W Sanguine Pool → Blitzcrank R Static Field)
 - **0.36** range: Vladimir's basic attacks reach 325 units farther than Blitzcrank's (450 vs 125 attack range). Blitzcrank has no dash or blink to close the gap. (Vladimir basic attacks → Blitzcrank basic attacks)
 - Watch out: Power Fist's airborne interrupts Vladimir's Tides of Blood (charge-up).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

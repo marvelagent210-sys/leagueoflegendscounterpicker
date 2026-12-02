@@ -1,5 +1,186 @@
 # Counters to Viego (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Viego: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Viego wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Viego --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.94 | +1.00 | +1.00 | +1.00 | +0.69 | – | +0.90 |
+| 2 | Kayle | +0.90 | +1.00 | +1.00 | +1.00 | +0.74 | +1.00 | −0.18 |
+| 3 | Malphite | +0.88 | +1.00 | +1.00 | +1.00 | +0.37 | – | +0.70 |
+| 4 | Vayne | +0.87 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | +0.77 |
+| 5 | Kog'Maw | +0.86 | +1.00 | +1.00 | +1.00 | +0.47 | +1.00 | −0.21 |
+| 6 | Warwick | +0.86 | +1.00 | +1.00 | +1.00 | +0.38 | – | +0.31 |
+| 7 | K'Sante | +0.85 | +1.00 | +1.00 | +1.00 | +0.35 | +1.00 | +0.00 |
+| 8 | Gnar | +0.85 | +1.00 | +1.00 | +1.00 | +0.30 | +1.00 | +0.12 |
+| 9 | Wukong | +0.85 | +1.00 | +1.00 | +1.00 | +0.28 | – | +0.45 |
+| 10 | Ashe | +0.84 | +1.00 | +1.00 | +0.84 | +0.37 | +1.00 | +0.27 |
+| 11 | Teemo | +0.84 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.26 |
+| 12 | Poppy | +0.83 | +1.00 | +1.00 | +1.00 | +0.23 | – | +0.33 |
+| 13 | Aurora | +0.82 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.13 |
+| 14 | Annie | +0.82 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.14 |
+| 15 | Nasus | +0.82 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.76 |
+| 16 | Sivir | +0.82 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | −0.16 |
+| 17 | Garen | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.27 |
+| 18 | Nocturne | +0.81 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.74 |
+| 19 | Tryndamere | +0.80 | +1.00 | +1.00 | +1.00 | −0.06 | – | +0.67 |
+| 20 | Corki | +0.80 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | −0.42 |
+| 21 | Aphelios | +0.80 | +1.00 | +1.00 | +1.00 | +0.32 | +1.00 | −0.93 |
+| 22 | Camille | +0.80 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.68 |
+| 23 | Trundle | +0.80 | +1.00 | +1.00 | +1.00 | −0.14 | – | +0.78 |
+| 24 | Yorick | +0.80 | +1.00 | +1.00 | +1.00 | −0.15 | – | +0.80 |
+| 25 | Jax | +0.80 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.64 |
+| 26 | Diana | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.07 |
+| 27 | Olaf | +0.79 | +1.00 | +1.00 | +1.00 | −0.00 | – | +0.21 |
+| 28 | Darius | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.04 |
+| 29 | Dr. Mundo | +0.78 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.46 |
+| 30 | Alistar | +0.78 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.01 |
+| 31 | Taric | +0.78 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.05 |
+| 32 | Braum | +0.78 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.26 |
+| 33 | Shyvana | +0.77 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.14 |
+| 34 | Renekton | +0.76 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.01 |
+| 35 | Cho'Gath | +0.76 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.15 |
+| 36 | Xin Zhao | +0.75 | +1.00 | +1.00 | +1.00 | −0.13 | – | −0.17 |
+| 37 | Quinn | +0.74 | +1.00 | +1.00 | +1.00 | +0.20 | +0.62 | −0.95 |
+| 38 | Aatrox | +0.74 | +1.00 | +1.00 | +1.00 | −0.00 | – | −0.71 |
+| 39 | Zaahen | +0.73 | +1.00 | +1.00 | +0.83 | +0.01 | – | −0.14 |
+| 40 | Xayah | +0.73 | +1.00 | +1.00 | +1.00 | +0.19 | +0.00 | +0.08 |
+| 41 | Sett | +0.71 | +1.00 | +0.73 | +1.00 | +0.00 | – | +0.16 |
+| 42 | Heimerdinger | +0.69 | +1.00 | +0.79 | +1.00 | +0.33 | +0.08 | −0.24 |
+| 43 | Mordekaiser | +0.66 | +0.82 | +0.93 | +0.82 | −0.13 | – | +0.27 |
+| 44 | Illaoi | +0.64 | +0.73 | +0.70 | +1.00 | +0.08 | – | +0.10 |
+| 45 | Graves | +0.64 | +1.00 | +1.00 | +1.00 | +0.21 | −0.54 | −0.82 |
+| 46 | Elise | +0.62 | +1.00 | +1.00 | +1.00 | +0.14 | −1.00 | +0.01 |
+| 47 | Lulu | +0.61 | +1.00 | +1.00 | +1.00 | +0.10 | −1.00 | −0.18 |
+| 48 | Volibear | +0.51 | +0.76 | +0.75 | +0.47 | −0.10 | – | +0.10 |
+| 49 | Sion | +0.50 | +0.90 | +0.90 | +0.00 | −0.15 | – | +0.41 |
+| 50 | Karma | +0.46 | +0.42 | +0.35 | +0.96 | −0.06 | +0.97 | −0.27 |
+| 51 | Cassiopeia | +0.42 | +1.00 | +1.00 | −1.00 | +0.26 | +1.00 | −0.47 |
+| 52 | Twisted Fate | +0.41 | +1.00 | +1.00 | −1.00 | +0.19 | +1.00 | −0.44 |
+| 53 | Bard | +0.40 | +0.73 | +0.74 | +0.59 | +0.14 | −1.00 | −0.20 |
+| 54 | Ivern | +0.39 | +1.00 | +0.74 | −0.70 | −0.02 | +1.00 | +0.00 |
+| 55 | Udyr | +0.38 | +1.00 | −0.65 | +1.00 | +0.12 | – | +0.81 |
+| 56 | Ambessa | +0.36 | +1.00 | +1.00 | −1.00 | +0.04 | – | +0.41 |
+| 57 | Jayce | +0.36 | +1.00 | −0.61 | +1.00 | +0.09 | – | +0.33 |
+| 58 | Rammus | +0.32 | +1.00 | +1.00 | −1.00 | −0.16 | – | +0.28 |
+| 59 | Tahm Kench | +0.32 | +1.00 | +1.00 | −1.00 | −0.11 | – | +0.02 |
+| 60 | Master Yi | +0.26 | +1.00 | −1.00 | +1.00 | +0.01 | – | +0.68 |
+| 61 | Rakan | +0.24 | +1.00 | +1.00 | −1.00 | +0.06 | −1.00 | +0.73 |
+| 62 | Yasuo | +0.23 | −1.00 | +1.00 | +0.93 | +0.09 | – | +0.23 |
+| 63 | Pantheon | +0.23 | +0.00 | +0.00 | +1.00 | +0.04 | – | +0.11 |
+| 64 | Milio | +0.23 | +1.00 | +1.00 | −1.00 | +0.37 | −1.00 | −0.48 |
+| 65 | Bel'Veth | +0.22 | −0.36 | +0.25 | +1.00 | +0.09 | – | +0.28 |
+| 66 | Miss Fortune | +0.20 | +1.00 | +1.00 | −1.00 | +0.18 | −1.00 | −0.45 |
+| 67 | Jinx | +0.19 | +1.00 | +1.00 | −1.00 | +0.04 | −1.00 | −0.31 |
+| 68 | Brand | +0.18 | +0.99 | +0.95 | −1.00 | +0.12 | −0.87 | −0.78 |
+| 69 | Morgana | +0.16 | −0.92 | +1.00 | +1.00 | +0.28 | −0.85 | −0.35 |
+| 70 | Twitch | +0.15 | +1.00 | +0.00 | +0.00 | +0.19 | −1.00 | −0.48 |
+| 71 | Orianna | +0.13 | −1.00 | +1.00 | +1.00 | +0.13 | −1.00 | +0.23 |
+| 72 | Zilean | +0.11 | −1.00 | +1.00 | +0.00 | +0.09 | +1.00 | +0.04 |
+| 73 | Kled | +0.06 | +1.00 | +0.00 | −1.00 | −0.04 | – | +0.26 |
+| 74 | Yone | −0.01 | +0.02 | +0.03 | −0.02 | −0.10 | – | −0.01 |
+| 75 | Neeko | −0.05 | −0.93 | +1.00 | −1.00 | +0.28 | +1.00 | −0.21 |
+| 76 | Zeri | −0.08 | −1.00 | +1.00 | −1.00 | +0.09 | +1.00 | +0.24 |
+| 77 | Gangplank | −0.08 | −0.51 | +1.00 | −1.00 | −0.09 | – | +0.41 |
+| 78 | Lissandra | −0.09 | +0.45 | +0.31 | −1.00 | +0.07 | −1.00 | +0.12 |
+| 79 | Tristana | −0.11 | +1.00 | −1.00 | −1.00 | +0.09 | +1.00 | −0.48 |
+| 80 | Anivia | −0.11 | +1.00 | −1.00 | −1.00 | −0.20 | +1.00 | +0.39 |
+| 81 | Kalista | −0.11 | −0.82 | −0.31 | +1.00 | +0.16 | −0.33 | −0.45 |
+| 82 | Janna | −0.15 | +0.82 | −1.00 | −1.00 | +0.17 | +0.82 | −0.36 |
+| 83 | Vel'Koz | −0.16 | +0.97 | −0.85 | −1.00 | +0.20 | −0.12 | −0.21 |
+| 84 | Ezreal | −0.20 | +0.33 | +0.01 | −1.00 | +0.01 | −0.69 | −0.30 |
+| 85 | Yunara | −0.23 | −1.00 | −1.00 | +0.84 | +0.25 | +1.00 | −0.74 |
+| 86 | Karthus | −0.24 | −0.04 | −0.50 | +0.00 | +0.16 | −1.00 | −0.48 |
+| 87 | Nilah | −0.29 | −1.00 | −1.00 | +1.00 | +0.30 | – | −0.04 |
+| 88 | Samira | −0.30 | −1.00 | +1.00 | −1.00 | +0.13 | −1.00 | −0.38 |
+| 89 | Mel | −0.34 | +0.83 | −1.00 | −1.00 | +0.19 | −1.00 | −0.55 |
+| 90 | Kayn | −0.35 | +0.58 | −1.00 | −1.00 | −0.08 | – | +0.06 |
+| 91 | Varus | −0.39 | −0.57 | −0.56 | −1.00 | +0.08 | +0.80 | −0.10 |
+| 92 | Hwei | −0.44 | −1.00 | −0.53 | +0.00 | +0.02 | −0.62 | −0.01 |
+| 93 | Lux | −0.54 | −1.00 | +0.03 | −1.00 | +0.18 | −1.00 | −0.49 |
+| 94 | Azir | −0.60 | −1.00 | −1.00 | −1.00 | +0.04 | +1.00 | −0.18 |
+| 95 | Draven | −0.61 | −1.00 | −0.00 | −1.00 | −0.20 | −1.00 | −0.57 |
+| 96 | Kennen | −0.61 | −1.00 | −1.00 | −1.00 | −0.05 | +0.75 | +0.46 |
+| 97 | Lucian | −0.61 | −1.00 | −1.00 | −1.00 | +0.07 | +0.74 | +0.03 |
+| 98 | Seraphine | −0.62 | −0.45 | −0.74 | −1.00 | +0.10 | −1.00 | −0.69 |
+| 99 | Malzahar | −0.64 | −0.85 | −0.42 | −1.00 | +0.04 | −1.00 | −0.59 |
+| 100 | Ahri | −0.65 | −0.83 | −1.00 | −1.00 | +0.07 | −0.06 | +0.13 |
+| 101 | Kai'Sa | −0.65 | −1.00 | −0.86 | −1.00 | −0.21 | +0.98 | −0.99 |
+| 102 | Irelia | −0.69 | −1.00 | −1.00 | −0.66 | +0.05 | – | +0.01 |
+| 103 | Jarvan IV | −0.70 | −1.00 | −1.00 | −1.00 | +0.17 | – | +0.86 |
+| 104 | Rengar | −0.71 | −1.00 | −1.00 | −1.00 | +0.42 | – | +0.01 |
+| 105 | Aurelion Sol | −0.72 | −1.00 | −1.00 | −1.00 | +0.54 | −1.00 | −0.04 |
+| 106 | Riven | −0.74 | −1.00 | −1.00 | −1.00 | +0.14 | – | +0.22 |
+| 107 | Syndra | −0.74 | −1.00 | −0.69 | −1.00 | +0.07 | −1.00 | −0.63 |
+| 108 | Maokai | −0.75 | −1.00 | −1.00 | −1.00 | +0.19 | – | −0.04 |
+| 109 | Kassadin | −0.75 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.53 |
+| 110 | Ornn | −0.75 | −1.00 | −1.00 | −1.00 | +0.12 | – | +0.07 |
+| 111 | Gwen | −0.75 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.65 |
+| 112 | Sylas | −0.76 | −1.00 | −1.00 | −1.00 | +0.25 | – | −0.38 |
+| 113 | Shen | −0.76 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.12 |
+| 114 | Evelynn | −0.76 | −1.00 | −1.00 | −1.00 | +0.10 | – | +0.00 |
+| 115 | Zed | −0.76 | −1.00 | −1.00 | −1.00 | −0.14 | – | +0.71 |
+| 116 | Kha'Zix | −0.76 | −1.00 | −1.00 | −1.00 | −0.20 | – | +0.86 |
+| 117 | Hecarim | −0.76 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.12 |
+| 118 | Shaco | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.11 |
+| 119 | Nautilus | −0.77 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.48 |
+| 120 | Nunu & Willump | −0.77 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.14 |
+| 121 | Rek'Sai | −0.77 | −1.00 | −1.00 | −1.00 | −0.13 | – | +0.51 |
+| 122 | Zac | −0.77 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.29 |
+| 123 | Skarner | −0.77 | −1.00 | −1.00 | −1.00 | +0.11 | – | −0.27 |
+| 124 | Naafiri | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.03 |
+| 125 | Gragas | −0.78 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | +0.35 |
+| 126 | Amumu | −0.78 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.23 |
+| 127 | Locke | −0.78 | −1.00 | −1.00 | −1.00 | −0.11 | – | +0.35 |
+| 128 | Sejuani | −0.78 | −1.00 | −1.00 | −1.00 | −0.13 | – | +0.38 |
+| 129 | Smolder | −0.78 | −1.00 | −1.00 | −1.00 | +0.15 | −0.72 | −0.63 |
+| 130 | Vex | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | +0.31 |
+| 131 | Leona | −0.78 | −1.00 | −1.00 | −1.00 | −0.14 | – | +0.36 |
+| 132 | Qiyana | −0.78 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.04 |
+| 133 | Rell | −0.79 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.05 |
+| 134 | Lillia | −0.79 | −1.00 | −1.00 | −1.00 | −0.10 | −0.96 | +0.46 |
+| 135 | Urgot | −0.79 | −1.00 | −1.00 | −1.00 | +0.22 | −1.00 | −0.41 |
+| 136 | Singed | −0.79 | −1.00 | −1.00 | −1.00 | −0.11 | – | +0.14 |
+| 137 | Ekko | −0.79 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.10 |
+| 138 | Jhin | −0.79 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.15 |
+| 139 | Fizz | −0.79 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.11 |
+| 140 | Lee Sin | −0.79 | −1.00 | −1.00 | −1.00 | −0.15 | – | +0.20 |
+| 141 | Blitzcrank | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.04 |
+| 142 | Ziggs | −0.79 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.27 |
+| 143 | Akali | −0.80 | −1.00 | −1.00 | −1.00 | −0.13 | – | +0.06 |
+| 144 | Zyra | −0.80 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.21 |
+| 145 | Galio | −0.80 | −1.00 | −1.00 | −1.00 | −0.10 | – | −0.12 |
+| 146 | Vi | −0.80 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.18 |
+| 147 | Veigar | −0.80 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.31 |
+| 148 | Sona | −0.81 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.30 |
+| 149 | Kindred | −0.81 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.32 |
+| 150 | Akshan | −0.81 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.44 |
+| 151 | Xerath | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.30 |
+| 152 | Talon | −0.81 | −1.00 | −1.00 | −1.00 | −0.14 | – | −0.23 |
+| 153 | Taliyah | −0.82 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.38 |
+| 154 | Soraka | −0.82 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.28 |
+| 155 | Rumble | −0.82 | −1.00 | −1.00 | −1.00 | −0.17 | – | −0.27 |
+| 156 | Renata Glasc | −0.82 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.86 |
+| 157 | Zoe | −0.82 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.54 |
+| 158 | Katarina | −0.82 | −1.00 | −1.00 | −1.00 | −0.18 | – | −0.28 |
+| 159 | Briar | −0.82 | −1.00 | −1.00 | −1.00 | −0.14 | – | −0.41 |
+| 160 | Vladimir | −0.82 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.54 |
+| 161 | Viktor | −0.83 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.55 |
+| 162 | Fiddlesticks | −0.83 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | −0.09 |
+| 163 | LeBlanc | −0.83 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.48 |
+| 164 | Yuumi | −0.84 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.64 |
+| 165 | Ryze | −0.84 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −1.00 |
+| 166 | Caitlyn | −0.84 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −1.00 |
+| 167 | Nidalee | −0.84 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.71 |
+| 168 | Swain | −0.84 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −1.00 |
+| 169 | Nami | −0.85 | −1.00 | −1.00 | −1.00 | +0.02 | −0.99 | −0.99 |
+| 170 | Senna | −0.86 | −1.00 | −1.00 | −1.00 | −0.23 | −1.00 | −0.41 |
+| 171 | Pyke | −0.88 | −1.00 | −1.00 | −1.00 | −0.27 | −1.00 | −0.76 |
+| 172 | Thresh | −0.88 | −1.00 | −1.00 | −1.00 | −0.28 | −1.00 | −0.79 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Viego's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,76 +189,76 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Viego` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Nocturne (net +1.62)
+#### 1. Nocturne (net +1.62)
 
 - **1.00** spell shield: Shroud of Darkness's spell shield blocks Viego's Heartbreaker. Spell shield for 1.5 s, long enough to use ahead of Heartbreaker. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Viego R Heartbreaker)
 - **0.80** spell shield: Shroud of Darkness's spell shield blocks Viego's Spectral Maw. Spell shield for 1.5 s, long enough to use ahead of Spectral Maw. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Viego W Spectral Maw)
 - **0.21** interrupt: Unspeakable Horror's fear interrupts Viego's Spectral Maw (charge-up). Unspeakable Horror must land during the charge-up. Viego can release Spectral Maw early instead of charging it fully. (Nocturne E Unspeakable Horror → Viego W Spectral Maw)
 - Watch out: Viego's basic attacks reach 75 units farther than Nocturne's (200 vs 125 attack range).
 
-### 2. Fizz (net +1.60)
+#### 2. Fizz (net +1.60)
 
 - **1.00** untargetable: Playful makes Fizz untargetable, dodging Viego's Heartbreaker. Untargetable for 0.75 s; Heartbreaker takes 0.5 s to land, enough to react. (Fizz E Playful → Viego R Heartbreaker)
 - **1.00** untargetable: Playful makes Fizz untargetable, dodging Viego's Spectral Maw. Untargetable for 0.75 s; Spectral Maw takes 0.5 s to land, enough to react. (Fizz E Playful → Viego W Spectral Maw)
 - **0.12** interrupt: Chum the Waters's airborne interrupts Viego's Spectral Maw (charge-up). Chum the Waters must land during the charge-up. Viego can release Spectral Maw early instead of charging it fully. (Fizz R Chum the Waters → Viego W Spectral Maw)
 - Watch out: Heartbreaker is displacement immune, ignoring Fizz's Chum the Waters (airborne) during it.
 
-### 3. Maokai (net +1.53)
+#### 3. Maokai (net +1.53)
 
 - **1.00** untargetable: Twisted Advance makes Maokai untargetable, dodging Viego's Heartbreaker. Untargetable for 1.4 s; Heartbreaker takes 0.5 s to land, enough to react. (Maokai W Twisted Advance → Viego R Heartbreaker)
 - **0.88** untargetable: Twisted Advance makes Maokai untargetable, dodging Viego's Spectral Maw. Untargetable for 1.4 s; Spectral Maw takes 0.5 s to land, enough to react. (Maokai W Twisted Advance → Viego W Spectral Maw)
 - **0.25** interrupt: Bramble Smash's airborne interrupts Viego's Spectral Maw (charge-up). Bramble Smash must land during the charge-up. Viego can release Spectral Maw early instead of charging it fully. (Maokai Q Bramble Smash → Viego W Spectral Maw)
 - Watch out: Viego's basic attacks reach 75 units farther than Maokai's (200 vs 125 attack range).
 
-### 4. Morgana (net +1.53)
+#### 4. Morgana (net +1.53)
 
 - **1.00** cc immunity: Black Shield makes Morgana immune to Viego's Heartbreaker (airborne, slow). Immune for 5 s, long enough to use ahead of Heartbreaker. (Morgana E Black Shield → Viego R Heartbreaker)
 - **0.70** cc immunity: Black Shield makes Morgana immune to Viego's Spectral Maw (stun). Immune for 5 s, long enough to use ahead of Spectral Maw. (Morgana E Black Shield → Viego W Spectral Maw)
 - **0.11** reveal: Soul Shackles reveals Viego through Harrowed Path's stealth. (Morgana R Soul Shackles → Viego E Harrowed Path)
 
-### 5. Sivir (net +1.53)
+#### 5. Sivir (net +1.53)
 
 - **1.00** spell shield: Spell Shield's spell shield blocks Viego's Heartbreaker. Spell shield for 1.5 s, long enough to use ahead of Heartbreaker. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Viego R Heartbreaker)
 - **0.67** spell shield: Spell Shield's spell shield blocks Viego's Spectral Maw. Spell shield for 1.5 s, long enough to use ahead of Spectral Maw. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Viego W Spectral Maw)
 - **0.19** range: Sivir's basic attacks reach 300 units farther than Viego's (500 vs 200 attack range). Viego closes the gap with Heartbreaker, Sovereign's Domination, Spectral Maw. (Sivir basic attacks → Viego basic attacks)
 
-### 6. Zaahen (net +1.50)
+#### 6. Zaahen (net +1.50)
 
 - **1.00** cc immunity: Grim Deliverance makes Zaahen immune to Viego's Heartbreaker (airborne, slow). Immune for ?; Heartbreaker takes 0.5 s to land, enough to react. (Zaahen R Grim Deliverance → Viego R Heartbreaker)
 - **0.46** cc immunity: Grim Deliverance makes Zaahen immune to Viego's Spectral Maw (stun). Immune for ?; Spectral Maw takes 0.5 s to land, enough to react. (Zaahen R Grim Deliverance → Viego W Spectral Maw)
 - **0.25** interrupt: The Darkin Glaive's airborne interrupts Viego's Spectral Maw (charge-up). The Darkin Glaive must land during the charge-up. Viego can release Spectral Maw early instead of charging it fully. (Zaahen Q The Darkin Glaive → Viego W Spectral Maw)
 - Watch out: Heartbreaker is displacement immune, ignoring Zaahen's The Darkin Glaive (airborne) during it.
 
-### 7. Udyr (net +1.47)
+#### 7. Udyr (net +1.47)
 
 - **1.00** cc immunity: Blazing Stampede makes Udyr immune to Viego's Heartbreaker (airborne, slow). Immune for 1.5 s, long enough to use ahead of Heartbreaker. (Udyr E Blazing Stampede → Viego R Heartbreaker)
 - **1.00** cc immunity: Blazing Stampede makes Udyr immune to Viego's Spectral Maw (stun). Immune for 1.5 s, long enough to use ahead of Spectral Maw. (Udyr E Blazing Stampede → Viego W Spectral Maw)
 - **0.25** interrupt: Blazing Stampede's stun interrupts Viego's Spectral Maw (charge-up). Blazing Stampede must land during the charge-up. Viego can release Spectral Maw early instead of charging it fully. (Udyr E Blazing Stampede → Viego W Spectral Maw)
 - Watch out: Viego's basic attacks reach 75 units farther than Udyr's (200 vs 125 attack range).
 
-### 8. Fiora (net +1.43)
+#### 8. Fiora (net +1.43)
 
 - **1.00** parry: Riposte parries Viego's Heartbreaker and stuns back. Parry for 0.75 s; Heartbreaker takes 0.5 s to land, enough to react. Negating Heartbreaker's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Viego R Heartbreaker)
 - **0.80** parry: Riposte parries Viego's Spectral Maw and stuns back. Parry for 0.75 s; Spectral Maw takes 0.5 s to land, enough to react. Negating Spectral Maw's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Viego W Spectral Maw)
 - **0.12** attack speed slow: Riposte cuts Viego's attack speed by 25% for 2 s. 2 s on a 16 s cooldown. (Fiora W Riposte → Viego basic attacks)
 
-### 9. Evelynn (net +1.38)
+#### 9. Evelynn (net +1.38)
 
 - **1.00** untargetable: Last Caress makes Evelynn untargetable, dodging Viego's Heartbreaker. Untargetable for ?; Heartbreaker takes 0.5 s to land, enough to react. (Evelynn R Last Caress → Viego R Heartbreaker)
 - **0.46** untargetable: Last Caress makes Evelynn untargetable, dodging Viego's Spectral Maw. Untargetable for ?; Spectral Maw takes 0.5 s to land, enough to react. (Evelynn R Last Caress → Viego W Spectral Maw)
 - **0.21** interrupt: Allure's charm interrupts Viego's Spectral Maw (charge-up). Allure must land during the charge-up. Viego can release Spectral Maw early instead of charging it fully. (Evelynn W Allure → Viego W Spectral Maw)
 - Watch out: Viego's basic attacks reach 75 units farther than Evelynn's (200 vs 125 attack range).
 
-### 10. Rek'Sai (net +1.36)
+#### 10. Rek'Sai (net +1.36)
 
 - **1.00** untargetable: Void Rush makes Rek'Sai untargetable, dodging Viego's Heartbreaker. Untargetable for 1.5 s, long enough to use ahead of Heartbreaker. (Rek'Sai R Void Rush → Viego R Heartbreaker)
 - **0.46** untargetable: Void Rush makes Rek'Sai untargetable, dodging Viego's Spectral Maw. Untargetable for 1.5 s, long enough to use ahead of Spectral Maw. (Rek'Sai R Void Rush → Viego W Spectral Maw)
 - **0.25** interrupt: Unburrow's airborne interrupts Viego's Spectral Maw (charge-up). Unburrow must land during the charge-up. Viego can release Spectral Maw early instead of charging it fully. (Rek'Sai W Unburrow → Viego W Spectral Maw)
 - Watch out: Heartbreaker is displacement immune, ignoring Rek'Sai's Unburrow (airborne) during it.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

@@ -1,5 +1,186 @@
 # Counters to Ornn (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Ornn: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Ornn wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Ornn --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Vayne | +0.85 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.50 |
+| 2 | Kayle | +0.83 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | +0.06 |
+| 3 | Fiora | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.54 |
+| 4 | Xayah | +0.83 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.24 |
+| 5 | Gnar | +0.83 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.16 |
+| 6 | K'Sante | +0.83 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.50 |
+| 7 | Udyr | +0.83 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.56 |
+| 8 | Jayce | +0.82 | +1.00 | +1.00 | +1.00 | +0.15 | – | +0.36 |
+| 9 | Kog'Maw | +0.82 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | −0.04 |
+| 10 | Lulu | +0.82 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.12 |
+| 11 | Corki | +0.82 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | −0.09 |
+| 12 | Aurora | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.13 |
+| 13 | Shyvana | +0.81 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.53 |
+| 14 | Zeri | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.34 |
+| 15 | Ashe | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.02 |
+| 16 | Neeko | +0.81 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | −0.03 |
+| 17 | Twisted Fate | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.10 |
+| 18 | Orianna | +0.81 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | −0.08 |
+| 19 | Aphelios | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.16 |
+| 20 | Yunara | +0.80 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | −0.27 |
+| 21 | Master Yi | +0.80 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.36 |
+| 22 | Trundle | +0.80 | +1.00 | +1.00 | +1.00 | −0.18 | +1.00 | +0.58 |
+| 23 | Gwen | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.36 |
+| 24 | Nasus | +0.80 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.30 |
+| 25 | Camille | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.41 |
+| 26 | Yorick | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.44 |
+| 27 | Ambessa | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.16 |
+| 28 | Smolder | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.27 |
+| 29 | Poppy | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.23 |
+| 30 | Quinn | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.31 |
+| 31 | Jax | +0.79 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.09 |
+| 32 | Olaf | +0.78 | +1.00 | +1.00 | +1.00 | −0.15 | +1.00 | +0.11 |
+| 33 | Yasuo | +0.78 | +1.00 | +1.00 | +1.00 | −0.12 | – | +0.39 |
+| 34 | Rell | +0.78 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | −0.16 |
+| 35 | Illaoi | +0.78 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | −0.15 |
+| 36 | Dr. Mundo | +0.78 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.23 |
+| 37 | Jarvan IV | +0.77 | +1.00 | +1.00 | +1.00 | −0.13 | – | +0.32 |
+| 38 | Taric | +0.77 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.04 |
+| 39 | Mordekaiser | +0.77 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.12 |
+| 40 | Briar | +0.77 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.13 |
+| 41 | Volibear | +0.77 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.02 |
+| 42 | Maokai | +0.77 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.02 |
+| 43 | Yone | +0.77 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.10 |
+| 44 | Warwick | +0.77 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.09 |
+| 45 | Diana | +0.76 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.18 |
+| 46 | Sett | +0.76 | +1.00 | +1.00 | +1.00 | −0.06 | – | −0.10 |
+| 47 | Cho'Gath | +0.76 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.17 |
+| 48 | Lee Sin | +0.76 | +1.00 | +1.00 | +1.00 | −0.13 | – | +0.10 |
+| 49 | Ezreal | +0.76 | +1.00 | +0.82 | +1.00 | +0.07 | +1.00 | −0.05 |
+| 50 | Rek'Sai | +0.76 | +1.00 | +1.00 | +1.00 | −0.14 | – | +0.13 |
+| 51 | Braum | +0.76 | +1.00 | +1.00 | +1.00 | −0.13 | – | +0.07 |
+| 52 | Rammus | +0.75 | +1.00 | +1.00 | +1.00 | −0.22 | – | +0.25 |
+| 53 | Viego | +0.75 | +1.00 | +1.00 | +1.00 | −0.12 | – | −0.07 |
+| 54 | Pantheon | +0.75 | +1.00 | +1.00 | +1.00 | −0.16 | – | +0.04 |
+| 55 | Wukong | +0.75 | +1.00 | +1.00 | +1.00 | −0.26 | – | +0.32 |
+| 56 | Tryndamere | +0.75 | +1.00 | +1.00 | +1.00 | −0.23 | – | +0.22 |
+| 57 | Darius | +0.75 | +1.00 | +1.00 | +1.00 | −0.16 | – | +0.00 |
+| 58 | Zaahen | +0.75 | +1.00 | +1.00 | +1.00 | −0.15 | – | −0.03 |
+| 59 | Aatrox | +0.74 | +1.00 | +1.00 | +1.00 | −0.11 | – | −0.28 |
+| 60 | Garen | +0.74 | +1.00 | +1.00 | +1.00 | −0.22 | – | −0.02 |
+| 61 | Xin Zhao | +0.73 | +1.00 | +1.00 | +1.00 | −0.24 | – | −0.10 |
+| 62 | Bel'Veth | +0.73 | +1.00 | +1.00 | +1.00 | −0.28 | – | −0.01 |
+| 63 | Mel | +0.73 | +0.79 | +0.89 | +1.00 | +0.09 | +0.92 | +0.08 |
+| 64 | Kalista | +0.72 | +1.00 | +1.00 | +1.00 | −0.13 | +0.45 | −0.01 |
+| 65 | Zac | +0.72 | +1.00 | +1.00 | +1.00 | −0.38 | – | +0.02 |
+| 66 | Kled | +0.67 | +1.00 | +0.61 | +1.00 | −0.03 | – | +0.04 |
+| 67 | Draven | +0.66 | +0.91 | +0.95 | +1.00 | +0.04 | −0.08 | −0.07 |
+| 68 | Ivern | +0.66 | +0.84 | +0.78 | +1.00 | +0.03 | +0.48 | +0.01 |
+| 69 | Irelia | +0.64 | +0.57 | +0.95 | +1.00 | −0.09 | – | +0.20 |
+| 70 | Kai'Sa | +0.58 | +0.22 | +1.00 | +1.00 | −0.06 | +1.00 | −0.25 |
+| 71 | Renekton | +0.51 | +1.00 | +0.09 | +1.00 | −0.12 | – | −0.01 |
+| 72 | Samira | +0.50 | +0.69 | +0.19 | +0.97 | −0.05 | +1.00 | −0.08 |
+| 73 | Jinx | +0.48 | +0.96 | +0.96 | −0.48 | +0.07 | +0.97 | −0.13 |
+| 74 | Elise | +0.46 | +0.56 | +0.45 | +1.00 | +0.03 | −0.02 | +0.01 |
+| 75 | Caitlyn | +0.45 | +0.75 | +1.00 | −0.45 | +0.07 | +1.00 | −0.19 |
+| 76 | Teemo | +0.45 | +0.99 | +0.82 | −0.60 | +0.13 | +0.88 | +0.11 |
+| 77 | Kindred | +0.40 | +1.00 | +1.00 | −1.00 | +0.06 | +1.00 | −0.17 |
+| 78 | Twitch | +0.38 | +1.00 | +0.84 | −1.00 | +0.12 | +1.00 | +0.07 |
+| 79 | Lillia | +0.34 | −0.57 | +0.78 | +1.00 | −0.14 | +1.00 | +0.27 |
+| 80 | Karma | +0.34 | +0.19 | +0.45 | +0.64 | +0.06 | +0.41 | +0.04 |
+| 81 | Milio | +0.34 | +0.35 | +0.39 | +0.56 | +0.10 | +0.29 | −0.02 |
+| 82 | Nilah | +0.33 | +1.00 | +1.00 | −0.96 | −0.18 | – | +0.26 |
+| 83 | Sivir | +0.32 | +0.33 | +0.40 | +0.22 | +0.06 | +0.78 | +0.21 |
+| 84 | Lucian | +0.32 | +0.66 | +0.74 | −0.72 | +0.04 | +1.00 | +0.09 |
+| 85 | Rumble | +0.31 | −0.26 | +0.63 | +1.00 | −0.07 | – | −0.03 |
+| 86 | Heimerdinger | +0.29 | +0.04 | +0.17 | +1.00 | +0.17 | +0.10 | +0.03 |
+| 87 | Azir | +0.29 | +1.00 | +0.32 | −0.80 | +0.08 | +1.00 | +0.10 |
+| 88 | Malphite | +0.28 | +0.11 | +0.07 | +1.00 | −0.03 | – | +0.23 |
+| 89 | Varus | +0.25 | +0.02 | +1.00 | −0.60 | +0.02 | +1.00 | +0.25 |
+| 90 | Gangplank | +0.23 | −1.00 | +1.00 | +1.00 | −0.05 | – | +0.37 |
+| 91 | Sion | +0.22 | +0.04 | −0.02 | +1.00 | −0.11 | – | +0.14 |
+| 92 | Skarner | +0.21 | −1.00 | +1.00 | +1.00 | −0.10 | – | +0.04 |
+| 93 | Morgana | +0.17 | +0.18 | +0.21 | +0.15 | +0.09 | +0.25 | +0.04 |
+| 94 | Rakan | +0.16 | +0.17 | +0.15 | +0.23 | +0.01 | +0.23 | +0.18 |
+| 95 | Janna | +0.11 | +0.15 | +0.16 | +0.04 | +0.07 | +0.19 | −0.01 |
+| 96 | Urgot | +0.11 | +0.01 | +0.04 | +1.00 | +0.03 | −1.00 | −0.14 |
+| 97 | Senna | +0.09 | +0.15 | +0.12 | +0.01 | +0.07 | +0.16 | −0.06 |
+| 98 | Syndra | +0.08 | +0.00 | +0.10 | +0.21 | +0.05 | −0.06 | +0.15 |
+| 99 | Tahm Kench | +0.08 | +0.07 | +0.10 | +0.05 | +0.13 | – | −0.08 |
+| 100 | Bard | +0.07 | +0.09 | +0.16 | +0.05 | +0.03 | −0.03 | −0.04 |
+| 101 | Annie | +0.06 | +0.20 | +0.03 | −0.14 | +0.06 | +0.15 | +0.07 |
+| 102 | Viktor | +0.05 | +0.04 | +0.05 | +0.08 | +0.06 | +0.01 | +0.06 |
+| 103 | Brand | +0.05 | +0.01 | +0.10 | +0.06 | +0.06 | +0.10 | −0.14 |
+| 104 | Soraka | +0.05 | +0.14 | +0.13 | +0.02 | +0.01 | −0.05 | −0.36 |
+| 105 | Nami | +0.05 | +0.10 | +0.07 | +0.00 | +0.04 | +0.06 | −0.17 |
+| 106 | Hwei | +0.04 | +0.11 | −0.18 | +0.26 | +0.06 | −0.07 | +0.08 |
+| 107 | Swain | +0.04 | +0.08 | −0.02 | +0.01 | +0.07 | +0.08 | +0.04 |
+| 108 | Gragas | +0.01 | +0.00 | −0.02 | +0.01 | −0.02 | – | +0.20 |
+| 109 | Singed | −0.02 | +0.00 | −0.03 | +0.06 | −0.15 | – | +0.06 |
+| 110 | Anivia | −0.03 | −0.11 | +0.07 | +0.00 | −0.20 | +0.01 | +0.13 |
+| 111 | Sona | −0.04 | −0.04 | −0.10 | −0.02 | +0.05 | −0.09 | +0.06 |
+| 112 | Jhin | −0.09 | −0.88 | −0.49 | +1.00 | +0.21 | +0.31 | −0.21 |
+| 113 | Vi | −0.11 | +1.00 | −0.46 | −1.00 | −0.15 | – | −0.17 |
+| 114 | Zilean | −0.13 | −0.01 | −0.29 | −0.38 | +0.06 | +0.06 | +0.09 |
+| 115 | Lux | −0.14 | −0.32 | −0.33 | +0.07 | +0.10 | +0.05 | −0.15 |
+| 116 | Zyra | −0.14 | −0.15 | −0.26 | −0.15 | +0.03 | −0.02 | −0.22 |
+| 117 | Vex | −0.15 | −0.26 | −0.31 | +0.00 | +0.03 | −0.14 | +0.10 |
+| 118 | Veigar | −0.16 | −0.09 | −0.07 | −0.55 | +0.04 | −0.10 | −0.04 |
+| 119 | Graves | −0.22 | −1.00 | −1.00 | +1.00 | −0.01 | +1.00 | −0.46 |
+| 120 | Karthus | −0.25 | −0.25 | −0.24 | −0.24 | +0.04 | −0.81 | +0.00 |
+| 121 | Akshan | −0.34 | −0.33 | −0.96 | −0.10 | +0.05 | +0.03 | −0.07 |
+| 122 | Ahri | −0.34 | −0.72 | −0.73 | +0.02 | +0.06 | +0.07 | +0.12 |
+| 123 | Zoe | −0.36 | −0.48 | −0.29 | −0.62 | +0.07 | −0.48 | −0.09 |
+| 124 | Fizz | −0.36 | −1.00 | −1.00 | +1.00 | −0.17 | – | +0.06 |
+| 125 | Kayn | −0.36 | −1.00 | −1.00 | +0.91 | −0.06 | – | −0.01 |
+| 126 | Kennen | −0.39 | −0.81 | +0.04 | −0.98 | −0.13 | +0.07 | +0.12 |
+| 127 | Nautilus | −0.42 | −0.10 | −0.56 | −1.00 | +0.00 | – | −0.28 |
+| 128 | Miss Fortune | −0.56 | −1.00 | −1.00 | +0.12 | +0.10 | −1.00 | +0.00 |
+| 129 | Leona | −0.57 | −0.17 | −1.00 | −1.00 | −0.06 | – | −0.26 |
+| 130 | Nidalee | −0.58 | −0.46 | −1.00 | −1.00 | +0.03 | −0.06 | −0.19 |
+| 131 | Vladimir | −0.58 | −0.38 | −1.00 | −1.00 | −0.05 | −0.26 | +0.01 |
+| 132 | Nunu & Willump | −0.58 | −0.97 | −0.18 | −1.00 | −0.23 | – | +0.05 |
+| 133 | Ziggs | −0.58 | −0.96 | −1.00 | −0.34 | +0.09 | −0.38 | +0.01 |
+| 134 | Vel'Koz | −0.59 | −0.36 | −1.00 | −0.89 | +0.14 | −0.85 | −0.15 |
+| 135 | Thresh | −0.63 | −0.61 | −0.92 | −1.00 | −0.06 | −0.40 | −0.10 |
+| 136 | Ryze | −0.65 | −1.00 | −0.52 | −1.00 | +0.06 | −0.74 | −0.09 |
+| 137 | Yuumi | −0.67 | −0.91 | −0.91 | −0.72 | −0.02 | −0.72 | +0.01 |
+| 138 | Tristana | −0.69 | −0.90 | −0.90 | −0.83 | −0.06 | −0.71 | +0.09 |
+| 139 | Aurelion Sol | −0.70 | −1.00 | −1.00 | −1.00 | +0.16 | −0.21 | +0.03 |
+| 140 | Galio | −0.70 | −0.85 | −0.84 | −1.00 | −0.03 | – | +0.01 |
+| 141 | Fiddlesticks | −0.71 | −0.99 | −0.98 | −0.91 | −0.09 | −0.35 | +0.12 |
+| 142 | LeBlanc | −0.73 | −1.00 | −1.00 | −1.00 | −0.08 | −0.10 | −0.12 |
+| 143 | Malzahar | −0.75 | −0.72 | −1.00 | −1.00 | +0.03 | −1.00 | −0.42 |
+| 144 | Renata Glasc | −0.75 | −0.80 | −0.95 | −1.00 | +0.06 | −0.98 | −0.41 |
+| 145 | Xerath | −0.75 | −1.00 | −0.94 | −1.00 | +0.01 | −0.75 | +0.07 |
+| 146 | Lissandra | −0.76 | −1.00 | −1.00 | −1.00 | +0.01 | −0.67 | +0.09 |
+| 147 | Rengar | −0.76 | −1.00 | −0.99 | −1.00 | +0.03 | – | +0.11 |
+| 148 | Hecarim | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.12 |
+| 149 | Shen | −0.78 | −1.00 | −1.00 | −1.00 | +0.00 | – | −0.00 |
+| 150 | Cassiopeia | −0.78 | −0.99 | −1.00 | −1.00 | +0.11 | −0.86 | −0.22 |
+| 151 | Kassadin | −0.78 | −1.00 | −1.00 | −1.00 | −0.09 | – | +0.24 |
+| 152 | Evelynn | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.01 |
+| 153 | Taliyah | −0.78 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | +0.07 |
+| 154 | Sejuani | −0.78 | −1.00 | −1.00 | −1.00 | −0.12 | – | +0.24 |
+| 155 | Qiyana | −0.79 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.08 |
+| 156 | Alistar | −0.79 | −1.00 | −1.00 | −1.00 | −0.09 | – | +0.04 |
+| 157 | Naafiri | −0.79 | −1.00 | −1.00 | −1.00 | −0.09 | – | +0.04 |
+| 158 | Amumu | −0.79 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.03 |
+| 159 | Nocturne | −0.80 | −1.00 | −1.00 | −1.00 | −0.18 | – | +0.22 |
+| 160 | Blitzcrank | −0.80 | −1.00 | −1.00 | −1.00 | −0.10 | – | −0.04 |
+| 161 | Sylas | −0.80 | −1.00 | −1.00 | −1.00 | −0.13 | – | −0.01 |
+| 162 | Riven | −0.80 | −1.00 | −1.00 | −1.00 | −0.18 | – | +0.14 |
+| 163 | Zed | −0.80 | −1.00 | −1.00 | −1.00 | −0.24 | – | +0.27 |
+| 164 | Seraphine | −0.81 | −0.98 | −0.98 | −1.00 | +0.05 | −1.00 | −0.48 |
+| 165 | Kha'Zix | −0.81 | −1.00 | −1.00 | −1.00 | −0.25 | – | +0.23 |
+| 166 | Akali | −0.81 | −1.00 | −1.00 | −1.00 | −0.18 | – | −0.02 |
+| 167 | Katarina | −0.81 | −1.00 | −1.00 | −1.00 | −0.21 | – | −0.01 |
+| 168 | Talon | −0.81 | −1.00 | −1.00 | −1.00 | −0.20 | – | −0.06 |
+| 169 | Shaco | −0.81 | −1.00 | −1.00 | −1.00 | −0.18 | – | −0.10 |
+| 170 | Locke | −0.83 | −1.00 | −1.00 | −1.00 | −0.22 | – | −0.22 |
+| 171 | Pyke | −0.83 | −1.00 | −1.00 | −1.00 | −0.33 | – | −0.03 |
+| 172 | Ekko | −0.84 | −1.00 | −1.00 | −1.00 | −0.25 | – | −0.29 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Ornn's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,73 +189,73 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Ornn` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Udyr (net +1.58)
+#### 1. Udyr (net +1.58)
 
 - **1.00** cc immunity: Blazing Stampede makes Udyr immune to Ornn's Call of the Forge God (airborne, slow, stun). Immune for 1.5 s, long enough to use ahead of Call of the Forge God. (Udyr E Blazing Stampede → Ornn R Call of the Forge God)
 - **0.80** cc immunity: Blazing Stampede makes Udyr immune to Ornn's Searing Charge (airborne, stun). Immune for 1.5 s, long enough to use ahead of Searing Charge. (Udyr E Blazing Stampede → Ornn E Searing Charge)
 - **0.70** cc immunity: Blazing Stampede makes Udyr immune to Ornn's Volcanic Rupture (airborne, slow). Immune for 1.5 s, long enough to use ahead of Volcanic Rupture. (Udyr E Blazing Stampede → Ornn Q Volcanic Rupture)
 
-### 2. Morgana (net +1.57)
+#### 2. Morgana (net +1.57)
 
 - **1.00** cc immunity: Black Shield makes Morgana immune to Ornn's Call of the Forge God (airborne, slow, stun). Immune for 5 s, long enough to use ahead of Call of the Forge God. (Morgana E Black Shield → Ornn R Call of the Forge God)
 - **0.68** cc immunity: Black Shield makes Morgana immune to Ornn's Searing Charge (airborne, stun). Immune for 5 s, long enough to use ahead of Searing Charge. (Morgana E Black Shield → Ornn E Searing Charge)
 - **0.46** cc immunity: Black Shield makes Morgana immune to Ornn's Volcanic Rupture (airborne, slow). Immune for 5 s, long enough to use ahead of Volcanic Rupture. (Morgana E Black Shield → Ornn Q Volcanic Rupture)
 
-### 3. Fiora (net +1.54)
+#### 3. Fiora (net +1.54)
 
 - **1.00** parry: Riposte parries Ornn's Call of the Forge God and stuns back. Parry for 0.75 s; Call of the Forge God takes 0.69 s to land, enough to react. Negating Call of the Forge God's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Ornn R Call of the Forge God)
 - **0.78** parry: Riposte parries Ornn's Searing Charge and stuns back. Parry for 0.75 s; Searing Charge takes 0.85 s to land, enough to react. Negating Searing Charge's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Ornn E Searing Charge)
 - **0.56** parry: Riposte parries Ornn's Volcanic Rupture and stuns back. Parry for 0.75 s; Volcanic Rupture takes 0.67 s to land, enough to react. Negating Volcanic Rupture's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Ornn Q Volcanic Rupture)
 
-### 4. Lissandra (net +1.49)
+#### 4. Lissandra (net +1.49)
 
 - **1.00** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Ornn's Call of the Forge God. Untargetable for 2.5 s, long enough to use ahead of Call of the Forge God. (Lissandra R Frozen Tomb → Ornn R Call of the Forge God)
 - **0.50** dash stop: Frozen Tomb's knockdown can stop Ornn's Call of the Forge God mid-dash. Must land during the dash. Fails if the dashing unit is crowd control immune, displacement immune, untargetable or spell shielded. (Lissandra R Frozen Tomb → Ornn R Call of the Forge God)
 - **0.39** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Ornn's Searing Charge. Untargetable for 2.5 s, long enough to use ahead of Searing Charge. (Lissandra R Frozen Tomb → Ornn E Searing Charge)
 - Watch out: Bellows Breath is displacement immune, ignoring Lissandra's Frozen Tomb (knockdown) during it.
 
-### 5. Xayah (net +1.49)
+#### 5. Xayah (net +1.49)
 
 - **1.00** untargetable: Featherstorm makes Xayah untargetable, dodging Ornn's Call of the Forge God. Untargetable for 1.5 s, long enough to use ahead of Call of the Forge God. (Xayah R Featherstorm → Ornn R Call of the Forge God)
 - **0.38** untargetable: Featherstorm makes Xayah untargetable, dodging Ornn's Searing Charge. Untargetable for 1.5 s, long enough to use ahead of Searing Charge. (Xayah R Featherstorm → Ornn E Searing Charge)
 - **0.31** untargetable: Featherstorm makes Xayah untargetable, dodging Ornn's Volcanic Rupture. Untargetable for 1.5 s, long enough to use ahead of Volcanic Rupture. (Xayah R Featherstorm → Ornn Q Volcanic Rupture)
 
-### 6. Fizz (net +1.48)
+#### 6. Fizz (net +1.48)
 
 - **1.00** untargetable: Playful makes Fizz untargetable, dodging Ornn's Call of the Forge God. Untargetable for 0.75 s; Call of the Forge God takes 0.69 s to land, enough to react. (Fizz E Playful → Ornn R Call of the Forge God)
 - **0.80** untargetable: Playful makes Fizz untargetable, dodging Ornn's Searing Charge. Untargetable for 0.75 s; Searing Charge takes 0.85 s to land, enough to react. (Fizz E Playful → Ornn E Searing Charge)
 - **0.65** untargetable: Playful makes Fizz untargetable, dodging Ornn's Volcanic Rupture. Untargetable for 0.75 s; Volcanic Rupture takes 0.67 s to land, enough to react. (Fizz E Playful → Ornn Q Volcanic Rupture)
 - Watch out: Bellows Breath is displacement immune, ignoring Fizz's Chum the Waters (airborne) during it.
 
-### 7. Maokai (net +1.47)
+#### 7. Maokai (net +1.47)
 
 - **1.00** untargetable: Twisted Advance makes Maokai untargetable, dodging Ornn's Call of the Forge God. Untargetable for 1.4 s; Call of the Forge God takes 0.69 s to land, enough to react. (Maokai W Twisted Advance → Ornn R Call of the Forge God)
 - **0.80** untargetable: Twisted Advance makes Maokai untargetable, dodging Ornn's Searing Charge. Untargetable for 1.4 s; Searing Charge takes 0.85 s to land, enough to react. (Maokai W Twisted Advance → Ornn E Searing Charge)
 - **0.57** untargetable: Twisted Advance makes Maokai untargetable, dodging Ornn's Volcanic Rupture. Untargetable for 1.4 s; Volcanic Rupture takes 0.67 s to land, enough to react. (Maokai W Twisted Advance → Ornn Q Volcanic Rupture)
 - Watch out: Bellows Breath is displacement immune, ignoring Maokai's Bramble Smash (airborne) during it.
 
-### 8. Aurora (net +1.47)
+#### 8. Aurora (net +1.47)
 
 - **1.00** untargetable: Between Worlds makes Aurora untargetable, dodging Ornn's Call of the Forge God. Untargetable for 0.4 s; Call of the Forge God takes 0.69 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Ornn R Call of the Forge God)
 - **0.38** untargetable: Between Worlds makes Aurora untargetable, dodging Ornn's Searing Charge. Untargetable for 0.4 s; Searing Charge takes 0.85 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Ornn E Searing Charge)
 - **0.31** untargetable: Between Worlds makes Aurora untargetable, dodging Ornn's Volcanic Rupture. Untargetable for 0.4 s; Volcanic Rupture takes 0.67 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Ornn Q Volcanic Rupture)
 
-### 9. Gwen (net +1.43)
+#### 9. Gwen (net +1.43)
 
 - **1.00** untargetable: Hallowed Mist makes Gwen untargetable, dodging Ornn's Call of the Forge God. Untargetable for ?; Call of the Forge God takes 0.69 s to land, enough to react. Does not destroy inbound projectiles for non-champion missiles but does so for champion missiles that attempt to pass through the mist, special cased to be targetable to turrets and monsters as well as enemies inside the mist. (Gwen W Hallowed Mist → Ornn R Call of the Forge God)
 - **0.64** untargetable: Hallowed Mist makes Gwen untargetable, dodging Ornn's Searing Charge. Untargetable for ?; Searing Charge takes 0.85 s to land, enough to react. Does not destroy inbound projectiles for non-champion missiles but does so for champion missiles that attempt to pass through the mist, special cased to be targetable to turrets and monsters as well as enemies inside the mist. (Gwen W Hallowed Mist → Ornn E Searing Charge)
 - **0.44** untargetable: Hallowed Mist makes Gwen untargetable, dodging Ornn's Volcanic Rupture. Untargetable for ?; Volcanic Rupture takes 0.67 s to land, enough to react. Does not destroy inbound projectiles for non-champion missiles but does so for champion missiles that attempt to pass through the mist, special cased to be targetable to turrets and monsters as well as enemies inside the mist. (Gwen W Hallowed Mist → Ornn Q Volcanic Rupture)
 
-### 10. Vladimir (net +1.42)
+#### 10. Vladimir (net +1.42)
 
 - **1.00** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Ornn's Call of the Forge God. Untargetable for 2 s, long enough to use ahead of Call of the Forge God. (Vladimir W Sanguine Pool → Ornn R Call of the Forge God)
 - **0.68** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Ornn's Searing Charge. Untargetable for 2 s, long enough to use ahead of Searing Charge. (Vladimir W Sanguine Pool → Ornn E Searing Charge)
 - **0.46** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Ornn's Volcanic Rupture. Untargetable for 2 s, long enough to use ahead of Volcanic Rupture. (Vladimir W Sanguine Pool → Ornn Q Volcanic Rupture)
 - Watch out: Volcanic Rupture's airborne interrupts Vladimir's Tides of Blood (charge-up).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

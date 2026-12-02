@@ -1,5 +1,186 @@
 # Counters to Pantheon (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Pantheon: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Pantheon wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Pantheon --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Poppy | +0.86 | +1.00 | +1.00 | +1.00 | +0.34 | – | +0.46 |
+| 2 | Vayne | +0.85 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.73 |
+| 3 | Fiora | +0.85 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.92 |
+| 4 | K'Sante | +0.84 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | +0.14 |
+| 5 | Malphite | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.52 |
+| 6 | Kog'Maw | +0.82 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | −0.12 |
+| 7 | Udyr | +0.82 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.75 |
+| 8 | Teemo | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.03 |
+| 9 | Milio | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.03 |
+| 10 | Yunara | +0.81 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | −0.26 |
+| 11 | Olaf | +0.80 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.24 |
+| 12 | Sivir | +0.80 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | −0.45 |
+| 13 | Nasus | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.27 |
+| 14 | Neeko | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.10 |
+| 15 | Tristana | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.11 |
+| 16 | Yorick | +0.79 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.13 |
+| 17 | Renekton | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.28 |
+| 18 | Alistar | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.07 |
+| 19 | Kled | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.12 |
+| 20 | Taric | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.16 |
+| 21 | Kalista | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.33 |
+| 22 | Ashe | +0.79 | +1.00 | +1.00 | +0.97 | −0.16 | +1.00 | +0.32 |
+| 23 | Jax | +0.79 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.47 |
+| 24 | Illaoi | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.02 |
+| 25 | Diana | +0.78 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.03 |
+| 26 | Dr. Mundo | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.13 |
+| 27 | Warwick | +0.77 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.16 |
+| 28 | Cho'Gath | +0.77 | +1.00 | +1.00 | +1.00 | −0.12 | – | +0.17 |
+| 29 | Trundle | +0.77 | +1.00 | +1.00 | +1.00 | −0.24 | – | +0.53 |
+| 30 | Braum | +0.76 | +1.00 | +1.00 | +1.00 | −0.13 | – | +0.10 |
+| 31 | Darius | +0.76 | +1.00 | +1.00 | +1.00 | −0.06 | – | −0.15 |
+| 32 | Lee Sin | +0.76 | +1.00 | +1.00 | +1.00 | −0.15 | – | +0.09 |
+| 33 | Shyvana | +0.75 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.39 |
+| 34 | Karma | +0.75 | +1.00 | +1.00 | +0.82 | −0.09 | +0.96 | +0.08 |
+| 35 | Tryndamere | +0.75 | +1.00 | +1.00 | +1.00 | −0.12 | – | −0.14 |
+| 36 | Zaahen | +0.74 | +1.00 | +1.00 | +1.00 | −0.13 | – | −0.27 |
+| 37 | Wukong | +0.73 | +1.00 | +1.00 | +1.00 | −0.17 | – | −0.28 |
+| 38 | Zac | +0.70 | +0.90 | +0.99 | +0.79 | −0.07 | – | +0.23 |
+| 39 | Morgana | +0.68 | +1.00 | +1.00 | +0.92 | +0.03 | −0.04 | −0.14 |
+| 40 | Kai'Sa | +0.66 | +1.00 | +1.00 | +1.00 | −0.18 | +0.00 | −0.30 |
+| 41 | Volibear | +0.64 | +0.81 | +0.81 | +0.89 | −0.08 | – | +0.16 |
+| 42 | Quinn | +0.62 | +1.00 | +1.00 | +1.00 | +0.21 | −1.00 | −0.14 |
+| 43 | Rakan | +0.62 | +1.00 | +1.00 | +0.00 | −0.04 | +1.00 | +0.57 |
+| 44 | Lulu | +0.62 | +1.00 | +1.00 | +1.00 | +0.11 | −1.00 | +0.06 |
+| 45 | Brand | +0.62 | +0.95 | +1.00 | +0.83 | −0.10 | −0.15 | −0.08 |
+| 46 | Ivern | +0.57 | +1.00 | +1.00 | +1.00 | −0.09 | −1.00 | −0.33 |
+| 47 | Mordekaiser | +0.57 | +0.50 | +0.99 | +0.61 | −0.06 | – | +0.50 |
+| 48 | Aatrox | +0.44 | +0.18 | +0.63 | +1.00 | +0.09 | – | −0.32 |
+| 49 | Zilean | +0.42 | +1.00 | +1.00 | −1.00 | +0.15 | +1.00 | +0.04 |
+| 50 | Rammus | +0.35 | +1.00 | +1.00 | −1.00 | −0.05 | – | +0.44 |
+| 51 | Xayah | +0.35 | +1.00 | −1.00 | +1.00 | +0.41 | +1.00 | −0.30 |
+| 52 | Xin Zhao | +0.33 | +0.24 | +0.22 | +1.00 | −0.20 | – | +0.32 |
+| 53 | Gnar | +0.33 | +1.00 | +1.00 | −1.00 | +0.21 | +0.00 | −0.03 |
+| 54 | Tahm Kench | +0.31 | +1.00 | +1.00 | −1.00 | −0.17 | – | +0.08 |
+| 55 | Graves | +0.28 | +1.00 | −1.00 | +1.00 | +0.15 | +1.00 | −0.84 |
+| 56 | Zeri | +0.28 | +1.00 | −1.00 | +1.00 | −0.10 | +1.00 | −0.10 |
+| 57 | Bel'Veth | +0.25 | +1.00 | −1.00 | +1.00 | −0.06 | – | +0.58 |
+| 58 | Cassiopeia | +0.23 | +1.00 | +1.00 | −1.00 | +0.19 | −1.00 | +0.05 |
+| 59 | Draven | +0.21 | +1.00 | +1.00 | −1.00 | +0.13 | −1.00 | −0.13 |
+| 60 | Vi | +0.20 | +1.00 | −1.00 | +1.00 | −0.17 | – | +0.17 |
+| 61 | Aphelios | +0.20 | +1.00 | +1.00 | −1.00 | +0.15 | −1.00 | −0.41 |
+| 62 | Miss Fortune | +0.19 | +1.00 | +1.00 | −1.00 | −0.03 | −1.00 | −0.19 |
+| 63 | Vel'Koz | +0.12 | +0.68 | +0.93 | −1.00 | +0.15 | −1.00 | −0.03 |
+| 64 | Jayce | +0.01 | +1.00 | −1.00 | +0.00 | +0.08 | – | −0.04 |
+| 65 | Caitlyn | +0.01 | +0.64 | +0.22 | −1.00 | +0.15 | −0.13 | −0.30 |
+| 66 | Anivia | +0.00 | +0.19 | +0.17 | +0.18 | −0.10 | −1.00 | −0.16 |
+| 67 | Rell | −0.08 | −1.00 | +1.00 | −1.00 | +0.16 | +1.00 | −0.05 |
+| 68 | Kennen | −0.15 | −0.96 | −0.91 | +1.00 | −0.02 | +1.00 | +0.46 |
+| 69 | Elise | −0.15 | +0.00 | −1.00 | +1.00 | −0.03 | −1.00 | −0.02 |
+| 70 | Nilah | −0.17 | −1.00 | +1.00 | −1.00 | +0.35 | – | −0.06 |
+| 71 | Nocturne | −0.19 | +0.00 | +0.00 | −1.00 | +0.03 | – | +0.57 |
+| 72 | Aurora | −0.19 | −1.00 | −1.00 | +1.00 | +0.09 | +1.00 | −0.01 |
+| 73 | Sion | −0.22 | −0.39 | −0.39 | +0.00 | −0.15 | – | +0.29 |
+| 74 | Viego | −0.23 | +0.00 | +0.00 | −1.00 | −0.04 | – | −0.11 |
+| 75 | Singed | −0.24 | +1.00 | −1.00 | −1.00 | −0.09 | – | +0.04 |
+| 76 | Gangplank | −0.32 | −1.00 | −1.00 | +1.00 | +0.05 | – | +0.16 |
+| 77 | Heimerdinger | −0.32 | −1.00 | −1.00 | +0.78 | +0.12 | −0.17 | +0.50 |
+| 78 | Corki | −0.34 | −1.00 | +0.00 | −1.00 | +0.11 | +1.00 | −0.17 |
+| 79 | Camille | −0.35 | −1.00 | −1.00 | +1.00 | −0.26 | – | +0.46 |
+| 80 | Annie | −0.38 | −1.00 | −1.00 | +0.00 | +0.14 | +1.00 | +0.00 |
+| 81 | Orianna | −0.38 | −1.00 | −1.00 | +1.00 | +0.13 | −1.00 | −0.06 |
+| 82 | Hwei | −0.40 | −1.00 | −1.00 | +0.88 | +0.04 | −1.00 | +0.36 |
+| 83 | Kayn | −0.41 | −1.00 | −1.00 | +0.78 | −0.14 | – | −0.02 |
+| 84 | Varus | −0.42 | −1.00 | +0.54 | −1.00 | +0.04 | −1.00 | −0.14 |
+| 85 | Samira | −0.51 | −0.43 | −0.43 | −1.00 | +0.14 | −1.00 | −0.20 |
+| 86 | Ezreal | −0.51 | −0.88 | −0.07 | −1.00 | +0.00 | −0.70 | −0.01 |
+| 87 | Kayle | −0.54 | −1.00 | −1.00 | −1.00 | +0.46 | +1.00 | −0.16 |
+| 88 | Shen | −0.54 | −1.00 | −1.00 | +0.00 | +0.03 | – | +0.20 |
+| 89 | Jinx | −0.55 | −0.04 | −1.00 | −1.00 | +0.07 | −1.00 | −0.06 |
+| 90 | Lissandra | −0.57 | −1.00 | −1.00 | −1.00 | +0.17 | +1.00 | +0.11 |
+| 91 | Syndra | −0.60 | −1.00 | −1.00 | −1.00 | +0.10 | +1.00 | −0.26 |
+| 92 | LeBlanc | −0.63 | −1.00 | −1.00 | −0.04 | −0.10 | −1.00 | −0.09 |
+| 93 | Vex | −0.66 | −1.00 | −1.00 | −0.35 | +0.02 | −1.00 | +0.23 |
+| 94 | Malzahar | −0.70 | −0.85 | −0.71 | −1.00 | −0.02 | −1.00 | −0.05 |
+| 95 | Rengar | −0.72 | −1.00 | −1.00 | −1.00 | +0.45 | – | −0.22 |
+| 96 | Jarvan IV | −0.72 | −1.00 | −1.00 | −1.00 | +0.13 | – | +0.64 |
+| 97 | Ambessa | −0.73 | −1.00 | −1.00 | −1.00 | +0.25 | – | +0.20 |
+| 98 | Aurelion Sol | −0.73 | −1.00 | −1.00 | −1.00 | +0.46 | −1.00 | −0.00 |
+| 99 | Rek'Sai | −0.75 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.34 |
+| 100 | Maokai | −0.75 | −1.00 | −1.00 | −1.00 | +0.12 | – | +0.12 |
+| 101 | Yasuo | −0.75 | −1.00 | −1.00 | −1.00 | +0.08 | – | +0.21 |
+| 102 | Ornn | −0.75 | −1.00 | −1.00 | −1.00 | +0.16 | – | −0.04 |
+| 103 | Azir | −0.76 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | +0.59 |
+| 104 | Irelia | −0.76 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.30 |
+| 105 | Hecarim | −0.76 | −1.00 | −1.00 | −1.00 | +0.08 | – | +0.02 |
+| 106 | Riven | −0.77 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.03 |
+| 107 | Yone | −0.77 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.26 |
+| 108 | Master Yi | −0.77 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.10 |
+| 109 | Amumu | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.10 |
+| 110 | Nunu & Willump | −0.77 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.12 |
+| 111 | Sett | −0.78 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.07 |
+| 112 | Nautilus | −0.78 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | −0.06 |
+| 113 | Sejuani | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.10 |
+| 114 | Ziggs | −0.78 | −1.00 | −1.00 | −1.00 | +0.21 | −1.00 | −0.24 |
+| 115 | Taliyah | −0.78 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | +0.02 |
+| 116 | Kassadin | −0.78 | −1.00 | −1.00 | −1.00 | −0.13 | – | +0.30 |
+| 117 | Sylas | −0.78 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.21 |
+| 118 | Blitzcrank | −0.78 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.03 |
+| 119 | Swain | −0.79 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.12 |
+| 120 | Gwen | −0.79 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.03 |
+| 121 | Veigar | −0.79 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.06 |
+| 122 | Shaco | −0.79 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.06 |
+| 123 | Sona | −0.79 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.03 |
+| 124 | Garen | −0.79 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.26 |
+| 125 | Qiyana | −0.79 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.11 |
+| 126 | Zed | −0.79 | −1.00 | −1.00 | −1.00 | −0.14 | – | +0.22 |
+| 127 | Fizz | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.32 |
+| 128 | Kha'Zix | −0.79 | −1.00 | −1.00 | −1.00 | −0.16 | – | +0.18 |
+| 129 | Evelynn | −0.79 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.43 |
+| 130 | Twisted Fate | −0.80 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.11 |
+| 131 | Xerath | −0.80 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.08 |
+| 132 | Rumble | −0.80 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.15 |
+| 133 | Skarner | −0.80 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.18 |
+| 134 | Leona | −0.80 | −1.00 | −1.00 | −1.00 | −0.17 | – | +0.10 |
+| 135 | Zoe | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.10 |
+| 136 | Twitch | −0.80 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.25 |
+| 137 | Urgot | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.32 |
+| 138 | Janna | −0.81 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.08 |
+| 139 | Ahri | −0.81 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.18 |
+| 140 | Bard | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.15 |
+| 141 | Talon | −0.81 | −1.00 | −1.00 | −1.00 | −0.15 | – | −0.11 |
+| 142 | Naafiri | −0.81 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.36 |
+| 143 | Ekko | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | – | −0.25 |
+| 144 | Viktor | −0.81 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | +0.06 |
+| 145 | Gragas | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.08 |
+| 146 | Soraka | −0.81 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.26 |
+| 147 | Karthus | −0.81 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.18 |
+| 148 | Katarina | −0.81 | −1.00 | −1.00 | −1.00 | −0.17 | – | −0.15 |
+| 149 | Galio | −0.82 | −1.00 | −1.00 | −1.00 | −0.14 | – | −0.25 |
+| 150 | Lux | −0.82 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.09 |
+| 151 | Mel | −0.82 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | −0.22 |
+| 152 | Nidalee | −0.82 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.19 |
+| 153 | Senna | −0.82 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | −0.12 |
+| 154 | Locke | −0.82 | −1.00 | −1.00 | −1.00 | −0.13 | – | −0.34 |
+| 155 | Nami | −0.82 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | −0.12 |
+| 156 | Lillia | −0.82 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | −0.12 |
+| 157 | Zyra | −0.82 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.09 |
+| 158 | Lucian | −0.82 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.09 |
+| 159 | Smolder | −0.82 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | −0.31 |
+| 160 | Akshan | −0.82 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.39 |
+| 161 | Vladimir | −0.83 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.19 |
+| 162 | Yuumi | −0.83 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.67 |
+| 163 | Kindred | −0.83 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | −0.37 |
+| 164 | Ryze | −0.83 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.54 |
+| 165 | Jhin | −0.83 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | −0.13 |
+| 166 | Briar | −0.83 | −1.00 | −1.00 | −1.00 | −0.25 | – | −0.28 |
+| 167 | Seraphine | −0.84 | −1.00 | −1.00 | −1.00 | −0.18 | −1.00 | −0.23 |
+| 168 | Fiddlesticks | −0.84 | −1.00 | −1.00 | −1.00 | −0.29 | −1.00 | +0.06 |
+| 169 | Pyke | −0.85 | −1.00 | −1.00 | −1.00 | −0.23 | −1.00 | −0.30 |
+| 170 | Akali | −0.86 | −1.00 | −1.00 | −1.00 | −0.46 | – | −0.06 |
+| 171 | Renata Glasc | −0.86 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.93 |
+| 172 | Thresh | −0.89 | −1.00 | −1.00 | −1.00 | −0.48 | −1.00 | −0.31 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Pantheon's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,9 +189,9 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Pantheon` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Rell (net +1.75)
+#### 1. Rell (net +1.75)
 
 - **0.45** interrupt: Ferromancy: Crash Down's airborne interrupts Pantheon's Grand Starfall (movement channel). Ferromancy: Crash Down must land during the channel. Grand Starfall's first channel can be interrupted by cast-inhibiting crowd control, but its second channel cannot because Pantheon gains crowd control immunity during it. During the second channel, Pantheon gains a minimum health threshold of 1.
   - Pantheon will instantly die upon reappearing if he reaches this threshold. (Rell W Ferromancy: Crash Down → Pantheon R Grand Starfall)
@@ -20,13 +201,13 @@ Run `npm run matchup -- <champion> Pantheon` for the full ledger of a matchup, w
   - Pantheon will instantly die upon reappearing if he reaches this threshold. (Rell E Full Tilt → Pantheon R Grand Starfall)
 - Watch out: Aegis Assault makes Pantheon invulnerable to Rell's Magnet Storm (its crowd control still applies).
 
-### 2. Sivir (net +1.45)
+#### 2. Sivir (net +1.45)
 
 - **0.90** spell shield: Spell Shield's spell shield blocks Pantheon's Grand Starfall. Spell shield for 1.5 s, long enough to use ahead of Grand Starfall. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Pantheon R Grand Starfall)
 - **0.56** spell shield: Spell Shield's spell shield blocks Pantheon's Shield Vault. Spell shield for 1.5 s, long enough to use ahead of Shield Vault. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Pantheon W Shield Vault)
 - **0.27** range: Sivir's basic attacks reach 325 units farther than Pantheon's (500 vs 175 attack range). Pantheon closes the gap with Grand Starfall, Shield Vault. (Sivir basic attacks → Pantheon basic attacks)
 
-### 3. Taliyah (net +1.33)
+#### 3. Taliyah (net +1.33)
 
 - **0.45** interrupt: Seismic Shove's airborne interrupts Pantheon's Grand Starfall (movement channel). Seismic Shove must land during the channel. Grand Starfall's first channel can be interrupted by cast-inhibiting crowd control, but its second channel cannot because Pantheon gains crowd control immunity during it. During the second channel, Pantheon gains a minimum health threshold of 1.
   - Pantheon will instantly die upon reappearing if he reaches this threshold. (Taliyah W Seismic Shove → Pantheon R Grand Starfall)
@@ -36,7 +217,7 @@ Run `npm run matchup -- <champion> Pantheon` for the full ledger of a matchup, w
   - Pantheon will instantly die upon reappearing if he reaches this threshold. (Taliyah R Weaver's Wall → Pantheon R Grand Starfall)
 - Watch out: Aegis Assault makes Pantheon invulnerable to Taliyah's Unraveled Earth (its crowd control still applies).
 
-### 4. Bard (net +1.29)
+#### 4. Bard (net +1.29)
 
 - **0.90** untargetable: Tempered Fate makes Bard untargetable, dodging Pantheon's Grand Starfall. Untargetable for 2.5 s, long enough to use ahead of Grand Starfall. (Bard R Tempered Fate → Pantheon R Grand Starfall)
 - **0.45** interrupt: Tempered Fate's stasis interrupts Pantheon's Grand Starfall (movement channel). Tempered Fate must land during the channel. Grand Starfall's first channel can be interrupted by cast-inhibiting crowd control, but its second channel cannot because Pantheon gains crowd control immunity during it. During the second channel, Pantheon gains a minimum health threshold of 1.
@@ -44,7 +225,7 @@ Run `npm run matchup -- <champion> Pantheon` for the full ledger of a matchup, w
 - **0.37** untargetable: Tempered Fate makes Bard untargetable, dodging Pantheon's Shield Vault. Untargetable for 2.5 s, long enough to use ahead of Shield Vault. (Bard R Tempered Fate → Pantheon W Shield Vault)
 - Watch out: Aegis Assault makes Pantheon invulnerable to Bard's Cosmic Binding (its crowd control still applies).
 
-### 5. Lulu (net +1.17)
+#### 5. Lulu (net +1.17)
 
 - **0.45** interrupt: Whimsy's polymorph interrupts Pantheon's Grand Starfall (movement channel). Whimsy must land during the channel. Grand Starfall's first channel can be interrupted by cast-inhibiting crowd control, but its second channel cannot because Pantheon gains crowd control immunity during it. During the second channel, Pantheon gains a minimum health threshold of 1.
   - Pantheon will instantly die upon reappearing if he reaches this threshold. (Lulu W Whimsy → Pantheon R Grand Starfall)
@@ -53,7 +234,7 @@ Run `npm run matchup -- <champion> Pantheon` for the full ledger of a matchup, w
 - **0.30** disarm: Whimsy disarms Pantheon for 2 s: no basic attacks. Disarm for 2 s on a 18 s cooldown. (Lulu W Whimsy → Pantheon basic attacks)
 - Watch out: Aegis Assault makes Pantheon invulnerable to Lulu's Help, Pix! (its crowd control still applies).
 
-### 6. Kled (net +1.16)
+#### 6. Kled (net +1.16)
 
 - **0.45** interrupt: Bear Trap on a Rope's airborne interrupts Pantheon's Grand Starfall (movement channel). Bear Trap on a Rope must land during the channel. Grand Starfall's first channel can be interrupted by cast-inhibiting crowd control, but its second channel cannot because Pantheon gains crowd control immunity during it. During the second channel, Pantheon gains a minimum health threshold of 1.
   - Pantheon will instantly die upon reappearing if he reaches this threshold. (Kled Q Bear Trap on a Rope → Pantheon R Grand Starfall)
@@ -61,7 +242,7 @@ Run `npm run matchup -- <champion> Pantheon` for the full ledger of a matchup, w
   - Pantheon will instantly die upon reappearing if he reaches this threshold. (Kled R Chaaaaaaaarge!!! → Pantheon R Grand Starfall)
 - **0.22** cc immunity: Chaaaaaaaarge!!! makes Kled immune to Pantheon's Shield Vault (stun). Immune for ?; Shield Vault lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Kled R Chaaaaaaaarge!!! → Pantheon W Shield Vault)
 
-### 7. Nocturne (net +1.15)
+#### 7. Nocturne (net +1.15)
 
 - **0.90** spell shield: Shroud of Darkness's spell shield blocks Pantheon's Grand Starfall. Spell shield for 1.5 s, long enough to use ahead of Grand Starfall. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Pantheon R Grand Starfall)
 - **0.68** spell shield: Shroud of Darkness's spell shield blocks Pantheon's Shield Vault. Spell shield for 1.5 s, long enough to use ahead of Shield Vault. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Pantheon W Shield Vault)
@@ -69,7 +250,7 @@ Run `npm run matchup -- <champion> Pantheon` for the full ledger of a matchup, w
   - Pantheon will instantly die upon reappearing if he reaches this threshold. (Nocturne E Unspeakable Horror → Pantheon R Grand Starfall)
 - Watch out: Aegis Assault makes Pantheon invulnerable to Nocturne's Paranoia (its crowd control still applies).
 
-### 8. Tahm Kench (net +1.09)
+#### 8. Tahm Kench (net +1.09)
 
 - **0.45** interrupt: Devour's suppression interrupts Pantheon's Grand Starfall (movement channel). Devour must land during the channel. Grand Starfall's first channel can be interrupted by cast-inhibiting crowd control, but its second channel cannot because Pantheon gains crowd control immunity during it. During the second channel, Pantheon gains a minimum health threshold of 1.
   - Pantheon will instantly die upon reappearing if he reaches this threshold. (Tahm Kench R Devour → Pantheon R Grand Starfall)
@@ -79,7 +260,7 @@ Run `npm run matchup -- <champion> Pantheon` for the full ledger of a matchup, w
   - Pantheon will instantly die upon reappearing if he reaches this threshold. (Tahm Kench Q Tongue Lash → Pantheon R Grand Starfall)
 - Watch out: Aegis Assault makes Pantheon invulnerable to Tahm Kench's Regurgitate (its crowd control still applies).
 
-### 9. Malzahar (net +1.06)
+#### 9. Malzahar (net +1.06)
 
 - **0.45** interrupt: Call of the Void's silence interrupts Pantheon's Grand Starfall (movement channel). Call of the Void must land during the channel. Grand Starfall's first channel can be interrupted by cast-inhibiting crowd control, but its second channel cannot because Pantheon gains crowd control immunity during it. During the second channel, Pantheon gains a minimum health threshold of 1.
   - Pantheon will instantly die upon reappearing if he reaches this threshold. (Malzahar Q Call of the Void → Pantheon R Grand Starfall)
@@ -88,7 +269,7 @@ Run `npm run matchup -- <champion> Pantheon` for the full ledger of a matchup, w
 - **0.40** cc immunity: Void Shift makes Malzahar immune to Pantheon's Shield Vault (stun). Void Shift is up on its own and ends on the first damage or crowd control it takes. (Malzahar I Void Shift → Pantheon W Shield Vault)
 - Watch out: Aegis Assault makes Pantheon invulnerable to Malzahar's Nether Grasp (its crowd control still applies).
 
-### 10. Zac (net +1.03)
+#### 10. Zac (net +1.03)
 
 - **0.45** interrupt: Elastic Slingshot's airborne interrupts Pantheon's Grand Starfall (movement channel). Elastic Slingshot must land during the channel. Grand Starfall's first channel can be interrupted by cast-inhibiting crowd control, but its second channel cannot because Pantheon gains crowd control immunity during it. During the second channel, Pantheon gains a minimum health threshold of 1.
   - Pantheon will instantly die upon reappearing if he reaches this threshold. (Zac E Elastic Slingshot → Pantheon R Grand Starfall)
@@ -98,7 +279,7 @@ Run `npm run matchup -- <champion> Pantheon` for the full ledger of a matchup, w
   - Pantheon will instantly die upon reappearing if he reaches this threshold. (Zac Q Stretching Strikes → Pantheon R Grand Starfall)
 - Watch out: Aegis Assault makes Pantheon invulnerable to Zac's Let's Bounce! (its crowd control still applies).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

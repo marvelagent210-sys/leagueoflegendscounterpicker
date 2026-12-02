@@ -1,5 +1,186 @@
 # Counters to Fizz (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Fizz: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Fizz wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Fizz --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Nilah | +0.86 | +1.00 | +1.00 | +1.00 | +0.43 | – | +0.20 |
+| 2 | Vayne | +0.86 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.69 |
+| 3 | Kog'Maw | +0.85 | +1.00 | +1.00 | +1.00 | +0.34 | +1.00 | −0.10 |
+| 4 | Udyr | +0.84 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.92 |
+| 5 | Gnar | +0.84 | +1.00 | +1.00 | +1.00 | +0.30 | +1.00 | −0.14 |
+| 6 | K'Sante | +0.84 | +1.00 | +1.00 | +1.00 | +0.24 | – | +0.35 |
+| 7 | Ambessa | +0.83 | +1.00 | +1.00 | +1.00 | +0.25 | – | +0.26 |
+| 8 | Poppy | +0.83 | +1.00 | +1.00 | +1.00 | +0.17 | – | +0.46 |
+| 9 | Yasuo | +0.83 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.59 |
+| 10 | Tahm Kench | +0.83 | +1.00 | +1.00 | +1.00 | +0.23 | – | +0.19 |
+| 11 | Trundle | +0.83 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.69 |
+| 12 | Yorick | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.76 |
+| 13 | Nasus | +0.82 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.70 |
+| 14 | Gangplank | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.45 |
+| 15 | Mordekaiser | +0.81 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.23 |
+| 16 | Olaf | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.17 |
+| 17 | Heimerdinger | +0.81 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | −0.25 |
+| 18 | Jax | +0.81 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.30 |
+| 19 | Riven | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.30 |
+| 20 | Garen | +0.80 | +1.00 | +1.00 | +1.00 | +0.20 | – | −0.11 |
+| 21 | Camille | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.49 |
+| 22 | Kayle | +0.80 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.31 |
+| 23 | Dr. Mundo | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.32 |
+| 24 | Malphite | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.18 |
+| 25 | Yunara | +0.80 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | −0.53 |
+| 26 | Gwen | +0.79 | +1.00 | +0.99 | +1.00 | +0.05 | – | +0.19 |
+| 27 | Nocturne | +0.79 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.59 |
+| 28 | Pantheon | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.32 |
+| 29 | Ivern | +0.79 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.48 |
+| 30 | Tristana | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.31 |
+| 31 | Volibear | +0.79 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.38 |
+| 32 | Viego | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.11 |
+| 33 | Galio | +0.79 | +1.00 | +1.00 | +1.00 | +0.09 | – | −0.06 |
+| 34 | Aphelios | +0.79 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | −0.59 |
+| 35 | Zaahen | +0.79 | +1.00 | +1.00 | +1.00 | +0.11 | – | −0.15 |
+| 36 | Rammus | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.13 |
+| 37 | Kled | +0.78 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.02 |
+| 38 | Sett | +0.78 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.05 |
+| 39 | Diana | +0.78 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.07 |
+| 40 | Xin Zhao | +0.78 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.02 |
+| 41 | Yone | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.14 |
+| 42 | Illaoi | +0.78 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | −0.17 |
+| 43 | Warwick | +0.78 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.16 |
+| 44 | Tryndamere | +0.78 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.13 |
+| 45 | Fiora | +0.78 | +1.00 | +1.00 | +1.00 | −0.15 | – | +0.44 |
+| 46 | Maokai | +0.78 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.23 |
+| 47 | Bel'Veth | +0.78 | +1.00 | +1.00 | +1.00 | +0.17 | – | −0.56 |
+| 48 | Braum | +0.76 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.02 |
+| 49 | Taric | +0.76 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.13 |
+| 50 | Darius | +0.76 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.14 |
+| 51 | Aatrox | +0.76 | +1.00 | +1.00 | +1.00 | +0.13 | – | −0.65 |
+| 52 | Wukong | +0.76 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.02 |
+| 53 | Renekton | +0.76 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.18 |
+| 54 | Cho'Gath | +0.75 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.34 |
+| 55 | Alistar | +0.74 | +1.00 | +1.00 | +1.00 | −0.12 | – | −0.28 |
+| 56 | Kayn | +0.73 | +0.96 | +0.86 | +1.00 | +0.09 | – | −0.17 |
+| 57 | Corki | +0.70 | +1.00 | +0.96 | +1.00 | +0.26 | −0.02 | −0.49 |
+| 58 | Zac | +0.64 | +1.00 | +1.00 | +0.39 | +0.02 | – | −0.13 |
+| 59 | Brand | +0.63 | +0.86 | +0.77 | +0.68 | +0.13 | +0.88 | −0.36 |
+| 60 | Shyvana | +0.63 | +1.00 | +1.00 | +1.00 | +0.12 | −1.00 | +0.25 |
+| 61 | Urgot | +0.62 | +1.00 | +1.00 | +1.00 | +0.24 | −1.00 | −0.37 |
+| 62 | Aurora | +0.62 | +1.00 | +1.00 | +1.00 | +0.12 | −1.00 | −0.01 |
+| 63 | Elise | +0.62 | +1.00 | +1.00 | +1.00 | +0.14 | −1.00 | −0.07 |
+| 64 | Xayah | +0.61 | +1.00 | +1.00 | +0.00 | +0.24 | +1.00 | −0.44 |
+| 65 | Orianna | +0.60 | +1.00 | +1.00 | +1.00 | −0.01 | −1.00 | −0.03 |
+| 66 | Jayce | +0.59 | +1.00 | +1.00 | +0.00 | +0.06 | – | +0.36 |
+| 67 | Lulu | +0.57 | +1.00 | +1.00 | +1.00 | +0.00 | −1.00 | −0.52 |
+| 68 | Rakan | +0.57 | +1.00 | +0.00 | +1.00 | −0.04 | +1.00 | +0.43 |
+| 69 | Graves | +0.54 | +0.00 | +1.00 | +1.00 | +0.15 | +1.00 | −0.75 |
+| 70 | Sion | +0.52 | +0.52 | +0.50 | +1.00 | −0.02 | – | +0.36 |
+| 71 | Lee Sin | +0.50 | +0.00 | +1.00 | +1.00 | −0.02 | – | +0.13 |
+| 72 | Leona | +0.47 | +1.00 | +0.00 | +0.94 | −0.02 | – | −0.19 |
+| 73 | Vi | +0.47 | +1.00 | +0.00 | +1.00 | −0.04 | – | −0.36 |
+| 74 | Twisted Fate | +0.46 | +1.00 | +0.00 | +1.00 | +0.10 | +0.00 | −0.20 |
+| 75 | Zilean | +0.41 | +1.00 | +1.00 | +0.00 | +0.11 | −1.00 | −0.19 |
+| 76 | Ornn | +0.36 | +1.00 | +1.00 | −1.00 | +0.17 | – | −0.06 |
+| 77 | Kalista | +0.31 | +1.00 | −1.00 | +1.00 | +0.16 | +1.00 | −0.32 |
+| 78 | Rell | +0.30 | +1.00 | −1.00 | +1.00 | +0.02 | +1.00 | −0.15 |
+| 79 | Samira | +0.28 | +1.00 | −1.00 | +0.98 | +0.04 | +1.00 | −0.40 |
+| 80 | Quinn | +0.28 | +1.00 | −1.00 | +1.00 | +0.06 | +1.00 | −0.61 |
+| 81 | Shen | +0.25 | −1.00 | +1.00 | +1.00 | +0.08 | – | +0.19 |
+| 82 | Ekko | +0.22 | +1.00 | −1.00 | +1.00 | −0.05 | – | +0.18 |
+| 83 | Teemo | +0.20 | −1.00 | +1.00 | +1.00 | −0.03 | +0.00 | +0.11 |
+| 84 | Rek'Sai | +0.17 | +1.00 | −1.00 | +1.00 | −0.34 | – | +0.06 |
+| 85 | Milio | +0.16 | +1.00 | +0.76 | −1.00 | +0.29 | −1.00 | −0.40 |
+| 86 | Karma | +0.10 | +1.00 | −1.00 | +0.00 | +0.10 | +1.00 | −0.34 |
+| 87 | Kindred | +0.10 | +1.00 | −1.00 | +1.00 | +0.05 | −1.00 | −0.26 |
+| 88 | Smolder | +0.09 | +0.00 | +0.00 | +1.00 | +0.07 | −1.00 | −0.35 |
+| 89 | Ashe | +0.09 | −1.00 | −0.01 | +1.00 | +0.28 | +1.00 | −0.01 |
+| 90 | Morgana | +0.08 | −1.00 | +0.91 | +0.72 | +0.39 | −1.00 | −0.07 |
+| 91 | Kai'Sa | +0.07 | −1.00 | +1.00 | +1.00 | −0.03 | −1.00 | −0.57 |
+| 92 | Anivia | +0.05 | +0.08 | +0.15 | +0.07 | −0.20 | +0.17 | −0.08 |
+| 93 | Singed | +0.02 | −0.01 | +0.01 | +0.07 | −0.02 | – | +0.11 |
+| 94 | Kennen | −0.04 | +1.00 | +0.00 | −1.00 | +0.06 | −1.00 | −0.02 |
+| 95 | Amumu | −0.06 | +0.00 | −1.00 | +0.96 | −0.00 | – | +0.11 |
+| 96 | Master Yi | −0.14 | −1.00 | −1.00 | +1.00 | +0.11 | +1.00 | +0.94 |
+| 97 | Cassiopeia | −0.16 | +0.00 | −1.00 | +1.00 | +0.07 | −1.00 | −0.43 |
+| 98 | Jinx | −0.30 | −1.00 | −1.00 | +0.82 | −0.03 | +0.57 | −0.41 |
+| 99 | Nidalee | −0.32 | +1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.43 |
+| 100 | Hecarim | −0.33 | −1.00 | −1.00 | +1.00 | +0.07 | – | −0.10 |
+| 101 | Ezreal | −0.33 | +0.73 | −1.00 | −1.00 | +0.07 | −0.27 | −0.99 |
+| 102 | Varus | −0.35 | +0.83 | −1.00 | −1.00 | +0.04 | −1.00 | −0.22 |
+| 103 | Jarvan IV | −0.36 | −1.00 | −1.00 | +1.00 | −0.17 | – | +0.01 |
+| 104 | Draven | −0.39 | −1.00 | −1.00 | +1.00 | +0.16 | −1.00 | −0.35 |
+| 105 | Lucian | −0.40 | −1.00 | −1.00 | +1.00 | +0.06 | −1.00 | −0.14 |
+| 106 | Neeko | −0.43 | −1.00 | −1.00 | +0.75 | +0.24 | −1.00 | −0.29 |
+| 107 | Sylas | −0.48 | −1.00 | −0.04 | −1.00 | +0.23 | – | −0.06 |
+| 108 | Nautilus | −0.52 | −1.00 | −1.00 | +0.00 | +0.15 | – | +0.19 |
+| 109 | Sejuani | −0.55 | −1.00 | −1.00 | +0.00 | −0.04 | – | +0.26 |
+| 110 | Lissandra | −0.56 | −1.00 | −0.04 | −1.00 | +0.02 | −1.00 | −0.10 |
+| 111 | Vex | −0.58 | −1.00 | −1.00 | +0.00 | +0.08 | −1.00 | +0.17 |
+| 112 | Zeri | −0.58 | −1.00 | −1.00 | −1.00 | −0.01 | +1.00 | +0.36 |
+| 113 | Gragas | −0.59 | −0.35 | −1.00 | −1.00 | +0.05 | – | −0.00 |
+| 114 | Annie | −0.60 | −1.00 | −1.00 | +0.00 | +0.13 | −1.00 | −0.36 |
+| 115 | Irelia | −0.61 | −0.45 | −1.00 | −1.00 | +0.08 | – | +0.01 |
+| 116 | Lillia | −0.61 | −1.00 | −1.00 | −1.00 | +0.03 | +0.76 | +0.11 |
+| 117 | Rengar | −0.69 | −1.00 | −1.00 | −1.00 | +0.44 | – | +0.26 |
+| 118 | Nunu & Willump | −0.73 | −1.00 | −1.00 | −1.00 | +0.28 | – | +0.01 |
+| 119 | Kha'Zix | −0.76 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.39 |
+| 120 | Naafiri | −0.76 | −1.00 | −1.00 | −1.00 | +0.06 | – | +0.08 |
+| 121 | Qiyana | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.20 |
+| 122 | Kassadin | −0.78 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.24 |
+| 123 | Akali | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.07 |
+| 124 | Vel'Koz | −0.78 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.06 |
+| 125 | Sivir | −0.78 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | −0.12 |
+| 126 | Skarner | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.18 |
+| 127 | Locke | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.01 |
+| 128 | Miss Fortune | −0.79 | −1.00 | −1.00 | −1.00 | +0.19 | −1.00 | −0.32 |
+| 129 | Fiddlesticks | −0.79 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | +0.12 |
+| 130 | Ahri | −0.79 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.02 |
+| 131 | Malzahar | −0.79 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.22 |
+| 132 | Zed | −0.79 | −1.00 | −1.00 | −1.00 | −0.12 | – | +0.07 |
+| 133 | Jhin | −0.79 | −1.00 | −0.96 | −1.00 | +0.06 | −1.00 | −0.27 |
+| 134 | Sona | −0.79 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.11 |
+| 135 | Rumble | −0.80 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.27 |
+| 136 | Mel | −0.80 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.31 |
+| 137 | Ziggs | −0.80 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.23 |
+| 138 | Hwei | −0.80 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.09 |
+| 139 | Yuumi | −0.80 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.28 |
+| 140 | Shaco | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.21 |
+| 141 | Akshan | −0.80 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.15 |
+| 142 | Ryze | −0.80 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.20 |
+| 143 | Xerath | −0.80 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.10 |
+| 144 | Taliyah | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.12 |
+| 145 | Talon | −0.80 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.20 |
+| 146 | Senna | −0.80 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.47 |
+| 147 | Lux | −0.81 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.48 |
+| 148 | Caitlyn | −0.81 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | −0.57 |
+| 149 | Aurelion Sol | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.20 |
+| 150 | Briar | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | – | −0.24 |
+| 151 | Zyra | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.26 |
+| 152 | Twitch | −0.81 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.41 |
+| 153 | Blitzcrank | −0.81 | −1.00 | −1.00 | −1.00 | −0.12 | – | −0.28 |
+| 154 | Viktor | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.34 |
+| 155 | Nami | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.45 |
+| 156 | Katarina | −0.81 | −1.00 | −1.00 | −1.00 | −0.16 | – | −0.18 |
+| 157 | Seraphine | −0.81 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | −0.81 |
+| 158 | Veigar | −0.82 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.30 |
+| 159 | Zoe | −0.82 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.25 |
+| 160 | Soraka | −0.82 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.38 |
+| 161 | Evelynn | −0.82 | −1.00 | −1.00 | −1.00 | −0.17 | – | −0.25 |
+| 162 | Karthus | −0.82 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | −0.24 |
+| 163 | Syndra | −0.82 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.32 |
+| 164 | Swain | −0.82 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.38 |
+| 165 | Azir | −0.82 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.34 |
+| 166 | Renata Glasc | −0.82 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.84 |
+| 167 | Vladimir | −0.82 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.23 |
+| 168 | Janna | −0.82 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.64 |
+| 169 | Thresh | −0.82 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.66 |
+| 170 | LeBlanc | −0.82 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.39 |
+| 171 | Bard | −0.83 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.63 |
+| 172 | Pyke | −0.83 | −1.00 | −1.00 | −1.00 | −0.17 | – | −0.47 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Fizz's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,78 +189,78 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Fizz` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Sivir (net +0.95)
+#### 1. Sivir (net +0.95)
 
 - **0.48** spell shield: Spell Shield's spell shield blocks Fizz's Urchin Strike. Spell shield for 1.5 s, long enough to use ahead of Urchin Strike. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Fizz Q Urchin Strike)
 - **0.40** spell shield: Spell Shield's spell shield blocks part of Fizz's Chum the Waters. Spell shield for 1.5 s, long enough to use ahead of Chum the Waters. A spell shield blocks only the first enemy ability that reaches it. Chum the Waters will not attach the lure to an enemy champion if they have a spell shield as well as against an enemy Malzahar with his Void Shift active (mitigation effect is consumed in both cases).
   - The area of effect for the eruption will be at the target's location at the time of the attachment being blocked; the target will intercept the lure without getting attached to it. (Sivir E Spell Shield → Fizz R Chum the Waters)
 - **0.28** spell shield: Spell Shield's spell shield blocks Fizz's Seastone Trident. Spell shield for 1.5 s, long enough to use ahead of Seastone Trident. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Fizz W Seastone Trident)
 
-### 2. Vladimir (net +0.64)
+#### 2. Vladimir (net +0.64)
 
 - **0.80** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Fizz's Chum the Waters. Untargetable for 2 s, long enough to use ahead of Chum the Waters. (Vladimir W Sanguine Pool → Fizz R Chum the Waters)
 - **0.50** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Fizz's Urchin Strike. Untargetable for 2 s, long enough to use ahead of Urchin Strike. (Vladimir W Sanguine Pool → Fizz Q Urchin Strike)
 - **0.28** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Fizz's Seastone Trident. Untargetable for 2 s, long enough to use ahead of Seastone Trident. (Vladimir W Sanguine Pool → Fizz W Seastone Trident)
 - Watch out: Playful makes Fizz untargetable, dodging Vladimir's Transfusion.
 
-### 3. Master Yi (net +0.62)
+#### 3. Master Yi (net +0.62)
 
 - **0.80** untargetable: Alpha Strike makes Master Yi untargetable, dodging Fizz's Chum the Waters. Untargetable for ?; Chum the Waters takes 1.25 s to land, enough to react. (Master Yi Q Alpha Strike → Fizz R Chum the Waters)
 - **0.29** untargetable: Alpha Strike makes Master Yi untargetable, dodging Fizz's Urchin Strike. Untargetable for ?; Urchin Strike lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Master Yi Q Alpha Strike → Fizz Q Urchin Strike)
 - **0.17** untargetable: Alpha Strike makes Master Yi untargetable, dodging Fizz's Seastone Trident. Untargetable for ?; Seastone Trident lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Master Yi Q Alpha Strike → Fizz W Seastone Trident)
 - Watch out: Playful makes Fizz untargetable, dodging Master Yi's Alpha Strike.
 
-### 4. Kayle (net +0.59)
+#### 4. Kayle (net +0.59)
 
 - **0.40** invulnerable: Divine Judgment makes Kayle invulnerable to Fizz's Chum the Waters (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Chum the Waters. (Kayle R Divine Judgment → Fizz R Chum the Waters)
 - **0.36** invulnerable: Divine Judgment makes Kayle invulnerable to Fizz's Urchin Strike. Invulnerable for 2.5 s, long enough to use ahead of Urchin Strike. (Kayle R Divine Judgment → Fizz Q Urchin Strike)
 - **0.23** invulnerable: Divine Judgment makes Kayle invulnerable to Fizz's Seastone Trident. Invulnerable for 2.5 s, long enough to use ahead of Seastone Trident. (Kayle R Divine Judgment → Fizz W Seastone Trident)
 - Watch out: Playful makes Fizz untargetable, dodging Kayle's Starfire Spellblade.
 
-### 5. Fiora (net +0.53)
+#### 5. Fiora (net +0.53)
 
 - **0.90** parry: Riposte parries Fizz's Chum the Waters and stuns back. Parry for 0.75 s; Chum the Waters takes 1.25 s to land, enough to react. Negating Chum the Waters's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Fizz R Chum the Waters)
 - **0.30** parry: Riposte parries Fizz's Urchin Strike. Parry for 0.75 s; Urchin Strike lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fiora W Riposte → Fizz Q Urchin Strike)
 - **0.17** parry: Riposte parries Fizz's Seastone Trident. Parry for 0.75 s; Seastone Trident lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fiora W Riposte → Fizz W Seastone Trident)
 - Watch out: Playful makes Fizz untargetable, dodging Fiora's Riposte.
 
-### 6. Xayah (net +0.51)
+#### 6. Xayah (net +0.51)
 
 - **0.70** untargetable: Featherstorm makes Xayah untargetable, dodging Fizz's Chum the Waters. Untargetable for 1.5 s, long enough to use ahead of Chum the Waters. (Xayah R Featherstorm → Fizz R Chum the Waters)
 - **0.35** untargetable: Featherstorm makes Xayah untargetable, dodging Fizz's Urchin Strike. Untargetable for 1.5 s, long enough to use ahead of Urchin Strike. (Xayah R Featherstorm → Fizz Q Urchin Strike)
 - **0.23** untargetable: Featherstorm makes Xayah untargetable, dodging Fizz's Seastone Trident. Untargetable for 1.5 s, long enough to use ahead of Seastone Trident. (Xayah R Featherstorm → Fizz W Seastone Trident)
 - Watch out: Playful makes Fizz untargetable, dodging Xayah's Bladecaller.
 
-### 7. Gwen (net +0.44)
+#### 7. Gwen (net +0.44)
 
 - **0.80** untargetable: Hallowed Mist makes Gwen untargetable, dodging Fizz's Chum the Waters. Untargetable for ?; Chum the Waters takes 1.25 s to land, enough to react. Does not destroy inbound projectiles for non-champion missiles but does so for champion missiles that attempt to pass through the mist, special cased to be targetable to turrets and monsters as well as enemies inside the mist. (Gwen W Hallowed Mist → Fizz R Chum the Waters)
 - **0.29** untargetable: Hallowed Mist makes Gwen untargetable, dodging Fizz's Urchin Strike. Untargetable for ?; Urchin Strike lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles for non-champion missiles but does so for champion missiles that attempt to pass through the mist, special cased to be targetable to turrets and monsters as well as enemies inside the mist. (Gwen W Hallowed Mist → Fizz Q Urchin Strike)
 - **0.17** untargetable: Hallowed Mist makes Gwen untargetable, dodging Fizz's Seastone Trident. Untargetable for ?; Seastone Trident lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles for non-champion missiles but does so for champion missiles that attempt to pass through the mist, special cased to be targetable to turrets and monsters as well as enemies inside the mist. (Gwen W Hallowed Mist → Fizz W Seastone Trident)
 - Watch out: Playful makes Fizz untargetable, dodging Gwen's Needlework.
 
-### 8. Olaf (net +0.43)
+#### 8. Olaf (net +0.43)
 
 - **0.80** cc immunity: Ragnarok makes Olaf immune to Fizz's Chum the Waters (airborne, slow). Immune for 3 s, long enough to use ahead of Chum the Waters. (Olaf R Ragnarok → Fizz R Chum the Waters)
 - **0.09** cc immunity: Ragnarok makes Olaf immune to Fizz's Playful (slow). Immune for 3 s, long enough to use ahead of Playful. (Olaf R Ragnarok → Fizz E Playful)
 - Watch out: Playful makes Fizz untargetable, dodging Olaf's Reckless Swing.
 
-### 9. Aurora (net +0.42)
+#### 9. Aurora (net +0.42)
 
 - **0.70** untargetable: Between Worlds makes Aurora untargetable, dodging Fizz's Chum the Waters. Untargetable for 0.4 s; Chum the Waters takes 1.25 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Fizz R Chum the Waters)
 - **0.21** untargetable: Between Worlds makes Aurora untargetable, dodging Fizz's Urchin Strike. Untargetable for 0.4 s; Urchin Strike lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles. (Aurora R Between Worlds → Fizz Q Urchin Strike)
 - **0.14** range: Aurora's basic attacks reach 375 units farther than Fizz's (550 vs 175 attack range). Fizz closes the gap with Playful, Trickster, Urchin Strike. (Aurora basic attacks → Fizz basic attacks)
 - Watch out: Playful makes Fizz untargetable, dodging Aurora's Between Worlds.
 
-### 10. Yuumi (net +0.32)
+#### 10. Yuumi (net +0.32)
 
 - **0.80** untargetable: You and Me! makes Yuumi untargetable, dodging Fizz's Chum the Waters. Untargetable for ?; Chum the Waters takes 1.25 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Fizz R Chum the Waters)
 - **0.48** untargetable: You and Me! makes Yuumi untargetable, dodging Fizz's Urchin Strike. Untargetable for ?; Urchin Strike lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Fizz Q Urchin Strike)
 - **0.33** untargetable: You and Me! makes Yuumi untargetable, dodging Fizz's Seastone Trident. Untargetable for ?; Seastone Trident lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Fizz W Seastone Trident)
 - Watch out: Playful makes Fizz untargetable, dodging Yuumi's Final Chapter.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

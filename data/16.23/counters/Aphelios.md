@@ -1,5 +1,186 @@
 # Counters to Aphelios (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Aphelios: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Aphelios wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Aphelios --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Jax | +0.84 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +1.00 |
+| 2 | Nasus | +0.82 | +1.00 | +1.00 | +1.00 | −0.19 | +1.00 | +0.93 |
+| 3 | Dr. Mundo | +0.82 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.64 |
+| 4 | Yorick | +0.82 | +1.00 | +1.00 | +1.00 | −0.21 | +1.00 | +0.95 |
+| 5 | Teemo | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.58 |
+| 6 | Kog'Maw | +0.79 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.36 |
+| 7 | Tryndamere | +0.62 | +1.00 | +1.00 | +1.00 | −0.11 | −1.00 | +0.74 |
+| 8 | Lulu | +0.58 | +1.00 | +0.24 | +1.00 | +0.01 | – | +0.22 |
+| 9 | Shyvana | +0.43 | +1.00 | +1.00 | −1.00 | −0.15 | +1.00 | +0.95 |
+| 10 | Ashe | +0.37 | +1.00 | +1.00 | −1.00 | +0.01 | – | +0.70 |
+| 11 | Poppy | +0.32 | +1.00 | −1.00 | +1.00 | −0.06 | +1.00 | +0.58 |
+| 12 | Kayle | +0.19 | +0.29 | +0.26 | +0.00 | +0.09 | – | +0.41 |
+| 13 | Yasuo | +0.15 | +0.02 | −0.24 | +1.00 | +0.07 | −0.54 | +0.94 |
+| 14 | Taric | +0.13 | +0.56 | −0.06 | +0.04 | +0.02 | −0.10 | +0.07 |
+| 15 | Anivia | +0.11 | +0.23 | +0.24 | −0.03 | −0.18 | – | +0.35 |
+| 16 | Tahm Kench | +0.02 | +0.14 | +0.14 | −1.00 | +0.25 | +1.00 | +0.18 |
+| 17 | Vayne | −0.01 | +0.00 | −1.00 | +1.00 | +0.02 | – | +0.83 |
+| 18 | Fiora | −0.18 | −1.00 | −1.00 | +1.00 | −0.22 | +1.00 | +1.00 |
+| 19 | Pantheon | −0.20 | −1.00 | −1.00 | +1.00 | −0.15 | +1.00 | +0.41 |
+| 20 | Orianna | −0.21 | +1.00 | −1.00 | −1.00 | +0.03 | – | +0.09 |
+| 21 | Twitch | −0.23 | +0.00 | +0.00 | −1.00 | −0.07 | – | +0.01 |
+| 22 | Xayah | −0.24 | +1.00 | −1.00 | −1.00 | −0.13 | – | +0.11 |
+| 23 | Ivern | −0.24 | −0.02 | −0.02 | −1.00 | −0.17 | – | +0.44 |
+| 24 | Udyr | −0.26 | +1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.97 |
+| 25 | K'Sante | −0.27 | −1.00 | −1.00 | +1.00 | −0.14 | +0.00 | +0.98 |
+| 26 | Darius | −0.32 | +1.00 | −1.00 | −1.00 | −0.23 | −1.00 | +0.33 |
+| 27 | Corki | −0.33 | −1.00 | −1.00 | +1.00 | +0.04 | – | −0.00 |
+| 28 | Gangplank | −0.35 | −1.00 | −1.00 | +0.00 | −0.00 | +1.00 | +0.98 |
+| 29 | Malphite | −0.38 | −1.00 | −1.00 | +1.00 | −0.06 | −1.00 | +0.69 |
+| 30 | Braum | −0.38 | −1.00 | −0.87 | +0.88 | −0.03 | −1.00 | +0.31 |
+| 31 | Trundle | −0.39 | −1.00 | −1.00 | +1.00 | −0.21 | −1.00 | +0.85 |
+| 32 | Heimerdinger | −0.40 | −1.00 | −1.00 | +1.00 | −0.07 | −1.00 | +0.18 |
+| 33 | Illaoi | −0.40 | −1.00 | −1.00 | +1.00 | +0.00 | −1.00 | −0.09 |
+| 34 | Olaf | −0.42 | −1.00 | −1.00 | +1.00 | −0.39 | −1.00 | +0.87 |
+| 35 | Wukong | −0.42 | −1.00 | −1.00 | +1.00 | −0.39 | −1.00 | +0.72 |
+| 36 | Bel'Veth | −0.43 | −1.00 | −1.00 | +1.00 | −0.20 | −1.00 | −0.01 |
+| 37 | Master Yi | −0.53 | +0.00 | −1.00 | −1.00 | −0.16 | −1.00 | +0.94 |
+| 38 | Zaahen | −0.58 | −1.00 | −1.00 | −1.00 | −0.19 | +1.00 | +0.98 |
+| 39 | Tristana | −0.59 | −1.00 | −1.00 | −1.00 | +0.02 | +1.00 | +0.21 |
+| 40 | Jinx | −0.63 | −0.76 | −0.76 | −1.00 | +0.10 | – | −0.08 |
+| 41 | Aurora | −0.64 | −1.00 | −0.58 | −1.00 | −0.01 | – | +0.38 |
+| 42 | Caitlyn | −0.68 | −1.00 | −0.52 | −1.00 | +0.06 | −1.00 | −0.13 |
+| 43 | Sion | −0.68 | −1.00 | −1.00 | −1.00 | −0.09 | +0.00 | +0.60 |
+| 44 | Zeri | −0.71 | −1.00 | −1.00 | −1.00 | +0.11 | – | +0.95 |
+| 45 | Aurelion Sol | −0.71 | −1.00 | −1.00 | −1.00 | +0.54 | −1.00 | +0.07 |
+| 46 | Yone | −0.73 | −1.00 | −1.00 | −0.79 | −0.30 | −0.38 | +0.29 |
+| 47 | Rengar | −0.73 | −1.00 | −1.00 | −1.00 | +0.28 | −1.00 | +0.58 |
+| 48 | Kennen | −0.73 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.64 |
+| 49 | Hwei | −0.74 | −1.00 | −1.00 | −0.81 | −0.03 | – | −0.01 |
+| 50 | Vel'Koz | −0.74 | −1.00 | −1.00 | −1.00 | +0.28 | −0.96 | +0.19 |
+| 51 | Jhin | −0.75 | −0.92 | −0.92 | −1.00 | −0.08 | – | −0.02 |
+| 52 | Gragas | −0.75 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | +0.53 |
+| 53 | Jayce | −0.75 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | +0.82 |
+| 54 | Sona | −0.76 | −1.00 | −1.00 | −1.00 | −0.05 | – | +0.54 |
+| 55 | Sylas | −0.76 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | +0.67 |
+| 56 | Taliyah | −0.76 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.23 |
+| 57 | Mordekaiser | −0.76 | −1.00 | −0.98 | −1.00 | −0.17 | −0.61 | +0.44 |
+| 58 | Ziggs | −0.76 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.15 |
+| 59 | Jarvan IV | −0.76 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.88 |
+| 60 | Zilean | −0.77 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.40 |
+| 61 | Varus | −0.77 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.21 |
+| 62 | Akshan | −0.77 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.34 |
+| 63 | Cho'Gath | −0.77 | −1.00 | −1.00 | −0.71 | −0.09 | −1.00 | −0.30 |
+| 64 | Senna | −0.77 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.05 |
+| 65 | Sivir | −0.77 | −1.00 | −1.00 | −1.00 | −0.16 | – | +0.59 |
+| 66 | Azir | −0.77 | −1.00 | −1.00 | −1.00 | +0.00 | – | +0.10 |
+| 67 | Elise | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.03 |
+| 68 | Miss Fortune | −0.77 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.40 |
+| 69 | Naafiri | −0.77 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.72 |
+| 70 | Graves | −0.77 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | +0.03 |
+| 71 | Draven | −0.77 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.29 |
+| 72 | Viktor | −0.77 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.14 |
+| 73 | Yunara | −0.77 | −1.00 | −1.00 | −1.00 | +0.06 | – | −0.12 |
+| 74 | Karma | −0.77 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.25 |
+| 75 | Ezreal | −0.78 | −0.98 | −0.98 | −1.00 | −0.03 | – | −0.02 |
+| 76 | Syndra | −0.78 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.09 |
+| 77 | Camille | −0.78 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | +0.33 |
+| 78 | Shen | −0.78 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.42 |
+| 79 | Gnar | −0.78 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.57 |
+| 80 | Xerath | −0.78 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | +0.31 |
+| 81 | Samira | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.10 |
+| 82 | Fiddlesticks | −0.78 | −1.00 | −1.00 | −1.00 | −0.09 | – | +0.27 |
+| 83 | Sejuani | −0.78 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | +0.61 |
+| 84 | Nunu & Willump | −0.78 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | +0.41 |
+| 85 | Akali | −0.78 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.62 |
+| 86 | Nilah | −0.78 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | +0.73 |
+| 87 | Lux | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.03 |
+| 88 | Riven | −0.78 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | +0.94 |
+| 89 | Mel | −0.78 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.12 |
+| 90 | Gwen | −0.78 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.64 |
+| 91 | Garen | −0.78 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.62 |
+| 92 | Annie | −0.78 | −1.00 | −1.00 | −1.00 | −0.12 | – | +0.27 |
+| 93 | Vex | −0.78 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.11 |
+| 94 | Ahri | −0.78 | −1.00 | −1.00 | −1.00 | −0.11 | – | +0.24 |
+| 95 | Irelia | −0.79 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.61 |
+| 96 | Milio | −0.79 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.08 |
+| 97 | Lucian | −0.79 | −1.00 | −1.00 | −1.00 | −0.20 | – | +0.44 |
+| 98 | Volibear | −0.79 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | +0.87 |
+| 99 | Fizz | −0.79 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | +0.59 |
+| 100 | Rammus | −0.79 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.50 |
+| 101 | Lillia | −0.79 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.55 |
+| 102 | Malzahar | −0.79 | −1.00 | −1.00 | −1.00 | −0.09 | – | +0.04 |
+| 103 | Soraka | −0.79 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.08 |
+| 104 | Alistar | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.25 |
+| 105 | Nocturne | −0.79 | −1.00 | −1.00 | −1.00 | −0.26 | −1.00 | +0.95 |
+| 106 | Kled | −0.79 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | +0.67 |
+| 107 | Kha'Zix | −0.79 | −1.00 | −1.00 | −1.00 | −0.22 | −1.00 | +0.83 |
+| 108 | Nami | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.17 |
+| 109 | Rumble | −0.79 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | +0.59 |
+| 110 | Janna | −0.79 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.05 |
+| 111 | Lissandra | −0.79 | −1.00 | −1.00 | −1.00 | −0.23 | – | +0.38 |
+| 112 | Lee Sin | −0.79 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | +0.67 |
+| 113 | Zoe | −0.80 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | +0.03 |
+| 114 | Evelynn | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.22 |
+| 115 | Kindred | −0.80 | −1.00 | −1.00 | −1.00 | −0.21 | – | +0.28 |
+| 116 | Rakan | −0.80 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | +0.65 |
+| 117 | Rell | −0.80 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.28 |
+| 118 | Maokai | −0.80 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.37 |
+| 119 | Diana | −0.80 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.25 |
+| 120 | Karthus | −0.80 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | +0.02 |
+| 121 | Zed | −0.80 | −1.00 | −1.00 | −1.00 | −0.25 | −1.00 | +0.76 |
+| 122 | Hecarim | −0.80 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | +0.58 |
+| 123 | Nautilus | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.11 |
+| 124 | Swain | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.51 |
+| 125 | Viego | −0.80 | −1.00 | −1.00 | −1.00 | −0.32 | −1.00 | +0.93 |
+| 126 | Smolder | −0.80 | −1.00 | −1.00 | −1.00 | −0.21 | – | +0.19 |
+| 127 | Cassiopeia | −0.80 | −1.00 | −1.00 | −1.00 | −0.17 | – | +0.06 |
+| 128 | Renata Glasc | −0.80 | −1.00 | −1.00 | −1.00 | −0.12 | – | −0.11 |
+| 129 | Amumu | −0.80 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.25 |
+| 130 | Sett | −0.80 | −1.00 | −1.00 | −1.00 | −0.23 | −1.00 | +0.59 |
+| 131 | Twisted Fate | −0.80 | −1.00 | −1.00 | −1.00 | −0.10 | – | −0.17 |
+| 132 | Ornn | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.16 |
+| 133 | Kayn | −0.81 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | +0.36 |
+| 134 | Xin Zhao | −0.81 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | +0.31 |
+| 135 | Neeko | −0.81 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.09 |
+| 136 | Katarina | −0.81 | −1.00 | −1.00 | −1.00 | −0.21 | −1.00 | +0.43 |
+| 137 | Locke | −0.81 | −1.00 | −1.00 | −1.00 | −0.24 | −1.00 | +0.53 |
+| 138 | Quinn | −0.81 | −1.00 | −1.00 | −1.00 | −0.11 | – | −0.26 |
+| 139 | Zac | −0.81 | −0.99 | −0.99 | −1.00 | −0.14 | −1.00 | +0.11 |
+| 140 | Renekton | −0.81 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.09 |
+| 141 | LeBlanc | −0.81 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | +0.09 |
+| 142 | Zyra | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.01 |
+| 143 | Skarner | −0.82 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | +0.13 |
+| 144 | Galio | −0.82 | −1.00 | −1.00 | −1.00 | −0.23 | −1.00 | +0.39 |
+| 145 | Kalista | −0.82 | −1.00 | −1.00 | −1.00 | −0.29 | – | +0.20 |
+| 146 | Ekko | −0.82 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.01 |
+| 147 | Blitzcrank | −0.82 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.27 |
+| 148 | Brand | −0.82 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.00 |
+| 149 | Urgot | −0.82 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.02 |
+| 150 | Kassadin | −0.82 | −1.00 | −1.00 | −1.00 | −0.35 | −1.00 | +0.68 |
+| 151 | Nidalee | −0.82 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.55 |
+| 152 | Leona | −0.82 | −1.00 | −1.00 | −1.00 | −0.18 | −1.00 | +0.16 |
+| 153 | Morgana | −0.82 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | +0.03 |
+| 154 | Seraphine | −0.82 | −1.00 | −1.00 | −1.00 | −0.30 | – | +0.13 |
+| 155 | Shaco | −0.82 | −1.00 | −1.00 | −1.00 | −0.28 | −1.00 | +0.35 |
+| 156 | Vladimir | −0.82 | −1.00 | −1.00 | −1.00 | −0.18 | −1.00 | +0.07 |
+| 157 | Talon | −0.83 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | +0.08 |
+| 158 | Ryze | −0.83 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | −0.09 |
+| 159 | Kai'Sa | −0.83 | −1.00 | −1.00 | −1.00 | −0.31 | – | −0.03 |
+| 160 | Veigar | −0.83 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.52 |
+| 161 | Bard | −0.84 | −1.00 | −1.00 | −1.00 | −0.29 | – | −0.17 |
+| 162 | Qiyana | −0.84 | −1.00 | −1.00 | −1.00 | −0.34 | −1.00 | +0.33 |
+| 163 | Yuumi | −0.84 | −1.00 | −1.00 | −1.00 | −0.38 | −1.00 | +0.30 |
+| 164 | Warwick | −0.85 | −1.00 | −1.00 | −1.00 | −0.56 | −1.00 | +0.75 |
+| 165 | Ambessa | −0.85 | −1.00 | −1.00 | −1.00 | −0.55 | −1.00 | +0.68 |
+| 166 | Aatrox | −0.86 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | −0.59 |
+| 167 | Singed | −0.86 | −1.00 | −1.00 | −1.00 | −0.51 | −1.00 | +0.36 |
+| 168 | Briar | −0.86 | −1.00 | −1.00 | −1.00 | −0.58 | −1.00 | +0.55 |
+| 169 | Pyke | −0.86 | −1.00 | −1.00 | −1.00 | −0.42 | −1.00 | +0.03 |
+| 170 | Rek'Sai | −0.86 | −1.00 | −1.00 | −1.00 | −0.54 | −1.00 | +0.38 |
+| 171 | Vi | −0.87 | −1.00 | −1.00 | −1.00 | −0.23 | −1.00 | −0.60 |
+| 172 | Thresh | −0.88 | −1.00 | −1.00 | −1.00 | −0.33 | −1.00 | −0.59 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Aphelios's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,78 +189,78 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Aphelios` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Yuumi (net +1.01)
+#### 1. Yuumi (net +1.01)
 
 - **0.80** untargetable: You and Me! makes Yuumi untargetable, dodging Aphelios's Moonlight Vigil. Untargetable for ?; Moonlight Vigil takes 1.9 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Aphelios R Moonlight Vigil)
 - **0.70** untargetable: You and Me! makes Yuumi untargetable, dodging Aphelios's Binding Eclipse. Untargetable for ?; Binding Eclipse takes 0.3 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Aphelios Q Binding Eclipse)
 - **0.30** untargetable: You and Me! makes Yuumi untargetable, dodging Aphelios's Calibrum. Untargetable for ?, timed to Calibrum. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Aphelios basic attacks)
 - Watch out: Aphelios's basic attacks reach 125 units farther than Yuumi's (550 vs 425 attack range).
 
-### 2. Xayah (net +1.00)
+#### 2. Xayah (net +1.00)
 
 - **0.80** untargetable: Featherstorm makes Xayah untargetable, dodging Aphelios's Moonlight Vigil. Untargetable for 1.5 s, long enough to use ahead of Moonlight Vigil. (Xayah R Featherstorm → Aphelios R Moonlight Vigil)
 - **0.32** untargetable: Featherstorm makes Xayah untargetable, dodging Aphelios's Binding Eclipse. Untargetable for 1.5 s, long enough to use ahead of Binding Eclipse. (Xayah R Featherstorm → Aphelios Q Binding Eclipse)
 - **0.14** untargetable: Featherstorm makes Xayah untargetable, dodging Aphelios's Calibrum. Untargetable for 1.5 s, long enough to use ahead of Calibrum. (Xayah R Featherstorm → Aphelios basic attacks)
 
-### 3. Master Yi (net +0.99)
+#### 3. Master Yi (net +0.99)
 
 - **0.80** untargetable: Alpha Strike makes Master Yi untargetable, dodging Aphelios's Moonlight Vigil. Untargetable for ?; Moonlight Vigil takes 1.9 s to land, enough to react. (Master Yi Q Alpha Strike → Aphelios R Moonlight Vigil)
 - **0.51** untargetable: Alpha Strike makes Master Yi untargetable, dodging Aphelios's Binding Eclipse. Untargetable for ?; Binding Eclipse takes 0.3 s to land, enough to react. (Master Yi Q Alpha Strike → Aphelios Q Binding Eclipse)
 - **0.22** untargetable: Alpha Strike makes Master Yi untargetable, dodging Aphelios's Calibrum. Untargetable for ?, timed to Calibrum. (Master Yi Q Alpha Strike → Aphelios basic attacks)
 - Watch out: Aphelios's basic attacks reach 375 units farther than Master Yi's (550 vs 175 attack range).
 
-### 4. Bard (net +0.93)
+#### 4. Bard (net +0.93)
 
 - **0.80** untargetable: Tempered Fate makes Bard untargetable, dodging Aphelios's Moonlight Vigil. Untargetable for 2.5 s, long enough to use ahead of Moonlight Vigil. (Bard R Tempered Fate → Aphelios R Moonlight Vigil)
 - **0.33** untargetable: Tempered Fate makes Bard untargetable, dodging Aphelios's Binding Eclipse. Untargetable for 2.5 s, long enough to use ahead of Binding Eclipse. (Bard R Tempered Fate → Aphelios Q Binding Eclipse)
 - **0.14** untargetable: Tempered Fate makes Bard untargetable, dodging Aphelios's Calibrum. Untargetable for 2.5 s, long enough to use ahead of Calibrum. (Bard R Tempered Fate → Aphelios basic attacks)
 - Watch out: Sentry makes Aphelios immune to Bard's Cosmic Binding (slow).
 
-### 5. Fizz (net +0.92)
+#### 5. Fizz (net +0.92)
 
 - **0.80** untargetable: Playful makes Fizz untargetable, dodging Aphelios's Moonlight Vigil. Untargetable for 0.75 s; Moonlight Vigil takes 1.9 s to land, enough to react. (Fizz E Playful → Aphelios R Moonlight Vigil)
 - **0.70** untargetable: Playful makes Fizz untargetable, dodging Aphelios's Binding Eclipse. Untargetable for 0.75 s; Binding Eclipse takes 0.3 s to land, enough to react. (Fizz E Playful → Aphelios Q Binding Eclipse)
 - **0.30** untargetable: Playful makes Fizz untargetable, dodging Aphelios's Calibrum. Untargetable for 0.75 s, timed to Calibrum. (Fizz E Playful → Aphelios basic attacks)
 - Watch out: Aphelios's basic attacks reach 375 units farther than Fizz's (550 vs 175 attack range).
 
-### 6. Aurora (net +0.90)
+#### 6. Aurora (net +0.90)
 
 - **0.80** untargetable: Between Worlds makes Aurora untargetable, dodging Aphelios's Moonlight Vigil. Untargetable for 0.4 s; Moonlight Vigil takes 1.9 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Aphelios R Moonlight Vigil)
 - **0.32** untargetable: Between Worlds makes Aurora untargetable, dodging Aphelios's Binding Eclipse. Untargetable for 0.4 s; Binding Eclipse takes 0.3 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Aphelios Q Binding Eclipse)
 - **0.14** untargetable: Between Worlds makes Aurora untargetable, dodging Aphelios's Calibrum. Untargetable for 0.4 s, timed to Calibrum. Does not destroy inbound projectiles. (Aurora R Between Worlds → Aphelios basic attacks)
 - Watch out: Sentry makes Aphelios immune to Aurora's Between Worlds (slow).
 
-### 7. Lissandra (net +0.88)
+#### 7. Lissandra (net +0.88)
 
 - **0.80** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Aphelios's Moonlight Vigil. Untargetable for 2.5 s, long enough to use ahead of Moonlight Vigil. (Lissandra R Frozen Tomb → Aphelios R Moonlight Vigil)
 - **0.33** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Aphelios's Binding Eclipse. Untargetable for 2.5 s, long enough to use ahead of Binding Eclipse. (Lissandra R Frozen Tomb → Aphelios Q Binding Eclipse)
 - **0.14** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Aphelios's Calibrum. Untargetable for 2.5 s, long enough to use ahead of Calibrum. (Lissandra R Frozen Tomb → Aphelios basic attacks)
 - Watch out: Sentry makes Aphelios immune to Lissandra's Frozen Tomb (slow).
 
-### 8. Vladimir (net +0.86)
+#### 8. Vladimir (net +0.86)
 
 - **0.80** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Aphelios's Moonlight Vigil. Untargetable for 2 s, long enough to use ahead of Moonlight Vigil. (Vladimir W Sanguine Pool → Aphelios R Moonlight Vigil)
 - **0.54** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Aphelios's Binding Eclipse. Untargetable for 2 s, long enough to use ahead of Binding Eclipse. (Vladimir W Sanguine Pool → Aphelios Q Binding Eclipse)
 - **0.23** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Aphelios's Calibrum. Untargetable for 2 s, long enough to use ahead of Calibrum. (Vladimir W Sanguine Pool → Aphelios basic attacks)
 - Watch out: Aphelios's basic attacks reach 100 units farther than Vladimir's (550 vs 450 attack range).
 
-### 9. Morgana (net +0.84)
+#### 9. Morgana (net +0.84)
 
 - **0.80** cc immunity: Black Shield makes Morgana immune to Aphelios's Moonlight Vigil (slow, root). Immune for 5 s, long enough to use ahead of Moonlight Vigil. (Morgana E Black Shield → Aphelios R Moonlight Vigil)
 - **0.54** cc immunity: Black Shield makes Morgana immune to Aphelios's Binding Eclipse (root, slow). Immune for 5 s, long enough to use ahead of Binding Eclipse. (Morgana E Black Shield → Aphelios Q Binding Eclipse)
 - **0.06** cc immunity: Black Shield makes Morgana immune to Aphelios's Gravitum (slow). Immune for 5 s, long enough to use ahead of Gravitum. (Morgana E Black Shield → Aphelios basic attacks)
 - Watch out: Aphelios's basic attacks reach 100 units farther than Morgana's (550 vs 450 attack range).
 
-### 10. Fiora (net +0.83)
+#### 10. Fiora (net +0.83)
 
 - **0.90** parry: Riposte parries Aphelios's Moonlight Vigil and stuns back. Parry for 0.75 s; Moonlight Vigil takes 1.9 s to land, enough to react. Negating Moonlight Vigil's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Aphelios R Moonlight Vigil)
 - **0.64** parry: Riposte parries Aphelios's Binding Eclipse and stuns back. Parry for 0.75 s; Binding Eclipse takes 0.3 s to land, enough to react. Negating Binding Eclipse's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Aphelios Q Binding Eclipse)
 - **0.23** parry: Riposte parries Aphelios's Calibrum. Parry for 0.75 s, timed to Calibrum. (Fiora W Riposte → Aphelios basic attacks)
 - Watch out: Aphelios's basic attacks reach 400 units farther than Fiora's (550 vs 150 attack range).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

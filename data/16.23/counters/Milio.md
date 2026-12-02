@@ -1,5 +1,186 @@
 # Counters to Milio (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Milio: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Milio wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Milio --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Sylas | +0.87 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | +0.83 |
+| 2 | Kayle | +0.87 | +1.00 | +1.00 | +1.00 | +0.29 | +1.00 | +0.46 |
+| 3 | Fiora | +0.86 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.96 |
+| 4 | Master Yi | +0.85 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +1.00 |
+| 5 | K'Sante | +0.83 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +1.00 |
+| 6 | Zaahen | +0.83 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.75 |
+| 7 | Gangplank | +0.83 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.70 |
+| 8 | Jax | +0.83 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.39 |
+| 9 | Zeri | +0.82 | +1.00 | +1.00 | +1.00 | −0.09 | – | +1.00 |
+| 10 | Rengar | +0.82 | +1.00 | +1.00 | +1.00 | −0.15 | +1.00 | +0.83 |
+| 11 | Tryndamere | +0.82 | +1.00 | +1.00 | +1.00 | −0.16 | +1.00 | +0.85 |
+| 12 | Yorick | +0.82 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.54 |
+| 13 | Teemo | +0.82 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.74 |
+| 14 | Diana | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.07 |
+| 15 | Nocturne | +0.81 | +1.00 | +1.00 | +0.96 | −0.20 | +1.00 | +1.00 |
+| 16 | Olaf | +0.81 | +1.00 | +1.00 | +1.00 | −0.27 | +1.00 | +0.94 |
+| 17 | Annie | +0.80 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.29 |
+| 18 | Twitch | +0.80 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.07 |
+| 19 | Akshan | +0.80 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.37 |
+| 20 | Tristana | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.00 |
+| 21 | Jarvan IV | +0.79 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.27 |
+| 22 | Vayne | +0.79 | +1.00 | +1.00 | +1.00 | −0.18 | – | +0.82 |
+| 23 | Kog'Maw | +0.79 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.54 |
+| 24 | Vel'Koz | +0.79 | +1.00 | +1.00 | +1.00 | +0.12 | – | −0.15 |
+| 25 | Orianna | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.26 |
+| 26 | Trundle | +0.79 | +1.00 | +1.00 | +1.00 | −0.41 | +1.00 | +1.00 |
+| 27 | Aphelios | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.08 |
+| 28 | Dr. Mundo | +0.79 | +1.00 | +1.00 | +1.00 | −0.16 | +1.00 | +0.19 |
+| 29 | Warwick | +0.78 | +1.00 | +1.00 | +1.00 | −0.26 | +1.00 | +0.46 |
+| 30 | Anivia | +0.78 | +1.00 | +1.00 | +1.00 | −0.12 | – | +0.45 |
+| 31 | Nasus | +0.78 | +1.00 | +1.00 | +1.00 | −0.22 | +1.00 | +0.23 |
+| 32 | Malzahar | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.11 |
+| 33 | Kassadin | +0.78 | +1.00 | +1.00 | +1.00 | −0.18 | +1.00 | +0.06 |
+| 34 | Azir | +0.77 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.02 |
+| 35 | Sona | +0.77 | +0.96 | +0.96 | +1.00 | −0.12 | – | +0.54 |
+| 36 | Xayah | +0.77 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.16 |
+| 37 | Tahm Kench | +0.77 | +0.99 | +0.99 | +0.96 | −0.04 | +0.91 | −0.12 |
+| 38 | Kai'Sa | +0.77 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.02 |
+| 39 | Cassiopeia | +0.76 | +1.00 | +1.00 | +1.00 | −0.08 | – | −0.01 |
+| 40 | Yunara | +0.76 | +0.92 | +1.00 | +1.00 | −0.03 | – | +0.24 |
+| 41 | Zilean | +0.76 | +1.00 | +1.00 | +1.00 | −0.20 | – | +0.33 |
+| 42 | Lulu | +0.76 | +1.00 | +1.00 | +1.00 | −0.13 | – | +0.00 |
+| 43 | Jinx | +0.75 | +1.00 | +1.00 | +0.99 | −0.13 | – | +0.01 |
+| 44 | Ashe | +0.75 | +1.00 | +1.00 | +1.00 | −0.15 | – | +0.01 |
+| 45 | Ivern | +0.75 | +1.00 | +1.00 | +1.00 | −0.23 | – | +0.21 |
+| 46 | Aurora | +0.74 | +0.95 | +0.94 | +0.98 | −0.06 | – | +0.20 |
+| 47 | Yasuo | +0.73 | +1.00 | +0.89 | +0.99 | −0.17 | +0.85 | +0.07 |
+| 48 | Camille | +0.73 | +1.00 | +1.00 | +1.00 | −0.02 | +0.12 | +0.46 |
+| 49 | Braum | +0.68 | +0.83 | +0.71 | +1.00 | −0.07 | +1.00 | +0.11 |
+| 50 | Udyr | +0.65 | +1.00 | +0.35 | +1.00 | −0.16 | +1.00 | +0.70 |
+| 51 | Lucian | +0.64 | +1.00 | +1.00 | +0.21 | −0.01 | – | +0.61 |
+| 52 | Kalista | +0.63 | +1.00 | +0.56 | +1.00 | −0.24 | – | +0.36 |
+| 53 | Jayce | +0.62 | +1.00 | +0.63 | +1.00 | −0.09 | +0.26 | +0.10 |
+| 54 | Corki | +0.57 | +0.93 | +0.30 | +1.00 | +0.00 | – | +0.09 |
+| 55 | Volibear | +0.57 | +1.00 | +0.66 | +1.00 | −0.31 | −0.37 | +0.70 |
+| 56 | Shyvana | +0.54 | +1.00 | +1.00 | −0.29 | −0.28 | +1.00 | +0.91 |
+| 57 | Jhin | +0.52 | +0.04 | +1.00 | +1.00 | +0.08 | – | −0.06 |
+| 58 | Zoe | +0.51 | +0.10 | +1.00 | +0.85 | +0.04 | – | +0.06 |
+| 59 | Quinn | +0.48 | +0.53 | +0.53 | +1.00 | −0.20 | – | −0.03 |
+| 60 | Kled | +0.47 | +1.00 | +1.00 | +0.02 | −0.27 | +0.09 | +0.07 |
+| 61 | Sett | +0.46 | +1.00 | +0.12 | +1.00 | −0.27 | +0.00 | +0.34 |
+| 62 | Sion | +0.45 | +1.00 | +0.27 | +0.23 | −0.11 | +0.97 | +0.00 |
+| 63 | Graves | +0.43 | +1.00 | +1.00 | −1.00 | +0.18 | +1.00 | +0.00 |
+| 64 | Rammus | +0.41 | +1.00 | +1.00 | −0.94 | −0.12 | +1.00 | +0.39 |
+| 65 | Shaco | +0.40 | +1.00 | +1.00 | −0.95 | −0.11 | +1.00 | +0.05 |
+| 66 | Caitlyn | +0.36 | +0.94 | +0.93 | −1.00 | +0.01 | +1.00 | −0.05 |
+| 67 | Poppy | +0.33 | +1.00 | −0.89 | +1.00 | −0.04 | +1.00 | +0.25 |
+| 68 | Miss Fortune | +0.33 | +1.00 | +1.00 | −1.00 | −0.12 | – | +0.35 |
+| 69 | Vi | +0.28 | +1.00 | −1.00 | +1.00 | −0.24 | +1.00 | +0.39 |
+| 70 | Irelia | +0.20 | −0.89 | +1.00 | +1.00 | −0.01 | −0.21 | −0.05 |
+| 71 | Kayn | +0.17 | −0.79 | +0.63 | +0.74 | −0.05 | +0.71 | −0.06 |
+| 72 | Zed | +0.11 | +1.00 | −1.00 | +1.00 | −0.21 | −1.00 | +0.82 |
+| 73 | Kindred | +0.09 | +0.53 | −0.98 | +1.00 | −0.09 | – | +0.20 |
+| 74 | Kennen | +0.07 | −0.26 | −0.19 | +1.00 | −0.16 | – | +0.02 |
+| 75 | Bel'Veth | +0.06 | −1.00 | +0.91 | +1.00 | −0.20 | −0.85 | +0.01 |
+| 76 | Varus | +0.06 | +0.42 | −1.00 | +1.00 | −0.02 | – | −0.01 |
+| 77 | Renekton | +0.05 | −1.00 | +0.00 | +1.00 | −0.03 | +1.00 | +0.06 |
+| 78 | Taric | +0.03 | +0.09 | −0.07 | +0.10 | −0.02 | +0.04 | +0.06 |
+| 79 | Morgana | +0.03 | −0.30 | −0.29 | +1.00 | −0.19 | – | +0.01 |
+| 80 | Samira | −0.03 | −0.73 | −0.13 | +0.90 | +0.02 | – | +0.15 |
+| 81 | Wukong | −0.05 | −0.90 | +1.00 | −0.90 | −0.07 | +1.00 | +0.43 |
+| 82 | Seraphine | −0.07 | −0.46 | −0.54 | +1.00 | −0.14 | – | +0.14 |
+| 83 | Rumble | −0.09 | −0.23 | +0.89 | −1.00 | −0.15 | −0.40 | +0.12 |
+| 84 | Lillia | −0.11 | −0.47 | −0.49 | +0.78 | −0.21 | −0.21 | +0.58 |
+| 85 | Lee Sin | −0.12 | −0.44 | −0.41 | +0.00 | −0.21 | +1.00 | +0.40 |
+| 86 | Fizz | −0.16 | −0.76 | −1.00 | +1.00 | −0.29 | +1.00 | +0.40 |
+| 87 | Ambessa | −0.17 | −0.83 | −0.83 | +1.00 | −0.42 | +1.00 | +0.23 |
+| 88 | Kha'Zix | −0.18 | −0.95 | −0.95 | +1.00 | −0.08 | +1.00 | +0.16 |
+| 89 | Riven | −0.18 | −1.00 | −1.00 | +1.00 | −0.16 | +1.00 | +0.88 |
+| 90 | Karthus | −0.19 | −0.36 | −0.28 | −0.05 | +0.02 | – | +0.01 |
+| 91 | Rakan | −0.20 | −0.43 | −1.00 | +1.00 | −0.14 | −0.53 | +0.57 |
+| 92 | Ziggs | −0.20 | −1.00 | +1.00 | −1.00 | +0.04 | – | +0.22 |
+| 93 | Yone | −0.20 | −0.17 | −0.09 | −0.27 | −0.29 | −0.51 | +0.20 |
+| 94 | Viego | −0.23 | −1.00 | −1.00 | +1.00 | −0.37 | +1.00 | +0.48 |
+| 95 | Aurelion Sol | −0.23 | −0.03 | −0.03 | −1.00 | +0.04 | – | −0.00 |
+| 96 | Garen | −0.24 | −0.95 | −0.48 | +1.00 | −0.08 | −0.79 | +0.17 |
+| 97 | Malphite | −0.25 | −0.27 | −0.20 | −0.41 | +0.08 | −0.68 | +0.22 |
+| 98 | Neeko | −0.26 | −0.94 | −0.78 | +1.00 | −0.06 | – | +0.03 |
+| 99 | Maokai | −0.28 | −0.90 | +1.00 | −0.90 | −0.16 | −1.00 | +0.00 |
+| 100 | Akali | −0.30 | −1.00 | +0.91 | −1.00 | −0.02 | −0.95 | +0.49 |
+| 101 | Amumu | −0.31 | −0.16 | −0.30 | −0.92 | −0.06 | −0.02 | +0.01 |
+| 102 | Ornn | −0.34 | −0.39 | −0.35 | −0.56 | −0.10 | −0.29 | +0.02 |
+| 103 | Briar | −0.35 | −1.00 | −1.00 | +1.00 | −0.51 | +0.00 | +0.61 |
+| 104 | Twisted Fate | −0.35 | −1.00 | −1.00 | +1.00 | +0.02 | – | −0.28 |
+| 105 | Gragas | −0.37 | −0.19 | −0.18 | −1.00 | −0.11 | −0.82 | +0.39 |
+| 106 | Elise | −0.38 | −1.00 | −1.00 | +0.82 | −0.05 | – | +0.08 |
+| 107 | Nilah | −0.40 | −1.00 | −1.00 | +1.00 | −0.07 | −0.96 | +0.06 |
+| 108 | Leona | −0.40 | −0.39 | −0.28 | −1.00 | −0.10 | −0.33 | +0.26 |
+| 109 | Hwei | −0.41 | −0.94 | −0.97 | +0.56 | −0.06 | – | +0.06 |
+| 110 | Draven | −0.42 | −0.33 | −0.33 | −1.00 | −0.09 | – | +0.04 |
+| 111 | Gnar | −0.42 | −0.72 | +0.29 | −0.98 | −0.14 | −1.00 | +0.14 |
+| 112 | Aatrox | −0.44 | −1.00 | −0.94 | +0.84 | −0.22 | −0.84 | −0.06 |
+| 113 | Xin Zhao | −0.46 | −0.93 | −0.94 | +0.28 | −0.25 | −0.08 | +0.01 |
+| 114 | Karma | −0.51 | −0.31 | −0.79 | −0.93 | −0.04 | – | +0.13 |
+| 115 | Sejuani | −0.52 | +0.05 | −1.00 | −0.96 | −0.06 | −0.90 | +0.28 |
+| 116 | Mordekaiser | −0.53 | −0.85 | −0.58 | −0.54 | −0.15 | −0.52 | +0.29 |
+| 117 | Swain | −0.53 | −0.78 | −0.41 | −0.80 | −0.08 | – | −0.21 |
+| 118 | Naafiri | −0.54 | −0.04 | −1.00 | −1.00 | +0.04 | −0.86 | +0.09 |
+| 119 | Xerath | −0.54 | −1.00 | −1.00 | +0.00 | +0.02 | – | +0.14 |
+| 120 | Rell | −0.56 | −0.50 | −0.96 | −0.52 | −0.10 | −0.74 | +0.04 |
+| 121 | Zac | −0.56 | −0.31 | −0.63 | −0.97 | −0.20 | −0.98 | −0.12 |
+| 122 | Gwen | −0.63 | −1.00 | −0.98 | −0.37 | −0.40 | −0.44 | +0.82 |
+| 123 | Mel | −0.64 | −1.00 | −1.00 | −0.42 | −0.02 | – | +0.28 |
+| 124 | Cho'Gath | −0.67 | −0.78 | −0.88 | −0.67 | −0.13 | −0.95 | −0.16 |
+| 125 | Bard | −0.69 | −1.00 | −1.00 | −0.33 | −0.35 | – | −0.07 |
+| 126 | Galio | −0.73 | −1.00 | −1.00 | −1.00 | −0.10 | −0.19 | +0.00 |
+| 127 | Sivir | −0.73 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.81 |
+| 128 | Ezreal | −0.75 | −0.98 | −0.98 | −0.90 | +0.00 | – | +0.02 |
+| 129 | Taliyah | −0.75 | −1.00 | −1.00 | −1.00 | +0.14 | – | −0.01 |
+| 130 | Heimerdinger | −0.76 | −1.00 | −1.00 | −1.00 | +0.11 | – | +0.01 |
+| 131 | Renata Glasc | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.18 |
+| 132 | Lissandra | −0.77 | −1.00 | −1.00 | −1.00 | −0.05 | – | +0.29 |
+| 133 | Singed | −0.77 | −0.96 | −1.00 | −0.64 | −0.39 | −1.00 | +0.07 |
+| 134 | Syndra | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.05 |
+| 135 | Ekko | −0.77 | −0.74 | −1.00 | −1.00 | −0.25 | −1.00 | −0.03 |
+| 136 | Smolder | −0.78 | −1.00 | −1.00 | −0.94 | −0.13 | – | +0.16 |
+| 137 | Evelynn | −0.78 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −0.04 |
+| 138 | Zyra | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.07 |
+| 139 | Nidalee | −0.78 | −1.00 | −1.00 | −1.00 | +0.00 | – | −0.04 |
+| 140 | Ahri | −0.78 | −1.00 | −1.00 | −1.00 | −0.09 | – | +0.18 |
+| 141 | Katarina | −0.78 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.47 |
+| 142 | Brand | −0.79 | −1.00 | −1.00 | −1.00 | −0.09 | – | +0.12 |
+| 143 | Viktor | −0.79 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.02 |
+| 144 | Lux | −0.79 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.00 |
+| 145 | LeBlanc | −0.79 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.05 |
+| 146 | Darius | −0.79 | −0.88 | −1.00 | −0.95 | −0.26 | −1.00 | +0.14 |
+| 147 | Nunu & Willump | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.10 |
+| 148 | Veigar | −0.79 | −1.00 | −1.00 | −1.00 | −0.10 | – | −0.02 |
+| 149 | Nami | −0.79 | −1.00 | −1.00 | −1.00 | −0.12 | – | +0.00 |
+| 150 | Vex | −0.79 | −1.00 | −1.00 | −1.00 | −0.15 | – | +0.14 |
+| 151 | Shen | −0.80 | −1.00 | −1.00 | −0.91 | −0.10 | −1.00 | +0.00 |
+| 152 | Nautilus | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | −0.93 | +0.11 |
+| 153 | Fiddlesticks | −0.80 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.06 |
+| 154 | Janna | −0.80 | −1.00 | −1.00 | −1.00 | −0.11 | – | +0.00 |
+| 155 | Ryze | −0.80 | −1.00 | −1.00 | −0.99 | −0.12 | – | −0.05 |
+| 156 | Illaoi | −0.80 | −1.00 | −1.00 | −1.00 | −0.00 | −0.99 | −0.04 |
+| 157 | Soraka | −0.80 | −1.00 | −1.00 | −1.00 | −0.11 | – | −0.10 |
+| 158 | Senna | −0.81 | −1.00 | −1.00 | −1.00 | −0.15 | – | −0.06 |
+| 159 | Urgot | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.28 |
+| 160 | Blitzcrank | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.14 |
+| 161 | Pantheon | −0.81 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.03 |
+| 162 | Skarner | −0.81 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.12 |
+| 163 | Talon | −0.81 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | −0.03 |
+| 164 | Vladimir | −0.81 | −1.00 | −1.00 | −1.00 | −0.25 | – | +0.11 |
+| 165 | Alistar | −0.81 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | +0.11 |
+| 166 | Qiyana | −0.82 | −1.00 | −1.00 | −0.98 | −0.25 | −1.00 | +0.30 |
+| 167 | Hecarim | −0.82 | −0.95 | −1.00 | −1.00 | −0.26 | −1.00 | +0.15 |
+| 168 | Yuumi | −0.83 | −1.00 | −1.00 | −1.00 | −0.24 | −1.00 | +0.13 |
+| 169 | Thresh | −0.84 | −1.00 | −1.00 | −1.00 | −0.36 | – | +0.00 |
+| 170 | Locke | −0.85 | −1.00 | −1.00 | −1.00 | −0.30 | −1.00 | −0.04 |
+| 171 | Pyke | −0.85 | −1.00 | −1.00 | −1.00 | −0.38 | −1.00 | +0.05 |
+| 172 | Rek'Sai | −0.86 | −1.00 | −0.98 | −1.00 | −0.49 | −0.98 | +0.06 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Milio's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,63 +189,63 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Milio` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Samira (net +0.63)
+#### 1. Samira (net +0.63)
 
 - **0.47** projectile block: Blade Whirl blocks Milio's Ultra Mega Fire Kick, a projectile. Blade Whirl for 0.75 s; Ultra Mega Fire Kick takes 1 s to land, enough to react. (Samira W Blade Whirl → Milio Q Ultra Mega Fire Kick)
 - **0.32** projectile block: Blade Whirl blocks Milio's basic attacks, which are projectiles. Blade Whirl lasts 0.75 s on a 22 s cooldown. (Samira W Blade Whirl → Milio basic attacks)
 
-### 2. Yasuo (net +0.52)
+#### 2. Yasuo (net +0.52)
 
 - **0.53** projectile block: Wind Wall blocks Milio's Ultra Mega Fire Kick, a projectile. Wind Wall for 4 s, long enough to use ahead of Ultra Mega Fire Kick. (Yasuo W Wind Wall → Milio Q Ultra Mega Fire Kick)
 - **0.41** projectile block: Wind Wall blocks Milio's basic attacks, which are projectiles. Wind Wall lasts 4 s on a 17 s cooldown. (Yasuo W Wind Wall → Milio basic attacks)
 - Watch out: Milio's basic attacks reach 350 units farther than Yasuo's (525 vs 175 attack range).
 
-### 3. Sivir (net +0.51)
+#### 3. Sivir (net +0.51)
 
 - **0.51** spell shield: Spell Shield's spell shield blocks Milio's Ultra Mega Fire Kick. Spell shield for 1.5 s, long enough to use ahead of Ultra Mega Fire Kick. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Milio Q Ultra Mega Fire Kick)
 
-### 4. Fizz (net +0.36)
+#### 4. Fizz (net +0.36)
 
 - **0.70** untargetable: Playful makes Fizz untargetable, dodging Milio's Ultra Mega Fire Kick. Untargetable for 0.75 s; Ultra Mega Fire Kick takes 1 s to land, enough to react. (Fizz E Playful → Milio Q Ultra Mega Fire Kick)
 - Watch out: Milio's basic attacks reach 350 units farther than Fizz's (525 vs 175 attack range).
 
-### 5. Teemo (net +0.35)
+#### 5. Teemo (net +0.35)
 
 - **0.50** blind: Blinding Dart's blind makes Milio's basic attacks miss for 3 s. Blind for 3 s on a 7 s cooldown. (Teemo Q Blinding Dart → Milio basic attacks)
 - Watch out: Breath of Life cleanses Teemo's Blinding Dart (blind) after it lands.
 
-### 6. Kayle (net +0.29)
+#### 6. Kayle (net +0.29)
 
 - **0.18** range: Kayle's basic attacks reach 100 units farther than Milio's (625 vs 525 attack range). Milio has no dash or blink to close the gap. (Kayle basic attacks → Milio basic attacks)
 - **0.17** invulnerable: Divine Judgment makes Kayle invulnerable to Milio's Ultra Mega Fire Kick (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Ultra Mega Fire Kick. (Kayle R Divine Judgment → Milio Q Ultra Mega Fire Kick)
 - Watch out: Breath of Life cleanses Kayle's Radiant Blast (slow) after it lands.
 
-### 7. Braum (net +0.27)
+#### 7. Braum (net +0.27)
 
 - **0.70** projectile block: Unbreakable blocks Milio's Ultra Mega Fire Kick, a projectile. Unbreakable for 4 s, long enough to use ahead of Ultra Mega Fire Kick. (Braum E Unbreakable → Milio Q Ultra Mega Fire Kick)
 - **0.54** projectile block: Unbreakable blocks Milio's basic attacks, which are projectiles. Unbreakable lasts 4 s on a 8 s cooldown. (Braum E Unbreakable → Milio basic attacks)
 - Watch out: Milio's basic attacks reach 400 units farther than Braum's (525 vs 125 attack range).
 
-### 8. Mel (net +0.26)
+#### 8. Mel (net +0.26)
 
 - **0.45** projectile block: Rebuttal blocks Milio's Ultra Mega Fire Kick, a projectile. Rebuttal for ?; Ultra Mega Fire Kick takes 1 s to land, enough to react. (Mel W Rebuttal → Milio Q Ultra Mega Fire Kick)
 - **0.31** projectile block: Rebuttal blocks Milio's basic attacks, which are projectiles. Rebuttal lasts ? on a 24 s cooldown. (Mel W Rebuttal → Milio basic attacks)
 - Watch out: Breath of Life cleanses Mel's Solar Snare (slow, root) after it lands.
 
-### 9. Vladimir (net +0.25)
+#### 9. Vladimir (net +0.25)
 
 - **0.54** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Milio's Ultra Mega Fire Kick. Untargetable for 2 s, long enough to use ahead of Ultra Mega Fire Kick. (Vladimir W Sanguine Pool → Milio Q Ultra Mega Fire Kick)
 - Watch out: Milio's basic attacks reach 75 units farther than Vladimir's (525 vs 450 attack range).
 
-### 10. Aurora (net +0.20)
+#### 10. Aurora (net +0.20)
 
 - **0.32** untargetable: Between Worlds makes Aurora untargetable, dodging Milio's Ultra Mega Fire Kick. Untargetable for 0.4 s; Ultra Mega Fire Kick takes 1 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Milio Q Ultra Mega Fire Kick)
 - **0.07** cc immunity: Between Worlds is displacement immune, ignoring Milio's Ultra Mega Fire Kick (airborne) during it. Only during Between Worlds (0.4 s). (Aurora R Between Worlds → Milio Q Ultra Mega Fire Kick)
 - Watch out: Breath of Life cleanses Aurora's Between Worlds (slow) after it lands.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

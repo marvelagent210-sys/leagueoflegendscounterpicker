@@ -1,5 +1,186 @@
 # Counters to Olaf (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Olaf: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Olaf wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Olaf --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.88 | +1.00 | +1.00 | +1.00 | +0.37 | – | +0.82 |
+| 2 | Nasus | +0.86 | +1.00 | +1.00 | +1.00 | +0.20 | – | +0.87 |
+| 3 | Sivir | +0.83 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.18 |
+| 4 | Yorick | +0.83 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.91 |
+| 5 | Trundle | +0.83 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.96 |
+| 6 | Kalista | +0.82 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | −0.27 |
+| 7 | Tryndamere | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.62 |
+| 8 | Dr. Mundo | +0.80 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.42 |
+| 9 | Vayne | +0.80 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | −0.54 |
+| 10 | Taric | +0.76 | +1.00 | +1.00 | +1.00 | +0.10 | – | −0.54 |
+| 11 | Jax | +0.75 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.45 |
+| 12 | Quinn | +0.75 | +1.00 | +1.00 | +1.00 | +0.23 | +0.64 | −0.94 |
+| 13 | Darius | +0.74 | +1.00 | +1.00 | +1.00 | +0.09 | – | −1.00 |
+| 14 | Kog'Maw | +0.64 | +1.00 | +1.00 | +0.00 | +0.25 | +1.00 | +0.06 |
+| 15 | Corki | +0.57 | −0.14 | +1.00 | +1.00 | +0.38 | +1.00 | −0.10 |
+| 16 | Teemo | +0.50 | +1.00 | +1.00 | −0.85 | +0.37 | +1.00 | +0.33 |
+| 17 | Aphelios | +0.42 | +1.00 | +1.00 | −1.00 | +0.39 | +1.00 | −0.87 |
+| 18 | Illaoi | +0.40 | +0.32 | +0.31 | +1.00 | +0.08 | – | −0.10 |
+| 19 | Morgana | +0.40 | +1.00 | +1.00 | −1.00 | +0.20 | +1.00 | −0.60 |
+| 20 | Yunara | +0.38 | +0.92 | +0.86 | −1.00 | +0.29 | +1.00 | −0.12 |
+| 21 | Annie | +0.38 | +1.00 | +1.00 | −1.00 | +0.11 | +1.00 | −0.76 |
+| 22 | Kled | +0.36 | +1.00 | +1.00 | −0.85 | −0.01 | – | −0.03 |
+| 23 | Kayle | +0.28 | +0.57 | +0.58 | −1.00 | +0.62 | +1.00 | −0.02 |
+| 24 | Miss Fortune | +0.26 | +1.00 | +1.00 | −1.00 | +0.33 | −1.00 | +0.13 |
+| 25 | Ivern | +0.19 | +1.00 | +1.00 | −1.00 | +0.04 | −0.78 | −0.82 |
+| 26 | Gwen | +0.18 | +0.61 | +0.60 | −1.00 | +0.18 | – | +0.65 |
+| 27 | Heimerdinger | +0.15 | −1.00 | +0.85 | +1.00 | +0.12 | +0.05 | −0.70 |
+| 28 | Twitch | +0.14 | +1.00 | +0.45 | −1.00 | +0.26 | −0.56 | −0.04 |
+| 29 | Rumble | +0.14 | −0.61 | +0.21 | +1.00 | +0.03 | – | +0.38 |
+| 30 | Lulu | +0.13 | +0.52 | +0.45 | −1.00 | +0.23 | +0.52 | +0.15 |
+| 31 | Aatrox | +0.06 | +0.61 | +0.54 | −1.00 | +0.08 | – | −0.94 |
+| 32 | Zilean | +0.04 | −0.54 | +1.00 | −1.00 | +0.31 | +0.87 | −0.16 |
+| 33 | Vel'Koz | +0.01 | −0.30 | +0.78 | −1.00 | +0.23 | +0.89 | −0.70 |
+| 34 | Zeri | −0.08 | −1.00 | +1.00 | −1.00 | +0.06 | +1.00 | +0.23 |
+| 35 | Jinx | −0.13 | +0.25 | +0.25 | −1.00 | +0.20 | −0.32 | −0.95 |
+| 36 | Aurora | −0.14 | +0.91 | −1.00 | −0.34 | +0.11 | −0.79 | +0.25 |
+| 37 | Ashe | −0.16 | +0.72 | −0.15 | −1.00 | +0.31 | −1.00 | −0.91 |
+| 38 | Bel'Veth | −0.17 | +0.48 | −1.00 | +0.00 | +0.17 | – | −0.88 |
+| 39 | Draven | −0.25 | +0.26 | +0.04 | −1.00 | +0.18 | −1.00 | −0.98 |
+| 40 | Sona | −0.28 | +0.03 | +0.03 | −1.00 | +0.18 | −1.00 | −0.55 |
+| 41 | Ambessa | −0.34 | −1.00 | +0.00 | −1.00 | +0.58 | +0.00 | +0.47 |
+| 42 | Sion | −0.36 | −0.50 | −0.43 | −0.50 | +0.03 | – | +0.05 |
+| 43 | Nilah | −0.44 | −1.00 | −0.35 | −1.00 | +0.20 | +1.00 | −0.70 |
+| 44 | Karma | −0.46 | −0.30 | −0.39 | −1.00 | +0.08 | −0.61 | −0.81 |
+| 45 | Orianna | −0.47 | −0.64 | −1.00 | −1.00 | +0.29 | +1.00 | −0.04 |
+| 46 | Cho'Gath | −0.52 | −0.33 | −0.62 | −1.00 | +0.12 | – | −0.98 |
+| 47 | Akali | −0.55 | −1.00 | −0.04 | −0.98 | +0.07 | – | −0.94 |
+| 48 | Anivia | −0.58 | −1.00 | −0.12 | −1.00 | −0.11 | −1.00 | +0.39 |
+| 49 | Udyr | −0.58 | −1.00 | −0.43 | −1.00 | +0.04 | – | +0.59 |
+| 50 | Rakan | −0.58 | −0.88 | −1.00 | −0.72 | +0.03 | −0.06 | +0.65 |
+| 51 | Kennen | −0.59 | −1.00 | −1.00 | −1.00 | +0.03 | +1.00 | +0.16 |
+| 52 | Tristana | −0.59 | −1.00 | −1.00 | −1.00 | +0.26 | +1.00 | −0.66 |
+| 53 | Lillia | −0.60 | −1.00 | −1.00 | −1.00 | −0.00 | +0.86 | +0.23 |
+| 54 | Janna | −0.62 | −0.58 | −1.00 | −1.00 | +0.17 | +0.01 | −0.94 |
+| 55 | Caitlyn | −0.64 | −1.00 | −1.00 | −1.00 | +0.18 | +0.82 | −0.98 |
+| 56 | Rengar | −0.67 | −1.00 | −1.00 | −1.00 | +0.42 | – | +0.72 |
+| 57 | Cassiopeia | −0.68 | −0.65 | −0.88 | −1.00 | +0.33 | −1.00 | −0.93 |
+| 58 | Lux | −0.70 | −1.00 | −0.56 | −1.00 | +0.26 | −1.00 | −0.96 |
+| 59 | K'Sante | −0.70 | −1.00 | −0.57 | −1.00 | +0.03 | −1.00 | −0.28 |
+| 60 | Xayah | −0.71 | −0.81 | −0.90 | −1.00 | +0.38 | −1.00 | −0.72 |
+| 61 | Wukong | −0.71 | −1.00 | −1.00 | −1.00 | +0.23 | – | +0.57 |
+| 62 | Aurelion Sol | −0.71 | −1.00 | −1.00 | −1.00 | +0.60 | −1.00 | −0.06 |
+| 63 | Gnar | −0.72 | −1.00 | −1.00 | −1.00 | +0.21 | −0.57 | +0.18 |
+| 64 | Yasuo | −0.72 | −1.00 | −1.00 | −1.00 | +0.20 | – | +0.39 |
+| 65 | Zyra | −0.73 | −0.58 | −1.00 | −1.00 | +0.06 | −1.00 | −0.91 |
+| 66 | Master Yi | −0.74 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.72 |
+| 67 | Gangplank | −0.74 | −1.00 | −1.00 | −1.00 | +0.10 | – | +0.44 |
+| 68 | Kai'Sa | −0.74 | −1.00 | −1.00 | −1.00 | −0.01 | +0.11 | −0.97 |
+| 69 | Lucian | −0.74 | −1.00 | −1.00 | −1.00 | +0.24 | −1.00 | +0.42 |
+| 70 | Jayce | −0.75 | −1.00 | −1.00 | −1.00 | +0.18 | −1.00 | +0.54 |
+| 71 | Shyvana | −0.75 | −1.00 | −1.00 | −1.00 | +0.13 | – | +0.14 |
+| 72 | Zaahen | −0.75 | −1.00 | −1.00 | −1.00 | +0.12 | – | +0.10 |
+| 73 | Zed | −0.75 | −1.00 | −1.00 | −1.00 | −0.05 | – | +0.60 |
+| 74 | Jarvan IV | −0.75 | −1.00 | −1.00 | −1.00 | −0.11 | – | +0.80 |
+| 75 | Hecarim | −0.76 | −1.00 | −1.00 | −1.00 | +0.10 | – | +0.07 |
+| 76 | Naafiri | −0.76 | −1.00 | −1.00 | −1.00 | +0.11 | – | −0.04 |
+| 77 | Graves | −0.76 | −0.95 | −0.95 | −1.00 | +0.37 | −1.00 | −0.86 |
+| 78 | Malphite | −0.77 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | +0.16 |
+| 79 | Renekton | −0.77 | −1.00 | −1.00 | −1.00 | −0.00 | – | +0.21 |
+| 80 | Sejuani | −0.77 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.01 |
+| 81 | Kassadin | −0.77 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | +0.54 |
+| 82 | Lee Sin | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.14 |
+| 83 | Ezreal | −0.77 | −0.95 | −1.00 | −1.00 | +0.17 | −1.00 | −0.14 |
+| 84 | Kayn | −0.77 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.19 |
+| 85 | Mel | −0.77 | −1.00 | −1.00 | −1.00 | +0.20 | −1.00 | −0.06 |
+| 86 | Ziggs | −0.77 | −1.00 | −1.00 | −1.00 | +0.19 | −1.00 | −0.03 |
+| 87 | Volibear | −0.77 | −1.00 | −1.00 | −0.93 | +0.08 | – | −0.49 |
+| 88 | Azir | −0.78 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | +0.07 |
+| 89 | Sylas | −0.78 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.34 |
+| 90 | Shen | −0.78 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.21 |
+| 91 | Syndra | −0.78 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | +0.02 |
+| 92 | Karthus | −0.78 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | +0.08 |
+| 93 | Smolder | −0.78 | −1.00 | −1.00 | −1.00 | +0.29 | −1.00 | −0.44 |
+| 94 | Nocturne | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.01 |
+| 95 | Ahri | −0.78 | −1.00 | −1.00 | −1.00 | +0.03 | −0.94 | +0.15 |
+| 96 | Ornn | −0.78 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | −0.11 |
+| 97 | Yuumi | −0.78 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.04 |
+| 98 | Viego | −0.79 | −1.00 | −1.00 | −1.00 | +0.00 | – | −0.21 |
+| 99 | Kha'Zix | −0.79 | −1.00 | −1.00 | −1.00 | −0.23 | – | +0.46 |
+| 100 | Singed | −0.79 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.00 |
+| 101 | Galio | −0.80 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.38 |
+| 102 | Samira | −0.80 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.05 |
+| 103 | Kindred | −0.80 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.29 |
+| 104 | Vladimir | −0.80 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.06 |
+| 105 | Riven | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.42 |
+| 106 | Ryze | −0.80 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.27 |
+| 107 | Diana | −0.80 | −1.00 | −1.00 | −1.00 | +0.21 | – | −1.00 |
+| 108 | Zoe | −0.80 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.20 |
+| 109 | Jhin | −0.80 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.24 |
+| 110 | Locke | −0.80 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.17 |
+| 111 | Pantheon | −0.80 | −1.00 | −1.00 | −1.00 | −0.08 | – | −0.24 |
+| 112 | Akshan | −0.80 | −1.00 | −1.00 | −1.00 | +0.20 | −1.00 | −0.70 |
+| 113 | Camille | −0.80 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.50 |
+| 114 | Xin Zhao | −0.81 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.39 |
+| 115 | Thresh | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.23 |
+| 116 | Mordekaiser | −0.81 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.34 |
+| 117 | Skarner | −0.81 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.08 |
+| 118 | Milio | −0.81 | −1.00 | −1.00 | −1.00 | +0.27 | −1.00 | −0.94 |
+| 119 | Irelia | −0.81 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.49 |
+| 120 | Neeko | −0.81 | −1.00 | −1.00 | −1.00 | +0.23 | −1.00 | −0.87 |
+| 121 | Fizz | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.17 |
+| 122 | Brand | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.31 |
+| 123 | Twisted Fate | −0.81 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.46 |
+| 124 | Shaco | −0.81 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.80 |
+| 125 | LeBlanc | −0.81 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.28 |
+| 126 | Renata Glasc | −0.81 | −1.00 | −1.00 | −1.00 | +0.22 | −1.00 | −0.95 |
+| 127 | Xerath | −0.81 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.59 |
+| 128 | Gragas | −0.81 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +0.01 |
+| 129 | Vi | −0.81 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.55 |
+| 130 | Braum | −0.82 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.26 |
+| 131 | Viktor | −0.82 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.69 |
+| 132 | Senna | −0.82 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | −0.78 |
+| 133 | Rek'Sai | −0.82 | −1.00 | −1.00 | −1.00 | −0.23 | – | −0.02 |
+| 134 | Seraphine | −0.82 | −1.00 | −1.00 | −1.00 | +0.22 | −1.00 | −1.00 |
+| 135 | Yone | −0.82 | −1.00 | −1.00 | −1.00 | +0.08 | – | −0.95 |
+| 136 | Nami | −0.82 | −1.00 | −1.00 | −1.00 | +0.21 | −1.00 | −1.00 |
+| 137 | Zac | −0.82 | −1.00 | −1.00 | −1.00 | −0.12 | – | −0.39 |
+| 138 | Pyke | −0.82 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | −0.01 |
+| 139 | Ekko | −0.82 | −1.00 | −1.00 | −1.00 | −0.13 | – | −0.40 |
+| 140 | Taliyah | −0.82 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.55 |
+| 141 | Poppy | −0.82 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.68 |
+| 142 | Sett | −0.83 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.89 |
+| 143 | Nidalee | −0.83 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −1.00 |
+| 144 | Nautilus | −0.83 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.60 |
+| 145 | Hwei | −0.83 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.85 |
+| 146 | Urgot | −0.83 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.79 |
+| 147 | Swain | −0.83 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.88 |
+| 148 | Fiddlesticks | −0.83 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.84 |
+| 149 | Lissandra | −0.83 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.82 |
+| 150 | Soraka | −0.83 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.98 |
+| 151 | Talon | −0.83 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | −0.47 |
+| 152 | Rammus | −0.83 | −1.00 | −1.00 | −1.00 | −0.22 | −1.00 | −0.03 |
+| 153 | Garen | −0.84 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.89 |
+| 154 | Elise | −0.84 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.94 |
+| 155 | Bard | −0.84 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.99 |
+| 156 | Varus | −0.84 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.94 |
+| 157 | Tahm Kench | −0.84 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.64 |
+| 158 | Leona | −0.84 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.50 |
+| 159 | Blitzcrank | −0.84 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.73 |
+| 160 | Malzahar | −0.84 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.94 |
+| 161 | Vex | −0.84 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.96 |
+| 162 | Nunu & Willump | −0.84 | −1.00 | −1.00 | −1.00 | −0.16 | – | −0.70 |
+| 163 | Evelynn | −0.84 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.85 |
+| 164 | Warwick | −0.84 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.95 |
+| 165 | Veigar | −0.85 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | −0.97 |
+| 166 | Rell | −0.85 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.78 |
+| 167 | Qiyana | −0.85 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | −0.55 |
+| 168 | Amumu | −0.85 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.70 |
+| 169 | Katarina | −0.86 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | −0.61 |
+| 170 | Maokai | −0.86 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | −0.86 |
+| 171 | Alistar | −0.87 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | −0.85 |
+| 172 | Briar | −0.88 | −1.00 | −1.00 | −1.00 | −0.42 | – | −0.52 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Olaf's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,59 +189,59 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Olaf` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Sivir (net +1.22)
+#### 1. Sivir (net +1.22)
 
 - **0.94** range: Sivir's basic attacks reach 375 units farther than Olaf's (500 vs 125 attack range). Olaf has no dash or blink to close the gap. (Sivir basic attacks → Olaf basic attacks)
 - **0.28** spell shield: Spell Shield's spell shield blocks Olaf's Reckless Swing. Spell shield for 1.5 s, long enough to use ahead of Reckless Swing. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Olaf E Reckless Swing)
 
-### 2. Teemo (net +1.02)
+#### 2. Teemo (net +1.02)
 
 - **0.68** range: Teemo's basic attacks reach 375 units farther than Olaf's (500 vs 125 attack range). Olaf has no dash or blink to close the gap. (Teemo basic attacks → Olaf basic attacks)
 - **0.50** blind: Blinding Dart's blind makes Olaf's basic attacks miss for 3 s. Blind for 3 s on a 7 s cooldown. (Teemo Q Blinding Dart → Olaf basic attacks)
 - Watch out: Ragnarok makes Olaf immune to Teemo's Blinding Dart (blind).
 
-### 3. Yuumi (net +0.92)
+#### 3. Yuumi (net +0.92)
 
 - **0.64** range: Yuumi's basic attacks reach 300 units farther than Olaf's (425 vs 125 attack range). Olaf has no dash or blink to close the gap. (Yuumi basic attacks → Olaf basic attacks)
 - **0.45** untargetable: You and Me! makes Yuumi untargetable, dodging Olaf's Reckless Swing. Untargetable for ?; Reckless Swing takes 0.25 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Olaf E Reckless Swing)
 - Watch out: Ragnarok makes Olaf immune to Yuumi's Final Chapter (slow).
 
-### 4. Kindred (net +0.89)
+#### 4. Kindred (net +0.89)
 
 - **0.94** range: Kindred's basic attacks reach 375 units farther than Olaf's (500 vs 125 attack range). Olaf has no dash or blink to close the gap. (Kindred basic attacks → Olaf basic attacks)
 - Watch out: Ragnarok makes Olaf immune to Kindred's Mounting Dread (slow).
 
-### 5. Kayle (net +0.87)
+#### 5. Kayle (net +0.87)
 
 - **0.72** range: Kayle's basic attacks reach 500 units farther than Olaf's (625 vs 125 attack range). Olaf has no dash or blink to close the gap. (Kayle basic attacks → Olaf basic attacks)
 - **0.20** invulnerable: Divine Judgment makes Kayle invulnerable to Olaf's Reckless Swing. Invulnerable for 2.5 s, long enough to use ahead of Reckless Swing. (Kayle R Divine Judgment → Olaf E Reckless Swing)
 - Watch out: Ragnarok makes Olaf immune to Kayle's Radiant Blast (slow).
 
-### 6. Zeri (net +0.83)
+#### 6. Zeri (net +0.83)
 
 - **0.88** range: Zeri's basic attacks reach 425 units farther than Olaf's (550 vs 125 attack range). Olaf has no dash or blink to close the gap. (Zeri basic attacks → Olaf basic attacks)
 - Watch out: Ragnarok makes Olaf immune to Zeri's Ultrashock Laser (slow).
 
-### 7. Twitch (net +0.81)
+#### 7. Twitch (net +0.81)
 
 - **0.86** range: Twitch's basic attacks reach 425 units farther than Olaf's (550 vs 125 attack range). Olaf has no dash or blink to close the gap. (Twitch basic attacks → Olaf basic attacks)
 - Watch out: Ragnarok makes Olaf immune to Twitch's Venom Cask (slow).
 
-### 8. Kai'Sa (net +0.77)
+#### 8. Kai'Sa (net +0.77)
 
 - **0.77** range: Kai'Sa's basic attacks reach 400 units farther than Olaf's (525 vs 125 attack range). Olaf has no dash or blink to close the gap. (Kai'Sa basic attacks → Olaf basic attacks)
 
-### 9. Lucian (net +0.72)
+#### 9. Lucian (net +0.72)
 
 - **0.72** range: Lucian's basic attacks reach 375 units farther than Olaf's (500 vs 125 attack range). Olaf has no dash or blink to close the gap. (Lucian basic attacks → Olaf basic attacks)
 
-### 10. Akshan (net +0.68)
+#### 10. Akshan (net +0.68)
 
 - **0.68** range: Akshan's basic attacks reach 375 units farther than Olaf's (500 vs 125 attack range). Olaf has no dash or blink to close the gap. (Akshan basic attacks → Olaf basic attacks)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

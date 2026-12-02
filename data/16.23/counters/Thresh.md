@@ -1,5 +1,186 @@
 # Counters to Thresh (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Thresh: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Thresh wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Thresh --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Zaahen | +0.91 | +1.00 | +1.00 | +1.00 | +0.54 | +1.00 | +0.60 |
+| 2 | Rengar | +0.91 | +1.00 | +1.00 | +1.00 | +0.40 | +1.00 | +0.95 |
+| 3 | K'Sante | +0.91 | +1.00 | +1.00 | +1.00 | +0.39 | +1.00 | +0.95 |
+| 4 | Lee Sin | +0.89 | +1.00 | +1.00 | +1.00 | +0.31 | +1.00 | +0.83 |
+| 5 | Pantheon | +0.89 | +1.00 | +1.00 | +1.00 | +0.48 | +1.00 | +0.31 |
+| 6 | Fiora | +0.88 | +1.00 | +1.00 | +1.00 | +0.27 | +1.00 | +0.87 |
+| 7 | Poppy | +0.88 | +1.00 | +1.00 | +1.00 | +0.32 | +1.00 | +0.69 |
+| 8 | Viego | +0.88 | +1.00 | +1.00 | +1.00 | +0.28 | +1.00 | +0.79 |
+| 9 | Ambessa | +0.88 | +1.00 | +1.00 | +1.00 | +0.28 | +1.00 | +0.74 |
+| 10 | Aphelios | +0.88 | +1.00 | +1.00 | +1.00 | +0.33 | +1.00 | +0.59 |
+| 11 | Jarvan IV | +0.88 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | +0.92 |
+| 12 | Master Yi | +0.87 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | +0.88 |
+| 13 | Jax | +0.86 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | +0.64 |
+| 14 | Zeri | +0.86 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.95 |
+| 15 | Gangplank | +0.86 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.97 |
+| 16 | Nunu & Willump | +0.86 | +1.00 | +1.00 | +1.00 | +0.28 | +1.00 | +0.33 |
+| 17 | Darius | +0.86 | +1.00 | +1.00 | +1.00 | +0.28 | +1.00 | +0.32 |
+| 18 | Miss Fortune | +0.86 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | +0.46 |
+| 19 | Zed | +0.86 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.97 |
+| 20 | Urgot | +0.86 | +1.00 | +1.00 | +1.00 | +0.34 | +1.00 | +0.07 |
+| 21 | Lucian | +0.85 | +1.00 | +1.00 | +1.00 | +0.24 | – | +0.65 |
+| 22 | Vayne | +0.85 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.79 |
+| 23 | Sion | +0.85 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.88 |
+| 24 | Gwen | +0.85 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.55 |
+| 25 | Ashe | +0.85 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.62 |
+| 26 | Naafiri | +0.85 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.77 |
+| 27 | Nilah | +0.85 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | +0.45 |
+| 28 | Mordekaiser | +0.85 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.83 |
+| 29 | Camille | +0.85 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.91 |
+| 30 | Illaoi | +0.85 | +1.00 | +1.00 | +1.00 | +0.25 | +1.00 | +0.20 |
+| 31 | Shyvana | +0.85 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.81 |
+| 32 | Irelia | +0.85 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.56 |
+| 33 | Malphite | +0.84 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.57 |
+| 34 | Jayce | +0.84 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.47 |
+| 35 | Kayle | +0.84 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | +0.23 |
+| 36 | Sylas | +0.84 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.39 |
+| 37 | Yorick | +0.84 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.95 |
+| 38 | Twitch | +0.84 | +1.00 | +1.00 | +1.00 | +0.28 | +1.00 | −0.04 |
+| 39 | Trundle | +0.84 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.96 |
+| 40 | Sona | +0.84 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.44 |
+| 41 | Vel'Koz | +0.84 | +1.00 | +1.00 | +1.00 | +0.32 | – | +0.14 |
+| 42 | Yasuo | +0.84 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.96 |
+| 43 | Zilean | +0.84 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.46 |
+| 44 | Milio | +0.84 | +1.00 | +1.00 | +1.00 | +0.36 | – | +0.00 |
+| 45 | Kha'Zix | +0.84 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.57 |
+| 46 | Samira | +0.84 | +1.00 | +1.00 | +1.00 | +0.32 | – | +0.14 |
+| 47 | Sejuani | +0.84 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.45 |
+| 48 | Xin Zhao | +0.84 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.42 |
+| 49 | Smolder | +0.83 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | +0.12 |
+| 50 | Neeko | +0.83 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | +0.03 |
+| 51 | Diana | +0.83 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.20 |
+| 52 | Nasus | +0.83 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.94 |
+| 53 | Tryndamere | +0.83 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.43 |
+| 54 | Kled | +0.83 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.56 |
+| 55 | Teemo | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.53 |
+| 56 | Warwick | +0.83 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.36 |
+| 57 | Garen | +0.83 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.51 |
+| 58 | Gnar | +0.83 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.26 |
+| 59 | Yone | +0.83 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.23 |
+| 60 | Morgana | +0.83 | +1.00 | +1.00 | +1.00 | +0.29 | – | +0.04 |
+| 61 | Dr. Mundo | +0.83 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.60 |
+| 62 | Jhin | +0.83 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | −0.01 |
+| 63 | Udyr | +0.83 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.70 |
+| 64 | Aurora | +0.83 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.34 |
+| 65 | Bel'Veth | +0.83 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.40 |
+| 66 | Ivern | +0.83 | +1.00 | +1.00 | +1.00 | +0.19 | – | +0.32 |
+| 67 | Akshan | +0.83 | +1.00 | +1.00 | +1.00 | +0.19 | – | +0.29 |
+| 68 | Rakan | +0.83 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.72 |
+| 69 | Yunara | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.10 |
+| 70 | Nocturne | +0.83 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.70 |
+| 71 | Kindred | +0.83 | +1.00 | +1.00 | +1.00 | +0.17 | – | +0.35 |
+| 72 | Nautilus | +0.83 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.26 |
+| 73 | Janna | +0.83 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | −0.06 |
+| 74 | Volibear | +0.82 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.61 |
+| 75 | Lux | +0.82 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.13 |
+| 76 | Syndra | +0.82 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.17 |
+| 77 | Fizz | +0.82 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.66 |
+| 78 | Cassiopeia | +0.82 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.02 |
+| 79 | Mel | +0.82 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.03 |
+| 80 | Senna | +0.82 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.09 |
+| 81 | Heimerdinger | +0.82 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.10 |
+| 82 | Ryze | +0.82 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | −0.06 |
+| 83 | Lulu | +0.82 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.11 |
+| 84 | Rumble | +0.82 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.57 |
+| 85 | Ziggs | +0.82 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | −0.01 |
+| 86 | Orianna | +0.82 | +1.00 | +1.00 | +1.00 | +0.15 | – | +0.33 |
+| 87 | Lillia | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.35 |
+| 88 | Hecarim | +0.82 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.35 |
+| 89 | Kennen | +0.82 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.47 |
+| 90 | Varus | +0.82 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.21 |
+| 91 | Anivia | +0.82 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.68 |
+| 92 | Draven | +0.82 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.15 |
+| 93 | Kassadin | +0.82 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +0.40 |
+| 94 | Alistar | +0.82 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.27 |
+| 95 | Jinx | +0.82 | +1.00 | +1.00 | +1.00 | +0.24 | – | −0.02 |
+| 96 | Lissandra | +0.82 | +1.00 | +1.00 | +0.95 | +0.10 | +1.00 | +0.23 |
+| 97 | Vi | +0.82 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.31 |
+| 98 | Kayn | +0.82 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.35 |
+| 99 | Wukong | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | −0.10 |
+| 100 | Tahm Kench | +0.82 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.37 |
+| 101 | Zyra | +0.82 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | −0.08 |
+| 102 | Hwei | +0.82 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | −0.04 |
+| 103 | Azir | +0.82 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.03 |
+| 104 | Shaco | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.25 |
+| 105 | Nami | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.00 |
+| 106 | Renata Glasc | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.00 |
+| 107 | Rell | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.17 |
+| 108 | Vex | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.09 |
+| 109 | Kog'Maw | +0.81 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.30 |
+| 110 | Xayah | +0.81 | +1.00 | +1.00 | +1.00 | +0.20 | – | +0.04 |
+| 111 | Rek'Sai | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.31 |
+| 112 | Zoe | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.01 |
+| 113 | Galio | +0.81 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.21 |
+| 114 | Bard | +0.81 | +1.00 | +1.00 | +1.00 | +0.24 | – | −0.12 |
+| 115 | Veigar | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.07 |
+| 116 | Riven | +0.81 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.50 |
+| 117 | Braum | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.23 |
+| 118 | Viktor | +0.81 | +1.00 | +1.00 | +1.00 | +0.15 | – | +0.09 |
+| 119 | Gragas | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.19 |
+| 120 | Briar | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.17 |
+| 121 | Ezreal | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.07 |
+| 122 | Shen | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.11 |
+| 123 | Maokai | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.21 |
+| 124 | Olaf | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.23 |
+| 125 | Skarner | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.03 |
+| 126 | Soraka | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | −0.07 |
+| 127 | Sett | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.17 |
+| 128 | Ekko | +0.80 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.27 |
+| 129 | Talon | +0.80 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.29 |
+| 130 | Tristana | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.07 |
+| 131 | Blitzcrank | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.02 |
+| 132 | Taric | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.02 |
+| 133 | Caitlyn | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | −0.10 |
+| 134 | Corki | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.02 |
+| 135 | Amumu | +0.80 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +0.07 |
+| 136 | Seraphine | +0.80 | +1.00 | +1.00 | +1.00 | +0.17 | – | −0.08 |
+| 137 | Brand | +0.80 | +0.98 | +0.99 | +1.00 | +0.06 | +1.00 | −0.00 |
+| 138 | Renekton | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.05 |
+| 139 | Elise | +0.80 | +1.00 | +1.00 | +1.00 | +0.08 | +0.90 | −0.06 |
+| 140 | Swain | +0.80 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.00 |
+| 141 | Karthus | +0.80 | +1.00 | +1.00 | +1.00 | +0.14 | – | −0.07 |
+| 142 | Karma | +0.80 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.06 |
+| 143 | Cho'Gath | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.05 |
+| 144 | Rammus | +0.80 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.13 |
+| 145 | Twisted Fate | +0.79 | +1.00 | +1.00 | +1.00 | +0.14 | – | −0.13 |
+| 146 | Xerath | +0.79 | +0.94 | +1.00 | +1.00 | +0.11 | – | +0.26 |
+| 147 | Malzahar | +0.79 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.03 |
+| 148 | Leona | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | −0.02 |
+| 149 | Nidalee | +0.79 | +1.00 | +1.00 | +1.00 | +0.11 | – | −0.08 |
+| 150 | Singed | +0.79 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.00 |
+| 151 | Aatrox | +0.79 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.05 |
+| 152 | Kai'Sa | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.05 |
+| 153 | Quinn | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.10 |
+| 154 | Zac | +0.77 | +1.00 | +1.00 | +1.00 | −0.24 | +1.00 | +0.06 |
+| 155 | Graves | +0.76 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.50 |
+| 156 | Locke | +0.74 | +1.00 | +1.00 | +1.00 | −0.00 | +0.26 | +0.39 |
+| 157 | Ahri | +0.74 | +0.99 | +0.98 | +0.76 | +0.06 | +0.82 | +0.04 |
+| 158 | Qiyana | +0.69 | +0.70 | +0.95 | +1.00 | −0.11 | +0.80 | +0.20 |
+| 159 | Ornn | +0.63 | +0.92 | +0.61 | +1.00 | +0.06 | +0.40 | +0.10 |
+| 160 | Annie | +0.55 | +0.41 | +1.00 | +0.40 | +0.09 | +1.00 | +0.14 |
+| 161 | Akali | +0.54 | +0.64 | +0.28 | +1.00 | −0.00 | +0.97 | +0.21 |
+| 162 | LeBlanc | +0.47 | +0.80 | +0.94 | −0.14 | +0.07 | – | +0.04 |
+| 163 | Katarina | +0.44 | +1.00 | −0.50 | +1.00 | −0.01 | +1.00 | +0.31 |
+| 164 | Kalista | +0.40 | +1.00 | +1.00 | −0.86 | +0.12 | – | +0.30 |
+| 165 | Vladimir | +0.21 | −1.00 | +1.00 | +1.00 | −0.06 | – | −0.12 |
+| 166 | Evelynn | +0.02 | +1.00 | −1.00 | −0.59 | +0.21 | +1.00 | +0.11 |
+| 167 | Aurelion Sol | −0.21 | +0.04 | +0.01 | −1.00 | +0.04 | −0.16 | −0.20 |
+| 168 | Taliyah | −0.21 | +0.94 | −1.00 | −1.00 | +0.18 | – | −0.02 |
+| 169 | Sivir | −0.40 | −1.00 | −0.40 | −0.19 | +0.04 | – | +0.43 |
+| 170 | Fiddlesticks | −0.46 | −1.00 | −1.00 | +0.46 | −0.03 | – | +0.02 |
+| 171 | Pyke | −0.53 | −1.00 | −1.00 | +0.26 | −0.20 | −0.48 | +0.04 |
+| 172 | Yuumi | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.05 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Thresh's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,75 +189,75 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Thresh` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Fizz (net +1.26)
+#### 1. Fizz (net +1.26)
 
 - **0.85** untargetable: Playful makes Fizz untargetable, dodging Thresh's Death Sentence. Untargetable for 0.75 s; Death Sentence takes 1.08 s to land, enough to react. (Fizz E Playful → Thresh Q Death Sentence)
 - **0.70** untargetable: Playful makes Fizz untargetable, dodging Thresh's Flay. Untargetable for 0.75 s; Flay takes 0.66 s to land, enough to react. (Fizz E Playful → Thresh E Flay)
 - **0.55** untargetable: Playful makes Fizz untargetable, dodging Thresh's The Box. Untargetable for 0.75 s; The Box takes 0.45 s to land, enough to react. (Fizz E Playful → Thresh R The Box)
 - Watch out: Thresh's basic attacks reach 275 units farther than Fizz's (450 vs 175 attack range).
 
-### 2. Nocturne (net +1.11)
+#### 2. Nocturne (net +1.11)
 
 - **0.72** spell shield: Shroud of Darkness's spell shield blocks Thresh's Death Sentence. Spell shield for 1.5 s, long enough to use ahead of Death Sentence. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Thresh Q Death Sentence)
 - **0.63** spell shield: Shroud of Darkness's spell shield blocks Thresh's Flay. Spell shield for 1.5 s, long enough to use ahead of Flay. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Thresh E Flay)
 - **0.55** spell shield: Shroud of Darkness's spell shield blocks Thresh's The Box. Spell shield for 1.5 s, long enough to use ahead of The Box. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Thresh R The Box)
 - Watch out: Thresh's basic attacks reach 325 units farther than Nocturne's (450 vs 125 attack range).
 
-### 3. Maokai (net +1.10)
+#### 3. Maokai (net +1.10)
 
 - **0.80** untargetable: Twisted Advance makes Maokai untargetable, dodging Thresh's Death Sentence. Untargetable for 1.4 s; Death Sentence takes 1.08 s to land, enough to react. (Maokai W Twisted Advance → Thresh Q Death Sentence)
 - **0.70** untargetable: Twisted Advance makes Maokai untargetable, dodging Thresh's Flay. Untargetable for 1.4 s; Flay takes 0.66 s to land, enough to react. (Maokai W Twisted Advance → Thresh E Flay)
 - **0.55** untargetable: Twisted Advance makes Maokai untargetable, dodging Thresh's The Box. Untargetable for 1.4 s; The Box takes 0.45 s to land, enough to react. (Maokai W Twisted Advance → Thresh R The Box)
 - Watch out: Thresh's basic attacks reach 325 units farther than Maokai's (450 vs 125 attack range).
 
-### 4. Udyr (net +1.04)
+#### 4. Udyr (net +1.04)
 
 - **0.85** cc immunity: Blazing Stampede makes Udyr immune to Thresh's Death Sentence (airborne, stun). Immune for 1.5 s, long enough to use ahead of Death Sentence. (Udyr E Blazing Stampede → Thresh Q Death Sentence)
 - **0.70** cc immunity: Blazing Stampede makes Udyr immune to Thresh's Flay (airborne, slow). Immune for 1.5 s, long enough to use ahead of Flay. (Udyr E Blazing Stampede → Thresh E Flay)
 - **0.14** cc immunity: Blazing Stampede makes Udyr immune to Thresh's The Box (slow). Immune for 1.5 s, long enough to use ahead of The Box. (Udyr E Blazing Stampede → Thresh R The Box)
 - Watch out: Thresh's basic attacks reach 325 units farther than Udyr's (450 vs 125 attack range).
 
-### 5. Fiora (net +1.02)
+#### 5. Fiora (net +1.02)
 
 - **0.73** parry: Riposte parries Thresh's Death Sentence and stuns back. Parry for 0.75 s; Death Sentence takes 1.08 s to land, enough to react. Negating Death Sentence's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Thresh Q Death Sentence)
 - **0.64** parry: Riposte parries Thresh's Flay and stuns back. Parry for 0.75 s; Flay takes 0.66 s to land, enough to react. Negating Flay's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Thresh E Flay)
 - **0.55** parry: Riposte parries Thresh's The Box. Parry for 0.75 s; The Box takes 0.45 s to land, enough to react. (Fiora W Riposte → Thresh R The Box)
 - Watch out: Thresh's basic attacks reach 300 units farther than Fiora's (450 vs 150 attack range).
 
-### 6. Sivir (net +1.00)
+#### 6. Sivir (net +1.00)
 
 - **0.60** spell shield: Spell Shield's spell shield blocks Thresh's Death Sentence. Spell shield for 1.5 s, long enough to use ahead of Death Sentence. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Thresh Q Death Sentence)
 - **0.55** spell shield: Spell Shield's spell shield blocks Thresh's The Box. Spell shield for 1.5 s, long enough to use ahead of The Box. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Thresh R The Box)
 - **0.51** spell shield: Spell Shield's spell shield blocks Thresh's Flay. Spell shield for 1.5 s, long enough to use ahead of Flay. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Thresh E Flay)
 
-### 7. Morgana (net +0.94)
+#### 7. Morgana (net +0.94)
 
 - **0.63** cc immunity: Black Shield makes Morgana immune to Thresh's Death Sentence (airborne, stun). Immune for 5 s, long enough to use ahead of Death Sentence. (Morgana E Black Shield → Thresh Q Death Sentence)
 - **0.54** cc immunity: Black Shield makes Morgana immune to Thresh's Flay (airborne, slow). Immune for 5 s, long enough to use ahead of Flay. (Morgana E Black Shield → Thresh E Flay)
 - **0.14** cc immunity: Black Shield makes Morgana immune to Thresh's The Box (slow). Immune for 5 s, long enough to use ahead of The Box. (Morgana E Black Shield → Thresh R The Box)
 
-### 8. Lissandra (net +0.90)
+#### 8. Lissandra (net +0.90)
 
 - **0.55** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Thresh's The Box. Untargetable for 2.5 s, long enough to use ahead of The Box. (Lissandra R Frozen Tomb → Thresh R The Box)
 - **0.40** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Thresh's Death Sentence. Untargetable for 2.5 s, long enough to use ahead of Death Sentence. (Lissandra R Frozen Tomb → Thresh Q Death Sentence)
 - **0.33** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Thresh's Flay. Untargetable for 2.5 s, long enough to use ahead of Flay. (Lissandra R Frozen Tomb → Thresh E Flay)
 
-### 9. Vladimir (net +0.88)
+#### 9. Vladimir (net +0.88)
 
 - **0.63** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Thresh's Death Sentence. Untargetable for 2 s, long enough to use ahead of Death Sentence. (Vladimir W Sanguine Pool → Thresh Q Death Sentence)
 - **0.55** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Thresh's The Box. Untargetable for 2 s, long enough to use ahead of The Box. (Vladimir W Sanguine Pool → Thresh R The Box)
 - **0.54** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Thresh's Flay. Untargetable for 2 s, long enough to use ahead of Flay. (Vladimir W Sanguine Pool → Thresh E Flay)
 - Watch out: Death Sentence's airborne interrupts Vladimir's Tides of Blood (charge-up).
 
-### 10. Bard (net +0.83)
+#### 10. Bard (net +0.83)
 
 - **0.55** untargetable: Tempered Fate makes Bard untargetable, dodging Thresh's The Box. Untargetable for 2.5 s, long enough to use ahead of The Box. (Bard R Tempered Fate → Thresh R The Box)
 - **0.40** untargetable: Tempered Fate makes Bard untargetable, dodging Thresh's Death Sentence. Untargetable for 2.5 s, long enough to use ahead of Death Sentence. (Bard R Tempered Fate → Thresh Q Death Sentence)
 - **0.33** untargetable: Tempered Fate makes Bard untargetable, dodging Thresh's Flay. Untargetable for 2.5 s, long enough to use ahead of Flay. (Bard R Tempered Fate → Thresh E Flay)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

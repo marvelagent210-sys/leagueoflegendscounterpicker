@@ -1,5 +1,186 @@
 # Counters to Viktor (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Viktor: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Viktor wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Viktor --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Sylas | +0.90 | +1.00 | +1.00 | +1.00 | +0.54 | +1.00 | +0.47 |
+| 2 | Rengar | +0.89 | +1.00 | +1.00 | +1.00 | +0.45 | +1.00 | +0.37 |
+| 3 | Aurelion Sol | +0.86 | +1.00 | +1.00 | +1.00 | +0.51 | – | −0.01 |
+| 4 | Poppy | +0.86 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | +0.55 |
+| 5 | Master Yi | +0.85 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.93 |
+| 6 | Gangplank | +0.84 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.60 |
+| 7 | Lillia | +0.84 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.64 |
+| 8 | Jax | +0.84 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.68 |
+| 9 | Fiora | +0.84 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.69 |
+| 10 | Yorick | +0.84 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.93 |
+| 11 | Zeri | +0.83 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.65 |
+| 12 | Lee Sin | +0.83 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.45 |
+| 13 | K'Sante | +0.83 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.82 |
+| 14 | Camille | +0.83 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.64 |
+| 15 | Vel'Koz | +0.83 | +1.00 | +1.00 | +1.00 | +0.34 | – | −0.09 |
+| 16 | Rakan | +0.83 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.50 |
+| 17 | Volibear | +0.83 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.61 |
+| 18 | Viego | +0.83 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.55 |
+| 19 | Sejuani | +0.83 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.59 |
+| 20 | Dr. Mundo | +0.83 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.43 |
+| 21 | Vayne | +0.83 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.90 |
+| 22 | Sion | +0.83 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.62 |
+| 23 | Udyr | +0.82 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.51 |
+| 24 | Jayce | +0.82 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.31 |
+| 25 | Gwen | +0.82 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.39 |
+| 26 | Kennen | +0.82 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.70 |
+| 27 | Tristana | +0.82 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.12 |
+| 28 | Kassadin | +0.82 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.59 |
+| 29 | Annie | +0.82 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.20 |
+| 30 | Diana | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | −0.03 |
+| 31 | Kled | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.24 |
+| 32 | Olaf | +0.82 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.69 |
+| 33 | Kayn | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.23 |
+| 34 | Nocturne | +0.81 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.56 |
+| 35 | Yasuo | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.19 |
+| 36 | Shyvana | +0.81 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.46 |
+| 37 | Fizz | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.34 |
+| 38 | Tryndamere | +0.81 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.40 |
+| 39 | Xin Zhao | +0.81 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | −0.09 |
+| 40 | Gnar | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.26 |
+| 41 | Rumble | +0.81 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.48 |
+| 42 | Rek'Sai | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.34 |
+| 43 | Ziggs | +0.81 | +1.00 | +1.00 | +1.00 | +0.18 | – | +0.05 |
+| 44 | Trundle | +0.81 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.60 |
+| 45 | Riven | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.13 |
+| 46 | Pantheon | +0.81 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | −0.06 |
+| 47 | Nasus | +0.81 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.37 |
+| 48 | Nilah | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.24 |
+| 49 | Kalista | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.63 |
+| 50 | Xayah | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.35 |
+| 51 | Malphite | +0.81 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.21 |
+| 52 | Wukong | +0.81 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.42 |
+| 53 | Galio | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.10 |
+| 54 | Gragas | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.09 |
+| 55 | Kayle | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.10 |
+| 56 | Teemo | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.38 |
+| 57 | Caitlyn | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | −0.14 |
+| 58 | Vi | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.00 |
+| 59 | Azir | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.30 |
+| 60 | Darius | +0.80 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.20 |
+| 61 | Syndra | +0.80 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.03 |
+| 62 | Graves | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.20 |
+| 63 | Orianna | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.21 |
+| 64 | Rammus | +0.80 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.28 |
+| 65 | Braum | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.03 |
+| 66 | Smolder | +0.80 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.03 |
+| 67 | Sona | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.14 |
+| 68 | Sett | +0.79 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.02 |
+| 69 | Irelia | +0.79 | +1.00 | +1.00 | +0.82 | +0.04 | +1.00 | +0.40 |
+| 70 | Renekton | +0.79 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.01 |
+| 71 | Yunara | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.11 |
+| 72 | Corki | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.08 |
+| 73 | Alistar | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | −0.10 |
+| 74 | Twitch | +0.79 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.03 |
+| 75 | Milio | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.02 |
+| 76 | Swain | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.04 |
+| 77 | Lulu | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.06 |
+| 78 | Miss Fortune | +0.79 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.01 |
+| 79 | Karma | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.06 |
+| 80 | Warwick | +0.79 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.10 |
+| 81 | Heimerdinger | +0.78 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.02 |
+| 82 | Varus | +0.78 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.01 |
+| 83 | Aurora | +0.78 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.03 |
+| 84 | Kindred | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.17 |
+| 85 | Briar | +0.78 | +1.00 | +1.00 | +1.00 | −0.15 | +1.00 | +0.10 |
+| 86 | Cassiopeia | +0.78 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.14 |
+| 87 | Jhin | +0.78 | +1.00 | +1.00 | +1.00 | +0.10 | – | −0.25 |
+| 88 | Kog'Maw | +0.78 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.09 |
+| 89 | Senna | +0.78 | +1.00 | +1.00 | +0.95 | +0.10 | – | −0.14 |
+| 90 | Neeko | +0.78 | +1.00 | +1.00 | +1.00 | +0.02 | – | −0.07 |
+| 91 | Ashe | +0.78 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.17 |
+| 92 | Lucian | +0.78 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.23 |
+| 93 | Akshan | +0.78 | +1.00 | +1.00 | +1.00 | −0.00 | – | −0.03 |
+| 94 | Ezreal | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.05 |
+| 95 | Aphelios | +0.77 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.14 |
+| 96 | Hwei | +0.77 | +1.00 | +1.00 | +1.00 | +0.02 | – | −0.13 |
+| 97 | Anivia | +0.77 | +0.98 | +1.00 | +1.00 | −0.06 | – | +0.19 |
+| 98 | Samira | +0.77 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.11 |
+| 99 | Mordekaiser | +0.77 | +0.94 | +0.94 | +1.00 | −0.04 | +0.99 | +0.24 |
+| 100 | Draven | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.13 |
+| 101 | Amumu | +0.77 | +0.84 | +1.00 | +1.00 | −0.00 | +0.97 | +0.22 |
+| 102 | Ryze | +0.77 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.34 |
+| 103 | Aatrox | +0.77 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | −0.24 |
+| 104 | Brand | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.17 |
+| 105 | Ivern | +0.76 | +1.00 | +1.00 | +1.00 | −0.08 | – | −0.13 |
+| 106 | Ahri | +0.76 | +0.99 | +0.90 | +0.99 | +0.02 | – | +0.17 |
+| 107 | Twisted Fate | +0.75 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.30 |
+| 108 | Jinx | +0.75 | +1.00 | +1.00 | +0.90 | +0.05 | – | −0.27 |
+| 109 | Quinn | +0.74 | +1.00 | +1.00 | +1.00 | −0.11 | – | −0.34 |
+| 110 | Kai'Sa | +0.73 | +1.00 | +1.00 | +1.00 | −0.14 | – | −0.38 |
+| 111 | Leona | +0.73 | +1.00 | +1.00 | +0.80 | −0.04 | +0.64 | +0.27 |
+| 112 | Garen | +0.64 | +1.00 | +1.00 | +0.00 | +0.12 | +1.00 | +0.53 |
+| 113 | Lux | +0.57 | +1.00 | +1.00 | +0.00 | +0.08 | – | −0.00 |
+| 114 | Ekko | +0.52 | +1.00 | −0.08 | +1.00 | −0.07 | +1.00 | −0.08 |
+| 115 | Ambessa | +0.41 | +1.00 | +1.00 | −1.00 | −0.08 | +1.00 | +0.53 |
+| 116 | Hecarim | +0.41 | +1.00 | +1.00 | −1.00 | −0.04 | +1.00 | +0.24 |
+| 117 | Yone | +0.39 | +1.00 | +1.00 | −1.00 | −0.10 | +1.00 | +0.14 |
+| 118 | Akali | +0.39 | +1.00 | −0.25 | +0.44 | −0.03 | +0.95 | +0.45 |
+| 119 | Kha'Zix | +0.38 | +1.00 | +0.00 | +0.00 | −0.07 | +1.00 | +0.74 |
+| 120 | Janna | +0.35 | +1.00 | +1.00 | −1.00 | +0.07 | – | −0.01 |
+| 121 | Zilean | +0.34 | +1.00 | +1.00 | −1.00 | −0.05 | – | +0.26 |
+| 122 | Zoe | +0.34 | +1.00 | +1.00 | −1.00 | +0.04 | – | −0.02 |
+| 123 | Urgot | +0.34 | +0.07 | +0.08 | +1.00 | −0.03 | +1.00 | +0.02 |
+| 124 | Mel | +0.33 | +1.00 | +1.00 | −1.00 | +0.03 | – | −0.20 |
+| 125 | Xerath | +0.33 | +1.00 | +1.00 | −1.00 | +0.02 | – | −0.18 |
+| 126 | Sivir | +0.33 | +1.00 | +1.00 | −1.00 | −0.06 | – | +0.06 |
+| 127 | Zyra | +0.33 | +1.00 | +1.00 | −1.00 | −0.00 | – | −0.12 |
+| 128 | Tahm Kench | +0.33 | +0.10 | +0.11 | +1.00 | +0.32 | +0.12 | +0.26 |
+| 129 | Renata Glasc | +0.33 | +1.00 | +1.00 | −1.00 | +0.06 | – | −0.33 |
+| 130 | Malzahar | +0.32 | +1.00 | +1.00 | −1.00 | −0.01 | – | −0.19 |
+| 131 | Veigar | +0.32 | +1.00 | +1.00 | −1.00 | −0.01 | – | −0.19 |
+| 132 | Fiddlesticks | +0.32 | +1.00 | +1.00 | −1.00 | −0.09 | – | +0.01 |
+| 133 | Nami | +0.32 | +1.00 | +1.00 | −1.00 | −0.00 | – | −0.30 |
+| 134 | Nidalee | +0.31 | +1.00 | +1.00 | −1.00 | −0.02 | – | −0.31 |
+| 135 | Soraka | +0.31 | +1.00 | +1.00 | −1.00 | −0.01 | – | −0.37 |
+| 136 | Zed | +0.31 | +1.00 | −1.00 | +1.00 | −0.08 | +1.00 | +0.36 |
+| 137 | Singed | +0.30 | +1.00 | −1.00 | +1.00 | −0.04 | +1.00 | +0.10 |
+| 138 | Bard | +0.30 | +1.00 | +1.00 | −1.00 | −0.07 | – | −0.40 |
+| 139 | Shaco | +0.28 | −1.00 | +1.00 | +1.00 | −0.12 | +1.00 | −0.13 |
+| 140 | Rell | +0.26 | +0.00 | +1.00 | −0.08 | +0.13 | +0.06 | −0.06 |
+| 141 | Locke | +0.19 | +0.96 | +1.00 | −1.00 | −0.09 | −1.00 | +0.22 |
+| 142 | Zac | +0.18 | +0.32 | +0.46 | −0.05 | +0.06 | −0.06 | −0.21 |
+| 143 | Bel'Veth | +0.08 | −1.00 | +1.00 | +1.00 | −0.03 | −1.00 | −0.24 |
+| 144 | Skarner | +0.06 | +0.11 | +0.04 | +0.04 | +0.12 | −0.08 | +0.04 |
+| 145 | Illaoi | +0.01 | −0.51 | −0.32 | +1.00 | −0.04 | +0.24 | −0.05 |
+| 146 | Cho'Gath | −0.01 | −0.36 | +0.93 | −0.37 | −0.08 | −0.54 | −0.18 |
+| 147 | Shen | −0.01 | +0.06 | −0.07 | −0.05 | +0.05 | −0.11 | +0.14 |
+| 148 | Taric | −0.01 | +0.03 | −0.07 | −0.01 | −0.03 | −0.02 | +0.08 |
+| 149 | Nunu & Willump | −0.05 | −0.07 | −0.11 | −0.06 | +0.16 | −0.30 | +0.28 |
+| 150 | Ornn | −0.05 | −0.05 | −0.04 | −0.08 | −0.06 | −0.01 | −0.06 |
+| 151 | Jarvan IV | −0.05 | −1.00 | +1.00 | −1.00 | +0.17 | +1.00 | +0.45 |
+| 152 | Talon | −0.10 | −1.00 | +1.00 | −1.00 | −0.04 | +1.00 | +0.10 |
+| 153 | Maokai | −0.11 | −1.00 | +1.00 | −1.00 | −0.05 | +1.00 | −0.08 |
+| 154 | Karthus | −0.13 | −0.17 | −0.17 | −0.14 | −0.02 | – | −0.08 |
+| 155 | Katarina | −0.21 | +1.00 | −1.00 | −1.00 | −0.04 | +0.00 | +0.00 |
+| 156 | Naafiri | −0.29 | +1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.22 |
+| 157 | Nautilus | −0.39 | −1.00 | −1.00 | +1.00 | +0.06 | −1.00 | −0.02 |
+| 158 | Vex | −0.44 | −1.00 | −1.00 | +0.50 | +0.01 | – | +0.05 |
+| 159 | Zaahen | −0.46 | −1.00 | −1.00 | −0.30 | −0.11 | +1.00 | +0.36 |
+| 160 | Elise | −0.58 | −0.55 | −0.72 | −1.00 | +0.02 | – | −0.18 |
+| 161 | Lissandra | −0.76 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.30 |
+| 162 | Morgana | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.10 |
+| 163 | Taliyah | −0.77 | −1.00 | −1.00 | −1.00 | +0.06 | – | +0.00 |
+| 164 | LeBlanc | −0.78 | −1.00 | −1.00 | −1.00 | −0.00 | – | −0.06 |
+| 165 | Qiyana | −0.79 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | +0.15 |
+| 166 | Yuumi | −0.80 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.16 |
+| 167 | Vladimir | −0.80 | −1.00 | −1.00 | −1.00 | −0.13 | – | +0.00 |
+| 168 | Seraphine | −0.80 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.32 |
+| 169 | Blitzcrank | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.12 |
+| 170 | Thresh | −0.81 | −1.00 | −1.00 | −1.00 | −0.15 | – | −0.09 |
+| 171 | Evelynn | −0.81 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.09 |
+| 172 | Pyke | −0.83 | −1.00 | −1.00 | −1.00 | −0.21 | −1.00 | −0.02 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Viktor's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,15 +189,15 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Viktor` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Lissandra (net +0.78)
+#### 1. Lissandra (net +0.78)
 
 - **0.55** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Viktor's Arcane Storm. Untargetable for 2.5 s, long enough to use ahead of Arcane Storm. (Lissandra R Frozen Tomb → Viktor R Arcane Storm)
 - **0.35** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Viktor's Gravity Field. Untargetable for 2.5 s, long enough to use ahead of Gravity Field. (Lissandra R Frozen Tomb → Viktor W Gravity Field)
 - **0.20** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Viktor's Siphon Power. Untargetable for 2.5 s, long enough to use ahead of Siphon Power. (Lissandra R Frozen Tomb → Viktor Q Siphon Power)
 
-### 2. Sivir (net +0.78)
+#### 2. Sivir (net +0.78)
 
 - **0.58** spell shield: Spell Shield's spell shield blocks Viktor's Gravity Field. Spell shield for 1.5 s, long enough to use ahead of Gravity Field. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Viktor W Gravity Field)
 - **0.28** spell shield: Spell Shield's spell shield blocks part of Viktor's Arcane Storm. Spell shield for 1.5 s, long enough to use ahead of Arcane Storm. A spell shield blocks only the first enemy ability that reaches it. Spell shield will only block the initial damage. {{{{{1<noinclude>|Ability data</noinclude>}}}|Arcane Storm|{{{2|}}}|{{{3|}}}|{{{4|}}}|{{{5|}}}
@@ -81,33 +262,33 @@ Run `npm run matchup -- <champion> Viktor` for the full ledger of a matchup, wit
 }}. (Sivir E Spell Shield → Viktor R Arcane Storm)
 - **0.26** spell shield: Spell Shield's spell shield blocks Viktor's Siphon Power. Spell shield for 1.5 s, long enough to use ahead of Siphon Power. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Viktor Q Siphon Power)
 
-### 3. Maokai (net +0.74)
+#### 3. Maokai (net +0.74)
 
 - **0.70** untargetable: Twisted Advance makes Maokai untargetable, dodging Viktor's Gravity Field. Untargetable for 1.4 s; Gravity Field takes 0.25 s to land, enough to react. (Maokai W Twisted Advance → Viktor W Gravity Field)
 - **0.55** untargetable: Twisted Advance makes Maokai untargetable, dodging Viktor's Arcane Storm. Untargetable for 1.4 s; Arcane Storm takes 0.25 s to land, enough to react. (Maokai W Twisted Advance → Viktor R Arcane Storm)
 - **0.32** untargetable: Twisted Advance makes Maokai untargetable, dodging Viktor's Siphon Power. Untargetable for 1.4 s; Siphon Power takes 0.55 s to land, enough to react. (Maokai W Twisted Advance → Viktor Q Siphon Power)
 - Watch out: Viktor's basic attacks reach 400 units farther than Maokai's (525 vs 125 attack range).
 
-### 4. Vladimir (net +0.72)
+#### 4. Vladimir (net +0.72)
 
 - **0.62** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Viktor's Gravity Field. Untargetable for 2 s, long enough to use ahead of Gravity Field. (Vladimir W Sanguine Pool → Viktor W Gravity Field)
 - **0.55** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Viktor's Arcane Storm. Untargetable for 2 s, long enough to use ahead of Arcane Storm. (Vladimir W Sanguine Pool → Viktor R Arcane Storm)
 - **0.26** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Viktor's Siphon Power. Untargetable for 2 s, long enough to use ahead of Siphon Power. (Vladimir W Sanguine Pool → Viktor Q Siphon Power)
 - Watch out: Viktor's basic attacks reach 75 units farther than Vladimir's (525 vs 450 attack range).
 
-### 5. Xayah (net +0.69)
+#### 5. Xayah (net +0.69)
 
 - **0.48** untargetable: Featherstorm makes Xayah untargetable, dodging Viktor's Arcane Storm. Untargetable for 1.5 s, long enough to use ahead of Arcane Storm. (Xayah R Featherstorm → Viktor R Arcane Storm)
 - **0.33** untargetable: Featherstorm makes Xayah untargetable, dodging Viktor's Gravity Field. Untargetable for 1.5 s, long enough to use ahead of Gravity Field. (Xayah R Featherstorm → Viktor W Gravity Field)
 - **0.19** untargetable: Featherstorm makes Xayah untargetable, dodging Viktor's Siphon Power. Untargetable for 1.5 s, long enough to use ahead of Siphon Power. (Xayah R Featherstorm → Viktor Q Siphon Power)
 
-### 6. Morgana (net +0.67)
+#### 6. Morgana (net +0.67)
 
 - **0.62** cc immunity: Black Shield makes Morgana immune to Viktor's Gravity Field (knockdown, slow, stun). Immune for 5 s, long enough to use ahead of Gravity Field. (Morgana E Black Shield → Viktor W Gravity Field)
 - **0.33** cc immunity: Black Shield makes Morgana immune to Viktor's Arcane Storm (disrupt). Immune for 5 s, long enough to use ahead of Arcane Storm. (Morgana E Black Shield → Viktor R Arcane Storm)
 - Watch out: Viktor's basic attacks reach 75 units farther than Morgana's (525 vs 450 attack range).
 
-### 7. Nocturne (net +0.64)
+#### 7. Nocturne (net +0.64)
 
 - **0.70** spell shield: Shroud of Darkness's spell shield blocks Viktor's Gravity Field. Spell shield for 1.5 s, long enough to use ahead of Gravity Field. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Viktor W Gravity Field)
 - **0.29** spell shield: Shroud of Darkness's spell shield blocks Viktor's Siphon Power. Spell shield for 1.5 s, long enough to use ahead of Siphon Power. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Viktor Q Siphon Power)
@@ -173,25 +354,25 @@ Run `npm run matchup -- <champion> Viktor` for the full ledger of a matchup, wit
 }}. (Nocturne W Shroud of Darkness → Viktor R Arcane Storm)
 - Watch out: Viktor's basic attacks reach 400 units farther than Nocturne's (525 vs 125 attack range).
 
-### 8. Teemo (net +0.58)
+#### 8. Teemo (net +0.58)
 
 - **0.43** blind: Blinding Dart's blind makes Viktor's basic attacks miss for 3 s. Blind for 3 s on a 7 s cooldown. (Teemo Q Blinding Dart → Viktor basic attacks)
 - **0.30** blind: Blinding Dart's blind makes Viktor's Siphon Power, an empowered attack, miss. Blind for 3 s. (Teemo Q Blinding Dart → Viktor Q Siphon Power)
 
-### 9. Shaco (net +0.56)
+#### 9. Shaco (net +0.56)
 
 - **0.55** untargetable: Hallucinate makes Shaco untargetable, dodging Viktor's Arcane Storm. Untargetable for 0.5 s; Arcane Storm takes 0.25 s to land, enough to react. (Shaco R Hallucinate → Viktor R Arcane Storm)
 - **0.35** untargetable: Hallucinate makes Shaco untargetable, dodging Viktor's Gravity Field. Untargetable for 0.5 s; Gravity Field takes 0.25 s to land, enough to react. (Shaco R Hallucinate → Viktor W Gravity Field)
 - **0.20** untargetable: Hallucinate makes Shaco untargetable, dodging Viktor's Siphon Power. Untargetable for 0.5 s; Siphon Power takes 0.55 s to land, enough to react. (Shaco R Hallucinate → Viktor Q Siphon Power)
 - Watch out: Viktor's basic attacks reach 400 units farther than Shaco's (525 vs 125 attack range).
 
-### 10. Kayle (net +0.56)
+#### 10. Kayle (net +0.56)
 
 - **0.28** invulnerable: Divine Judgment makes Kayle invulnerable to Viktor's Arcane Storm (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Arcane Storm. (Kayle R Divine Judgment → Viktor R Arcane Storm)
 - **0.20** invulnerable: Divine Judgment makes Kayle invulnerable to Viktor's Siphon Power. Invulnerable for 2.5 s, long enough to use ahead of Siphon Power. (Kayle R Divine Judgment → Viktor Q Siphon Power)
 - **0.18** range: Kayle's basic attacks reach 100 units farther than Viktor's (625 vs 525 attack range). Viktor has no dash or blink to close the gap. (Kayle basic attacks → Viktor basic attacks)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

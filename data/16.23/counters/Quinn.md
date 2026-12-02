@@ -1,5 +1,186 @@
 # Counters to Quinn (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Quinn: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Quinn wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Quinn --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Yorick | +0.87 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.84 |
+| 2 | Master Yi | +0.86 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.91 |
+| 3 | Kog'Maw | +0.85 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.96 |
+| 4 | Xayah | +0.84 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.80 |
+| 5 | Nasus | +0.84 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.98 |
+| 6 | Udyr | +0.84 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.98 |
+| 7 | Zeri | +0.84 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.97 |
+| 8 | Miss Fortune | +0.84 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.78 |
+| 9 | K'Sante | +0.83 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.62 |
+| 10 | Teemo | +0.83 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.75 |
+| 11 | Kayle | +0.83 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.36 |
+| 12 | Vayne | +0.83 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.81 |
+| 13 | Annie | +0.83 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.24 |
+| 14 | Ashe | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.75 |
+| 15 | Corki | +0.81 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.49 |
+| 16 | Aphelios | +0.81 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.26 |
+| 17 | Heimerdinger | +0.81 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.23 |
+| 18 | Akshan | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.33 |
+| 19 | Ivern | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.50 |
+| 20 | Cassiopeia | +0.80 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.14 |
+| 21 | Jhin | +0.80 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.04 |
+| 22 | Lulu | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.16 |
+| 23 | Yunara | +0.79 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.07 |
+| 24 | Kai'Sa | +0.78 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.01 |
+| 25 | Kalista | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.13 |
+| 26 | Sylas | +0.78 | +0.92 | +0.92 | +1.00 | +0.30 | +0.48 | +0.54 |
+| 27 | Kindred | +0.77 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.15 |
+| 28 | Malzahar | +0.76 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.19 |
+| 29 | Jarvan IV | +0.67 | +1.00 | +1.00 | +1.00 | +0.06 | −0.86 | +0.91 |
+| 30 | Vel'Koz | +0.60 | +1.00 | +0.21 | +1.00 | +0.10 | – | +0.47 |
+| 31 | Dr. Mundo | +0.60 | +0.69 | +0.67 | +0.99 | −0.07 | +0.31 | +0.79 |
+| 32 | Kennen | +0.57 | +0.58 | +0.58 | +1.00 | −0.08 | – | +0.74 |
+| 33 | Tristana | +0.48 | +0.57 | +0.14 | +1.00 | −0.01 | +1.00 | +0.21 |
+| 34 | Fiora | +0.46 | +1.00 | +1.00 | −1.00 | +0.06 | +1.00 | +1.00 |
+| 35 | Orianna | +0.44 | +1.00 | +1.00 | −0.67 | +0.05 | – | +0.45 |
+| 36 | Trundle | +0.42 | +1.00 | +1.00 | −1.00 | −0.18 | +1.00 | +1.00 |
+| 37 | Wukong | +0.40 | +1.00 | +1.00 | +0.00 | −0.30 | −1.00 | +0.86 |
+| 38 | Mel | +0.33 | +1.00 | +0.56 | −0.64 | +0.13 | – | +0.24 |
+| 39 | Gangplank | +0.32 | +1.00 | +1.00 | −1.00 | −0.04 | −0.24 | +0.98 |
+| 40 | Jayce | +0.26 | +0.47 | −0.78 | +1.00 | −0.06 | +1.00 | +0.94 |
+| 41 | Twisted Fate | +0.24 | +0.18 | +0.59 | +0.15 | −0.02 | – | −0.09 |
+| 42 | Caitlyn | +0.24 | +0.30 | +0.29 | +0.00 | +0.05 | +0.87 | −0.12 |
+| 43 | Anivia | +0.18 | +0.01 | +0.07 | +0.71 | −0.10 | – | +0.34 |
+| 44 | Malphite | +0.05 | −1.00 | +0.66 | +0.01 | −0.00 | +1.00 | +0.71 |
+| 45 | Yasuo | +0.02 | +0.06 | −0.29 | +0.74 | −0.10 | −1.00 | +0.88 |
+| 46 | Kled | +0.00 | +1.00 | +0.00 | −1.00 | −0.13 | −0.65 | +0.73 |
+| 47 | Bel'Veth | −0.04 | −1.00 | +0.52 | +0.52 | +0.22 | −1.00 | +0.96 |
+| 48 | Draven | −0.04 | +0.15 | +0.14 | −0.64 | +0.03 | – | +0.28 |
+| 49 | Tahm Kench | −0.05 | −0.13 | −0.14 | +0.30 | −0.14 | −0.30 | +0.27 |
+| 50 | Volibear | −0.05 | +1.00 | −0.10 | −0.89 | −0.09 | −0.99 | +0.21 |
+| 51 | Twitch | −0.07 | +0.07 | +0.13 | −0.61 | +0.01 | – | +0.22 |
+| 52 | Camille | −0.07 | +0.00 | +0.00 | −1.00 | −0.15 | +1.00 | +1.00 |
+| 53 | Neeko | −0.10 | +0.19 | +0.19 | −1.00 | +0.04 | – | +0.09 |
+| 54 | Varus | −0.11 | −1.00 | +1.00 | −0.57 | +0.00 | – | +0.34 |
+| 55 | Samira | −0.15 | −0.72 | −0.71 | +1.00 | +0.06 | – | +0.28 |
+| 56 | Ziggs | −0.16 | +1.00 | −1.00 | −1.00 | +0.21 | – | +0.40 |
+| 57 | Taric | −0.17 | −0.14 | −0.17 | −0.28 | +0.03 | −0.44 | +0.11 |
+| 58 | Sion | −0.18 | −1.00 | −1.00 | +1.00 | −0.10 | +1.00 | +0.67 |
+| 59 | Kassadin | −0.19 | −1.00 | −1.00 | +1.00 | −0.16 | +1.00 | +0.62 |
+| 60 | Tryndamere | −0.19 | −1.00 | −1.00 | +1.00 | −0.20 | +1.00 | +0.71 |
+| 61 | Irelia | −0.20 | −1.00 | −1.00 | +1.00 | +0.01 | +0.91 | +0.13 |
+| 62 | Azir | −0.20 | −1.00 | +1.00 | −1.00 | +0.01 | – | +0.31 |
+| 63 | Braum | −0.22 | −1.00 | −0.73 | +0.47 | −0.04 | +1.00 | +0.45 |
+| 64 | Graves | −0.26 | −0.98 | +1.00 | −1.00 | +0.15 | −0.85 | −0.04 |
+| 65 | Fizz | −0.28 | +1.00 | −1.00 | −1.00 | −0.06 | −1.00 | +0.61 |
+| 66 | Poppy | −0.28 | −1.00 | −0.85 | +0.11 | +0.17 | +1.00 | +0.70 |
+| 67 | Lucian | −0.29 | −1.00 | −1.00 | +1.00 | +0.06 | – | +0.55 |
+| 68 | Rengar | −0.32 | −1.00 | −1.00 | +1.00 | −0.09 | −0.49 | +0.85 |
+| 69 | Shyvana | −0.33 | −1.00 | −1.00 | +1.00 | −0.11 | −0.57 | +0.96 |
+| 70 | Jax | −0.34 | −0.58 | −0.58 | −0.93 | −0.06 | +1.00 | +0.92 |
+| 71 | Nocturne | −0.35 | −1.00 | −1.00 | +0.09 | −0.11 | +1.00 | +0.97 |
+| 72 | Zaahen | −0.35 | −1.00 | −1.00 | +1.00 | −0.04 | −0.85 | +0.82 |
+| 73 | Swain | −0.36 | −0.62 | −0.81 | +0.19 | −0.03 | – | +0.03 |
+| 74 | Lee Sin | −0.38 | −1.00 | −1.00 | +0.00 | −0.11 | +1.00 | +0.72 |
+| 75 | Smolder | −0.38 | −0.46 | −0.59 | −0.46 | +0.01 | – | +0.19 |
+| 76 | Yone | −0.42 | −1.00 | −1.00 | +1.00 | −0.15 | −1.00 | +0.06 |
+| 77 | Gragas | −0.43 | −1.00 | −1.00 | +0.74 | −0.07 | −1.00 | +0.60 |
+| 78 | Milio | −0.48 | −0.53 | −0.53 | −1.00 | +0.20 | – | +0.03 |
+| 79 | Warwick | −0.54 | −1.00 | −1.00 | −1.00 | +0.19 | +1.00 | +0.70 |
+| 80 | Xin Zhao | −0.55 | −0.81 | −1.00 | −0.97 | −0.03 | +1.00 | +0.15 |
+| 81 | Maokai | −0.56 | −1.00 | −1.00 | −1.00 | +0.14 | +1.00 | +0.37 |
+| 82 | Diana | −0.58 | −1.00 | −1.00 | −1.00 | +0.03 | +1.00 | +0.35 |
+| 83 | Rumble | −0.58 | −1.00 | −0.51 | −1.00 | −0.05 | −0.27 | +0.69 |
+| 84 | Aurora | −0.59 | −0.71 | −0.71 | −1.00 | +0.03 | – | +0.46 |
+| 85 | Sett | −0.61 | −1.00 | −1.00 | −1.00 | −0.20 | +1.00 | +0.51 |
+| 86 | Vi | −0.61 | −1.00 | −1.00 | −0.88 | −0.30 | +1.00 | +0.20 |
+| 87 | Ambessa | −0.61 | −1.00 | −1.00 | −1.00 | −0.09 | +1.00 | +0.04 |
+| 88 | Pantheon | −0.62 | −1.00 | −1.00 | −1.00 | −0.21 | +1.00 | +0.14 |
+| 89 | Brand | −0.64 | −0.81 | −0.62 | −0.99 | −0.03 | – | −0.35 |
+| 90 | Leona | −0.64 | −1.00 | −1.00 | −1.00 | −0.07 | +0.45 | +0.46 |
+| 91 | Hwei | −0.66 | −0.80 | −0.91 | −0.88 | −0.00 | – | +0.21 |
+| 92 | Rakan | −0.67 | −1.00 | −0.67 | −1.00 | −0.02 | −0.87 | +0.73 |
+| 93 | Aurelion Sol | −0.67 | −1.00 | −1.00 | −1.00 | +0.49 | – | +0.43 |
+| 94 | Shaco | −0.68 | −1.00 | −1.00 | −1.00 | −0.04 | +0.00 | +0.47 |
+| 95 | Nilah | −0.69 | −1.00 | −1.00 | −1.00 | +0.07 | −0.42 | +0.82 |
+| 96 | Nunu & Willump | −0.73 | −1.00 | −1.00 | −1.00 | +0.32 | −1.00 | +0.46 |
+| 97 | Illaoi | −0.73 | −1.00 | −1.00 | −1.00 | +0.06 | −0.74 | +0.65 |
+| 98 | Senna | −0.74 | −1.00 | −1.00 | −1.00 | +0.17 | – | +0.20 |
+| 99 | Viktor | −0.74 | −1.00 | −1.00 | −1.00 | +0.11 | – | +0.34 |
+| 100 | Sona | −0.74 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.55 |
+| 101 | Fiddlesticks | −0.74 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.53 |
+| 102 | Sivir | −0.74 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.71 |
+| 103 | Taliyah | −0.74 | −1.00 | −1.00 | −1.00 | +0.16 | – | +0.12 |
+| 104 | Viego | −0.74 | −1.00 | −1.00 | −1.00 | −0.20 | −0.62 | +0.95 |
+| 105 | Lux | −0.75 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.35 |
+| 106 | Xerath | −0.75 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.41 |
+| 107 | Ahri | −0.75 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.26 |
+| 108 | Olaf | −0.75 | −1.00 | −1.00 | −1.00 | −0.23 | −0.64 | +0.94 |
+| 109 | Karma | −0.75 | −0.99 | −0.95 | −1.00 | −0.02 | – | +0.25 |
+| 110 | Syndra | −0.75 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.36 |
+| 111 | Lillia | −0.76 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | +0.74 |
+| 112 | Morgana | −0.76 | −1.00 | −1.00 | −1.00 | +0.09 | – | +0.13 |
+| 113 | Zyra | −0.76 | −1.00 | −1.00 | −1.00 | +0.12 | – | +0.01 |
+| 114 | Seraphine | −0.76 | −0.99 | −1.00 | −1.00 | +0.03 | – | +0.21 |
+| 115 | Aatrox | −0.76 | −1.00 | −1.00 | −1.00 | −0.21 | −0.63 | +0.74 |
+| 116 | Jinx | −0.76 | −0.99 | −0.99 | −1.00 | +0.08 | – | +0.00 |
+| 117 | Zilean | −0.76 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.41 |
+| 118 | Janna | −0.76 | −1.00 | −1.00 | −1.00 | +0.11 | – | −0.03 |
+| 119 | Urgot | −0.76 | −1.00 | −1.00 | −1.00 | +0.25 | −1.00 | −0.03 |
+| 120 | Ezreal | −0.76 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.33 |
+| 121 | Naafiri | −0.76 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.78 |
+| 122 | Zoe | −0.77 | −1.00 | −1.00 | −1.00 | +0.06 | – | +0.06 |
+| 123 | Riven | −0.77 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | +1.00 |
+| 124 | Karthus | −0.77 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.10 |
+| 125 | Kha'Zix | −0.77 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.87 |
+| 126 | Lissandra | −0.77 | −1.00 | −1.00 | −1.00 | −0.09 | – | +0.41 |
+| 127 | Sejuani | −0.77 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | +0.65 |
+| 128 | Thresh | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.10 |
+| 129 | Veigar | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.04 |
+| 130 | LeBlanc | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.05 |
+| 131 | Gnar | −0.77 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | +0.52 |
+| 132 | Elise | −0.77 | −1.00 | −1.00 | −1.00 | +0.00 | – | +0.05 |
+| 133 | Ryze | −0.78 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.18 |
+| 134 | Hecarim | −0.78 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.64 |
+| 135 | Talon | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.54 |
+| 136 | Blitzcrank | −0.78 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | +0.30 |
+| 137 | Shen | −0.78 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | +0.38 |
+| 138 | Bard | −0.78 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.12 |
+| 139 | Vladimir | −0.78 | −1.00 | −1.00 | −1.00 | −0.05 | – | +0.07 |
+| 140 | Vex | −0.79 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.09 |
+| 141 | Nautilus | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.38 |
+| 142 | Renata Glasc | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.21 |
+| 143 | Rammus | −0.79 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.52 |
+| 144 | Katarina | −0.79 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.50 |
+| 145 | Akali | −0.79 | −1.00 | −0.99 | −1.00 | −0.14 | −1.00 | +0.61 |
+| 146 | Ornn | −0.79 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.31 |
+| 147 | Yuumi | −0.79 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.34 |
+| 148 | Garen | −0.79 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | +0.67 |
+| 149 | Mordekaiser | −0.79 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.34 |
+| 150 | Alistar | −0.79 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | +0.17 |
+| 151 | Zed | −0.79 | −1.00 | −1.00 | −1.00 | −0.25 | −1.00 | +0.86 |
+| 152 | Nami | −0.80 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.39 |
+| 153 | Soraka | −0.80 | −1.00 | −1.00 | −1.00 | +0.00 | – | −0.34 |
+| 154 | Locke | −0.80 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | +0.64 |
+| 155 | Darius | −0.80 | −1.00 | −1.00 | −1.00 | −0.22 | −1.00 | +0.66 |
+| 156 | Renekton | −0.80 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | +0.43 |
+| 157 | Galio | −0.80 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.30 |
+| 158 | Rell | −0.80 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | +0.31 |
+| 159 | Amumu | −0.80 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | +0.40 |
+| 160 | Evelynn | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.03 |
+| 161 | Cho'Gath | −0.80 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.11 |
+| 162 | Nidalee | −0.81 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.42 |
+| 163 | Gwen | −0.81 | −1.00 | −1.00 | −1.00 | −0.26 | −0.98 | +0.61 |
+| 164 | Skarner | −0.82 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.06 |
+| 165 | Qiyana | −0.82 | −1.00 | −1.00 | −1.00 | −0.26 | −1.00 | +0.34 |
+| 166 | Singed | −0.82 | −1.00 | −1.00 | −1.00 | −0.32 | −1.00 | +0.50 |
+| 167 | Kayn | −0.82 | −1.00 | −1.00 | −1.00 | −0.28 | −1.00 | +0.36 |
+| 168 | Pyke | −0.82 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | +0.07 |
+| 169 | Rek'Sai | −0.83 | −1.00 | −1.00 | −1.00 | −0.35 | −1.00 | +0.38 |
+| 170 | Zac | −0.84 | −1.00 | −1.00 | −1.00 | −0.23 | −0.98 | −0.11 |
+| 171 | Ekko | −0.84 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | −0.15 |
+| 172 | Briar | −0.88 | −1.00 | −1.00 | −1.00 | −0.50 | −1.00 | −0.16 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Quinn's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,75 +189,75 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Quinn` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Nocturne (net +0.82)
+#### 1. Nocturne (net +0.82)
 
 - **0.68** spell shield: Shroud of Darkness's spell shield blocks Quinn's Vault. Spell shield for 1.5 s, long enough to use ahead of Vault. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Quinn E Vault)
 - **0.50** spell shield: Shroud of Darkness's spell shield blocks Quinn's Skystrike. Spell shield for 1.5 s, long enough to use ahead of Skystrike. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Quinn R Skystrike)
 - **0.18** interrupt: Unspeakable Horror's fear interrupts Quinn's Behind Enemy Lines (normal channel). Unspeakable Horror must land during the channel. (Nocturne E Unspeakable Horror → Quinn R Behind Enemy Lines)
 - Watch out: Quinn's basic attacks reach 400 units farther than Nocturne's (525 vs 125 attack range).
 
-### 2. Yasuo (net +0.78)
+#### 2. Yasuo (net +0.78)
 
 - **0.41** projectile block: Wind Wall blocks Quinn's basic attacks, which are projectiles. Wind Wall lasts 4 s on a 17 s cooldown. (Yasuo W Wind Wall → Quinn basic attacks)
 - **0.32** projectile block: Wind Wall blocks Quinn's Blinding Assault, a projectile. Wind Wall for 4 s, long enough to use ahead of Blinding Assault. (Yasuo W Wind Wall → Quinn Q Blinding Assault)
 - **0.28** interrupt: Steel Tempest's airborne interrupts Quinn's Behind Enemy Lines (normal channel). Steel Tempest must land during the channel. (Yasuo Q Steel Tempest → Quinn R Behind Enemy Lines)
 - Watch out: Quinn's basic attacks reach 350 units farther than Yasuo's (525 vs 175 attack range).
 
-### 3. Sivir (net +0.77)
+#### 3. Sivir (net +0.77)
 
 - **0.57** spell shield: Spell Shield's spell shield blocks Quinn's Vault. Spell shield for 1.5 s, long enough to use ahead of Vault. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Quinn E Vault)
 - **0.40** spell shield: Spell Shield's spell shield blocks Quinn's Skystrike. Spell shield for 1.5 s, long enough to use ahead of Skystrike. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Quinn R Skystrike)
 
-### 4. Braum (net +0.72)
+#### 4. Braum (net +0.72)
 
 - **0.54** projectile block: Unbreakable blocks Quinn's basic attacks, which are projectiles. Unbreakable lasts 4 s on a 8 s cooldown. (Braum E Unbreakable → Quinn basic attacks)
 - **0.45** projectile block: Unbreakable blocks Quinn's Blinding Assault, a projectile. Unbreakable for 4 s, long enough to use ahead of Blinding Assault. (Braum E Unbreakable → Quinn Q Blinding Assault)
 - **0.19** interrupt: Concussive Blows's stun interrupts Quinn's Behind Enemy Lines (normal channel). Concussive Blows must land during the channel. (Braum I Concussive Blows → Quinn R Behind Enemy Lines)
 - Watch out: Quinn's basic attacks reach 400 units farther than Braum's (525 vs 125 attack range).
 
-### 5. Rell (net +0.69)
+#### 5. Rell (net +0.69)
 
 - **0.20** interrupt: Shattering Strike's stun interrupts Quinn's Behind Enemy Lines (normal channel). Shattering Strike must land during the channel. (Rell Q Shattering Strike → Quinn R Behind Enemy Lines)
 - **0.19** interrupt: Ferromancy: Crash Down's airborne interrupts Quinn's Behind Enemy Lines (normal channel). Ferromancy: Crash Down must land during the channel. (Rell W Ferromancy: Crash Down → Quinn R Behind Enemy Lines)
 - **0.19** interrupt: Ferromancy: Mount Up's airborne interrupts Quinn's Behind Enemy Lines (normal channel). Ferromancy: Mount Up must land during the channel. (Rell W Ferromancy: Mount Up → Quinn R Behind Enemy Lines)
 - Watch out: Quinn's basic attacks reach 350 units farther than Rell's (525 vs 175 attack range).
 
-### 6. Rek'Sai (net +0.65)
+#### 6. Rek'Sai (net +0.65)
 
 - **0.39** untargetable: Void Rush makes Rek'Sai untargetable, dodging Quinn's Vault. Untargetable for 1.5 s, long enough to use ahead of Vault. (Rek'Sai R Void Rush → Quinn E Vault)
 - **0.33** interrupt: Unburrow's airborne interrupts Quinn's Behind Enemy Lines (normal channel). Unburrow must land during the channel. (Rek'Sai W Unburrow → Quinn R Behind Enemy Lines)
 - **0.26** untargetable: Void Rush makes Rek'Sai untargetable, dodging Quinn's Skystrike. Untargetable for 1.5 s, long enough to use ahead of Skystrike. (Rek'Sai R Void Rush → Quinn R Skystrike)
 - Watch out: Quinn's basic attacks reach 350 units farther than Rek'Sai's (525 vs 175 attack range).
 
-### 7. Fizz (net +0.65)
+#### 7. Fizz (net +0.65)
 
 - **0.51** untargetable: Playful makes Fizz untargetable, dodging Quinn's Vault. Untargetable for 0.75 s; Vault lands within 0.24 s, faster than a 0.25 s reaction, so it needs prediction. (Fizz E Playful → Quinn E Vault)
 - **0.33** untargetable: Playful makes Fizz untargetable, dodging Quinn's Skystrike. Untargetable for 0.75 s; Skystrike lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fizz E Playful → Quinn R Skystrike)
 - **0.14** interrupt: Chum the Waters's airborne interrupts Quinn's Behind Enemy Lines (normal channel). Chum the Waters must land during the channel. (Fizz R Chum the Waters → Quinn R Behind Enemy Lines)
 - Watch out: Quinn's basic attacks reach 350 units farther than Fizz's (525 vs 175 attack range).
 
-### 8. Udyr (net +0.61)
+#### 8. Udyr (net +0.61)
 
 - **0.85** cc immunity: Blazing Stampede makes Udyr immune to Quinn's Vault (airborne, slow). Immune for 1.5 s, long enough to use ahead of Vault. (Udyr E Blazing Stampede → Quinn E Vault)
 - **0.23** interrupt: Blazing Stampede's stun interrupts Quinn's Behind Enemy Lines (normal channel). Blazing Stampede must land during the channel. (Udyr E Blazing Stampede → Quinn R Behind Enemy Lines)
 - **0.11** cc immunity: Blazing Stampede makes Udyr immune to Quinn's Blinding Assault (nearsight). Immune for 1.5 s, long enough to use ahead of Blinding Assault. (Udyr E Blazing Stampede → Quinn Q Blinding Assault)
 - Watch out: Quinn's basic attacks reach 400 units farther than Udyr's (525 vs 125 attack range).
 
-### 9. Vladimir (net +0.59)
+#### 9. Vladimir (net +0.59)
 
 - **0.60** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Quinn's Vault. Untargetable for 2 s, long enough to use ahead of Vault. (Vladimir W Sanguine Pool → Quinn E Vault)
 - **0.43** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Quinn's Skystrike. Untargetable for 2 s, long enough to use ahead of Skystrike. (Vladimir W Sanguine Pool → Quinn R Skystrike)
 - Watch out: Quinn's basic attacks reach 75 units farther than Vladimir's (525 vs 450 attack range).
 
-### 10. Lissandra (net +0.59)
+#### 10. Lissandra (net +0.59)
 
 - **0.39** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Quinn's Vault. Untargetable for 2.5 s, long enough to use ahead of Vault. (Lissandra R Frozen Tomb → Quinn E Vault)
 - **0.26** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Quinn's Skystrike. Untargetable for 2.5 s, long enough to use ahead of Skystrike. (Lissandra R Frozen Tomb → Quinn R Skystrike)
 - **0.20** dash stop: Frozen Tomb's knockdown can stop Quinn's Vault mid-dash. Must land during the dash. Fails if the dashing unit is crowd control immune, displacement immune, untargetable or spell shielded. (Lissandra R Frozen Tomb → Quinn E Vault)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

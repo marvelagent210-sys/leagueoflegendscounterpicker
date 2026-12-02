@@ -94,7 +94,7 @@ A simulator kit is implemented coverage, not a certification of every mechanic. 
 | Milio | Milio | 45 | 1 |
 | Miss Fortune | MissFortune | 62 | 6 |
 | Wukong | MonkeyKing | 85 | 9 |
-| Mordekaiser | Mordekaiser | 38 | 5 |
+| Mordekaiser | Mordekaiser | 38 | 6 |
 | Morgana | Morgana | 45 | 4 |
 | Naafiri | Naafiri | 107 | 10 |
 | Nami | Nami | 77 | 6 |

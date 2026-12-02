@@ -334,6 +334,7 @@ Effects marked by a mark or a role are completed by the kit's hooks (see the kit
 ### Assumptions
 
 - Obliterate always hits an isolated enemy (no minions in its line).
+- Realm of Death's stolen attack speed is a tenth of the enemy's total, moved as bonus attack speed through each side's attack speed ratio; for a fixed attack speed (Jhin, ratio 0) the base attack speed stands in for the ratio.
 - Death's Grasp's claw, 200 units wide, is a ground area the enemy can step out of; its pull takes 0.25 seconds.
 - Indestructible's shield doesn't decay; Mordekaiser recasts it 2 seconds later to heal for what is left.
 - Realm of Death is centered between the two champions; neither can leave it for its duration.

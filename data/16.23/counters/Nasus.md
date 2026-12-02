@@ -1,5 +1,186 @@
 # Counters to Nasus (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Nasus: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Nasus wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Nasus --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Taric | +0.55 | +1.00 | +1.00 | +0.00 | +0.02 | – | −0.12 |
+| 2 | Vayne | +0.43 | +1.00 | +1.00 | −1.00 | +0.14 | +1.00 | +0.23 |
+| 3 | Ashe | +0.42 | +1.00 | +1.00 | −1.00 | +0.15 | +1.00 | −0.14 |
+| 4 | Ivern | +0.38 | +1.00 | +1.00 | −1.00 | +0.03 | +1.00 | −0.59 |
+| 5 | Yorick | +0.37 | +1.00 | +1.00 | −1.00 | +0.01 | – | +0.70 |
+| 6 | Karma | +0.35 | +0.77 | +1.00 | −1.00 | +0.08 | +1.00 | −0.02 |
+| 7 | Fiora | +0.28 | +1.00 | −1.00 | +1.00 | +0.25 | – | +0.32 |
+| 8 | K'Sante | +0.24 | +1.00 | +1.00 | −1.00 | +0.29 | −1.00 | +0.00 |
+| 9 | Zaahen | +0.15 | +0.74 | +0.71 | −1.00 | +0.07 | – | −0.77 |
+| 10 | Kog'Maw | +0.03 | +0.00 | +1.00 | −1.00 | +0.10 | +0.00 | −0.76 |
+| 11 | Anivia | −0.11 | −0.13 | −0.09 | −0.28 | −0.10 | +0.08 | +0.16 |
+| 12 | Gwen | −0.73 | −1.00 | −1.00 | −1.00 | +0.19 | – | +0.26 |
+| 13 | Aurelion Sol | −0.74 | −1.00 | −1.00 | −1.00 | +0.42 | −1.00 | −0.05 |
+| 14 | Udyr | −0.74 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.50 |
+| 15 | Ambessa | −0.74 | −1.00 | −1.00 | −1.00 | +0.32 | −1.00 | +0.16 |
+| 16 | Rengar | −0.74 | −1.00 | −1.00 | −1.00 | +0.38 | – | −0.55 |
+| 17 | Master Yi | −0.75 | −1.00 | −1.00 | −1.00 | −0.00 | – | +0.47 |
+| 18 | Poppy | −0.75 | −1.00 | −1.00 | −1.00 | +0.09 | – | +0.17 |
+| 19 | Trundle | −0.75 | −1.00 | −1.00 | −1.00 | −0.00 | – | +0.42 |
+| 20 | Sejuani | −0.76 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.35 |
+| 21 | Sylas | −0.76 | −1.00 | −1.00 | −1.00 | +0.31 | – | −0.57 |
+| 22 | Yasuo | −0.76 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.18 |
+| 23 | Sion | −0.76 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.18 |
+| 24 | Jarvan IV | −0.76 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.36 |
+| 25 | Nocturne | −0.77 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.14 |
+| 26 | Kassadin | −0.77 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | +0.39 |
+| 27 | Lillia | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | +0.47 |
+| 28 | Fiddlesticks | −0.77 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | +0.16 |
+| 29 | Lissandra | −0.77 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | +0.21 |
+| 30 | Ziggs | −0.77 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | −0.00 |
+| 31 | Shyvana | −0.78 | −1.00 | −1.00 | −1.00 | +0.16 | – | −0.44 |
+| 32 | Taliyah | −0.78 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | −0.04 |
+| 33 | Milio | −0.78 | −1.00 | −1.00 | −1.00 | +0.22 | −1.00 | −0.23 |
+| 34 | Morgana | −0.78 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | +0.07 |
+| 35 | Heimerdinger | −0.78 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −0.07 |
+| 36 | Jax | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.09 |
+| 37 | Senna | −0.78 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | +0.05 |
+| 38 | Azir | −0.78 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | +0.11 |
+| 39 | Gragas | −0.78 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | +0.22 |
+| 40 | Kennen | −0.78 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | +0.07 |
+| 41 | Dr. Mundo | −0.78 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.19 |
+| 42 | Rakan | −0.78 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | +0.16 |
+| 43 | Karthus | −0.79 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | −0.14 |
+| 44 | Riven | −0.79 | −1.00 | −1.00 | −1.00 | +0.13 | – | −0.54 |
+| 45 | Evelynn | −0.79 | −1.00 | −1.00 | −1.00 | +0.21 | −1.00 | −0.35 |
+| 46 | Hecarim | −0.79 | −1.00 | −1.00 | −1.00 | +0.11 | – | −0.49 |
+| 47 | Varus | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | +0.10 |
+| 48 | Zilean | −0.79 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.03 |
+| 49 | Camille | −0.79 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.39 |
+| 50 | Annie | −0.79 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.01 |
+| 51 | Malphite | −0.79 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.13 |
+| 52 | Tryndamere | −0.79 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.21 |
+| 53 | Ahri | −0.79 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | +0.03 |
+| 54 | Darius | −0.79 | −1.00 | −1.00 | −1.00 | +0.10 | – | −0.58 |
+| 55 | Ryze | −0.79 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.29 |
+| 56 | Tahm Kench | −0.79 | −1.00 | −1.00 | −1.00 | +0.18 | −1.00 | −0.41 |
+| 57 | Kha'Zix | −0.79 | −1.00 | −1.00 | −1.00 | −0.17 | – | +0.22 |
+| 58 | Gangplank | −0.79 | −1.00 | −1.00 | −1.00 | +0.13 | – | −0.69 |
+| 59 | Ornn | −0.80 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.30 |
+| 60 | Yone | −0.80 | −1.00 | −1.00 | −1.00 | +0.10 | – | −0.64 |
+| 61 | Singed | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.21 |
+| 62 | Vel'Koz | −0.80 | −1.00 | −1.00 | −1.00 | +0.26 | −1.00 | −0.75 |
+| 63 | Hwei | −0.80 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.26 |
+| 64 | Sett | −0.80 | −1.00 | −1.00 | −1.00 | +0.06 | – | −0.57 |
+| 65 | Shen | −0.80 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.52 |
+| 66 | Pantheon | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.27 |
+| 67 | Cassiopeia | −0.80 | −1.00 | −1.00 | −1.00 | +0.18 | −1.00 | −0.56 |
+| 68 | Volibear | −0.80 | −1.00 | −1.00 | −1.00 | +0.11 | – | −0.75 |
+| 69 | Vex | −0.80 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | −0.02 |
+| 70 | Elise | −0.80 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.27 |
+| 71 | Kayn | −0.80 | −1.00 | −1.00 | −1.00 | +0.08 | – | −0.71 |
+| 72 | Neeko | −0.80 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.42 |
+| 73 | Mel | −0.80 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.46 |
+| 74 | Skarner | −0.81 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.05 |
+| 75 | Illaoi | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.61 |
+| 76 | Aurora | −0.81 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.41 |
+| 77 | Akali | −0.81 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.70 |
+| 78 | Wukong | −0.81 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.48 |
+| 79 | Twisted Fate | −0.81 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.40 |
+| 80 | Rumble | −0.81 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.30 |
+| 81 | Viktor | −0.81 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.37 |
+| 82 | Xayah | −0.81 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −0.66 |
+| 83 | Galio | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.63 |
+| 84 | Zeri | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.32 |
+| 85 | Aatrox | −0.81 | −1.00 | −1.00 | −1.00 | +0.12 | – | −0.95 |
+| 86 | Urgot | −0.81 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −0.69 |
+| 87 | Corki | −0.81 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | −0.69 |
+| 88 | Zyra | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.34 |
+| 89 | Cho'Gath | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.74 |
+| 90 | Twitch | −0.81 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | −0.68 |
+| 91 | Jayce | −0.81 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.57 |
+| 92 | Naafiri | −0.81 | −1.00 | −1.00 | −1.00 | +0.08 | – | −0.85 |
+| 93 | Lucian | −0.81 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.48 |
+| 94 | Amumu | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.23 |
+| 95 | Jinx | −0.81 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.56 |
+| 96 | Ezreal | −0.81 | −0.98 | −0.99 | −1.00 | +0.06 | −1.00 | −0.56 |
+| 97 | Janna | −0.81 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.51 |
+| 98 | Jhin | −0.81 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.57 |
+| 99 | Kayle | −0.81 | −1.00 | −1.00 | −1.00 | +0.23 | −1.00 | −0.95 |
+| 100 | Lulu | −0.81 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.55 |
+| 101 | Zed | −0.81 | −1.00 | −1.00 | −1.00 | −0.15 | – | −0.19 |
+| 102 | Kled | −0.81 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.56 |
+| 103 | Mordekaiser | −0.81 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.57 |
+| 104 | Xerath | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.46 |
+| 105 | Orianna | −0.81 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.53 |
+| 106 | Yunara | −0.82 | −1.00 | −1.00 | −1.00 | +0.17 | −1.00 | −0.85 |
+| 107 | Gnar | −0.82 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.61 |
+| 108 | Warwick | −0.82 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.37 |
+| 109 | Syndra | −0.82 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.66 |
+| 110 | Aphelios | −0.82 | −1.00 | −1.00 | −1.00 | +0.19 | −1.00 | −0.93 |
+| 111 | Viego | −0.82 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.76 |
+| 112 | Vladimir | −0.82 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.39 |
+| 113 | Smolder | −0.82 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.82 |
+| 114 | Lux | −0.82 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.71 |
+| 115 | Miss Fortune | −0.82 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.73 |
+| 116 | Renekton | −0.82 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.55 |
+| 117 | Rammus | −0.82 | −1.00 | −1.00 | −1.00 | −0.18 | −1.00 | +0.11 |
+| 118 | Alistar | −0.82 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.61 |
+| 119 | Draven | −0.82 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.67 |
+| 120 | Shaco | −0.82 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.61 |
+| 121 | Diana | −0.82 | −1.00 | −1.00 | −1.00 | +0.00 | – | −0.79 |
+| 122 | Nunu & Willump | −0.82 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.73 |
+| 123 | Nautilus | −0.82 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.54 |
+| 124 | Fizz | −0.82 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.70 |
+| 125 | Lee Sin | −0.82 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.62 |
+| 126 | Zoe | −0.82 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.72 |
+| 127 | Kalista | −0.82 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.91 |
+| 128 | Graves | −0.83 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.93 |
+| 129 | Swain | −0.83 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.85 |
+| 130 | Nilah | −0.83 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.44 |
+| 131 | Maokai | −0.83 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.89 |
+| 132 | Teemo | −0.83 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.80 |
+| 133 | Tristana | −0.83 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.79 |
+| 134 | Malzahar | −0.83 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.60 |
+| 135 | Xin Zhao | −0.83 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.81 |
+| 136 | Bard | −0.83 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.68 |
+| 137 | LeBlanc | −0.83 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.75 |
+| 138 | Thresh | −0.83 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.94 |
+| 139 | Qiyana | −0.83 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.29 |
+| 140 | Akshan | −0.83 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.85 |
+| 141 | Garen | −0.83 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.90 |
+| 142 | Renata Glasc | −0.83 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.98 |
+| 143 | Seraphine | −0.83 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.90 |
+| 144 | Caitlyn | −0.83 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.94 |
+| 145 | Kai'Sa | −0.84 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.97 |
+| 146 | Sivir | −0.84 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.95 |
+| 147 | Nami | −0.84 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.97 |
+| 148 | Kindred | −0.84 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.91 |
+| 149 | Sona | −0.84 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.90 |
+| 150 | Rell | −0.84 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.82 |
+| 151 | Braum | −0.84 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.53 |
+| 152 | Blitzcrank | −0.84 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.81 |
+| 153 | Vi | −0.84 | −1.00 | −1.00 | −1.00 | −0.11 | – | −0.76 |
+| 154 | Yuumi | −0.84 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.93 |
+| 155 | Bel'Veth | −0.84 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.91 |
+| 156 | Rek'Sai | −0.84 | −1.00 | −1.00 | −1.00 | −0.20 | – | −0.51 |
+| 157 | Locke | −0.84 | −1.00 | −1.00 | −1.00 | −0.10 | – | −0.82 |
+| 158 | Quinn | −0.84 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.98 |
+| 159 | Brand | −0.84 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.92 |
+| 160 | Zac | −0.84 | −1.00 | −1.00 | −1.00 | −0.21 | – | −0.52 |
+| 161 | Leona | −0.84 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | −0.68 |
+| 162 | Samira | −0.84 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.85 |
+| 163 | Soraka | −0.85 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.98 |
+| 164 | Veigar | −0.85 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.98 |
+| 165 | Nidalee | −0.85 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −1.00 |
+| 166 | Irelia | −0.85 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | −0.80 |
+| 167 | Olaf | −0.86 | −1.00 | −1.00 | −1.00 | −0.20 | – | −0.87 |
+| 168 | Ekko | −0.86 | −1.00 | −1.00 | −1.00 | −0.16 | – | −0.98 |
+| 169 | Katarina | −0.86 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | −0.75 |
+| 170 | Briar | −0.86 | −1.00 | −1.00 | −1.00 | −0.27 | – | −0.68 |
+| 171 | Talon | −0.86 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | −0.83 |
+| 172 | Pyke | −0.86 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.98 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Nasus's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,76 +189,76 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Nasus` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Teemo (net +0.93)
+#### 1. Teemo (net +0.93)
 
 - **0.68** range: Teemo's basic attacks reach 375 units farther than Nasus's (500 vs 125 attack range). Nasus has no dash or blink to close the gap. (Teemo basic attacks → Nasus basic attacks)
 - **0.43** blind: Blinding Dart's blind makes Nasus's basic attacks miss for 3 s. Blind for 3 s on a 7 s cooldown. (Teemo Q Blinding Dart → Nasus basic attacks)
 - **0.36** blind: Blinding Dart's blind makes Nasus's Siphoning Strike, an empowered attack, miss. Blind for 3 s. (Teemo Q Blinding Dart → Nasus Q Siphoning Strike)
 - Watch out: Wither cuts Teemo's attack speed by 75% for 5 s.
 
-### 2. Yuumi (net +0.83)
+#### 2. Yuumi (net +0.83)
 
 - **0.64** range: Yuumi's basic attacks reach 300 units farther than Nasus's (425 vs 125 attack range). Nasus has no dash or blink to close the gap. (Yuumi basic attacks → Nasus basic attacks)
 - **0.45** untargetable: You and Me! makes Yuumi untargetable, dodging Nasus's Wither. Untargetable for ?; Wither takes 0.25 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Nasus W Wither)
 - **0.33** untargetable: You and Me! makes Yuumi untargetable, dodging Nasus's Siphoning Strike. Untargetable for ?; Siphoning Strike lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Nasus Q Siphoning Strike)
 - Watch out: Wither cuts Yuumi's attack speed by 75% for 5 s.
 
-### 3. Sivir (net +0.79)
+#### 3. Sivir (net +0.79)
 
 - **0.94** range: Sivir's basic attacks reach 375 units farther than Nasus's (500 vs 125 attack range). Nasus has no dash or blink to close the gap. (Sivir basic attacks → Nasus basic attacks)
 - **0.35** spell shield: Spell Shield's spell shield blocks Nasus's Wither. Spell shield for 1.5 s, long enough to use ahead of Wither. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Nasus W Wither)
 - Watch out: Wither cuts Sivir's attack speed by 75% for 5 s.
 
-### 4. Xayah (net +0.72)
+#### 4. Xayah (net +0.72)
 
 - **0.77** range: Xayah's basic attacks reach 400 units farther than Nasus's (525 vs 125 attack range). Nasus has no dash or blink to close the gap. (Xayah basic attacks → Nasus basic attacks)
 - **0.23** untargetable: Featherstorm makes Xayah untargetable, dodging Nasus's Siphoning Strike. Untargetable for 1.5 s, long enough to use ahead of Siphoning Strike. (Xayah R Featherstorm → Nasus Q Siphoning Strike)
 - **0.21** untargetable: Featherstorm makes Xayah untargetable, dodging Nasus's Wither. Untargetable for 1.5 s, long enough to use ahead of Wither. (Xayah R Featherstorm → Nasus W Wither)
 - Watch out: Wither cuts Xayah's attack speed by 75% for 5 s.
 
-### 5. Bard (net +0.67)
+#### 5. Bard (net +0.67)
 
 - **0.72** range: Bard's basic attacks reach 375 units farther than Nasus's (500 vs 125 attack range). Nasus has no dash or blink to close the gap. (Bard basic attacks → Nasus basic attacks)
 - **0.23** untargetable: Tempered Fate makes Bard untargetable, dodging Nasus's Siphoning Strike. Untargetable for 2.5 s, long enough to use ahead of Siphoning Strike. (Bard R Tempered Fate → Nasus Q Siphoning Strike)
 - **0.22** untargetable: Tempered Fate makes Bard untargetable, dodging Nasus's Wither. Untargetable for 2.5 s, long enough to use ahead of Wither. (Bard R Tempered Fate → Nasus W Wither)
 - Watch out: Wither cuts Bard's attack speed by 75% for 5 s.
 
-### 6. Lulu (net +0.66)
+#### 6. Lulu (net +0.66)
 
 - **0.72** range: Lulu's basic attacks reach 425 units farther than Nasus's (550 vs 125 attack range). Nasus has no dash or blink to close the gap. (Lulu basic attacks → Nasus basic attacks)
 - **0.30** disarm: Whimsy disarms Nasus for 2 s: no basic attacks. Disarm for 2 s on a 18 s cooldown. (Lulu W Whimsy → Nasus basic attacks)
 - Watch out: Wither cuts Lulu's attack speed by 75% for 5 s.
 
-### 7. Vladimir (net +0.66)
+#### 7. Vladimir (net +0.66)
 
 - **0.37** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Nasus's Wither. Untargetable for 2 s, long enough to use ahead of Wither. (Vladimir W Sanguine Pool → Nasus W Wither)
 - **0.36** range: Vladimir's basic attacks reach 325 units farther than Nasus's (450 vs 125 attack range). Nasus has no dash or blink to close the gap. (Vladimir basic attacks → Nasus basic attacks)
 - **0.29** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Nasus's Siphoning Strike. Untargetable for 2 s, long enough to use ahead of Siphoning Strike. (Vladimir W Sanguine Pool → Nasus Q Siphoning Strike)
 - Watch out: Wither cuts Vladimir's attack speed by 75% for 5 s.
 
-### 8. Kayle (net +0.59)
+#### 8. Kayle (net +0.59)
 
 - **0.72** range: Kayle's basic attacks reach 500 units farther than Nasus's (625 vs 125 attack range). Nasus has no dash or blink to close the gap. (Kayle basic attacks → Nasus basic attacks)
 - **0.23** invulnerable: Divine Judgment makes Kayle invulnerable to Nasus's Siphoning Strike. Invulnerable for 2.5 s, long enough to use ahead of Siphoning Strike. (Kayle R Divine Judgment → Nasus Q Siphoning Strike)
 - Watch out: Wither cuts Kayle's attack speed by 75% for 5 s.
 
-### 9. Aurora (net +0.57)
+#### 9. Aurora (net +0.57)
 
 - **0.58** range: Aurora's basic attacks reach 425 units farther than Nasus's (550 vs 125 attack range). Nasus has no dash or blink to close the gap. (Aurora basic attacks → Nasus basic attacks)
 - **0.21** untargetable: Between Worlds makes Aurora untargetable, dodging Nasus's Wither. Untargetable for 0.4 s; Wither takes 0.25 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Nasus W Wither)
 - **0.14** untargetable: Between Worlds makes Aurora untargetable, dodging Nasus's Siphoning Strike. Untargetable for 0.4 s; Siphoning Strike lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles. (Aurora R Between Worlds → Nasus Q Siphoning Strike)
 - Watch out: Wither cuts Aurora's attack speed by 75% for 5 s.
 
-### 10. Lissandra (net +0.56)
+#### 10. Lissandra (net +0.56)
 
 - **0.44** range: Lissandra's basic attacks reach 425 units farther than Nasus's (550 vs 125 attack range). Nasus has no dash or blink to close the gap. (Lissandra basic attacks → Nasus basic attacks)
 - **0.23** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Nasus's Siphoning Strike. Untargetable for 2.5 s, long enough to use ahead of Siphoning Strike. (Lissandra R Frozen Tomb → Nasus Q Siphoning Strike)
 - **0.22** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Nasus's Wither. Untargetable for 2.5 s, long enough to use ahead of Wither. (Lissandra R Frozen Tomb → Nasus W Wither)
 - Watch out: Wither cuts Lissandra's attack speed by 75% for 5 s.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

@@ -1,5 +1,186 @@
 # Counters to Lissandra (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Lissandra: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Lissandra wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Lissandra --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Rengar | +0.88 | +1.00 | +1.00 | +1.00 | +0.48 | +1.00 | +0.21 |
+| 2 | Yorick | +0.86 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.68 |
+| 3 | Aurelion Sol | +0.85 | +1.00 | +1.00 | +1.00 | +0.33 | +1.00 | +0.01 |
+| 4 | Poppy | +0.84 | +1.00 | +1.00 | +1.00 | +0.24 | +1.00 | +0.10 |
+| 5 | Fiora | +0.83 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | +0.52 |
+| 6 | Olaf | +0.83 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.82 |
+| 7 | Master Yi | +0.83 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.59 |
+| 8 | Gnar | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.11 |
+| 9 | Udyr | +0.83 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.07 |
+| 10 | Tristana | +0.82 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | −0.21 |
+| 11 | Jayce | +0.82 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.25 |
+| 12 | Ryze | +0.82 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.07 |
+| 13 | Kassadin | +0.82 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.55 |
+| 14 | Yasuo | +0.82 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | +0.12 |
+| 15 | Riven | +0.82 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | −0.16 |
+| 16 | Gangplank | +0.81 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | −0.11 |
+| 17 | Kog'Maw | +0.81 | +1.00 | +1.00 | +1.00 | +0.21 | – | +0.01 |
+| 18 | Heimerdinger | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | −0.01 |
+| 19 | Kennen | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.43 |
+| 20 | Jarvan IV | +0.81 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.23 |
+| 21 | Lucian | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.42 |
+| 22 | Zaahen | +0.81 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | +0.02 |
+| 23 | Lee Sin | +0.81 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.12 |
+| 24 | Annie | +0.81 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.24 |
+| 25 | Rell | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.13 |
+| 26 | Gwen | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.05 |
+| 27 | Galio | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.08 |
+| 28 | Xin Zhao | +0.80 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | −0.24 |
+| 29 | Lillia | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.05 |
+| 30 | Kayle | +0.80 | +1.00 | +1.00 | +1.00 | +0.17 | – | −0.10 |
+| 31 | Renekton | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.15 |
+| 32 | Mel | +0.80 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.10 |
+| 33 | Jax | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.10 |
+| 34 | Maokai | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.28 |
+| 35 | Kled | +0.79 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.09 |
+| 36 | Aphelios | +0.79 | +1.00 | +1.00 | +1.00 | +0.23 | – | −0.38 |
+| 37 | Zoe | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.23 |
+| 38 | Vi | +0.79 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | −0.14 |
+| 39 | Trundle | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.10 |
+| 40 | Rumble | +0.79 | +1.00 | +1.00 | +1.00 | −0.00 | +0.97 | −0.06 |
+| 41 | Corki | +0.79 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.00 |
+| 42 | Skarner | +0.79 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.18 |
+| 43 | Shyvana | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.27 |
+| 44 | Vel'Koz | +0.79 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | −0.17 |
+| 45 | Sylas | +0.79 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.21 |
+| 46 | Brand | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.26 |
+| 47 | Nautilus | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.17 |
+| 48 | Sejuani | +0.79 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.12 |
+| 49 | Teemo | +0.79 | +1.00 | +1.00 | +1.00 | +0.10 | – | −0.10 |
+| 50 | Warwick | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | −0.16 |
+| 51 | Sona | +0.79 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.00 |
+| 52 | Azir | +0.79 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.02 |
+| 53 | Nilah | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.21 |
+| 54 | Tryndamere | +0.79 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.02 |
+| 55 | Leona | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.29 |
+| 56 | Jinx | +0.79 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.01 |
+| 57 | Zyra | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | −0.20 |
+| 58 | Mordekaiser | +0.79 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.02 |
+| 59 | Darius | +0.79 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | −0.14 |
+| 60 | Kindred | +0.79 | +1.00 | +1.00 | +1.00 | +0.11 | – | −0.18 |
+| 61 | Neeko | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | −0.22 |
+| 62 | Syndra | +0.78 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.04 |
+| 63 | Cassiopeia | +0.78 | +1.00 | +1.00 | +1.00 | +0.09 | – | −0.15 |
+| 64 | Yunara | +0.78 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.10 |
+| 65 | Twisted Fate | +0.78 | +1.00 | +1.00 | +1.00 | +0.11 | – | −0.22 |
+| 66 | Smolder | +0.78 | +1.00 | +1.00 | +1.00 | +0.16 | – | −0.40 |
+| 67 | Ashe | +0.78 | +1.00 | +1.00 | +1.00 | +0.13 | – | −0.33 |
+| 68 | Swain | +0.78 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.07 |
+| 69 | Twitch | +0.78 | +1.00 | +1.00 | +1.00 | +0.12 | – | −0.30 |
+| 70 | Ezreal | +0.78 | +1.00 | +0.98 | +1.00 | +0.02 | – | +0.06 |
+| 71 | Tahm Kench | +0.78 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | −0.15 |
+| 72 | Miss Fortune | +0.78 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.18 |
+| 73 | Graves | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.37 |
+| 74 | Sion | +0.78 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.00 |
+| 75 | Akshan | +0.78 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.19 |
+| 76 | Shaco | +0.78 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.22 |
+| 77 | Lulu | +0.78 | +1.00 | +1.00 | +1.00 | +0.08 | – | −0.23 |
+| 78 | Kalista | +0.78 | +1.00 | +1.00 | +1.00 | +0.08 | – | −0.23 |
+| 79 | Xayah | +0.78 | +1.00 | +1.00 | +1.00 | +0.09 | – | −0.30 |
+| 80 | Zeri | +0.78 | +1.00 | +1.00 | +1.00 | +0.08 | – | −0.25 |
+| 81 | Urgot | +0.78 | +1.00 | +1.00 | +1.00 | −0.06 | +0.96 | −0.21 |
+| 82 | Hwei | +0.78 | +1.00 | +1.00 | +1.00 | +0.03 | – | −0.14 |
+| 83 | Gragas | +0.78 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | −0.12 |
+| 84 | Orianna | +0.77 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.18 |
+| 85 | Nasus | +0.77 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | −0.21 |
+| 86 | Nami | +0.77 | +1.00 | +1.00 | +0.97 | +0.07 | – | −0.20 |
+| 87 | Varus | +0.77 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.28 |
+| 88 | Rakan | +0.77 | +1.00 | +1.00 | +1.00 | −0.19 | +1.00 | +0.03 |
+| 89 | Karma | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.01 |
+| 90 | Kai'Sa | +0.77 | +1.00 | +1.00 | +1.00 | +0.08 | – | −0.37 |
+| 91 | Milio | +0.77 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.29 |
+| 92 | Volibear | +0.77 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | −0.31 |
+| 93 | Caitlyn | +0.77 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | −0.34 |
+| 94 | Dr. Mundo | +0.77 | +1.00 | +1.00 | +1.00 | −0.15 | +1.00 | −0.14 |
+| 95 | Bard | +0.77 | +1.00 | +1.00 | +1.00 | +0.08 | – | −0.38 |
+| 96 | Vayne | +0.77 | +1.00 | +1.00 | +1.00 | −0.20 | – | +0.47 |
+| 97 | Quinn | +0.77 | +1.00 | +1.00 | +1.00 | +0.09 | – | −0.41 |
+| 98 | Aurora | +0.77 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.36 |
+| 99 | Soraka | +0.77 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.33 |
+| 100 | Akali | +0.76 | +1.00 | +0.92 | +0.90 | −0.02 | +0.98 | +0.19 |
+| 101 | Samira | +0.76 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.20 |
+| 102 | K'Sante | +0.76 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | −0.36 |
+| 103 | Ahri | +0.76 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.07 |
+| 104 | Bel'Veth | +0.76 | +1.00 | +1.00 | +1.00 | −0.16 | +1.00 | −0.25 |
+| 105 | Seraphine | +0.76 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.28 |
+| 106 | Viktor | +0.76 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.30 |
+| 107 | Ornn | +0.76 | +1.00 | +1.00 | +1.00 | −0.01 | +0.67 | −0.09 |
+| 108 | Aatrox | +0.76 | +1.00 | +1.00 | +1.00 | −0.14 | +0.98 | −0.32 |
+| 109 | Nidalee | +0.76 | +1.00 | +1.00 | +1.00 | −0.00 | – | −0.33 |
+| 110 | Illaoi | +0.76 | +1.00 | +1.00 | +1.00 | −0.10 | +0.81 | −0.16 |
+| 111 | Jhin | +0.76 | +1.00 | +1.00 | +1.00 | −0.08 | – | −0.16 |
+| 112 | Zac | +0.76 | +1.00 | +1.00 | +0.98 | −0.17 | +0.98 | −0.27 |
+| 113 | Fiddlesticks | +0.75 | +1.00 | +1.00 | +1.00 | −0.11 | – | −0.09 |
+| 114 | Draven | +0.75 | +1.00 | +1.00 | +1.00 | −0.06 | – | −0.26 |
+| 115 | Kayn | +0.75 | +1.00 | +1.00 | +1.00 | −0.22 | +1.00 | −0.30 |
+| 116 | Garen | +0.74 | +1.00 | +1.00 | +1.00 | +0.06 | +0.47 | −0.23 |
+| 117 | Ivern | +0.73 | +1.00 | +1.00 | +1.00 | −0.15 | – | −0.32 |
+| 118 | Irelia | +0.73 | +1.00 | +1.00 | +1.00 | −0.04 | +0.43 | −0.17 |
+| 119 | LeBlanc | +0.72 | +0.86 | +1.00 | +0.78 | +0.04 | +0.95 | −0.08 |
+| 120 | Sett | +0.71 | +1.00 | +1.00 | +1.00 | +0.06 | +0.07 | −0.10 |
+| 121 | Diana | +0.71 | +0.59 | +1.00 | +1.00 | +0.10 | +0.97 | −0.06 |
+| 122 | Veigar | +0.70 | +0.97 | +0.69 | +1.00 | +0.01 | +0.99 | −0.21 |
+| 123 | Cho'Gath | +0.70 | +1.00 | +1.00 | +1.00 | −0.08 | +0.26 | −0.20 |
+| 124 | Vladimir | +0.69 | +1.00 | +1.00 | +1.00 | −0.02 | +0.04 | −0.14 |
+| 125 | Ambessa | +0.62 | +1.00 | +1.00 | +1.00 | +0.15 | −1.00 | +0.00 |
+| 126 | Camille | +0.60 | +1.00 | +1.00 | +0.03 | −0.23 | +1.00 | +0.58 |
+| 127 | Wukong | +0.59 | +1.00 | +1.00 | +1.00 | −0.10 | −0.99 | +0.13 |
+| 128 | Morgana | +0.59 | +1.00 | +1.00 | +1.00 | −0.05 | −0.96 | −0.16 |
+| 129 | Rek'Sai | +0.59 | +1.00 | +1.00 | +1.00 | −0.11 | −0.98 | +0.03 |
+| 130 | Anivia | +0.58 | +0.33 | +1.00 | +1.00 | −0.06 | – | +0.04 |
+| 131 | Yone | +0.58 | +1.00 | +1.00 | +1.00 | −0.06 | −1.00 | −0.21 |
+| 132 | Pantheon | +0.57 | +1.00 | +1.00 | +1.00 | −0.17 | −1.00 | −0.11 |
+| 133 | Kha'Zix | +0.56 | +1.00 | +1.00 | +1.00 | −0.25 | −1.00 | +0.00 |
+| 134 | Fizz | +0.56 | +0.04 | +1.00 | +1.00 | −0.02 | +1.00 | +0.10 |
+| 135 | Nocturne | +0.55 | +0.06 | +1.00 | +1.00 | −0.07 | +1.00 | −0.07 |
+| 136 | Xerath | +0.54 | +0.00 | +1.00 | +1.00 | −0.05 | +1.00 | −0.02 |
+| 137 | Elise | +0.52 | +1.00 | +1.00 | +0.00 | −0.12 | – | −0.26 |
+| 138 | Braum | +0.49 | +0.94 | +0.84 | +0.11 | −0.03 | +0.44 | −0.22 |
+| 139 | Vex | +0.45 | +0.02 | +0.81 | +1.00 | +0.01 | – | +0.01 |
+| 140 | Rammus | +0.42 | +1.00 | +1.00 | −0.94 | −0.06 | +1.00 | +0.34 |
+| 141 | Alistar | +0.37 | +0.01 | +1.00 | +0.07 | +0.01 | +1.00 | +0.01 |
+| 142 | Lux | +0.32 | +1.00 | +1.00 | −1.00 | +0.00 | – | −0.28 |
+| 143 | Ziggs | +0.29 | +1.00 | −0.85 | +1.00 | +0.18 | – | +0.00 |
+| 144 | Locke | +0.28 | +0.99 | +1.00 | −1.00 | −0.02 | −0.13 | −0.11 |
+| 145 | Amumu | +0.27 | +0.05 | +0.04 | +0.91 | −0.11 | +0.88 | −0.17 |
+| 146 | Janna | +0.27 | −0.79 | +1.00 | +1.00 | −0.00 | – | −0.24 |
+| 147 | Ekko | +0.26 | +1.00 | +0.33 | −0.14 | −0.07 | −0.22 | −0.22 |
+| 148 | Singed | +0.25 | +0.28 | +0.15 | +0.96 | −0.32 | −0.08 | +0.03 |
+| 149 | Shen | +0.24 | +0.24 | +0.23 | +0.60 | −0.07 | +0.13 | +0.07 |
+| 150 | Zilean | +0.22 | −1.00 | +1.00 | +1.00 | +0.04 | – | −0.14 |
+| 151 | Taric | +0.22 | +0.20 | +0.27 | +0.58 | −0.04 | −0.10 | −0.04 |
+| 152 | Hecarim | +0.21 | +1.00 | +1.00 | −1.00 | +0.03 | −1.00 | +0.21 |
+| 153 | Briar | +0.21 | +0.31 | −0.43 | +1.00 | −0.37 | +1.00 | −0.13 |
+| 154 | Viego | +0.09 | −0.31 | −0.45 | +1.00 | −0.07 | +1.00 | −0.12 |
+| 155 | Nunu & Willump | +0.09 | +0.09 | +0.20 | +0.10 | +0.00 | −0.04 | +0.06 |
+| 156 | Malphite | +0.04 | −0.10 | −0.14 | +0.44 | +0.02 | +0.06 | +0.14 |
+| 157 | Zed | −0.08 | +1.00 | −1.00 | +0.00 | −0.06 | −1.00 | +0.51 |
+| 158 | Blitzcrank | −0.09 | +0.13 | +0.13 | −0.19 | −0.13 | −0.97 | +0.03 |
+| 159 | Karthus | −0.11 | −0.15 | −0.15 | −0.15 | +0.12 | −0.15 | −0.22 |
+| 160 | Naafiri | −0.15 | −1.00 | +1.00 | −1.00 | +0.03 | +0.49 | −0.13 |
+| 161 | Renata Glasc | −0.17 | +0.28 | +0.04 | −1.00 | −0.12 | – | −0.34 |
+| 162 | Sivir | −0.19 | +0.11 | +0.02 | −1.00 | +0.02 | – | −0.09 |
+| 163 | Evelynn | −0.57 | −0.50 | −0.56 | −1.00 | +0.07 | −0.99 | −0.24 |
+| 164 | Katarina | −0.61 | −1.00 | −1.00 | −1.00 | −0.00 | +1.00 | −0.14 |
+| 165 | Malzahar | −0.77 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.08 |
+| 166 | Senna | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.46 |
+| 167 | Taliyah | −0.81 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.26 |
+| 168 | Qiyana | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.20 |
+| 169 | Talon | −0.82 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | −0.16 |
+| 170 | Yuumi | −0.82 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.37 |
+| 171 | Thresh | −0.82 | −1.00 | −1.00 | −0.95 | −0.10 | −1.00 | −0.23 |
+| 172 | Pyke | −0.83 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | +0.06 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Lissandra's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,75 +189,75 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Lissandra` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Sivir (net +0.67)
+#### 1. Sivir (net +0.67)
 
 - **0.47** spell shield: Spell Shield's spell shield blocks Lissandra's Ring of Frost. Spell shield for 1.5 s, long enough to use ahead of Ring of Frost. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Lissandra W Ring of Frost)
 - **0.40** spell shield: Spell Shield's spell shield blocks part of Lissandra's Frozen Tomb. Spell shield for 1.5 s, long enough to use ahead of Frozen Tomb. A spell shield blocks only the first enemy ability that reaches it. Spell shield will block the single-targeted portion and the radiating ice damage, but will not stop it from spreading. (Sivir E Spell Shield → Lissandra R Frozen Tomb)
 
-### 2. Fiora (net +0.51)
+#### 2. Fiora (net +0.51)
 
 - **0.90** parry: Riposte parries Lissandra's Frozen Tomb and stuns back. Parry for 0.75 s; Frozen Tomb takes 0.38 s to land, enough to react. Negating Frozen Tomb's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Lissandra R Frozen Tomb)
 - **0.39** parry: Riposte parries Lissandra's Ring of Frost and stuns back. Parry for 0.75 s; Ring of Frost lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Negating Ring of Frost's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Lissandra W Ring of Frost)
 - **0.05** attack speed slow: Riposte cuts Lissandra's attack speed by 25% for 2 s. 2 s on a 16 s cooldown. (Fiora W Riposte → Lissandra basic attacks)
 - Watch out: Frozen Tomb makes Lissandra untargetable, dodging Fiora's Riposte.
 
-### 3. Master Yi (net +0.46)
+#### 3. Master Yi (net +0.46)
 
 - **0.80** untargetable: Alpha Strike makes Master Yi untargetable, dodging Lissandra's Frozen Tomb. Untargetable for ?; Frozen Tomb takes 0.38 s to land, enough to react. (Master Yi Q Alpha Strike → Lissandra R Frozen Tomb)
 - **0.28** untargetable: Alpha Strike makes Master Yi untargetable, dodging Lissandra's Ring of Frost. Untargetable for ?; Ring of Frost lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Master Yi Q Alpha Strike → Lissandra W Ring of Frost)
 - **0.15** cleanse: Highlander cleanses Lissandra's Frozen Tomb (slow) after it lands. 85 s cooldown; usable while crowd controlled. Doesn't remove knockdown, stun. (Master Yi R Highlander → Lissandra R Frozen Tomb)
 - Watch out: Frozen Tomb makes Lissandra untargetable, dodging Master Yi's Alpha Strike.
 
-### 4. Udyr (net +0.39)
+#### 4. Udyr (net +0.39)
 
 - **0.80** cc immunity: Blazing Stampede makes Udyr immune to Lissandra's Frozen Tomb (knockdown, slow, stun). Immune for 1.5 s, long enough to use ahead of Frozen Tomb. (Udyr E Blazing Stampede → Lissandra R Frozen Tomb)
 - **0.70** cc immunity: Blazing Stampede makes Udyr immune to Lissandra's Ring of Frost (root). Immune for 1.5 s, long enough to use ahead of Ring of Frost. (Udyr E Blazing Stampede → Lissandra W Ring of Frost)
 - **0.10** cc immunity: Blazing Stampede makes Udyr immune to Lissandra's Ice Shard (slow). Immune for 1.5 s, long enough to use ahead of Ice Shard. (Udyr E Blazing Stampede → Lissandra Q Ice Shard)
 - Watch out: Frozen Tomb makes Lissandra untargetable, dodging Udyr's Blazing Stampede.
 
-### 5. Milio (net +0.36)
+#### 5. Milio (net +0.36)
 
 - **0.49** cleanse: Breath of Life cleanses Lissandra's Frozen Tomb (slow, stun) after it lands. 130 s cooldown; usable while crowd controlled. Doesn't remove knockdown. (Milio R Breath of Life → Lissandra R Frozen Tomb)
 - **0.24** cleanse: Breath of Life cleanses Lissandra's Ring of Frost (root) after it lands. 130 s cooldown; usable while crowd controlled. (Milio R Breath of Life → Lissandra W Ring of Frost)
 - **0.22** tenacity: Breath of Life's 65% tenacity shortens Lissandra's Frozen Tomb (slow, stun). Breath of Life lasts 3 s on a 130 s cooldown. (Milio R Breath of Life → Lissandra R Frozen Tomb)
 - Watch out: Frozen Tomb makes Lissandra untargetable, dodging Milio's Ultra Mega Fire Kick.
 
-### 6. Kayle (net +0.35)
+#### 6. Kayle (net +0.35)
 
 - **0.40** invulnerable: Divine Judgment makes Kayle invulnerable to Lissandra's Frozen Tomb (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Frozen Tomb. (Kayle R Divine Judgment → Lissandra R Frozen Tomb)
 - **0.16** invulnerable: Divine Judgment makes Kayle invulnerable to Lissandra's Ring of Frost (its crowd control still applies). Invulnerable for 2.5 s, long enough to use ahead of Ring of Frost. (Kayle R Divine Judgment → Lissandra W Ring of Frost)
 - **0.07** range: Kayle's basic attacks reach 75 units farther than Lissandra's (625 vs 550 attack range). Lissandra closes the gap with Glacial Path. (Kayle basic attacks → Lissandra basic attacks)
 - Watch out: Frozen Tomb makes Lissandra untargetable, dodging Kayle's Starfire Spellblade.
 
-### 7. Olaf (net +0.34)
+#### 7. Olaf (net +0.34)
 
 - **0.80** cc immunity: Ragnarok makes Olaf immune to Lissandra's Frozen Tomb (knockdown, slow, stun). Immune for 3 s, long enough to use ahead of Frozen Tomb. (Olaf R Ragnarok → Lissandra R Frozen Tomb)
 - **0.32** cc immunity: Ragnarok makes Olaf immune to Lissandra's Ring of Frost (root). Immune for 3 s, long enough to use ahead of Ring of Frost. (Olaf R Ragnarok → Lissandra W Ring of Frost)
 - **0.06** cc immunity: Ragnarok makes Olaf immune to Lissandra's Ice Shard (slow). Immune for 3 s, long enough to use ahead of Ice Shard. (Olaf R Ragnarok → Lissandra Q Ice Shard)
 - Watch out: Lissandra's basic attacks reach 425 units farther than Olaf's (550 vs 125 attack range).
 
-### 8. Vladimir (net +0.28)
+#### 8. Vladimir (net +0.28)
 
 - **0.80** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Lissandra's Frozen Tomb. Untargetable for 2 s, long enough to use ahead of Frozen Tomb. (Vladimir W Sanguine Pool → Lissandra R Frozen Tomb)
 - **0.49** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Lissandra's Ring of Frost. Untargetable for 2 s, long enough to use ahead of Ring of Frost. (Vladimir W Sanguine Pool → Lissandra W Ring of Frost)
 - Watch out: Frozen Tomb makes Lissandra untargetable, dodging Vladimir's Hemoplague.
 
-### 9. Morgana (net +0.24)
+#### 9. Morgana (net +0.24)
 
 - **0.80** cc immunity: Black Shield makes Morgana immune to Lissandra's Frozen Tomb (knockdown, slow, stun). Immune for 5 s, long enough to use ahead of Frozen Tomb. (Morgana E Black Shield → Lissandra R Frozen Tomb)
 - **0.49** cc immunity: Black Shield makes Morgana immune to Lissandra's Ring of Frost (root). Immune for 5 s, long enough to use ahead of Ring of Frost. (Morgana E Black Shield → Lissandra W Ring of Frost)
 - **0.07** cc immunity: Black Shield makes Morgana immune to Lissandra's Ice Shard (slow). Immune for 5 s, long enough to use ahead of Ice Shard. (Morgana E Black Shield → Lissandra Q Ice Shard)
 - Watch out: Frozen Tomb makes Lissandra untargetable, dodging Morgana's Soul Shackles.
 
-### 10. Yuumi (net +0.20)
+#### 10. Yuumi (net +0.20)
 
 - **0.80** untargetable: You and Me! makes Yuumi untargetable, dodging Lissandra's Frozen Tomb. Untargetable for ?; Frozen Tomb takes 0.38 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Lissandra R Frozen Tomb)
 - **0.42** untargetable: You and Me! makes Yuumi untargetable, dodging Lissandra's Ring of Frost. Untargetable for ?; Ring of Frost lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Lissandra W Ring of Frost)
 - Watch out: Frozen Tomb makes Lissandra untargetable, dodging Yuumi's Final Chapter.
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

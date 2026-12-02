@@ -1,5 +1,186 @@
 # Counters to Briar (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Briar: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Briar wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Briar --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.94 | +1.00 | +1.00 | +1.00 | +0.68 | – | +0.91 |
+| 2 | Vayne | +0.92 | +1.00 | +1.00 | +1.00 | +0.52 | +1.00 | +0.91 |
+| 3 | Camille | +0.92 | +1.00 | +1.00 | +1.00 | +0.56 | – | +0.86 |
+| 4 | Poppy | +0.92 | +1.00 | +1.00 | +1.00 | +0.60 | – | +0.72 |
+| 5 | Teemo | +0.89 | +1.00 | +1.00 | +1.00 | +0.47 | +1.00 | +0.35 |
+| 6 | Morgana | +0.89 | +1.00 | +1.00 | +1.00 | +0.54 | +1.00 | +0.09 |
+| 7 | Jarvan IV | +0.89 | +1.00 | +1.00 | +1.00 | +0.44 | – | +0.62 |
+| 8 | Quinn | +0.88 | +1.00 | +1.00 | +1.00 | +0.50 | +1.00 | +0.16 |
+| 9 | Darius | +0.88 | +1.00 | +1.00 | +1.00 | +0.57 | – | +0.17 |
+| 10 | Olaf | +0.88 | +1.00 | +1.00 | +1.00 | +0.42 | – | +0.52 |
+| 11 | Kayle | +0.87 | +1.00 | +1.00 | +1.00 | +0.51 | +1.00 | −0.03 |
+| 12 | Nocturne | +0.87 | +1.00 | +1.00 | +1.00 | +0.26 | – | +0.95 |
+| 13 | Xayah | +0.87 | +0.87 | +1.00 | +1.00 | +0.64 | +1.00 | +0.14 |
+| 14 | Rengar | +0.87 | +1.00 | +1.00 | +1.00 | +0.39 | – | +0.47 |
+| 15 | Kalista | +0.87 | +1.00 | +1.00 | +1.00 | +0.56 | +1.00 | −0.32 |
+| 16 | Garen | +0.87 | +1.00 | +1.00 | +1.00 | +0.37 | – | +0.47 |
+| 17 | Rakan | +0.87 | +1.00 | +1.00 | +1.00 | +0.21 | +1.00 | +0.67 |
+| 18 | Sivir | +0.86 | +1.00 | +1.00 | +1.00 | +0.31 | +1.00 | +0.38 |
+| 19 | Gnar | +0.86 | +1.00 | +1.00 | +1.00 | +0.46 | +1.00 | −0.07 |
+| 20 | Wukong | +0.86 | +1.00 | +1.00 | +1.00 | +0.47 | – | +0.10 |
+| 21 | Taric | +0.86 | +1.00 | +1.00 | +1.00 | +0.47 | – | +0.10 |
+| 22 | Nasus | +0.86 | +1.00 | +1.00 | +1.00 | +0.27 | – | +0.68 |
+| 23 | Sion | +0.86 | +1.00 | +1.00 | +1.00 | +0.28 | – | +0.63 |
+| 24 | Aphelios | +0.86 | +1.00 | +1.00 | +1.00 | +0.58 | +1.00 | −0.55 |
+| 25 | Heimerdinger | +0.86 | +1.00 | +1.00 | +1.00 | +0.41 | +0.86 | +0.17 |
+| 26 | Gangplank | +0.85 | +1.00 | +1.00 | +1.00 | +0.22 | – | +0.67 |
+| 27 | Kled | +0.85 | +1.00 | +1.00 | +1.00 | +0.30 | – | +0.44 |
+| 28 | Malphite | +0.85 | +1.00 | +1.00 | +1.00 | +0.28 | – | +0.49 |
+| 29 | Udyr | +0.85 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.95 |
+| 30 | Yorick | +0.85 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.98 |
+| 31 | Zaahen | +0.84 | +1.00 | +1.00 | +1.00 | +0.39 | – | −0.02 |
+| 32 | Dr. Mundo | +0.84 | +1.00 | +1.00 | +1.00 | +0.21 | – | +0.51 |
+| 33 | Samira | +0.84 | +1.00 | +1.00 | +1.00 | +0.30 | +1.00 | −0.14 |
+| 34 | Aatrox | +0.84 | +1.00 | +1.00 | +1.00 | +0.52 | – | −0.51 |
+| 35 | Pantheon | +0.83 | +1.00 | +1.00 | +1.00 | +0.25 | – | +0.28 |
+| 36 | Sett | +0.83 | +1.00 | +1.00 | +1.00 | +0.24 | – | +0.28 |
+| 37 | Malzahar | +0.83 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | +0.07 |
+| 38 | Trundle | +0.83 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.85 |
+| 39 | Illaoi | +0.83 | +1.00 | +1.00 | +1.00 | +0.30 | – | +0.01 |
+| 40 | Master Yi | +0.83 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | +0.03 |
+| 41 | Lulu | +0.83 | +1.00 | +1.00 | +1.00 | +0.33 | +1.00 | −0.41 |
+| 42 | Ivern | +0.83 | +1.00 | +1.00 | +1.00 | +0.25 | +1.00 | −0.24 |
+| 43 | Viego | +0.82 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.41 |
+| 44 | Volibear | +0.82 | +1.00 | +1.00 | +1.00 | +0.20 | – | +0.12 |
+| 45 | Shyvana | +0.82 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.48 |
+| 46 | Alistar | +0.81 | +1.00 | +1.00 | +1.00 | +0.13 | – | +0.18 |
+| 47 | Fizz | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.24 |
+| 48 | Jax | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.45 |
+| 49 | Braum | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.27 |
+| 50 | Tryndamere | +0.79 | +1.00 | +1.00 | +1.00 | −0.12 | – | +0.61 |
+| 51 | Cho'Gath | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.03 |
+| 52 | Irelia | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.11 |
+| 53 | Ambessa | +0.79 | +0.79 | +0.79 | +1.00 | +0.56 | – | +0.57 |
+| 54 | Yasuo | +0.78 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.04 |
+| 55 | Warwick | +0.78 | +1.00 | +1.00 | +1.00 | +0.10 | – | −0.31 |
+| 56 | K'Sante | +0.78 | +1.00 | +1.00 | +1.00 | +0.21 | – | −0.65 |
+| 57 | Xin Zhao | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.02 |
+| 58 | Bel'Veth | +0.75 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.41 |
+| 59 | Nilah | +0.74 | +1.00 | +1.00 | +0.00 | +0.89 | +1.00 | +0.13 |
+| 60 | Shaco | +0.73 | +1.00 | +1.00 | +0.63 | +0.25 | – | −0.06 |
+| 61 | Maokai | +0.73 | +1.00 | +0.84 | +1.00 | −0.03 | – | +0.06 |
+| 62 | Orianna | +0.73 | +1.00 | +0.46 | +1.00 | +0.34 | +1.00 | +0.25 |
+| 63 | Smolder | +0.71 | +0.83 | +0.83 | +1.00 | +0.04 | +1.00 | −0.17 |
+| 64 | Lucian | +0.68 | +1.00 | +1.00 | +1.00 | +0.40 | −1.00 | +0.32 |
+| 65 | Kayn | +0.67 | +0.79 | +0.79 | +1.00 | +0.04 | – | +0.07 |
+| 66 | Rammus | +0.67 | +1.00 | +0.46 | +1.00 | +0.18 | – | +0.22 |
+| 67 | Elise | +0.65 | +1.00 | +1.00 | +1.00 | +0.39 | −1.00 | −0.14 |
+| 68 | Kog'Maw | +0.64 | +1.00 | +1.00 | +0.00 | +0.47 | +0.62 | +0.16 |
+| 69 | Twisted Fate | +0.64 | +1.00 | +1.00 | −0.01 | +0.41 | +1.00 | −0.40 |
+| 70 | Aurora | +0.64 | +1.00 | +1.00 | +1.00 | +0.28 | −1.00 | −0.10 |
+| 71 | Kindred | +0.60 | +1.00 | +1.00 | −0.26 | +0.36 | +1.00 | −0.08 |
+| 72 | Shen | +0.60 | +0.64 | +0.64 | +0.82 | +0.33 | – | +0.05 |
+| 73 | Hecarim | +0.57 | +1.00 | +1.00 | −0.24 | +0.29 | – | +0.35 |
+| 74 | Riven | +0.56 | +1.00 | +0.00 | +1.00 | +0.24 | – | +0.42 |
+| 75 | Rek'Sai | +0.56 | +1.00 | +0.12 | +1.00 | +0.08 | – | +0.23 |
+| 76 | Lee Sin | +0.53 | +0.89 | +0.90 | +0.00 | +0.07 | – | +0.33 |
+| 77 | Vi | +0.52 | +1.00 | +0.02 | +1.00 | −0.04 | – | +0.45 |
+| 78 | Diana | +0.52 | +1.00 | +0.00 | +1.00 | +0.05 | – | +0.22 |
+| 79 | Ashe | +0.48 | +1.00 | +1.00 | −1.00 | +0.41 | +1.00 | +0.31 |
+| 80 | Twitch | +0.46 | +0.97 | +0.97 | −0.17 | +0.32 | −0.14 | −0.51 |
+| 81 | Miss Fortune | +0.46 | +1.00 | +1.00 | −1.00 | +0.44 | +1.00 | −0.14 |
+| 82 | Cassiopeia | +0.46 | +1.00 | +0.98 | −1.00 | +0.45 | +1.00 | −0.08 |
+| 83 | Graves | +0.44 | +1.00 | +1.00 | −1.00 | +0.48 | +1.00 | −0.59 |
+| 84 | Corki | +0.44 | +1.00 | +1.00 | −1.00 | +0.31 | +1.00 | −0.23 |
+| 85 | Ahri | +0.41 | +0.91 | +0.94 | −1.00 | +0.27 | +0.95 | +0.29 |
+| 86 | Zeri | +0.39 | +0.86 | +1.00 | −1.00 | +0.00 | +1.00 | +0.60 |
+| 87 | Kai'Sa | +0.38 | +0.24 | +0.24 | +1.00 | −0.03 | +0.82 | −0.47 |
+| 88 | Amumu | +0.37 | +1.00 | +1.00 | −1.00 | +0.21 | – | +0.04 |
+| 89 | Leona | +0.35 | +0.98 | +0.98 | −1.00 | +0.06 | – | +0.36 |
+| 90 | Milio | +0.35 | +1.00 | +1.00 | −1.00 | +0.51 | +0.00 | −0.61 |
+| 91 | Annie | +0.33 | +0.87 | +0.86 | −1.00 | +0.05 | +1.00 | −0.13 |
+| 92 | Yunara | +0.33 | −0.03 | −0.03 | +1.00 | +0.38 | +1.00 | −0.21 |
+| 93 | Neeko | +0.33 | +1.00 | −1.00 | +0.99 | +0.43 | +0.80 | −0.28 |
+| 94 | Zed | +0.33 | +0.34 | +0.34 | +0.34 | +0.09 | – | +0.82 |
+| 95 | Nidalee | +0.32 | +0.86 | +0.86 | −0.07 | +0.16 | −1.00 | −0.43 |
+| 96 | Yone | +0.31 | +1.00 | +1.00 | −1.00 | −0.05 | – | −0.28 |
+| 97 | Renata Glasc | +0.31 | +0.74 | +0.74 | −0.49 | +0.16 | +0.39 | −0.54 |
+| 98 | Jayce | +0.31 | −1.00 | +0.90 | +1.00 | +0.47 | – | +0.65 |
+| 99 | Gwen | +0.26 | +0.02 | +0.02 | +0.90 | +0.29 | – | +0.10 |
+| 100 | Syndra | +0.22 | +1.00 | +1.00 | −1.00 | +0.16 | −1.00 | −0.05 |
+| 101 | Caitlyn | +0.21 | +0.76 | +0.76 | −1.00 | +0.19 | +0.43 | −0.86 |
+| 102 | Karma | +0.20 | +1.00 | +0.73 | −1.00 | +0.40 | −1.00 | +0.16 |
+| 103 | Urgot | +0.19 | +1.00 | +1.00 | −0.95 | −0.06 | −1.00 | −0.25 |
+| 104 | Seraphine | +0.19 | +0.94 | +0.93 | −1.00 | +0.30 | −1.00 | −0.51 |
+| 105 | Akshan | +0.15 | +0.04 | +0.04 | +0.04 | +0.37 | +0.70 | −0.06 |
+| 106 | Bard | +0.12 | +0.79 | +0.79 | −1.00 | +0.32 | −1.00 | −0.53 |
+| 107 | Naafiri | +0.09 | −1.00 | +0.33 | +1.00 | +0.13 | – | +0.56 |
+| 108 | Ziggs | +0.08 | +1.00 | +0.30 | −1.00 | +0.49 | −1.00 | −0.32 |
+| 109 | Ezreal | +0.08 | +0.58 | +0.58 | −1.00 | +0.20 | −0.29 | −0.24 |
+| 110 | Anivia | +0.04 | +0.07 | +0.12 | −0.03 | −0.09 | +0.01 | +0.24 |
+| 111 | Ekko | +0.02 | +0.68 | +0.08 | −1.00 | +0.12 | – | +0.13 |
+| 112 | Sona | −0.00 | −0.06 | −0.06 | −0.06 | +0.27 | −0.09 | +0.12 |
+| 113 | Mel | −0.00 | +0.47 | +0.46 | −1.00 | +0.47 | −1.00 | −0.13 |
+| 114 | Varus | −0.05 | −0.48 | −0.48 | +0.74 | +0.26 | +0.06 | −0.14 |
+| 115 | Vex | −0.06 | +0.14 | +0.14 | −0.40 | +0.24 | −1.00 | +0.26 |
+| 116 | Brand | −0.08 | +0.29 | −0.09 | −0.50 | +0.04 | −0.25 | −0.16 |
+| 117 | Kha'Zix | −0.09 | +0.09 | −0.06 | −0.53 | +0.01 | – | +0.42 |
+| 118 | Jinx | −0.11 | +0.09 | +0.09 | −0.51 | +0.18 | −0.48 | −0.53 |
+| 119 | Draven | −0.11 | +0.07 | +0.07 | −1.00 | +0.31 | +0.07 | +0.06 |
+| 120 | Ryze | −0.12 | +0.00 | +0.00 | −0.46 | +0.01 | +0.00 | −0.56 |
+| 121 | Zilean | −0.15 | −1.00 | +1.00 | −1.00 | +0.44 | +0.04 | −0.32 |
+| 122 | Talon | −0.15 | −0.35 | −0.07 | −0.07 | −0.09 | – | +0.01 |
+| 123 | Rumble | −0.16 | −0.64 | −0.64 | +0.90 | −0.06 | – | +0.16 |
+| 124 | Hwei | −0.16 | −0.13 | −0.14 | −1.00 | +0.25 | +0.72 | −0.10 |
+| 125 | Sejuani | −0.20 | −0.54 | −0.54 | +0.37 | +0.13 | – | −0.13 |
+| 126 | Zoe | −0.21 | +0.25 | −0.86 | −0.51 | +0.18 | +0.25 | −0.05 |
+| 127 | Zac | −0.21 | −0.08 | −0.08 | −0.31 | −0.38 | – | −0.56 |
+| 128 | Lissandra | −0.21 | +0.43 | −0.31 | −1.00 | +0.37 | −1.00 | +0.13 |
+| 129 | Lillia | −0.26 | +0.01 | +0.01 | −1.00 | +0.06 | −1.00 | +0.38 |
+| 130 | Galio | −0.38 | −0.29 | −0.29 | −1.00 | +0.10 | – | −0.19 |
+| 131 | Kassadin | −0.41 | −0.54 | −0.54 | −0.54 | −0.05 | – | +0.29 |
+| 132 | Janna | −0.45 | −1.00 | −0.37 | −1.00 | +0.32 | +0.59 | −0.25 |
+| 133 | Rell | −0.45 | −1.00 | +0.33 | −1.00 | +0.23 | −1.00 | −0.35 |
+| 134 | Azir | −0.48 | −0.25 | −1.00 | −1.00 | +0.34 | −0.25 | +0.05 |
+| 135 | Sylas | −0.50 | −0.18 | −1.00 | −1.00 | +0.21 | – | +0.29 |
+| 136 | Locke | −0.53 | −0.49 | −0.49 | −1.00 | −0.14 | – | −0.18 |
+| 137 | Renekton | −0.56 | +0.00 | −1.00 | −1.00 | −0.28 | – | −0.18 |
+| 138 | Tristana | −0.57 | −1.00 | −1.00 | −1.00 | +0.24 | +1.00 | −0.14 |
+| 139 | Kennen | −0.59 | −0.96 | −0.96 | −1.00 | −0.00 | +0.89 | +0.10 |
+| 140 | Blitzcrank | −0.59 | −1.00 | −1.00 | −1.00 | +0.29 | +0.67 | +0.04 |
+| 141 | Karthus | −0.60 | −1.00 | +0.00 | −1.00 | −0.24 | −1.00 | −0.19 |
+| 142 | Veigar | −0.61 | −0.43 | −0.84 | −1.00 | +0.11 | −1.00 | −0.19 |
+| 143 | Tahm Kench | −0.69 | −1.00 | −1.00 | −0.63 | +0.14 | – | −0.26 |
+| 144 | Evelynn | −0.71 | −1.00 | −1.00 | −1.00 | +0.28 | – | +0.38 |
+| 145 | Mordekaiser | −0.73 | −1.00 | −1.00 | −1.00 | +0.23 | – | +0.09 |
+| 146 | Aurelion Sol | −0.74 | −1.00 | −1.00 | −1.00 | +0.41 | −1.00 | +0.03 |
+| 147 | Vel'Koz | −0.74 | −1.00 | −1.00 | −1.00 | +0.39 | −1.00 | −0.02 |
+| 148 | LeBlanc | −0.76 | −1.00 | −1.00 | −1.00 | +0.33 | −1.00 | −0.14 |
+| 149 | Soraka | −0.76 | −1.00 | −1.00 | −1.00 | −0.11 | −0.17 | −0.57 |
+| 150 | Taliyah | −0.77 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | +0.27 |
+| 151 | Ornn | −0.77 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.13 |
+| 152 | Xerath | −0.77 | −1.00 | −1.00 | −1.00 | +0.19 | −1.00 | +0.03 |
+| 153 | Nautilus | −0.77 | −1.00 | −1.00 | −1.00 | +0.25 | −1.00 | −0.15 |
+| 154 | Gragas | −0.77 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.06 |
+| 155 | Singed | −0.77 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.22 |
+| 156 | Yuumi | −0.77 | −1.00 | −1.00 | −1.00 | +0.21 | −1.00 | −0.09 |
+| 157 | Akali | −0.78 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.18 |
+| 158 | Qiyana | −0.78 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.23 |
+| 159 | Viktor | −0.78 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | −0.10 |
+| 160 | Skarner | −0.78 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.21 |
+| 161 | Swain | −0.79 | −1.00 | −1.00 | −1.00 | +0.23 | −1.00 | −0.47 |
+| 162 | Senna | −0.79 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | −0.32 |
+| 163 | Vladimir | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.02 |
+| 164 | Katarina | −0.79 | −1.00 | −1.00 | −1.00 | −0.11 | – | +0.03 |
+| 165 | Nunu & Willump | −0.79 | −1.00 | −1.00 | −1.00 | −0.19 | – | +0.26 |
+| 166 | Nami | −0.80 | −1.00 | −1.00 | −1.00 | +0.23 | −1.00 | −0.61 |
+| 167 | Lux | −0.80 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | −0.43 |
+| 168 | Thresh | −0.81 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.17 |
+| 169 | Pyke | −0.81 | −1.00 | −1.00 | −1.00 | −0.13 | – | −0.23 |
+| 170 | Zyra | −0.82 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.46 |
+| 171 | Jhin | −0.82 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.40 |
+| 172 | Fiddlesticks | −0.83 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.60 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Briar's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,71 +189,71 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Briar` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Sivir (net +1.62)
+#### 1. Sivir (net +1.62)
 
 - **1.00** spell shield: Spell Shield's spell shield blocks Briar's Certain Death. Spell shield for 1.5 s, long enough to use ahead of Certain Death. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Briar R Certain Death)
 - **0.56** spell shield: Spell Shield's spell shield blocks Briar's Head Rush. Spell shield for 1.5 s, long enough to use ahead of Head Rush. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Briar Q Head Rush)
 - **0.42** spell shield: Spell Shield's spell shield blocks Briar's Chilling Scream. Spell shield for 1.5 s, long enough to use ahead of Chilling Scream. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Briar E Chilling Scream)
 
-### 2. Singed (net +1.61)
+#### 2. Singed (net +1.61)
 
 - **0.49** grounding: Mega Adhesive grounds Briar, who then can't cast Certain Death. Grounded while in the area; 13 s cooldown. (Singed W Mega Adhesive → Briar R Certain Death)
 - **0.40** anti-heal: Insanity Potion's Grievous Wounds cuts Briar's healing from Certain Death by 40%. (Singed R Insanity Potion → Briar R Certain Death)
 - **0.39** grounding: Mega Adhesive grounds Briar, who then can't cast Blood Frenzy. Grounded while in the area; 13 s cooldown. (Singed W Mega Adhesive → Briar W Blood Frenzy)
 
-### 3. Master Yi (net +1.52)
+#### 3. Master Yi (net +1.52)
 
 - **1.00** untargetable: Alpha Strike makes Master Yi untargetable, dodging Briar's Certain Death. Untargetable for ?; Certain Death takes 7 s to land, enough to react. (Master Yi Q Alpha Strike → Briar R Certain Death)
 - **0.56** untargetable: Alpha Strike makes Master Yi untargetable, dodging Briar's Head Rush. Untargetable for ?; Head Rush takes 0.79 s to land, enough to react. (Master Yi Q Alpha Strike → Briar Q Head Rush)
 - **0.25** untargetable: Alpha Strike makes Master Yi untargetable, dodging Briar's Chilling Scream. Untargetable for ?; Chilling Scream lands within 0.2 s, faster than a 0.25 s reaction, so it needs prediction. (Master Yi Q Alpha Strike → Briar E Chilling Scream)
 - Watch out: Certain Death's disrupt interrupts Master Yi's Meditate (normal channel).
 
-### 4. Morgana (net +1.51)
+#### 4. Morgana (net +1.51)
 
 - **1.00** cc immunity: Black Shield makes Morgana immune to Briar's Certain Death (disrupt, fear, slow). Immune for 5 s, long enough to use ahead of Certain Death. (Morgana E Black Shield → Briar R Certain Death)
 - **0.59** cc immunity: Black Shield makes Morgana immune to Briar's Head Rush (stun). Immune for 5 s, long enough to use ahead of Head Rush. (Morgana E Black Shield → Briar Q Head Rush)
 - **0.45** cc immunity: Black Shield makes Morgana immune to Briar's Chilling Scream (airborne, slow, stun). Immune for 5 s, long enough to use ahead of Chilling Scream. (Morgana E Black Shield → Briar E Chilling Scream)
 
-### 5. Udyr (net +1.51)
+#### 5. Udyr (net +1.51)
 
 - **1.00** cc immunity: Blazing Stampede makes Udyr immune to Briar's Certain Death (disrupt, fear, slow). Immune for 1.5 s, long enough to use ahead of Certain Death. (Udyr E Blazing Stampede → Briar R Certain Death)
 - **0.80** cc immunity: Blazing Stampede makes Udyr immune to Briar's Head Rush (stun). Immune for 1.5 s, long enough to use ahead of Head Rush. (Udyr E Blazing Stampede → Briar Q Head Rush)
 - **0.45** cc immunity: Blazing Stampede makes Udyr immune to Briar's Chilling Scream (airborne, slow, stun). Immune for 1.5 s, long enough to use ahead of Chilling Scream. (Udyr E Blazing Stampede → Briar E Chilling Scream)
 
-### 6. Fizz (net +1.50)
+#### 6. Fizz (net +1.50)
 
 - **1.00** untargetable: Playful makes Fizz untargetable, dodging Briar's Certain Death. Untargetable for 0.75 s; Certain Death takes 7 s to land, enough to react. (Fizz E Playful → Briar R Certain Death)
 - **0.80** untargetable: Playful makes Fizz untargetable, dodging Briar's Head Rush. Untargetable for 0.75 s; Head Rush takes 0.79 s to land, enough to react. (Fizz E Playful → Briar Q Head Rush)
 - **0.27** untargetable: Playful makes Fizz untargetable, dodging Briar's Chilling Scream. Untargetable for 0.75 s; Chilling Scream lands within 0.2 s, faster than a 0.25 s reaction, so it needs prediction. (Fizz E Playful → Briar E Chilling Scream)
 
-### 7. Nocturne (net +1.50)
+#### 7. Nocturne (net +1.50)
 
 - **1.00** spell shield: Shroud of Darkness's spell shield blocks Briar's Certain Death. Spell shield for 1.5 s, long enough to use ahead of Certain Death. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Briar R Certain Death)
 - **0.68** spell shield: Shroud of Darkness's spell shield blocks Briar's Head Rush. Spell shield for 1.5 s, long enough to use ahead of Head Rush. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Briar Q Head Rush)
 - **0.45** spell shield: Shroud of Darkness's spell shield blocks Briar's Chilling Scream. Spell shield for 1.5 s, long enough to use ahead of Chilling Scream. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Briar E Chilling Scream)
 
-### 8. Vladimir (net +1.49)
+#### 8. Vladimir (net +1.49)
 
 - **1.00** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Briar's Certain Death. Untargetable for 2 s, long enough to use ahead of Certain Death. (Vladimir W Sanguine Pool → Briar R Certain Death)
 - **0.59** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Briar's Head Rush. Untargetable for 2 s, long enough to use ahead of Head Rush. (Vladimir W Sanguine Pool → Briar Q Head Rush)
 - **0.45** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Briar's Chilling Scream. Untargetable for 2 s, long enough to use ahead of Chilling Scream. (Vladimir W Sanguine Pool → Briar E Chilling Scream)
 - Watch out: Certain Death's disrupt interrupts Vladimir's Tides of Blood (charge-up).
 
-### 9. Maokai (net +1.48)
+#### 9. Maokai (net +1.48)
 
 - **1.00** untargetable: Twisted Advance makes Maokai untargetable, dodging Briar's Certain Death. Untargetable for 1.4 s; Certain Death takes 7 s to land, enough to react. (Maokai W Twisted Advance → Briar R Certain Death)
 - **0.75** untargetable: Twisted Advance makes Maokai untargetable, dodging Briar's Head Rush. Untargetable for 1.4 s; Head Rush takes 0.79 s to land, enough to react. (Maokai W Twisted Advance → Briar Q Head Rush)
 - **0.27** untargetable: Twisted Advance makes Maokai untargetable, dodging Briar's Chilling Scream. Untargetable for 1.4 s; Chilling Scream lands within 0.2 s, faster than a 0.25 s reaction, so it needs prediction. (Maokai W Twisted Advance → Briar E Chilling Scream)
 
-### 10. Fiora (net +1.47)
+#### 10. Fiora (net +1.47)
 
 - **1.00** parry: Riposte parries Briar's Certain Death and stuns back. Parry for 0.75 s; Certain Death takes 7 s to land, enough to react. Negating Certain Death's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Briar R Certain Death)
 - **0.69** parry: Riposte parries Briar's Head Rush and stuns back. Parry for 0.75 s; Head Rush takes 0.79 s to land, enough to react. Negating Head Rush's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Briar Q Head Rush)
 - **0.37** parry: Riposte parries Briar's Chilling Scream and stuns back. Parry for 0.75 s; Chilling Scream lands within 0.2 s, faster than a 0.25 s reaction, so it needs prediction. Negating Chilling Scream's immobilizing effect turns Riposte's slow into a stun (2 s). (Fiora W Riposte → Briar E Chilling Scream)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

@@ -1,5 +1,186 @@
 # Counters to Kai'Sa (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Kai'Sa: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Kai'Sa wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Kaisa --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | K'Sante | +0.90 | +1.00 | +1.00 | +1.00 | +0.33 | +1.00 | +0.98 |
+| 2 | Fiora | +0.88 | +1.00 | +1.00 | +1.00 | +0.25 | +1.00 | +0.76 |
+| 3 | Riven | +0.87 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.98 |
+| 4 | Shyvana | +0.87 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.97 |
+| 5 | Master Yi | +0.87 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +1.00 |
+| 6 | Poppy | +0.87 | +1.00 | +1.00 | +1.00 | +0.24 | +1.00 | +0.60 |
+| 7 | Warwick | +0.86 | +1.00 | +1.00 | +1.00 | +0.22 | +1.00 | +0.62 |
+| 8 | Jax | +0.86 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.84 |
+| 9 | Tahm Kench | +0.86 | +1.00 | +1.00 | +1.00 | +0.30 | +1.00 | +0.20 |
+| 10 | Tryndamere | +0.85 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.64 |
+| 11 | Udyr | +0.85 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +1.00 |
+| 12 | Gragas | +0.85 | +1.00 | +1.00 | +1.00 | +0.19 | +1.00 | +0.37 |
+| 13 | Yorick | +0.84 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.98 |
+| 14 | Ashe | +0.84 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.88 |
+| 15 | Annie | +0.84 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.30 |
+| 16 | Nocturne | +0.84 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.98 |
+| 17 | Nasus | +0.84 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.97 |
+| 18 | Camille | +0.84 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.86 |
+| 19 | Teemo | +0.83 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.74 |
+| 20 | Trundle | +0.83 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.98 |
+| 21 | Lee Sin | +0.83 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.58 |
+| 22 | Dr. Mundo | +0.83 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.67 |
+| 23 | Aphelios | +0.83 | +1.00 | +1.00 | +1.00 | +0.31 | – | +0.03 |
+| 24 | Rammus | +0.82 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.53 |
+| 25 | Braum | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | +0.94 | +0.42 |
+| 26 | Kog'Maw | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.54 |
+| 27 | Heimerdinger | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.18 |
+| 28 | Ivern | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.43 |
+| 29 | Elise | +0.79 | +0.97 | +0.97 | +0.98 | +0.19 | – | +0.05 |
+| 30 | Anivia | +0.79 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.45 |
+| 31 | Volibear | +0.76 | +1.00 | +1.00 | +1.00 | −0.01 | +0.09 | +0.95 |
+| 32 | Yasuo | +0.74 | +0.51 | +0.99 | +0.99 | +0.17 | +0.99 | +0.93 |
+| 33 | Olaf | +0.74 | +1.00 | +1.00 | +1.00 | +0.01 | −0.11 | +0.97 |
+| 34 | Kayle | +0.71 | +0.82 | +0.64 | +1.00 | +0.21 | +1.00 | +0.31 |
+| 35 | Gwen | +0.68 | +1.00 | +1.00 | +0.00 | +0.31 | +1.00 | +0.66 |
+| 36 | Corki | +0.67 | +0.93 | +1.00 | +0.57 | +0.04 | – | +0.01 |
+| 37 | Gnar | +0.67 | +1.00 | +1.00 | +0.83 | +0.01 | −0.20 | +0.44 |
+| 38 | Gangplank | +0.66 | +1.00 | +1.00 | +1.00 | +0.10 | −1.00 | +0.98 |
+| 39 | Xin Zhao | +0.65 | +1.00 | +1.00 | +1.00 | +0.10 | −0.91 | +0.50 |
+| 40 | Viego | +0.65 | +0.86 | +1.00 | +1.00 | +0.21 | −0.98 | +0.99 |
+| 41 | Lulu | +0.64 | +0.64 | +0.82 | +1.00 | +0.09 | – | +0.06 |
+| 42 | Sett | +0.63 | +0.18 | +1.00 | +1.00 | +0.09 | +1.00 | +0.48 |
+| 43 | Darius | +0.62 | +1.00 | +1.00 | +1.00 | +0.04 | −1.00 | +0.32 |
+| 44 | Sion | +0.62 | +0.93 | +0.65 | +0.50 | −0.04 | +1.00 | +0.62 |
+| 45 | Wukong | +0.53 | +1.00 | +1.00 | +0.50 | −0.03 | −1.00 | +0.72 |
+| 46 | Malphite | +0.50 | +1.00 | +1.00 | −0.81 | +0.15 | +1.00 | +0.70 |
+| 47 | Zaahen | +0.47 | +0.33 | +0.21 | +1.00 | +0.28 | +0.65 | +0.55 |
+| 48 | Leona | +0.41 | +1.00 | +1.00 | −0.33 | −0.02 | −0.33 | +0.13 |
+| 49 | Graves | +0.38 | +1.00 | +1.00 | −1.00 | +0.23 | +0.48 | +0.05 |
+| 50 | Miss Fortune | +0.38 | +1.00 | +1.00 | −1.00 | +0.14 | – | +0.40 |
+| 51 | Twisted Fate | +0.35 | +1.00 | +1.00 | −1.00 | +0.15 | – | −0.10 |
+| 52 | Nilah | +0.29 | −0.10 | +1.00 | +0.00 | +0.53 | −0.57 | +0.77 |
+| 53 | Vayne | +0.20 | −0.02 | +1.00 | −0.71 | +0.16 | – | +1.00 |
+| 54 | Diana | +0.13 | +1.00 | −1.00 | +1.00 | +0.15 | −1.00 | +0.23 |
+| 55 | Rumble | +0.12 | +0.76 | +0.76 | −1.00 | −0.03 | −1.00 | +0.87 |
+| 56 | Taric | +0.10 | +0.00 | +0.72 | +0.00 | +0.07 | −1.00 | +0.23 |
+| 57 | Cho'Gath | +0.10 | +0.62 | +1.00 | −1.00 | +0.01 | −1.00 | −0.07 |
+| 58 | Amumu | +0.09 | +0.02 | +1.00 | −1.00 | +0.09 | +0.02 | +0.47 |
+| 59 | Vi | +0.09 | −1.00 | +1.00 | +1.00 | −0.01 | −1.00 | −0.12 |
+| 60 | Azir | +0.08 | +0.02 | +1.00 | −1.00 | +0.09 | – | +0.13 |
+| 61 | Yunara | +0.05 | +0.89 | −0.08 | −1.00 | +0.17 | – | +0.26 |
+| 62 | Maokai | +0.01 | +0.03 | +1.00 | −1.00 | +0.21 | −1.00 | +0.43 |
+| 63 | Fizz | −0.07 | −1.00 | +1.00 | −1.00 | +0.03 | +1.00 | +0.57 |
+| 64 | Karthus | −0.09 | −0.33 | +0.00 | +0.00 | +0.03 | – | +0.03 |
+| 65 | Mordekaiser | −0.14 | −0.51 | −0.60 | +0.22 | +0.01 | +0.62 | +0.56 |
+| 66 | Yone | −0.20 | +0.11 | +0.16 | −0.94 | +0.06 | −1.00 | +0.32 |
+| 67 | Jarvan IV | −0.23 | −1.00 | +1.00 | −1.00 | +0.14 | −1.00 | +0.91 |
+| 68 | Shen | −0.25 | −1.00 | +1.00 | −0.97 | +0.16 | −1.00 | +0.38 |
+| 69 | Illaoi | −0.26 | −0.48 | −1.00 | +1.00 | +0.05 | −1.00 | +0.12 |
+| 70 | Cassiopeia | −0.26 | −1.00 | −0.89 | +1.00 | +0.20 | – | +0.13 |
+| 71 | Vel'Koz | −0.27 | −1.00 | −1.00 | +1.00 | +0.34 | – | +0.16 |
+| 72 | Renekton | −0.31 | −1.00 | +1.00 | −1.00 | −0.16 | −0.94 | +0.12 |
+| 73 | Samira | −0.32 | −1.00 | −1.00 | +1.00 | +0.04 | – | +0.12 |
+| 74 | Garen | −0.33 | −1.00 | −1.00 | +1.00 | +0.32 | −1.00 | +0.40 |
+| 75 | Bel'Veth | −0.37 | −0.94 | −1.00 | +1.00 | +0.14 | −1.00 | −0.07 |
+| 76 | Tristana | −0.38 | −1.00 | −1.00 | +0.00 | +0.10 | +1.00 | +0.19 |
+| 77 | Briar | −0.38 | −0.24 | −0.24 | −1.00 | +0.03 | −0.82 | +0.47 |
+| 78 | Ekko | −0.40 | −1.00 | −1.00 | +1.00 | −0.12 | −1.00 | +0.44 |
+| 79 | Aatrox | −0.40 | −1.00 | −0.97 | +1.00 | −0.10 | −1.00 | +0.09 |
+| 80 | Ambessa | −0.44 | −1.00 | −1.00 | +0.00 | +0.21 | +0.00 | +0.50 |
+| 81 | Ziggs | −0.45 | −1.00 | +0.00 | −1.00 | +0.23 | – | +0.21 |
+| 82 | Zac | −0.47 | −0.59 | −0.59 | −0.60 | +0.11 | −0.79 | +0.15 |
+| 83 | Kled | −0.48 | −0.42 | −0.42 | −1.00 | +0.01 | −1.00 | +0.62 |
+| 84 | Jayce | −0.49 | −1.00 | −1.00 | +0.18 | +0.03 | −0.77 | +0.96 |
+| 85 | Twitch | −0.53 | −1.00 | −0.23 | −1.00 | +0.20 | – | +0.03 |
+| 86 | Xayah | −0.54 | −1.00 | −1.00 | +0.00 | +0.03 | – | +0.11 |
+| 87 | Zed | −0.56 | −1.00 | −1.00 | +0.00 | −0.01 | −1.00 | +0.86 |
+| 88 | Kalista | −0.57 | −0.42 | −0.87 | −1.00 | +0.00 | – | +0.23 |
+| 89 | Kayn | −0.57 | −0.97 | −0.63 | −0.63 | −0.00 | −0.63 | +0.36 |
+| 90 | Ornn | −0.58 | −1.00 | −0.22 | −1.00 | +0.06 | −1.00 | +0.25 |
+| 91 | Nautilus | −0.64 | −0.48 | −1.00 | −1.00 | +0.15 | −1.00 | +0.23 |
+| 92 | Pantheon | −0.66 | −1.00 | −1.00 | −1.00 | +0.18 | +0.00 | +0.30 |
+| 93 | Rengar | −0.68 | −1.00 | −1.00 | −1.00 | +0.45 | −1.00 | +0.98 |
+| 94 | Sylas | −0.71 | −1.00 | −1.00 | −0.99 | +0.42 | −0.97 | +0.49 |
+| 95 | Urgot | −0.71 | −0.89 | −0.89 | −1.00 | +0.33 | −1.00 | −0.29 |
+| 96 | Aurelion Sol | −0.71 | −1.00 | −1.00 | −1.00 | +0.40 | – | −0.01 |
+| 97 | Zeri | −0.71 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.98 |
+| 98 | Kennen | −0.71 | −1.00 | −0.97 | −1.00 | +0.13 | – | +0.60 |
+| 99 | Zilean | −0.72 | −1.00 | −1.00 | −0.81 | −0.01 | – | +0.41 |
+| 100 | Irelia | −0.72 | −0.99 | −1.00 | −0.93 | +0.18 | −1.00 | +0.78 |
+| 101 | Smolder | −0.72 | −1.00 | −1.00 | −1.00 | +0.24 | – | +0.27 |
+| 102 | Neeko | −0.73 | −1.00 | −1.00 | −1.00 | +0.25 | – | +0.07 |
+| 103 | Viktor | −0.73 | −1.00 | −1.00 | −1.00 | +0.14 | – | +0.38 |
+| 104 | Rell | −0.73 | −1.00 | −0.88 | −1.00 | +0.19 | −1.00 | +0.15 |
+| 105 | Orianna | −0.73 | −1.00 | −1.00 | −1.00 | +0.09 | – | +0.53 |
+| 106 | Sona | −0.73 | −1.00 | −1.00 | −1.00 | +0.11 | – | +0.44 |
+| 107 | Mel | −0.74 | −1.00 | −1.00 | −1.00 | +0.19 | – | +0.15 |
+| 108 | Kindred | −0.74 | −1.00 | −1.00 | −1.00 | +0.13 | – | +0.30 |
+| 109 | Aurora | −0.74 | −1.00 | −1.00 | −1.00 | +0.09 | – | +0.44 |
+| 110 | Evelynn | −0.74 | −1.00 | −1.00 | −1.00 | +0.25 | −1.00 | +0.43 |
+| 111 | Syndra | −0.74 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.46 |
+| 112 | Xerath | −0.74 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.42 |
+| 113 | Naafiri | −0.74 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | +0.77 |
+| 114 | Lux | −0.74 | −1.00 | −1.00 | −1.00 | +0.14 | – | +0.18 |
+| 115 | Morgana | −0.74 | −1.00 | −1.00 | −1.00 | +0.18 | – | +0.07 |
+| 116 | Draven | −0.75 | −1.00 | −1.00 | −1.00 | +0.09 | – | +0.30 |
+| 117 | Taliyah | −0.75 | −1.00 | −1.00 | −1.00 | +0.11 | – | +0.22 |
+| 118 | Lucian | −0.75 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.48 |
+| 119 | Akshan | −0.75 | −1.00 | −1.00 | −1.00 | +0.06 | – | +0.30 |
+| 120 | Sivir | −0.75 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.67 |
+| 121 | Renata Glasc | −0.75 | −1.00 | −1.00 | −1.00 | +0.11 | – | +0.13 |
+| 122 | Hwei | −0.75 | −1.00 | −1.00 | −1.00 | +0.12 | – | +0.06 |
+| 123 | Hecarim | −0.76 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | +0.56 |
+| 124 | Nunu & Willump | −0.76 | −1.00 | −1.00 | −1.00 | +0.14 | −1.00 | +0.46 |
+| 125 | Varus | −0.76 | −1.00 | −1.00 | −1.00 | +0.08 | – | +0.14 |
+| 126 | Ryze | −0.76 | −1.00 | −1.00 | −1.00 | +0.20 | – | −0.24 |
+| 127 | Janna | −0.76 | −1.00 | −1.00 | −1.00 | +0.12 | – | +0.00 |
+| 128 | Zoe | −0.76 | −1.00 | −1.00 | −1.00 | +0.09 | – | +0.07 |
+| 129 | Zyra | −0.76 | −1.00 | −1.00 | −1.00 | +0.09 | – | +0.06 |
+| 130 | Vex | −0.76 | −1.00 | −1.00 | −1.00 | −0.00 | – | +0.33 |
+| 131 | Ahri | −0.76 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.24 |
+| 132 | Nami | −0.76 | −1.00 | −1.00 | −1.00 | +0.09 | – | +0.00 |
+| 133 | Sejuani | −0.76 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | +0.64 |
+| 134 | Veigar | −0.76 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.01 |
+| 135 | Galio | −0.77 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | +0.35 |
+| 136 | Rakan | −0.77 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | +0.56 |
+| 137 | Milio | −0.77 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.02 |
+| 138 | Senna | −0.77 | −1.00 | −1.00 | −1.00 | +0.06 | – | −0.00 |
+| 139 | Brand | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | – | +0.14 |
+| 140 | Karma | −0.77 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.09 |
+| 141 | Thresh | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.05 |
+| 142 | Lissandra | −0.77 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.37 |
+| 143 | Skarner | −0.77 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | +0.12 |
+| 144 | Lillia | −0.77 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.54 |
+| 145 | Kha'Zix | −0.77 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | +0.97 |
+| 146 | Jhin | −0.78 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.10 |
+| 147 | Ezreal | −0.78 | −1.00 | −1.00 | −1.00 | +0.00 | – | +0.03 |
+| 148 | Fiddlesticks | −0.78 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.25 |
+| 149 | LeBlanc | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | – | +0.10 |
+| 150 | Qiyana | −0.78 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | +0.32 |
+| 151 | Jinx | −0.78 | −1.00 | −1.00 | −1.00 | +0.14 | – | −0.43 |
+| 152 | Seraphine | −0.78 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.08 |
+| 153 | Vladimir | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.11 |
+| 154 | Rek'Sai | −0.78 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | +0.29 |
+| 155 | Shaco | −0.78 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | +0.35 |
+| 156 | Bard | −0.78 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.17 |
+| 157 | Akali | −0.78 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | +0.55 |
+| 158 | Blitzcrank | −0.78 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.19 |
+| 159 | Malzahar | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.04 |
+| 160 | Talon | −0.78 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.48 |
+| 161 | Locke | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.41 |
+| 162 | Kassadin | −0.78 | −1.00 | −1.00 | −1.00 | −0.16 | −1.00 | +0.78 |
+| 163 | Quinn | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.01 |
+| 164 | Singed | −0.79 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | +0.24 |
+| 165 | Nidalee | −0.79 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.03 |
+| 166 | Swain | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.43 |
+| 167 | Katarina | −0.79 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.40 |
+| 168 | Alistar | −0.79 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | +0.16 |
+| 169 | Yuumi | −0.80 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.31 |
+| 170 | Soraka | −0.80 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.49 |
+| 171 | Caitlyn | −0.81 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.35 |
+| 172 | Pyke | −0.82 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | +0.07 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Kai'Sa's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,65 +189,65 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Kaisa` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Yasuo (net +0.57)
+#### 1. Yasuo (net +0.57)
 
 - **0.41** projectile block: Wind Wall blocks Kai'Sa's basic attacks, which are projectiles. Wind Wall lasts 4 s on a 17 s cooldown. (Yasuo W Wind Wall → Kai'Sa basic attacks)
 - **0.40** projectile block: Wind Wall blocks Kai'Sa's Void Seeker, a projectile. Wind Wall for 4 s, long enough to use ahead of Void Seeker. (Yasuo W Wind Wall → Kai'Sa W Void Seeker)
 - **0.28** projectile block: Wind Wall blocks Kai'Sa's Icathian Rain, a projectile. Wind Wall for 4 s, long enough to use ahead of Icathian Rain. (Yasuo W Wind Wall → Kai'Sa Q Icathian Rain)
 - Watch out: Kai'Sa's basic attacks reach 350 units farther than Yasuo's (525 vs 175 attack range).
 
-### 2. Hwei (net +0.57)
+#### 2. Hwei (net +0.57)
 
 - **0.35** dash stop: Grim Visage's knockdown can stop Kai'Sa's Killer Instinct mid-dash. Must land during the dash. Fails if the dashing unit is crowd control immune, displacement immune, untargetable or spell shielded. (Hwei Q Grim Visage → Kai'Sa R Killer Instinct)
 - **0.11** reveal: Gaze of the Abyss reveals Kai'Sa through Supercharge's stealth. (Hwei W Gaze of the Abyss → Kai'Sa E Supercharge)
 - **0.11** reveal: Spiraling Despair reveals Kai'Sa through Supercharge's stealth. (Hwei R Spiraling Despair → Kai'Sa E Supercharge)
 
-### 3. Samira (net +0.55)
+#### 3. Samira (net +0.55)
 
 - **0.35** projectile block: Blade Whirl blocks Kai'Sa's Void Seeker, a projectile. Blade Whirl for 0.75 s; Void Seeker takes 2.11 s to land, enough to react. (Samira W Blade Whirl → Kai'Sa W Void Seeker)
 - **0.32** projectile block: Blade Whirl blocks Kai'Sa's basic attacks, which are projectiles. Blade Whirl lasts 0.75 s on a 22 s cooldown. (Samira W Blade Whirl → Kai'Sa basic attacks)
 - **0.15** projectile block: Blade Whirl blocks Kai'Sa's Icathian Rain, a projectile. Blade Whirl for 0.75 s; Icathian Rain lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Samira W Blade Whirl → Kai'Sa Q Icathian Rain)
 
-### 4. Mel (net +0.53)
+#### 4. Mel (net +0.53)
 
 - **0.34** projectile block: Rebuttal blocks Kai'Sa's Void Seeker, a projectile. Rebuttal for ?; Void Seeker takes 2.11 s to land, enough to react. (Mel W Rebuttal → Kai'Sa W Void Seeker)
 - **0.31** projectile block: Rebuttal blocks Kai'Sa's basic attacks, which are projectiles. Rebuttal lasts ? on a 24 s cooldown. (Mel W Rebuttal → Kai'Sa basic attacks)
 - **0.15** projectile block: Rebuttal blocks Kai'Sa's Icathian Rain, a projectile. Rebuttal for ?; Icathian Rain lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Mel W Rebuttal → Kai'Sa Q Icathian Rain)
 
-### 5. Braum (net +0.48)
+#### 5. Braum (net +0.48)
 
 - **0.54** projectile block: Unbreakable blocks Kai'Sa's basic attacks, which are projectiles. Unbreakable lasts 4 s on a 8 s cooldown. (Braum E Unbreakable → Kai'Sa basic attacks)
 - **0.45** projectile block: Unbreakable blocks Kai'Sa's Void Seeker, a projectile. Unbreakable for 4 s, long enough to use ahead of Void Seeker. (Braum E Unbreakable → Kai'Sa W Void Seeker)
 - **0.38** projectile block: Unbreakable blocks Kai'Sa's Icathian Rain, a projectile. Unbreakable for 4 s, long enough to use ahead of Icathian Rain. (Braum E Unbreakable → Kai'Sa Q Icathian Rain)
 - Watch out: Kai'Sa's basic attacks reach 400 units farther than Braum's (525 vs 125 attack range).
 
-### 6. Lulu (net +0.47)
+#### 6. Lulu (net +0.47)
 
 - **0.36** disarm: Whimsy disarms Kai'Sa for 2 s: no basic attacks. Disarm for 2 s on a 18 s cooldown. (Lulu W Whimsy → Kai'Sa basic attacks)
 - **0.11** reveal: Help, Pix! reveals Kai'Sa through Supercharge's stealth. (Lulu E Help, Pix! → Kai'Sa E Supercharge)
 
-### 7. Vex (net +0.46)
+#### 7. Vex (net +0.46)
 
 - **0.35** dash stop: Doom 'n Gloom's knockdown can stop Kai'Sa's Killer Instinct mid-dash. Must land during the dash. Fails if the dashing unit is crowd control immune, displacement immune, untargetable or spell shielded. (Vex I Doom 'n Gloom → Kai'Sa R Killer Instinct)
 - **0.11** reveal: Shadow Surge reveals Kai'Sa through Supercharge's stealth. (Vex R Shadow Surge → Kai'Sa E Supercharge)
 
-### 8. Teemo (net +0.42)
+#### 8. Teemo (net +0.42)
 
 - **0.50** blind: Blinding Dart's blind makes Kai'Sa's basic attacks miss for 3 s. Blind for 3 s on a 7 s cooldown. (Teemo Q Blinding Dart → Kai'Sa basic attacks)
 - Watch out: Void Seeker reveals Teemo through Guerrilla Warfare's stealth.
 
-### 9. Malzahar (net +0.38)
+#### 9. Malzahar (net +0.38)
 
 - **0.32** dash stop: Nether Grasp's knockdown can stop Kai'Sa's Killer Instinct mid-dash. Must land during the dash. Fails if the dashing unit is crowd control immune, displacement immune, untargetable or spell shielded. (Malzahar R Nether Grasp → Kai'Sa R Killer Instinct)
 - **0.11** reveal: Nether Grasp reveals Kai'Sa through Supercharge's stealth. (Malzahar R Nether Grasp → Kai'Sa E Supercharge)
 
-### 10. Ahri (net +0.35)
+#### 10. Ahri (net +0.35)
 
 - **0.35** dash stop: Charm's knockdown can stop Kai'Sa's Killer Instinct mid-dash. Must land during the dash. Fails if the dashing unit is crowd control immune, displacement immune, untargetable or spell shielded. (Ahri E Charm → Kai'Sa R Killer Instinct)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

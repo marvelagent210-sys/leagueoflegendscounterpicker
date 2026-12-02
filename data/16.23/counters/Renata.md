@@ -1,5 +1,186 @@
 # Counters to Renata Glasc (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Renata Glasc: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Renata Glasc wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Renata --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Rengar | +0.90 | +1.00 | +1.00 | +1.00 | +0.43 | +1.00 | +0.68 |
+| 2 | Warwick | +0.89 | +1.00 | +1.00 | +1.00 | +0.36 | +1.00 | +0.77 |
+| 3 | Riven | +0.88 | +1.00 | +1.00 | +1.00 | +0.26 | +1.00 | +0.84 |
+| 4 | Malphite | +0.88 | +1.00 | +1.00 | +1.00 | +0.26 | +1.00 | +0.79 |
+| 5 | Sylas | +0.88 | +1.00 | +1.00 | +1.00 | +0.29 | +1.00 | +0.66 |
+| 6 | Tristana | +0.87 | +1.00 | +1.00 | +1.00 | +0.31 | +1.00 | +0.58 |
+| 7 | Fiora | +0.87 | +1.00 | +1.00 | +1.00 | +0.23 | +1.00 | +0.74 |
+| 8 | Zaahen | +0.87 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | +0.91 |
+| 9 | Poppy | +0.87 | +1.00 | +1.00 | +1.00 | +0.20 | +1.00 | +0.84 |
+| 10 | Jarvan IV | +0.87 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | +0.98 |
+| 11 | Sion | +0.87 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.97 |
+| 12 | Gwen | +0.86 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | +0.82 |
+| 13 | Aurelion Sol | +0.86 | +1.00 | +1.00 | +1.00 | +0.52 | – | +0.00 |
+| 14 | Pantheon | +0.86 | +1.00 | +1.00 | +1.00 | +0.11 | +1.00 | +0.93 |
+| 15 | Gangplank | +0.86 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.85 |
+| 16 | Diana | +0.86 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.70 |
+| 17 | Yasuo | +0.86 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.98 |
+| 18 | Kled | +0.85 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | +0.84 |
+| 19 | Wukong | +0.85 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +1.00 |
+| 20 | Naafiri | +0.85 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.68 |
+| 21 | Graves | +0.85 | +1.00 | +1.00 | +1.00 | +0.31 | +1.00 | −0.01 |
+| 22 | Ambessa | +0.84 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +1.00 |
+| 23 | Jax | +0.84 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.91 |
+| 24 | Tahm Kench | +0.84 | +1.00 | +1.00 | +1.00 | +0.28 | +1.00 | +0.00 |
+| 25 | K'Sante | +0.84 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.94 |
+| 26 | Vel'Koz | +0.84 | +1.00 | +1.00 | +1.00 | +0.28 | – | +0.31 |
+| 27 | Tryndamere | +0.84 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +1.00 |
+| 28 | Xayah | +0.84 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.76 |
+| 29 | Xin Zhao | +0.84 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.40 |
+| 30 | Irelia | +0.84 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.82 |
+| 31 | Nautilus | +0.84 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | +0.50 |
+| 32 | Vayne | +0.84 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.95 |
+| 33 | Braum | +0.84 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.85 |
+| 34 | Bel'Veth | +0.84 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.73 |
+| 35 | Camille | +0.84 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.72 |
+| 36 | Kayle | +0.84 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.64 |
+| 37 | Kassadin | +0.84 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.65 |
+| 38 | Yorick | +0.84 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.99 |
+| 39 | Nasus | +0.83 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.98 |
+| 40 | Rell | +0.83 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | +0.36 |
+| 41 | Talon | +0.83 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.83 |
+| 42 | Darius | +0.83 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.95 |
+| 43 | Zeri | +0.83 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.81 |
+| 44 | Nilah | +0.83 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.71 |
+| 45 | Kennen | +0.83 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.94 |
+| 46 | Hecarim | +0.83 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | +1.00 |
+| 47 | Azir | +0.83 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.92 |
+| 48 | Dr. Mundo | +0.83 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.76 |
+| 49 | Udyr | +0.83 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.86 |
+| 50 | Rumble | +0.83 | +1.00 | +1.00 | +1.00 | −0.11 | +0.99 | +0.88 |
+| 51 | Sejuani | +0.83 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.70 |
+| 52 | Orianna | +0.83 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.77 |
+| 53 | Yunara | +0.83 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.85 |
+| 54 | Master Yi | +0.82 | +1.00 | +1.00 | +1.00 | −0.18 | +1.00 | +1.00 |
+| 55 | Ashe | +0.82 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.75 |
+| 56 | Lee Sin | +0.82 | +1.00 | +1.00 | +1.00 | −0.16 | +1.00 | +0.93 |
+| 57 | Renekton | +0.82 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.73 |
+| 58 | Viego | +0.82 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | +0.86 |
+| 59 | Maokai | +0.82 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.55 |
+| 60 | Fizz | +0.82 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | +0.84 |
+| 61 | Shen | +0.82 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.53 |
+| 62 | Lillia | +0.82 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.51 |
+| 63 | Zed | +0.82 | +1.00 | +1.00 | +1.00 | −0.20 | +1.00 | +1.00 |
+| 64 | Mordekaiser | +0.82 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.66 |
+| 65 | Rammus | +0.82 | +1.00 | +1.00 | +1.00 | −0.19 | +1.00 | +0.94 |
+| 66 | Galio | +0.82 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.41 |
+| 67 | Volibear | +0.81 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.61 |
+| 68 | Kayn | +0.81 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.67 |
+| 69 | Sett | +0.81 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.63 |
+| 70 | Olaf | +0.81 | +1.00 | +1.00 | +1.00 | −0.22 | +1.00 | +0.95 |
+| 71 | Kindred | +0.81 | +1.00 | +1.00 | +1.00 | −0.05 | – | +0.79 |
+| 72 | Trundle | +0.81 | +1.00 | +1.00 | +1.00 | −0.24 | +1.00 | +0.98 |
+| 73 | Gragas | +0.81 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.41 |
+| 74 | Shyvana | +0.81 | +1.00 | +1.00 | +1.00 | −0.22 | +1.00 | +0.87 |
+| 75 | Shaco | +0.81 | +1.00 | +1.00 | +1.00 | −0.10 | +1.00 | +0.51 |
+| 76 | Cho'Gath | +0.81 | +1.00 | +1.00 | +1.00 | −0.08 | +0.99 | +0.45 |
+| 77 | Ziggs | +0.81 | +1.00 | +1.00 | +1.00 | +0.17 | – | +0.04 |
+| 78 | Miss Fortune | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.34 |
+| 79 | Teemo | +0.81 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.52 |
+| 80 | Mel | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.27 |
+| 81 | Annie | +0.80 | +1.00 | +1.00 | +1.00 | +0.08 | – | +0.24 |
+| 82 | Sona | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.46 |
+| 83 | Lulu | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.32 |
+| 84 | Jhin | +0.80 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.18 |
+| 85 | Aphelios | +0.80 | +1.00 | +1.00 | +1.00 | +0.12 | – | +0.11 |
+| 86 | Aurora | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.27 |
+| 87 | Jinx | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.32 |
+| 88 | Swain | +0.80 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.18 |
+| 89 | Twitch | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.27 |
+| 90 | Kalista | +0.80 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.48 |
+| 91 | Nocturne | +0.80 | +1.00 | +1.00 | +1.00 | −0.30 | +1.00 | +0.87 |
+| 92 | Lucian | +0.80 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.48 |
+| 93 | Caitlyn | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.11 |
+| 94 | Heimerdinger | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.19 |
+| 95 | Cassiopeia | +0.80 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.34 |
+| 96 | Kog'Maw | +0.80 | +1.00 | +1.00 | +1.00 | −0.06 | – | +0.51 |
+| 97 | Varus | +0.79 | +0.98 | +0.98 | +1.00 | +0.02 | – | +0.39 |
+| 98 | Vi | +0.79 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.13 |
+| 99 | Leona | +0.79 | +0.95 | +0.95 | +1.00 | −0.08 | +1.00 | +0.56 |
+| 100 | Draven | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.16 |
+| 101 | Zilean | +0.79 | +1.00 | +1.00 | +1.00 | −0.06 | – | +0.36 |
+| 102 | Quinn | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.21 |
+| 103 | Smolder | +0.79 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.04 |
+| 104 | Zyra | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.09 |
+| 105 | Ekko | +0.78 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | −0.01 |
+| 106 | Corki | +0.78 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.03 |
+| 107 | Ivern | +0.78 | +1.00 | +1.00 | +1.00 | −0.10 | – | +0.38 |
+| 108 | Zac | +0.78 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.02 |
+| 109 | Jayce | +0.78 | +1.00 | +1.00 | +1.00 | +0.05 | +0.35 | +0.72 |
+| 110 | Neeko | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.15 |
+| 111 | Zoe | +0.78 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.01 |
+| 112 | Anivia | +0.78 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.22 |
+| 113 | Akshan | +0.77 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.14 |
+| 114 | Ahri | +0.77 | +0.84 | +1.00 | +1.00 | +0.10 | – | +0.34 |
+| 115 | Malzahar | +0.77 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.06 |
+| 116 | Milio | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.18 |
+| 117 | Aatrox | +0.77 | +1.00 | +1.00 | +1.00 | −0.15 | +1.00 | −0.23 |
+| 118 | Twisted Fate | +0.76 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.13 |
+| 119 | Singed | +0.76 | +1.00 | +0.97 | +1.00 | −0.15 | +0.63 | +0.52 |
+| 120 | Kai'Sa | +0.75 | +1.00 | +1.00 | +1.00 | −0.11 | – | −0.13 |
+| 121 | Ornn | +0.75 | +0.95 | +0.80 | +1.00 | −0.06 | +0.98 | +0.41 |
+| 122 | Hwei | +0.74 | +0.94 | +0.94 | +1.00 | −0.03 | – | +0.07 |
+| 123 | Garen | +0.69 | +1.00 | +0.93 | +1.00 | +0.09 | −0.40 | +0.59 |
+| 124 | Amumu | +0.66 | +0.65 | +0.72 | +1.00 | −0.01 | +0.92 | +0.60 |
+| 125 | Samira | +0.63 | +0.74 | +0.74 | +1.00 | −0.08 | – | +0.19 |
+| 126 | Locke | +0.61 | +1.00 | +1.00 | +1.00 | −0.13 | −1.00 | +0.55 |
+| 127 | Skarner | +0.60 | +1.00 | +1.00 | +1.00 | −0.07 | −1.00 | +0.23 |
+| 128 | Brand | +0.58 | +0.67 | +0.65 | +1.00 | −0.04 | – | −0.09 |
+| 129 | Rakan | +0.50 | +1.00 | −0.28 | +1.00 | −0.04 | +1.00 | +0.43 |
+| 130 | Yone | +0.48 | +1.00 | +0.17 | +1.00 | −0.30 | +0.01 | +0.62 |
+| 131 | Bard | +0.45 | +0.47 | +0.43 | +1.00 | −0.14 | – | +0.05 |
+| 132 | Taric | +0.45 | +0.57 | +0.06 | +1.00 | +0.02 | +0.77 | +0.27 |
+| 133 | Karma | +0.45 | +0.21 | +0.54 | +1.00 | −0.02 | – | +0.36 |
+| 134 | Illaoi | +0.44 | +0.37 | +0.34 | +1.00 | −0.03 | +0.53 | +0.27 |
+| 135 | Alistar | +0.42 | +1.00 | +1.00 | −1.00 | −0.05 | +1.00 | +0.50 |
+| 136 | Evelynn | +0.41 | +1.00 | +1.00 | −1.00 | +0.02 | +1.00 | +0.12 |
+| 137 | Lux | +0.37 | +0.23 | +0.23 | +1.00 | −0.00 | – | +0.30 |
+| 138 | Fiddlesticks | +0.34 | +1.00 | +1.00 | −1.00 | −0.03 | – | +0.22 |
+| 139 | Rek'Sai | +0.34 | +1.00 | −0.25 | +1.00 | −0.02 | −0.88 | +0.78 |
+| 140 | Kha'Zix | +0.33 | +1.00 | −1.00 | +1.00 | −0.07 | +1.00 | +0.87 |
+| 141 | Syndra | +0.33 | −0.12 | +0.50 | +1.00 | +0.01 | – | +0.04 |
+| 142 | Seraphine | +0.22 | −0.02 | −0.02 | +1.00 | −0.03 | – | +0.22 |
+| 143 | Lissandra | +0.17 | −0.04 | −0.28 | +1.00 | +0.12 | – | +0.34 |
+| 144 | Ezreal | +0.15 | +0.03 | +0.03 | +0.63 | −0.05 | – | +0.00 |
+| 145 | Blitzcrank | +0.02 | −0.39 | −0.41 | +1.00 | −0.05 | +0.18 | +0.13 |
+| 146 | Karthus | −0.01 | −0.06 | +0.00 | −0.03 | −0.01 | +0.08 | +0.06 |
+| 147 | Janna | −0.04 | −0.04 | −0.15 | +0.00 | −0.01 | – | +0.27 |
+| 148 | Vex | −0.11 | −0.58 | −0.58 | +1.00 | −0.14 | – | +0.21 |
+| 149 | Ryze | −0.11 | −0.59 | −0.60 | +1.00 | −0.01 | – | −0.00 |
+| 150 | Qiyana | −0.16 | −1.00 | −1.00 | +1.00 | −0.05 | +1.00 | +0.84 |
+| 151 | Xerath | −0.17 | −0.83 | +0.97 | −1.00 | +0.02 | – | +0.21 |
+| 152 | Nidalee | −0.17 | −0.66 | −0.66 | +1.00 | −0.07 | – | −0.18 |
+| 153 | Urgot | −0.19 | −1.00 | −1.00 | +1.00 | +0.06 | +0.85 | +0.41 |
+| 154 | Gnar | −0.27 | −0.10 | −0.11 | −0.62 | −0.15 | −0.74 | +0.12 |
+| 155 | Akali | −0.27 | +0.21 | −0.78 | −0.41 | −0.03 | −0.61 | +0.39 |
+| 156 | Briar | −0.31 | −0.74 | −0.74 | +0.49 | −0.16 | −0.39 | +0.54 |
+| 157 | Veigar | −0.32 | −0.90 | −0.97 | +1.00 | −0.09 | – | −0.08 |
+| 158 | Viktor | −0.33 | −1.00 | −1.00 | +1.00 | −0.06 | – | +0.33 |
+| 159 | Soraka | −0.34 | −1.00 | −1.00 | +1.00 | +0.04 | – | −0.20 |
+| 160 | Elise | −0.35 | −1.00 | −1.00 | +1.00 | −0.02 | – | −0.15 |
+| 161 | Pyke | −0.36 | +0.84 | −0.98 | −1.00 | −0.23 | −1.00 | +0.16 |
+| 162 | Vladimir | −0.38 | −1.00 | −0.99 | +1.00 | −0.22 | −0.51 | +0.08 |
+| 163 | Morgana | −0.41 | −1.00 | −1.00 | +1.00 | −0.06 | −1.00 | +0.01 |
+| 164 | Nunu & Willump | −0.55 | −1.00 | −1.00 | +0.00 | +0.21 | −1.00 | +0.38 |
+| 165 | Katarina | −0.59 | −1.00 | −1.00 | −1.00 | −0.04 | +1.00 | +0.40 |
+| 166 | LeBlanc | −0.68 | −1.00 | −0.69 | −1.00 | −0.05 | – | +0.36 |
+| 167 | Nami | −0.72 | −0.98 | −0.98 | −0.81 | −0.01 | – | +0.06 |
+| 168 | Taliyah | −0.74 | −1.00 | −1.00 | −1.00 | +0.14 | – | +0.26 |
+| 169 | Senna | −0.76 | −1.00 | −1.00 | −1.00 | +0.04 | – | +0.23 |
+| 170 | Sivir | −0.77 | −1.00 | −1.00 | −1.00 | −0.10 | – | +0.51 |
+| 171 | Thresh | −0.81 | −1.00 | −1.00 | −1.00 | −0.09 | −1.00 | −0.00 |
+| 172 | Yuumi | −0.82 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | +0.20 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Renata Glasc's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,69 +189,69 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Renata` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Samira (net +1.21)
+#### 1. Samira (net +1.21)
 
 - **0.80** projectile block: Blade Whirl blocks Renata Glasc's Hostile Takeover, a projectile. Blade Whirl for 0.75 s; Hostile Takeover takes 3.83 s to land, enough to react. (Samira W Blade Whirl → Renata Glasc R Hostile Takeover)
 - **0.59** projectile block: Blade Whirl blocks Renata Glasc's Handshake, a projectile. Blade Whirl for 0.75 s; Handshake takes 0.87 s to land, enough to react. (Samira W Blade Whirl → Renata Glasc Q Handshake)
 - **0.32** projectile block: Blade Whirl blocks Renata Glasc's basic attacks, which are projectiles. Blade Whirl lasts 0.75 s on a 22 s cooldown. (Samira W Blade Whirl → Renata Glasc basic attacks)
 
-### 2. Mel (net +1.19)
+#### 2. Mel (net +1.19)
 
 - **0.80** projectile block: Rebuttal blocks Renata Glasc's Hostile Takeover, a projectile. Rebuttal for ?; Hostile Takeover takes 3.83 s to land, enough to react. (Mel W Rebuttal → Renata Glasc R Hostile Takeover)
 - **0.56** projectile block: Rebuttal blocks Renata Glasc's Handshake, a projectile. Rebuttal for ?; Handshake takes 0.87 s to land, enough to react. (Mel W Rebuttal → Renata Glasc Q Handshake)
 - **0.31** projectile block: Rebuttal blocks Renata Glasc's basic attacks, which are projectiles. Rebuttal lasts ? on a 24 s cooldown. (Mel W Rebuttal → Renata Glasc basic attacks)
 
-### 3. Yasuo (net +1.05)
+#### 3. Yasuo (net +1.05)
 
 - **0.80** projectile block: Wind Wall blocks Renata Glasc's Hostile Takeover, a projectile. Wind Wall for 4 s, long enough to use ahead of Hostile Takeover. (Yasuo W Wind Wall → Renata Glasc R Hostile Takeover)
 - **0.68** projectile block: Wind Wall blocks Renata Glasc's Handshake, a projectile. Wind Wall for 4 s, long enough to use ahead of Handshake. (Yasuo W Wind Wall → Renata Glasc Q Handshake)
 - **0.41** projectile block: Wind Wall blocks Renata Glasc's basic attacks, which are projectiles. Wind Wall lasts 4 s on a 17 s cooldown. (Yasuo W Wind Wall → Renata Glasc basic attacks)
 - Watch out: Renata Glasc's basic attacks reach 375 units farther than Yasuo's (550 vs 175 attack range).
 
-### 4. Morgana (net +0.98)
+#### 4. Morgana (net +0.98)
 
 - **0.80** cc immunity: Black Shield makes Morgana immune to Renata Glasc's Hostile Takeover (berserk). Immune for 5 s, long enough to use ahead of Hostile Takeover. (Morgana E Black Shield → Renata Glasc R Hostile Takeover)
 - **0.70** cc immunity: Black Shield makes Morgana immune to Renata Glasc's Handshake (airborne, root, stun). Immune for 5 s, long enough to use ahead of Handshake. (Morgana E Black Shield → Renata Glasc Q Handshake)
 - **0.09** cc immunity: Black Shield makes Morgana immune to Renata Glasc's Loyalty Program (slow). Immune for 5 s, long enough to use ahead of Loyalty Program. (Morgana E Black Shield → Renata Glasc E Loyalty Program)
 - Watch out: Renata Glasc's basic attacks reach 100 units farther than Morgana's (550 vs 450 attack range).
 
-### 5. Bard (net +0.98)
+#### 5. Bard (net +0.98)
 
 - **0.80** untargetable: Tempered Fate makes Bard untargetable, dodging Renata Glasc's Hostile Takeover. Untargetable for 2.5 s, long enough to use ahead of Hostile Takeover. (Bard R Tempered Fate → Renata Glasc R Hostile Takeover)
 - **0.36** untargetable: Tempered Fate makes Bard untargetable, dodging Renata Glasc's Handshake. Untargetable for 2.5 s, long enough to use ahead of Handshake. (Bard R Tempered Fate → Renata Glasc Q Handshake)
 
-### 6. Lissandra (net +0.98)
+#### 6. Lissandra (net +0.98)
 
 - **0.80** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Renata Glasc's Hostile Takeover. Untargetable for 2.5 s, long enough to use ahead of Hostile Takeover. (Lissandra R Frozen Tomb → Renata Glasc R Hostile Takeover)
 - **0.36** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Renata Glasc's Handshake. Untargetable for 2.5 s, long enough to use ahead of Handshake. (Lissandra R Frozen Tomb → Renata Glasc Q Handshake)
 
-### 7. Xayah (net +0.98)
+#### 7. Xayah (net +0.98)
 
 - **0.80** untargetable: Featherstorm makes Xayah untargetable, dodging Renata Glasc's Hostile Takeover. Untargetable for 1.5 s, long enough to use ahead of Hostile Takeover. (Xayah R Featherstorm → Renata Glasc R Hostile Takeover)
 - **0.35** untargetable: Featherstorm makes Xayah untargetable, dodging Renata Glasc's Handshake. Untargetable for 1.5 s, long enough to use ahead of Handshake. (Xayah R Featherstorm → Renata Glasc Q Handshake)
 
-### 8. Fizz (net +0.97)
+#### 8. Fizz (net +0.97)
 
 - **0.80** untargetable: Playful makes Fizz untargetable, dodging Renata Glasc's Hostile Takeover. Untargetable for 0.75 s; Hostile Takeover takes 3.83 s to land, enough to react. (Fizz E Playful → Renata Glasc R Hostile Takeover)
 - **0.70** untargetable: Playful makes Fizz untargetable, dodging Renata Glasc's Handshake. Untargetable for 0.75 s; Handshake takes 0.87 s to land, enough to react. (Fizz E Playful → Renata Glasc Q Handshake)
 - Watch out: Renata Glasc's basic attacks reach 375 units farther than Fizz's (550 vs 175 attack range).
 
-### 9. Sivir (net +0.97)
+#### 9. Sivir (net +0.97)
 
 - **0.80** spell shield: Spell Shield's spell shield blocks Renata Glasc's Hostile Takeover. Spell shield for 1.5 s, long enough to use ahead of Hostile Takeover. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Renata Glasc R Hostile Takeover)
 - **0.33** spell shield: Spell Shield's spell shield blocks part of Renata Glasc's Handshake. Spell shield for 1.5 s, long enough to use ahead of Handshake. A spell shield blocks only the first enemy ability that reaches it. Spell shield will block the hook but not the recast's effects as the primary target.
   - As a secondary target, the recast's effects will be blocked. (Sivir E Spell Shield → Renata Glasc Q Handshake)
 
-### 10. Braum (net +0.96)
+#### 10. Braum (net +0.96)
 
 - **0.80** projectile block: Unbreakable blocks Renata Glasc's Hostile Takeover, a projectile. Unbreakable for 4 s, long enough to use ahead of Hostile Takeover. (Braum E Unbreakable → Renata Glasc R Hostile Takeover)
 - **0.70** projectile block: Unbreakable blocks Renata Glasc's Handshake, a projectile. Unbreakable for 4 s, long enough to use ahead of Handshake. (Braum E Unbreakable → Renata Glasc Q Handshake)
 - **0.54** projectile block: Unbreakable blocks Renata Glasc's basic attacks, which are projectiles. Unbreakable lasts 4 s on a 8 s cooldown. (Braum E Unbreakable → Renata Glasc basic attacks)
 - Watch out: Renata Glasc's basic attacks reach 425 units farther than Braum's (550 vs 125 attack range).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

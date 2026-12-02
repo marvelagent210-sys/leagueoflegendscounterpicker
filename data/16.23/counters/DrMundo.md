@@ -1,5 +1,186 @@
 # Counters to Dr. Mundo (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Dr. Mundo: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Dr. Mundo wins every time) to +1 (the champion does). Run `npm run duel -- <champion> DrMundo --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.88 | +1.00 | +1.00 | +1.00 | +0.41 | – | +0.55 |
+| 2 | K'Sante | +0.85 | +1.00 | +1.00 | +1.00 | +0.30 | +1.00 | +0.16 |
+| 3 | Vayne | +0.82 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | +0.04 |
+| 4 | Warwick | +0.80 | +1.00 | +1.00 | +1.00 | +0.20 | – | −0.26 |
+| 5 | Nasus | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.19 |
+| 6 | Zaahen | +0.78 | +1.00 | +1.00 | +1.00 | +0.06 | – | −0.15 |
+| 7 | Aatrox | +0.77 | +1.00 | +1.00 | +1.00 | +0.14 | – | −0.51 |
+| 8 | Shyvana | +0.76 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.36 |
+| 9 | Zac | +0.50 | +0.92 | +0.07 | +0.96 | +0.04 | – | +0.02 |
+| 10 | Ashe | +0.43 | +1.00 | +1.00 | −0.80 | +0.06 | +1.00 | −0.35 |
+| 11 | Gwen | +0.37 | +0.78 | +1.00 | −0.91 | +0.33 | – | +0.40 |
+| 12 | Darius | +0.31 | +1.00 | +1.00 | −1.00 | +0.04 | – | −0.49 |
+| 13 | Yorick | +0.20 | +0.10 | −0.23 | +1.00 | +0.02 | – | +0.24 |
+| 14 | Taric | −0.02 | −0.02 | −0.04 | −0.05 | +0.12 | – | −0.22 |
+| 15 | Kalista | −0.07 | −0.16 | −0.09 | −0.06 | +0.13 | +0.08 | −0.38 |
+| 16 | Anivia | −0.18 | −0.22 | −0.30 | −0.17 | −0.04 | −0.08 | −0.09 |
+| 17 | Tahm Kench | −0.25 | −0.29 | −0.28 | −0.34 | −0.01 | – | −0.16 |
+| 18 | Lulu | −0.34 | −0.48 | −0.11 | −0.54 | +0.08 | −1.00 | +0.10 |
+| 19 | Ivern | −0.42 | −0.51 | −0.51 | −0.63 | +0.04 | −0.18 | −0.53 |
+| 20 | Zeri | −0.43 | −1.00 | −0.30 | −1.00 | +0.01 | +0.93 | −0.12 |
+| 21 | Kled | −0.44 | −0.46 | −0.62 | −0.78 | +0.22 | – | −0.14 |
+| 22 | Gnar | −0.55 | −0.94 | −0.95 | −0.85 | +0.05 | +1.00 | −0.24 |
+| 23 | Quinn | −0.60 | −0.67 | −0.69 | −0.99 | +0.07 | −0.31 | −0.79 |
+| 24 | Lillia | −0.65 | −0.89 | −0.99 | −1.00 | +0.10 | +0.01 | +0.12 |
+| 25 | Ambessa | −0.73 | −1.00 | −1.00 | −1.00 | +0.22 | – | +0.28 |
+| 26 | Malphite | −0.74 | −1.00 | −1.00 | −1.00 | +0.19 | – | +0.12 |
+| 27 | Jayce | −0.74 | −1.00 | −1.00 | −1.00 | +0.19 | – | +0.08 |
+| 28 | Yasuo | −0.74 | −1.00 | −1.00 | −1.00 | +0.16 | – | +0.15 |
+| 29 | Udyr | −0.74 | −1.00 | −1.00 | −1.00 | +0.08 | – | +0.39 |
+| 30 | Master Yi | −0.74 | −1.00 | −1.00 | −1.00 | +0.08 | – | +0.36 |
+| 31 | Kassadin | −0.75 | −1.00 | −1.00 | −1.00 | +0.12 | – | +0.21 |
+| 32 | Wukong | −0.75 | −1.00 | −1.00 | −1.00 | +0.16 | – | +0.09 |
+| 33 | Nocturne | −0.75 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.34 |
+| 34 | Rengar | −0.75 | −1.00 | −1.00 | −1.00 | +0.11 | – | +0.10 |
+| 35 | Kayn | −0.75 | −1.00 | −1.00 | −1.00 | +0.12 | – | +0.07 |
+| 36 | Diana | −0.76 | −1.00 | −1.00 | −1.00 | +0.17 | – | −0.11 |
+| 37 | Riven | −0.76 | −1.00 | −1.00 | −1.00 | +0.20 | – | −0.24 |
+| 38 | Galio | −0.76 | −1.00 | −1.00 | −1.00 | +0.13 | – | −0.05 |
+| 39 | Sion | −0.76 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.12 |
+| 40 | Sylas | −0.76 | −1.00 | −1.00 | −1.00 | +0.13 | – | −0.13 |
+| 41 | Trundle | −0.77 | −0.99 | −0.99 | −1.00 | +0.02 | – | +0.04 |
+| 42 | Shen | −0.77 | −1.00 | −1.00 | −1.00 | +0.15 | – | −0.23 |
+| 43 | Maokai | −0.77 | −1.00 | −1.00 | −1.00 | +0.12 | – | −0.15 |
+| 44 | Gangplank | −0.77 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.01 |
+| 45 | Evelynn | −0.77 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.02 |
+| 46 | Rumble | −0.77 | −1.00 | −1.00 | −1.00 | +0.08 | – | −0.07 |
+| 47 | Camille | −0.77 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.06 |
+| 48 | Jarvan IV | −0.77 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.18 |
+| 49 | Yone | −0.77 | −1.00 | −1.00 | −1.00 | +0.15 | – | −0.31 |
+| 50 | Hecarim | −0.77 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.06 |
+| 51 | Sejuani | −0.77 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.09 |
+| 52 | Lissandra | −0.77 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | +0.14 |
+| 53 | Braum | −0.77 | −1.00 | −1.00 | −1.00 | +0.06 | – | −0.06 |
+| 54 | Zed | −0.77 | −1.00 | −1.00 | −1.00 | −0.02 | – | +0.19 |
+| 55 | Kayle | −0.77 | −1.00 | −1.00 | −1.00 | +0.21 | −1.00 | −0.07 |
+| 56 | Sett | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.02 |
+| 57 | Poppy | −0.77 | −1.00 | −1.00 | −1.00 | +0.13 | – | −0.29 |
+| 58 | Mel | −0.77 | −1.00 | −1.00 | −1.00 | +0.18 | −1.00 | −0.01 |
+| 59 | Ornn | −0.78 | −1.00 | −1.00 | −1.00 | +0.10 | – | −0.23 |
+| 60 | Kha'Zix | −0.78 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.20 |
+| 61 | Naafiri | −0.78 | −1.00 | −1.00 | −1.00 | +0.11 | – | −0.33 |
+| 62 | Mordekaiser | −0.78 | −1.00 | −1.00 | −1.00 | +0.05 | – | −0.14 |
+| 63 | Amumu | −0.78 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.09 |
+| 64 | Irelia | −0.78 | −1.00 | −1.00 | −1.00 | +0.11 | – | −0.34 |
+| 65 | Ahri | −0.78 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | +0.06 |
+| 66 | Pantheon | −0.78 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.13 |
+| 67 | Leona | −0.78 | −1.00 | −1.00 | −1.00 | −0.00 | – | −0.03 |
+| 68 | Skarner | −0.78 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.01 |
+| 69 | Rammus | −0.78 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.13 |
+| 70 | Akali | −0.78 | −1.00 | −1.00 | −1.00 | +0.09 | – | −0.35 |
+| 71 | Singed | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.03 |
+| 72 | Sivir | −0.78 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | +0.07 |
+| 73 | Vi | −0.78 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.20 |
+| 74 | Viego | −0.78 | −1.00 | −1.00 | −1.00 | +0.11 | – | −0.46 |
+| 75 | Renekton | −0.79 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.33 |
+| 76 | Tryndamere | −0.79 | −1.00 | −1.00 | −1.00 | −0.08 | – | +0.12 |
+| 77 | Nilah | −0.79 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | +0.01 |
+| 78 | Milio | −0.79 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −0.19 |
+| 79 | Rek'Sai | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.20 |
+| 80 | Ziggs | −0.79 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.12 |
+| 81 | Rakan | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.22 |
+| 82 | Samira | −0.79 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.06 |
+| 83 | Lee Sin | −0.79 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.26 |
+| 84 | Locke | −0.79 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.16 |
+| 85 | Talon | −0.79 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.32 |
+| 86 | Nautilus | −0.79 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.13 |
+| 87 | Gragas | −0.79 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | +0.01 |
+| 88 | Azir | −0.79 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.01 |
+| 89 | Shaco | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.29 |
+| 90 | Vel'Koz | −0.79 | −1.00 | −1.00 | −1.00 | +0.16 | −1.00 | −0.33 |
+| 91 | Morgana | −0.79 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.14 |
+| 92 | Volibear | −0.79 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.32 |
+| 93 | Ekko | −0.79 | −1.00 | −1.00 | −1.00 | −0.09 | – | −0.01 |
+| 94 | Illaoi | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.30 |
+| 95 | Janna | −0.79 | −1.00 | −0.98 | −1.00 | +0.08 | −1.00 | −0.21 |
+| 96 | Aurora | −0.79 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.09 |
+| 97 | Xayah | −0.79 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.23 |
+| 98 | Zilean | −0.80 | −1.00 | −1.00 | −1.00 | +0.04 | −0.94 | −0.17 |
+| 99 | Karma | −0.80 | −1.00 | −1.00 | −1.00 | +0.06 | −0.97 | −0.15 |
+| 100 | Cassiopeia | −0.80 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.13 |
+| 101 | Ryze | −0.80 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.27 |
+| 102 | Jax | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.21 |
+| 103 | Teemo | −0.80 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.21 |
+| 104 | Kennen | −0.80 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | +0.02 |
+| 105 | Annie | −0.80 | −0.99 | −0.99 | −1.00 | +0.09 | −1.00 | −0.29 |
+| 106 | Bel'Veth | −0.80 | −1.00 | −1.00 | −1.00 | +0.09 | – | −0.66 |
+| 107 | Urgot | −0.80 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.35 |
+| 108 | Qiyana | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.28 |
+| 109 | Nunu & Willump | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | – | −0.26 |
+| 110 | Fizz | −0.80 | −1.00 | −1.00 | −1.00 | −0.03 | – | −0.32 |
+| 111 | Rell | −0.80 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.38 |
+| 112 | Olaf | −0.80 | −1.00 | −1.00 | −1.00 | −0.00 | – | −0.42 |
+| 113 | Aurelion Sol | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.14 |
+| 114 | Lucian | −0.80 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.29 |
+| 115 | Jinx | −0.80 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.42 |
+| 116 | Twisted Fate | −0.80 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.32 |
+| 117 | Karthus | −0.80 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.17 |
+| 118 | Orianna | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.16 |
+| 119 | Hwei | −0.80 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.21 |
+| 120 | Neeko | −0.80 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.18 |
+| 121 | Garen | −0.80 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.42 |
+| 122 | Heimerdinger | −0.80 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.20 |
+| 123 | Alistar | −0.81 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.44 |
+| 124 | Xerath | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.17 |
+| 125 | Bard | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.23 |
+| 126 | Fiddlesticks | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.24 |
+| 127 | Zoe | −0.81 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.37 |
+| 128 | Lux | −0.81 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.41 |
+| 129 | Corki | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.23 |
+| 130 | Miss Fortune | −0.81 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.39 |
+| 131 | Xin Zhao | −0.81 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.42 |
+| 132 | Cho'Gath | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.53 |
+| 133 | Kog'Maw | −0.81 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.42 |
+| 134 | Draven | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.33 |
+| 135 | Ezreal | −0.81 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.23 |
+| 136 | Seraphine | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.32 |
+| 137 | Swain | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.32 |
+| 138 | Twitch | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.30 |
+| 139 | Katarina | −0.81 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.43 |
+| 140 | Yuumi | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.32 |
+| 141 | Kindred | −0.81 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.36 |
+| 142 | Sona | −0.81 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.28 |
+| 143 | Yunara | −0.81 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.45 |
+| 144 | Vex | −0.81 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.21 |
+| 145 | Tristana | −0.81 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.23 |
+| 146 | Taliyah | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.39 |
+| 147 | Blitzcrank | −0.82 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.38 |
+| 148 | Akshan | −0.82 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.48 |
+| 149 | LeBlanc | −0.82 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.28 |
+| 150 | Brand | −0.82 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.49 |
+| 151 | Nami | −0.82 | −0.99 | −1.00 | −1.00 | +0.03 | −1.00 | −0.51 |
+| 152 | Aphelios | −0.82 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.64 |
+| 153 | Senna | −0.82 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.55 |
+| 154 | Soraka | −0.82 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.34 |
+| 155 | Varus | −0.82 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.44 |
+| 156 | Malzahar | −0.82 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.42 |
+| 157 | Caitlyn | −0.82 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.67 |
+| 158 | Zyra | −0.82 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.34 |
+| 159 | Jhin | −0.82 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.55 |
+| 160 | Smolder | −0.82 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.54 |
+| 161 | Graves | −0.82 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.81 |
+| 162 | Elise | −0.82 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.69 |
+| 163 | Viktor | −0.83 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | −0.43 |
+| 164 | Syndra | −0.83 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.61 |
+| 165 | Nidalee | −0.83 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.53 |
+| 166 | Renata Glasc | −0.83 | −1.00 | −1.00 | −1.00 | +0.07 | −1.00 | −0.76 |
+| 167 | Thresh | −0.83 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.60 |
+| 168 | Veigar | −0.83 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.64 |
+| 169 | Kai'Sa | −0.83 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.67 |
+| 170 | Pyke | −0.84 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | −0.44 |
+| 171 | Briar | −0.84 | −1.00 | −1.00 | −1.00 | −0.21 | – | −0.51 |
+| 172 | Vladimir | −0.84 | −1.00 | −1.00 | −1.00 | −0.25 | −1.00 | −0.09 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Dr. Mundo's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,57 +189,57 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> DrMundo` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Teemo (net +1.26)
+#### 1. Teemo (net +1.26)
 
 - **0.68** range: Teemo's basic attacks reach 375 units farther than Dr. Mundo's (500 vs 125 attack range). Dr. Mundo has no dash or blink to close the gap. (Teemo basic attacks → Dr. Mundo basic attacks)
 - **0.43** blind: Blinding Dart's blind makes Dr. Mundo's basic attacks miss for 3 s. Blind for 3 s on a 7 s cooldown. (Teemo Q Blinding Dart → Dr. Mundo basic attacks)
 - **0.30** blind: Blinding Dart's blind makes Dr. Mundo's Blunt Force Trauma, an empowered attack, miss. Blind for 3 s. (Teemo Q Blinding Dart → Dr. Mundo E Blunt Force Trauma)
 
-### 2. Lulu (net +1.02)
+#### 2. Lulu (net +1.02)
 
 - **0.72** range: Lulu's basic attacks reach 425 units farther than Dr. Mundo's (550 vs 125 attack range). Dr. Mundo has no dash or blink to close the gap. (Lulu basic attacks → Dr. Mundo basic attacks)
 - **0.30** disarm: Whimsy disarms Dr. Mundo for 2 s: no basic attacks. Disarm for 2 s on a 18 s cooldown. (Lulu W Whimsy → Dr. Mundo basic attacks)
 
-### 3. Xayah (net +0.97)
+#### 3. Xayah (net +0.97)
 
 - **0.77** range: Xayah's basic attacks reach 400 units farther than Dr. Mundo's (525 vs 125 attack range). Dr. Mundo has no dash or blink to close the gap. (Xayah basic attacks → Dr. Mundo basic attacks)
 - **0.20** untargetable: Featherstorm makes Xayah untargetable, dodging Dr. Mundo's Blunt Force Trauma. Untargetable for 1.5 s, long enough to use ahead of Blunt Force Trauma. (Xayah R Featherstorm → Dr. Mundo E Blunt Force Trauma)
 
-### 4. Kindred (net +0.94)
+#### 4. Kindred (net +0.94)
 
 - **0.94** range: Kindred's basic attacks reach 375 units farther than Dr. Mundo's (500 vs 125 attack range). Dr. Mundo has no dash or blink to close the gap. (Kindred basic attacks → Dr. Mundo basic attacks)
 
-### 5. Sivir (net +0.94)
+#### 5. Sivir (net +0.94)
 
 - **0.94** range: Sivir's basic attacks reach 375 units farther than Dr. Mundo's (500 vs 125 attack range). Dr. Mundo has no dash or blink to close the gap. (Sivir basic attacks → Dr. Mundo basic attacks)
 
-### 6. Bard (net +0.92)
+#### 6. Bard (net +0.92)
 
 - **0.72** range: Bard's basic attacks reach 375 units farther than Dr. Mundo's (500 vs 125 attack range). Dr. Mundo has no dash or blink to close the gap. (Bard basic attacks → Dr. Mundo basic attacks)
 - **0.20** untargetable: Tempered Fate makes Bard untargetable, dodging Dr. Mundo's Blunt Force Trauma. Untargetable for 2.5 s, long enough to use ahead of Blunt Force Trauma. (Bard R Tempered Fate → Dr. Mundo E Blunt Force Trauma)
 
-### 7. Kayle (net +0.92)
+#### 7. Kayle (net +0.92)
 
 - **0.72** range: Kayle's basic attacks reach 500 units farther than Dr. Mundo's (625 vs 125 attack range). Dr. Mundo has no dash or blink to close the gap. (Kayle basic attacks → Dr. Mundo basic attacks)
 - **0.20** invulnerable: Divine Judgment makes Kayle invulnerable to Dr. Mundo's Blunt Force Trauma. Invulnerable for 2.5 s, long enough to use ahead of Blunt Force Trauma. (Kayle R Divine Judgment → Dr. Mundo E Blunt Force Trauma)
 
-### 8. Yuumi (net +0.91)
+#### 8. Yuumi (net +0.91)
 
 - **0.64** range: Yuumi's basic attacks reach 300 units farther than Dr. Mundo's (425 vs 125 attack range). Dr. Mundo has no dash or blink to close the gap. (Yuumi basic attacks → Dr. Mundo basic attacks)
 - **0.27** untargetable: You and Me! makes Yuumi untargetable, dodging Dr. Mundo's Blunt Force Trauma. Untargetable for ?; Blunt Force Trauma lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Dr. Mundo E Blunt Force Trauma)
 
-### 9. Samira (net +0.89)
+#### 9. Samira (net +0.89)
 
 - **0.61** range: Samira's basic attacks reach 375 units farther than Dr. Mundo's (500 vs 125 attack range). Dr. Mundo has no dash or blink to close the gap. (Samira basic attacks → Dr. Mundo basic attacks)
 - **0.28** projectile block: Blade Whirl blocks Dr. Mundo's Infected Bonesaw, a projectile. Blade Whirl for 0.75 s; Infected Bonesaw takes 0.78 s to land, enough to react. (Samira W Blade Whirl → Dr. Mundo Q Infected Bonesaw)
 
-### 10. Zeri (net +0.88)
+#### 10. Zeri (net +0.88)
 
 - **0.88** range: Zeri's basic attacks reach 425 units farther than Dr. Mundo's (550 vs 125 attack range). Dr. Mundo has no dash or blink to close the gap. (Zeri basic attacks → Dr. Mundo basic attacks)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

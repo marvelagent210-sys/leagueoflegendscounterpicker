@@ -1,5 +1,186 @@
 # Counters to Ivern (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Ivern: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Ivern wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Ivern --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Fiora | +0.89 | +1.00 | +1.00 | +1.00 | +0.37 | +1.00 | +0.66 |
+| 2 | Ashe | +0.87 | +1.00 | +1.00 | +1.00 | +0.32 | +1.00 | +0.38 |
+| 3 | Kayle | +0.86 | +1.00 | +1.00 | +1.00 | +0.37 | +1.00 | +0.06 |
+| 4 | K'Sante | +0.85 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.81 |
+| 5 | Darius | +0.84 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.48 |
+| 6 | Yorick | +0.84 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +1.00 |
+| 7 | Yunara | +0.83 | +1.00 | +1.00 | +1.00 | +0.29 | +1.00 | −0.27 |
+| 8 | Annie | +0.83 | +1.00 | +1.00 | +1.00 | +0.13 | +1.00 | +0.13 |
+| 9 | Vayne | +0.82 | +1.00 | +1.00 | +1.00 | +0.19 | – | +0.25 |
+| 10 | Jax | +0.82 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.40 |
+| 11 | Heimerdinger | +0.82 | +1.00 | +1.00 | +1.00 | +0.21 | – | +0.12 |
+| 12 | Syndra | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.32 |
+| 13 | Kog'Maw | +0.80 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.14 |
+| 14 | Aurora | +0.79 | +1.00 | +1.00 | +0.85 | +0.16 | – | +0.33 |
+| 15 | Malzahar | +0.78 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.03 |
+| 16 | Cassiopeia | +0.78 | +1.00 | +0.98 | +0.91 | +0.14 | – | +0.01 |
+| 17 | Lulu | +0.68 | +1.00 | +0.55 | +0.99 | +0.19 | – | +0.04 |
+| 18 | Corki | +0.68 | +1.00 | +0.58 | +1.00 | +0.13 | – | −0.01 |
+| 19 | Ziggs | +0.43 | +0.83 | +1.00 | −0.59 | +0.28 | – | +0.17 |
+| 20 | Dr. Mundo | +0.42 | +0.51 | +0.51 | +0.63 | −0.04 | +0.18 | +0.53 |
+| 21 | Miss Fortune | +0.40 | +1.00 | +1.00 | −1.00 | +0.28 | – | +0.39 |
+| 22 | Poppy | +0.36 | +1.00 | −1.00 | +1.00 | +0.20 | +1.00 | +0.59 |
+| 23 | Graves | +0.36 | +1.00 | +1.00 | −1.00 | +0.23 | – | −0.25 |
+| 24 | Maokai | +0.32 | +0.05 | +1.00 | +0.17 | +0.01 | +0.16 | +0.21 |
+| 25 | Jayce | +0.30 | +1.00 | −1.00 | +0.87 | +0.11 | +1.00 | +0.28 |
+| 26 | Sylas | +0.30 | +1.00 | +1.00 | −1.00 | +0.51 | −1.00 | +0.41 |
+| 27 | Teemo | +0.29 | +1.00 | −1.00 | +1.00 | +0.21 | – | +0.58 |
+| 28 | Neeko | +0.26 | −0.01 | +0.66 | +0.24 | +0.13 | – | +0.04 |
+| 29 | Aphelios | +0.24 | +0.02 | +0.02 | +1.00 | +0.17 | – | −0.44 |
+| 30 | Anivia | +0.15 | +0.19 | +0.31 | +0.10 | −0.02 | −0.12 | +0.39 |
+| 31 | Smolder | +0.12 | +1.00 | −1.00 | +0.52 | +0.08 | – | −0.07 |
+| 32 | Akshan | +0.06 | +0.47 | +0.46 | −1.00 | +0.07 | – | +0.24 |
+| 33 | Taric | −0.03 | −0.08 | −0.01 | −0.08 | +0.00 | +0.04 | +0.06 |
+| 34 | Tahm Kench | −0.07 | −0.12 | −0.12 | −0.18 | +0.23 | −0.17 | +0.16 |
+| 35 | Draven | −0.09 | +0.20 | +0.20 | −0.98 | +0.08 | – | +0.12 |
+| 36 | Diana | −0.09 | −0.64 | +1.00 | −0.54 | +0.14 | −1.00 | +0.06 |
+| 37 | Jhin | −0.15 | −0.90 | −0.53 | +1.00 | +0.21 | – | −0.15 |
+| 38 | Olaf | −0.19 | −1.00 | −1.00 | +1.00 | −0.04 | +0.78 | +0.82 |
+| 39 | Azir | −0.22 | −1.00 | +0.97 | −1.00 | +0.06 | – | +0.01 |
+| 40 | Orianna | −0.23 | −0.74 | −0.97 | +1.00 | +0.08 | – | +0.11 |
+| 41 | Gnar | −0.23 | −0.78 | +0.89 | −1.00 | +0.10 | −0.97 | +0.45 |
+| 42 | Nilah | −0.27 | −1.00 | −1.00 | +1.00 | +0.19 | −0.34 | +0.65 |
+| 43 | Brand | −0.28 | −0.39 | −0.44 | −0.22 | +0.08 | – | −0.18 |
+| 44 | Elise | −0.32 | −1.00 | −1.00 | +1.00 | +0.10 | – | −0.11 |
+| 45 | Tristana | −0.33 | −0.92 | −1.00 | +0.00 | +0.32 | +1.00 | +0.08 |
+| 46 | Xayah | −0.33 | −0.36 | −0.18 | −1.00 | +0.13 | – | +0.42 |
+| 47 | Tryndamere | −0.34 | −0.91 | −0.91 | +1.00 | −0.09 | −1.00 | +0.60 |
+| 48 | Zac | −0.36 | −0.22 | −0.84 | −0.32 | −0.15 | −0.10 | +0.06 |
+| 49 | Gangplank | −0.36 | −0.72 | +0.26 | −1.00 | +0.07 | −1.00 | +0.88 |
+| 50 | Trundle | −0.37 | −1.00 | −1.00 | +1.00 | −0.18 | −0.94 | +1.00 |
+| 51 | Nasus | −0.38 | −1.00 | −1.00 | +1.00 | −0.03 | −1.00 | +0.59 |
+| 52 | Viego | −0.39 | −0.74 | −1.00 | +0.70 | +0.02 | −1.00 | −0.00 |
+| 53 | Kennen | −0.39 | −1.00 | −1.00 | +0.63 | −0.02 | – | +0.47 |
+| 54 | Bel'Veth | −0.41 | −1.00 | −1.00 | +1.00 | +0.04 | −1.00 | −0.38 |
+| 55 | Zilean | −0.48 | −1.00 | −0.47 | −0.52 | +0.14 | – | +0.35 |
+| 56 | Karthus | −0.50 | −1.00 | +0.00 | −1.00 | +0.03 | – | +0.01 |
+| 57 | Swain | −0.50 | −0.06 | −1.00 | −1.00 | +0.05 | – | +0.04 |
+| 58 | Twitch | −0.50 | −1.00 | −0.54 | −0.41 | +0.17 | – | −0.24 |
+| 59 | Riven | −0.55 | −1.00 | −1.00 | +0.00 | +0.23 | −1.00 | +0.41 |
+| 60 | Zoe | −0.55 | −0.20 | −1.00 | −1.00 | +0.11 | – | −0.16 |
+| 61 | Gwen | −0.56 | −1.00 | −1.00 | −0.34 | −0.15 | +0.00 | +0.62 |
+| 62 | Pantheon | −0.57 | −1.00 | −1.00 | −1.00 | +0.09 | +1.00 | +0.33 |
+| 63 | Varus | −0.57 | −1.00 | −1.00 | −1.00 | +0.16 | +1.00 | +0.05 |
+| 64 | Lee Sin | −0.60 | −1.00 | −1.00 | −1.00 | −0.04 | +1.00 | +0.18 |
+| 65 | Aurelion Sol | −0.60 | −0.39 | −1.00 | −1.00 | +0.04 | – | +0.02 |
+| 66 | Ornn | −0.66 | −0.78 | −0.84 | −1.00 | −0.03 | −0.48 | −0.01 |
+| 67 | Rengar | −0.67 | −1.00 | −1.00 | −0.94 | +0.46 | −0.91 | +0.80 |
+| 68 | Mel | −0.70 | −1.00 | −0.81 | −1.00 | +0.12 | – | +0.02 |
+| 69 | Shen | −0.72 | −1.00 | −1.00 | −0.61 | +0.02 | −1.00 | +0.07 |
+| 70 | Zeri | −0.73 | −1.00 | −1.00 | −1.00 | +0.09 | – | +0.59 |
+| 71 | Jarvan IV | −0.73 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | +1.00 |
+| 72 | Ezreal | −0.73 | −0.86 | −0.99 | −1.00 | +0.04 | – | −0.06 |
+| 73 | Taliyah | −0.73 | −1.00 | −1.00 | −1.00 | +0.16 | – | +0.28 |
+| 74 | Lissandra | −0.73 | −1.00 | −1.00 | −1.00 | +0.15 | – | +0.32 |
+| 75 | Vel'Koz | −0.73 | −1.00 | −1.00 | −1.00 | +0.24 | – | +0.06 |
+| 76 | Sion | −0.74 | −1.00 | −1.00 | −1.00 | +0.24 | −1.00 | +0.56 |
+| 77 | Malphite | −0.74 | −0.99 | −1.00 | −1.00 | +0.21 | −1.00 | +0.52 |
+| 78 | Mordekaiser | −0.74 | −1.00 | −1.00 | −0.89 | +0.10 | −1.00 | +0.36 |
+| 79 | Sona | −0.75 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.36 |
+| 80 | Milio | −0.75 | −1.00 | −1.00 | −1.00 | +0.23 | – | −0.21 |
+| 81 | Morgana | −0.76 | −0.98 | −1.00 | −1.00 | +0.06 | – | +0.10 |
+| 82 | Karma | −0.76 | −1.00 | −1.00 | −1.00 | +0.06 | – | +0.20 |
+| 83 | Viktor | −0.76 | −1.00 | −1.00 | −1.00 | +0.08 | – | +0.13 |
+| 84 | Xerath | −0.76 | −1.00 | −1.00 | −1.00 | +0.03 | – | +0.24 |
+| 85 | Samira | −0.76 | −1.00 | −1.00 | −1.00 | +0.15 | – | −0.13 |
+| 86 | Ahri | −0.76 | −1.00 | −1.00 | −1.00 | +0.05 | – | +0.17 |
+| 87 | Kassadin | −0.76 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | +0.45 |
+| 88 | Udyr | −0.76 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.95 |
+| 89 | Hwei | −0.76 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.08 |
+| 90 | Kindred | −0.76 | −1.00 | −1.00 | −1.00 | +0.08 | – | +0.02 |
+| 91 | Lux | −0.76 | −1.00 | −1.00 | −1.00 | +0.06 | – | +0.04 |
+| 92 | Veigar | −0.76 | −1.00 | −1.00 | −1.00 | +0.08 | – | −0.00 |
+| 93 | Wukong | −0.77 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | +0.54 |
+| 94 | Kalista | −0.77 | −1.00 | −1.00 | −1.00 | +0.08 | – | −0.01 |
+| 95 | Janna | −0.77 | −1.00 | −1.00 | −1.00 | +0.10 | – | −0.09 |
+| 96 | Yone | −0.77 | −0.89 | −1.00 | −1.00 | +0.01 | −1.00 | +0.06 |
+| 97 | Zyra | −0.77 | −0.95 | −1.00 | −1.00 | +0.09 | −0.96 | +0.06 |
+| 98 | Shyvana | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | +0.57 |
+| 99 | Sivir | −0.77 | −1.00 | −1.00 | −1.00 | −0.00 | – | +0.18 |
+| 100 | Ryze | −0.77 | −1.00 | −1.00 | −1.00 | +0.10 | – | −0.12 |
+| 101 | Nami | −0.77 | −0.97 | −1.00 | −1.00 | +0.06 | – | −0.14 |
+| 102 | Lucian | −0.77 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.05 |
+| 103 | Nunu & Willump | −0.77 | −1.00 | −1.00 | −1.00 | +0.21 | −1.00 | −0.02 |
+| 104 | Lillia | −0.77 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | +0.53 |
+| 105 | Camille | −0.77 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.70 |
+| 106 | Kha'Zix | −0.77 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.78 |
+| 107 | Jinx | −0.77 | −1.00 | −1.00 | −1.00 | +0.07 | – | −0.08 |
+| 108 | Zed | −0.77 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | +0.75 |
+| 109 | Twisted Fate | −0.77 | −1.00 | −1.00 | −1.00 | +0.11 | – | −0.27 |
+| 110 | LeBlanc | −0.77 | −1.00 | −1.00 | −1.00 | +0.02 | – | +0.00 |
+| 111 | Warwick | −0.78 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | +0.03 |
+| 112 | Seraphine | −0.78 | −1.00 | −1.00 | −1.00 | +0.04 | – | −0.09 |
+| 113 | Bard | −0.78 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.00 |
+| 114 | Senna | −0.78 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | +0.15 |
+| 115 | Amumu | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | +0.38 |
+| 116 | Gragas | −0.78 | −1.00 | −1.00 | −1.00 | −0.03 | −1.00 | +0.49 |
+| 117 | Vex | −0.78 | −1.00 | −1.00 | −1.00 | +0.02 | – | −0.10 |
+| 118 | Braum | −0.78 | −1.00 | −1.00 | −1.00 | −0.02 | −0.95 | +0.35 |
+| 119 | Master Yi | −0.78 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | +1.00 |
+| 120 | Rakan | −0.78 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.36 |
+| 121 | Renata Glasc | −0.78 | −1.00 | −1.00 | −1.00 | +0.10 | – | −0.38 |
+| 122 | Rumble | −0.78 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | +0.34 |
+| 123 | Yasuo | −0.79 | −1.00 | −1.00 | −0.97 | −0.00 | −1.00 | +0.15 |
+| 124 | Irelia | −0.79 | −1.00 | −1.00 | −1.00 | +0.13 | −1.00 | −0.14 |
+| 125 | Caitlyn | −0.79 | −1.00 | −1.00 | −1.00 | +0.10 | −1.00 | −0.09 |
+| 126 | Rell | −0.79 | −1.00 | −1.00 | −1.00 | +0.12 | −1.00 | −0.14 |
+| 127 | Rammus | −0.79 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.51 |
+| 128 | Sejuani | −0.79 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | +0.20 |
+| 129 | Soraka | −0.79 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.32 |
+| 130 | Nocturne | −0.79 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | +0.64 |
+| 131 | Locke | −0.79 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | +0.24 |
+| 132 | Fizz | −0.79 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | +0.48 |
+| 133 | Nautilus | −0.79 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.02 |
+| 134 | Volibear | −0.79 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | +0.52 |
+| 135 | Kled | −0.79 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.15 |
+| 136 | Kayn | −0.80 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.25 |
+| 137 | Akali | −0.80 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | −0.06 |
+| 138 | Nidalee | −0.80 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.37 |
+| 139 | Fiddlesticks | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | – | −0.22 |
+| 140 | Talon | −0.80 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.00 |
+| 141 | Xin Zhao | −0.80 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.11 |
+| 142 | Skarner | −0.80 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | +0.15 |
+| 143 | Alistar | −0.80 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | +0.05 |
+| 144 | Kai'Sa | −0.80 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.43 |
+| 145 | Galio | −0.80 | −1.00 | −1.00 | −1.00 | +0.08 | −1.00 | −0.24 |
+| 146 | Urgot | −0.80 | −1.00 | −1.00 | −1.00 | +0.06 | −1.00 | −0.17 |
+| 147 | Quinn | −0.80 | −1.00 | −1.00 | −1.00 | +0.03 | – | −0.50 |
+| 148 | Shaco | −0.80 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.05 |
+| 149 | Yuumi | −0.80 | −1.00 | −1.00 | −1.00 | −0.11 | – | −0.10 |
+| 150 | Vi | −0.80 | −1.00 | −1.00 | −1.00 | −0.06 | −1.00 | +0.15 |
+| 151 | Sett | −0.80 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.16 |
+| 152 | Blitzcrank | −0.80 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | −0.04 |
+| 153 | Evelynn | −0.80 | −1.00 | −1.00 | −1.00 | +0.09 | −1.00 | −0.33 |
+| 154 | Hecarim | −0.80 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | +0.32 |
+| 155 | Qiyana | −0.81 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | +0.24 |
+| 156 | Illaoi | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.09 |
+| 157 | Katarina | −0.81 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | +0.08 |
+| 158 | Leona | −0.81 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | +0.01 |
+| 159 | Renekton | −0.81 | −1.00 | −1.00 | −1.00 | −0.00 | −1.00 | −0.14 |
+| 160 | Naafiri | −0.81 | −1.00 | −1.00 | −1.00 | +0.05 | −1.00 | −0.32 |
+| 161 | Zaahen | −0.81 | −1.00 | −1.00 | −1.00 | −0.15 | −1.00 | +0.23 |
+| 162 | Cho'Gath | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.20 |
+| 163 | Ambessa | −0.81 | −1.00 | −1.00 | −1.00 | −0.19 | −1.00 | +0.32 |
+| 164 | Vladimir | −0.82 | −1.00 | −1.00 | −1.00 | −0.22 | – | −0.01 |
+| 165 | Singed | −0.82 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | +0.09 |
+| 166 | Pyke | −0.82 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | −0.06 |
+| 167 | Briar | −0.83 | −1.00 | −1.00 | −1.00 | −0.25 | −1.00 | +0.24 |
+| 168 | Thresh | −0.83 | −1.00 | −1.00 | −1.00 | −0.19 | – | −0.32 |
+| 169 | Garen | −0.83 | −1.00 | −1.00 | −1.00 | −0.11 | −1.00 | −0.22 |
+| 170 | Rek'Sai | −0.83 | −1.00 | −1.00 | −1.00 | −0.20 | −1.00 | +0.04 |
+| 171 | Ekko | −0.83 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.34 |
+| 172 | Aatrox | −0.84 | −1.00 | −1.00 | −1.00 | −0.17 | −1.00 | −0.34 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Ivern's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,72 +189,72 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Ivern` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Braum (net +1.03)
+#### 1. Braum (net +1.03)
 
 - **0.85** projectile block: Unbreakable blocks Ivern's Rootcaller, a projectile. Unbreakable for 4 s, long enough to use ahead of Rootcaller. (Braum E Unbreakable → Ivern Q Rootcaller)
 - **0.31** projectile block: Unbreakable blocks Ivern's basic attacks, which are projectiles. Unbreakable lasts 4 s on a 8 s cooldown. (Braum E Unbreakable → Ivern basic attacks)
 - **0.15** interrupt: Concussive Blows's stun interrupts Ivern's Friend of the Forest (normal channel). Concussive Blows must land during the channel. (Braum I Concussive Blows → Ivern I Friend of the Forest)
 - Watch out: Ivern's basic attacks reach 350 units farther than Braum's (475 vs 125 attack range).
 
-### 2. Yuumi (net +0.99)
+#### 2. Yuumi (net +0.99)
 
 - **0.85** untargetable: You and Me! makes Yuumi untargetable, dodging Ivern's Rootcaller. Untargetable for ?; Rootcaller takes 1.17 s to land, enough to react. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Ivern Q Rootcaller)
 - **0.27** untargetable: You and Me! makes Yuumi untargetable, dodging Ivern's Triggerseed. Untargetable for ?; Triggerseed lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles, special cased to be targetable to turrets. (Yuumi W You and Me! → Ivern E Triggerseed)
 
-### 3. Fizz (net +0.97)
+#### 3. Fizz (net +0.97)
 
 - **0.85** untargetable: Playful makes Fizz untargetable, dodging Ivern's Rootcaller. Untargetable for 0.75 s; Rootcaller takes 1.17 s to land, enough to react. (Fizz E Playful → Ivern Q Rootcaller)
 - **0.25** untargetable: Playful makes Fizz untargetable, dodging Ivern's Triggerseed. Untargetable for 0.75 s; Triggerseed lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fizz E Playful → Ivern E Triggerseed)
 - **0.07** interrupt: Chum the Waters's airborne interrupts Ivern's Friend of the Forest (normal channel). Chum the Waters must land during the channel. (Fizz R Chum the Waters → Ivern I Friend of the Forest)
 - Watch out: Ivern's basic attacks reach 300 units farther than Fizz's (475 vs 175 attack range).
 
-### 4. Maokai (net +0.92)
+#### 4. Maokai (net +0.92)
 
 - **0.85** untargetable: Twisted Advance makes Maokai untargetable, dodging Ivern's Rootcaller. Untargetable for 1.4 s; Rootcaller takes 1.17 s to land, enough to react. (Maokai W Twisted Advance → Ivern Q Rootcaller)
 - **0.22** untargetable: Twisted Advance makes Maokai untargetable, dodging Ivern's Triggerseed. Untargetable for 1.4 s; Triggerseed lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Maokai W Twisted Advance → Ivern E Triggerseed)
 - **0.15** interrupt: Bramble Smash's airborne interrupts Ivern's Friend of the Forest (normal channel). Bramble Smash must land during the channel. (Maokai Q Bramble Smash → Ivern I Friend of the Forest)
 - Watch out: Ivern's basic attacks reach 350 units farther than Maokai's (475 vs 125 attack range).
 
-### 5. Nocturne (net +0.89)
+#### 5. Nocturne (net +0.89)
 
 - **0.77** spell shield: Shroud of Darkness's spell shield blocks Ivern's Rootcaller. Spell shield for 1.5 s, long enough to use ahead of Rootcaller. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Ivern Q Rootcaller)
 - **0.34** spell shield: Shroud of Darkness's spell shield blocks Ivern's Triggerseed. Spell shield for 1.5 s, long enough to use ahead of Triggerseed. A spell shield blocks only the first enemy ability that reaches it. (Nocturne W Shroud of Darkness → Ivern E Triggerseed)
 - **0.14** interrupt: Unspeakable Horror's fear interrupts Ivern's Friend of the Forest (normal channel). Unspeakable Horror must land during the channel. (Nocturne E Unspeakable Horror → Ivern I Friend of the Forest)
 - Watch out: Ivern's basic attacks reach 350 units farther than Nocturne's (475 vs 125 attack range).
 
-### 6. Yasuo (net +0.89)
+#### 6. Yasuo (net +0.89)
 
 - **0.64** projectile block: Wind Wall blocks Ivern's Rootcaller, a projectile. Wind Wall for 4 s, long enough to use ahead of Rootcaller. (Yasuo W Wind Wall → Ivern Q Rootcaller)
 - **0.24** projectile block: Wind Wall blocks Ivern's basic attacks, which are projectiles. Wind Wall lasts 4 s on a 17 s cooldown. (Yasuo W Wind Wall → Ivern basic attacks)
 - **0.15** interrupt: Steel Tempest's airborne interrupts Ivern's Friend of the Forest (normal channel). Steel Tempest must land during the channel. (Yasuo Q Steel Tempest → Ivern I Friend of the Forest)
 - Watch out: Ivern's basic attacks reach 300 units farther than Yasuo's (475 vs 175 attack range).
 
-### 7. Malzahar (net +0.85)
+#### 7. Malzahar (net +0.85)
 
 - **0.43** cc immunity: Void Shift makes Malzahar immune to Ivern's Rootcaller (root). Void Shift is up on its own and ends on the first damage or crowd control it takes. (Malzahar I Void Shift → Ivern Q Rootcaller)
 - **0.20** dash stop: Nether Grasp's knockdown can stop Ivern's Rootcaller mid-dash. Must land during the dash. Fails if the dashing unit is crowd control immune, displacement immune, untargetable or spell shielded. (Malzahar R Nether Grasp → Ivern Q Rootcaller)
 - **0.15** interrupt: Call of the Void's silence interrupts Ivern's Friend of the Forest (normal channel). Call of the Void must land during the channel. (Malzahar Q Call of the Void → Ivern I Friend of the Forest)
 
-### 8. Vladimir (net +0.81)
+#### 8. Vladimir (net +0.81)
 
 - **0.66** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Ivern's Rootcaller. Untargetable for 2 s, long enough to use ahead of Rootcaller. (Vladimir W Sanguine Pool → Ivern Q Rootcaller)
 - **0.30** untargetable: Sanguine Pool makes Vladimir untargetable, dodging Ivern's Triggerseed. Untargetable for 2 s, long enough to use ahead of Triggerseed. (Vladimir W Sanguine Pool → Ivern E Triggerseed)
 
-### 9. Udyr (net +0.76)
+#### 9. Udyr (net +0.76)
 
 - **0.85** cc immunity: Blazing Stampede makes Udyr immune to Ivern's Rootcaller (root). Immune for 1.5 s, long enough to use ahead of Rootcaller. (Udyr E Blazing Stampede → Ivern Q Rootcaller)
 - **0.15** interrupt: Blazing Stampede's stun interrupts Ivern's Friend of the Forest (normal channel). Blazing Stampede must land during the channel. (Udyr E Blazing Stampede → Ivern I Friend of the Forest)
 - **0.11** cc immunity: Blazing Stampede makes Udyr immune to Ivern's Triggerseed (slow). Immune for 1.5 s, long enough to use ahead of Triggerseed. (Udyr E Blazing Stampede → Ivern E Triggerseed)
 - Watch out: Ivern's basic attacks reach 350 units farther than Udyr's (475 vs 125 attack range).
 
-### 10. Sivir (net +0.76)
+#### 10. Sivir (net +0.76)
 
 - **0.62** spell shield: Spell Shield's spell shield blocks Ivern's Rootcaller. Spell shield for 1.5 s, long enough to use ahead of Rootcaller. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Ivern Q Rootcaller)
 - **0.28** spell shield: Spell Shield's spell shield blocks Ivern's Triggerseed. Spell shield for 1.5 s, long enough to use ahead of Triggerseed. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Ivern E Triggerseed)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

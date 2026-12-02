@@ -1,5 +1,186 @@
 # Counters to Naafiri (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Naafiri: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Naafiri wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Naafiri --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Rengar | +0.87 | +1.00 | +1.00 | +1.00 | +0.41 | – | +0.38 |
+| 2 | Vayne | +0.86 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.67 |
+| 3 | K'Sante | +0.85 | +1.00 | +1.00 | +1.00 | +0.24 | – | +0.58 |
+| 4 | Master Yi | +0.85 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | +0.77 |
+| 5 | Ambessa | +0.85 | +1.00 | +1.00 | +1.00 | +0.28 | – | +0.42 |
+| 6 | Gwen | +0.84 | +1.00 | +1.00 | +1.00 | +0.23 | – | +0.52 |
+| 7 | Nilah | +0.84 | +1.00 | +1.00 | +1.00 | +0.35 | +1.00 | −0.20 |
+| 8 | Poppy | +0.83 | +1.00 | +1.00 | +1.00 | +0.15 | – | +0.55 |
+| 9 | Malphite | +0.83 | +1.00 | +1.00 | +1.00 | +0.14 | – | +0.55 |
+| 10 | Udyr | +0.83 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.95 |
+| 11 | Garen | +0.83 | +1.00 | +1.00 | +1.00 | +0.28 | – | +0.07 |
+| 12 | Neeko | +0.83 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | +0.02 |
+| 13 | Yasuo | +0.83 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.63 |
+| 14 | Yorick | +0.83 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.82 |
+| 15 | Nocturne | +0.82 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.74 |
+| 16 | Ashe | +0.82 | +1.00 | +0.99 | +1.00 | −0.03 | +1.00 | +0.52 |
+| 17 | Darius | +0.82 | +1.00 | +1.00 | +1.00 | +0.26 | – | −0.07 |
+| 18 | Kog'Maw | +0.82 | +1.00 | +1.00 | +1.00 | +0.15 | +1.00 | −0.15 |
+| 19 | Aurora | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.28 |
+| 20 | Lillia | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.17 |
+| 21 | Karma | +0.81 | +1.00 | +1.00 | +1.00 | −0.00 | +1.00 | +0.26 |
+| 22 | Hwei | +0.81 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.35 |
+| 23 | Nasus | +0.81 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.85 |
+| 24 | Jayce | +0.81 | +1.00 | +1.00 | +1.00 | +0.11 | – | +0.28 |
+| 25 | Janna | +0.81 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | −0.14 |
+| 26 | Tahm Kench | +0.81 | +1.00 | +1.00 | +1.00 | +0.10 | – | +0.27 |
+| 27 | Sion | +0.81 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.51 |
+| 28 | Pantheon | +0.81 | +1.00 | +1.00 | +1.00 | +0.07 | – | +0.36 |
+| 29 | Gangplank | +0.81 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.50 |
+| 30 | Rakan | +0.81 | +1.00 | +1.00 | +1.00 | −0.12 | +1.00 | +0.53 |
+| 31 | Gnar | +0.81 | +1.00 | +1.00 | +1.00 | +0.06 | +1.00 | −0.03 |
+| 32 | Ivern | +0.81 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.32 |
+| 33 | Rell | +0.81 | +1.00 | +1.00 | +1.00 | +0.08 | +1.00 | −0.09 |
+| 34 | Jax | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.36 |
+| 35 | Trundle | +0.80 | +1.00 | +1.00 | +1.00 | −0.08 | – | +0.66 |
+| 36 | Tryndamere | +0.80 | +1.00 | +1.00 | +1.00 | −0.06 | – | +0.58 |
+| 37 | Kennen | +0.80 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.26 |
+| 38 | Teemo | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.01 |
+| 39 | Vel'Koz | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.05 |
+| 40 | Lulu | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.01 |
+| 41 | Urgot | +0.80 | +1.00 | +1.00 | +1.00 | +0.17 | +0.92 | −0.41 |
+| 42 | Jhin | +0.80 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.19 |
+| 43 | Sivir | +0.80 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.28 |
+| 44 | Zeri | +0.80 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.27 |
+| 45 | Shyvana | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.28 |
+| 46 | Fiora | +0.80 | +1.00 | +1.00 | +1.00 | +0.04 | – | +0.21 |
+| 47 | Irelia | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.23 |
+| 48 | Camille | +0.79 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.33 |
+| 49 | Cho'Gath | +0.79 | +1.00 | +1.00 | +1.00 | +0.13 | – | −0.11 |
+| 50 | Bel'Veth | +0.79 | +1.00 | +1.00 | +1.00 | +0.14 | – | −0.15 |
+| 51 | Graves | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.23 |
+| 52 | Kassadin | +0.79 | +1.00 | +1.00 | +1.00 | −0.07 | – | +0.44 |
+| 53 | Ornn | +0.79 | +1.00 | +1.00 | +1.00 | +0.09 | – | −0.04 |
+| 54 | Amumu | +0.79 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.31 |
+| 55 | Skarner | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.06 |
+| 56 | Kayn | +0.79 | +1.00 | +1.00 | +1.00 | −0.06 | – | +0.37 |
+| 57 | Diana | +0.79 | +1.00 | +1.00 | +1.00 | +0.07 | – | −0.01 |
+| 58 | Cassiopeia | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.27 |
+| 59 | Twisted Fate | +0.79 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | −0.09 |
+| 60 | Jarvan IV | +0.79 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.51 |
+| 61 | Ryze | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.28 |
+| 62 | Corki | +0.79 | +1.00 | +1.00 | +1.00 | +0.12 | +1.00 | −0.61 |
+| 63 | Smolder | +0.79 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.57 |
+| 64 | Shen | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.01 |
+| 65 | Mordekaiser | +0.79 | +1.00 | +1.00 | +1.00 | +0.00 | – | +0.15 |
+| 66 | Kled | +0.79 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.07 |
+| 67 | Orianna | +0.78 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.13 |
+| 68 | Galio | +0.78 | +1.00 | +1.00 | +1.00 | +0.17 | – | −0.37 |
+| 69 | Swain | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | −0.19 |
+| 70 | Warwick | +0.78 | +1.00 | +1.00 | +1.00 | +0.09 | – | −0.16 |
+| 71 | Singed | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.14 |
+| 72 | Tristana | +0.78 | +1.00 | +1.00 | +1.00 | +0.07 | +1.00 | −0.53 |
+| 73 | Kayle | +0.78 | +1.00 | +1.00 | +1.00 | +0.04 | +1.00 | −0.47 |
+| 74 | Taric | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.11 |
+| 75 | Sett | +0.78 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.13 |
+| 76 | Lee Sin | +0.78 | +1.00 | +1.00 | +1.00 | −0.00 | – | +0.03 |
+| 77 | Riven | +0.78 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.02 |
+| 78 | Xin Zhao | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | – | +0.14 |
+| 79 | Dr. Mundo | +0.78 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.33 |
+| 80 | Sejuani | +0.78 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.01 |
+| 81 | Xayah | +0.78 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.57 |
+| 82 | Volibear | +0.78 | +1.00 | +1.00 | +1.00 | −0.09 | – | +0.23 |
+| 83 | Viego | +0.78 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.03 |
+| 84 | Akshan | +0.77 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.32 |
+| 85 | Aphelios | +0.77 | +1.00 | +1.00 | +1.00 | +0.05 | +1.00 | −0.72 |
+| 86 | Zac | +0.77 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.22 |
+| 87 | Rammus | +0.77 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.19 |
+| 88 | Samira | +0.77 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.42 |
+| 89 | Twitch | +0.77 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | −0.48 |
+| 90 | Yunara | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | −0.55 |
+| 91 | Draven | +0.77 | +0.94 | +1.00 | +1.00 | −0.07 | +1.00 | −0.19 |
+| 92 | Yone | +0.77 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.07 |
+| 93 | Azir | +0.77 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | −0.35 |
+| 94 | Leona | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.13 |
+| 95 | Quinn | +0.76 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | −0.78 |
+| 96 | Malzahar | +0.76 | +1.00 | +1.00 | +0.92 | −0.05 | +1.00 | −0.24 |
+| 97 | Fizz | +0.76 | +1.00 | +1.00 | +1.00 | −0.06 | – | −0.08 |
+| 98 | Ezreal | +0.76 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | −0.52 |
+| 99 | Olaf | +0.76 | +1.00 | +1.00 | +1.00 | −0.11 | – | +0.04 |
+| 100 | Renekton | +0.76 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.27 |
+| 101 | Braum | +0.76 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.21 |
+| 102 | Illaoi | +0.76 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.20 |
+| 103 | Rumble | +0.76 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.21 |
+| 104 | Alistar | +0.76 | +1.00 | +1.00 | +1.00 | −0.08 | – | −0.10 |
+| 105 | Zaahen | +0.75 | +1.00 | +1.00 | +1.00 | −0.04 | – | −0.29 |
+| 106 | Wukong | +0.75 | +1.00 | +1.00 | +1.00 | −0.08 | – | −0.29 |
+| 107 | Kai'Sa | +0.74 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | −0.77 |
+| 108 | Aatrox | +0.74 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.71 |
+| 109 | Vi | +0.74 | +1.00 | +1.00 | +1.00 | −0.06 | – | −0.42 |
+| 110 | Mel | +0.71 | +0.98 | +1.00 | +1.00 | +0.07 | −0.03 | +0.07 |
+| 111 | Jinx | +0.67 | +1.00 | +1.00 | +0.51 | +0.00 | +1.00 | −0.61 |
+| 112 | Lux | +0.63 | +0.75 | +1.00 | +0.98 | −0.01 | +0.00 | +0.07 |
+| 113 | Elise | +0.61 | +1.00 | +1.00 | +1.00 | +0.06 | −1.00 | +0.05 |
+| 114 | Akali | +0.61 | +0.99 | +1.00 | +0.31 | −0.07 | – | −0.01 |
+| 115 | Zilean | +0.54 | +0.00 | +1.00 | +1.00 | −0.04 | +1.00 | −0.13 |
+| 116 | Milio | +0.54 | +1.00 | +0.04 | +1.00 | −0.04 | +0.86 | −0.09 |
+| 117 | Kindred | +0.53 | +0.00 | +1.00 | +1.00 | −0.03 | +1.00 | −0.37 |
+| 118 | Gragas | +0.52 | +0.00 | +1.00 | +1.00 | +0.04 | – | +0.28 |
+| 119 | Kha'Zix | +0.52 | +1.00 | +0.00 | +1.00 | −0.10 | – | +0.67 |
+| 120 | Bard | +0.49 | +0.87 | +0.87 | +0.87 | −0.09 | −1.00 | −0.09 |
+| 121 | Lucian | +0.38 | +1.00 | +1.00 | −1.00 | −0.10 | +1.00 | −0.12 |
+| 122 | Vex | +0.37 | −0.76 | +1.00 | +1.00 | −0.01 | +1.00 | +0.20 |
+| 123 | Zed | +0.30 | +0.00 | +1.00 | +0.00 | −0.04 | – | +0.52 |
+| 124 | Kalista | +0.29 | +1.00 | −1.00 | +1.00 | +0.11 | +1.00 | −0.56 |
+| 125 | Viktor | +0.29 | +1.00 | −1.00 | +1.00 | −0.01 | +1.00 | −0.22 |
+| 126 | Maokai | +0.23 | +1.00 | −1.00 | +1.00 | +0.03 | – | +0.10 |
+| 127 | Rek'Sai | +0.22 | +1.00 | −1.00 | +1.00 | −0.04 | – | +0.14 |
+| 128 | Ekko | +0.21 | +1.00 | −1.00 | +1.00 | −0.07 | – | +0.02 |
+| 129 | Miss Fortune | +0.19 | +1.00 | +1.00 | −1.00 | +0.03 | −1.00 | −0.39 |
+| 130 | Brand | +0.16 | −0.97 | +0.58 | +0.98 | −0.03 | +0.87 | −0.35 |
+| 131 | Lissandra | +0.15 | −1.00 | +1.00 | +1.00 | −0.03 | −0.49 | +0.13 |
+| 132 | Nidalee | +0.14 | +1.00 | +0.88 | −1.00 | −0.06 | −1.00 | −0.49 |
+| 133 | Heimerdinger | +0.09 | +0.57 | +1.00 | −1.00 | +0.10 | −1.00 | −0.24 |
+| 134 | Anivia | +0.05 | −0.11 | −0.03 | +0.32 | −0.13 | +0.29 | +0.24 |
+| 135 | Briar | −0.09 | −0.33 | +1.00 | −1.00 | −0.13 | – | −0.56 |
+| 136 | Morgana | −0.11 | −1.00 | +1.00 | −1.00 | −0.08 | +1.00 | +0.01 |
+| 137 | Evelynn | −0.24 | −1.00 | +1.00 | −1.00 | −0.05 | – | −0.26 |
+| 138 | Syndra | −0.31 | +1.00 | −1.00 | −1.00 | −0.09 | −1.00 | +0.06 |
+| 139 | Caitlyn | −0.31 | +1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.57 |
+| 140 | Sona | −0.32 | +1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.28 |
+| 141 | Senna | −0.32 | −1.00 | +0.94 | −1.00 | +0.03 | −1.00 | −0.25 |
+| 142 | Seraphine | −0.33 | −1.00 | +1.00 | −1.00 | −0.09 | −1.00 | −0.36 |
+| 143 | Fiddlesticks | −0.37 | −1.00 | −1.00 | +1.00 | +0.11 | −1.00 | +0.29 |
+| 144 | Varus | −0.39 | −1.00 | −1.00 | +1.00 | −0.01 | −1.00 | +0.24 |
+| 145 | Ahri | −0.55 | −1.00 | +0.00 | −1.00 | −0.08 | −1.00 | +0.22 |
+| 146 | Annie | −0.59 | −1.00 | −1.00 | +0.00 | +0.03 | −1.00 | +0.14 |
+| 147 | Soraka | −0.63 | −1.00 | −1.00 | −1.00 | −0.03 | +0.79 | −0.17 |
+| 148 | Nunu & Willump | −0.74 | −1.00 | −1.00 | −1.00 | +0.20 | – | +0.03 |
+| 149 | Sylas | −0.76 | −1.00 | −1.00 | −1.00 | +0.07 | – | +0.14 |
+| 150 | Qiyana | −0.76 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.31 |
+| 151 | Locke | −0.77 | −1.00 | −1.00 | −1.00 | −0.01 | – | +0.26 |
+| 152 | Nautilus | −0.77 | −1.00 | −1.00 | −1.00 | +0.15 | −1.00 | +0.20 |
+| 153 | Hecarim | −0.78 | −1.00 | −1.00 | −1.00 | −0.04 | – | +0.05 |
+| 154 | Ziggs | −0.78 | −1.00 | −1.00 | −1.00 | +0.04 | −1.00 | +0.18 |
+| 155 | Aurelion Sol | −0.79 | −1.00 | −1.00 | −1.00 | +0.11 | −1.00 | −0.06 |
+| 156 | Xerath | −0.79 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | +0.28 |
+| 157 | Taliyah | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | +0.18 |
+| 158 | Shaco | −0.79 | −1.00 | −1.00 | −1.00 | −0.00 | – | −0.29 |
+| 159 | Zyra | −0.80 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | +0.01 |
+| 160 | Katarina | −0.80 | −1.00 | −1.00 | −1.00 | −0.07 | – | −0.14 |
+| 161 | Talon | −0.80 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.28 |
+| 162 | Blitzcrank | −0.80 | −1.00 | −1.00 | −1.00 | +0.01 | −1.00 | −0.11 |
+| 163 | Nami | −0.81 | −1.00 | −1.00 | −1.00 | −0.01 | −1.00 | −0.18 |
+| 164 | Zoe | −0.81 | −1.00 | −0.92 | −1.00 | −0.10 | −1.00 | −0.31 |
+| 165 | Karthus | −0.81 | −1.00 | −1.00 | −1.00 | −0.04 | −1.00 | −0.11 |
+| 166 | Veigar | −0.81 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | +0.02 |
+| 167 | LeBlanc | −0.81 | −1.00 | −1.00 | −1.00 | +0.03 | −1.00 | −0.33 |
+| 168 | Yuumi | −0.83 | −1.00 | −1.00 | −1.00 | −0.13 | −1.00 | −0.25 |
+| 169 | Vladimir | −0.84 | −1.00 | −1.00 | −1.00 | −0.14 | −1.00 | −0.30 |
+| 170 | Renata Glasc | −0.85 | −1.00 | −1.00 | −1.00 | −0.10 | −1.00 | −0.68 |
+| 171 | Thresh | −0.85 | −1.00 | −1.00 | −1.00 | −0.08 | −1.00 | −0.77 |
+| 172 | Pyke | −0.85 | −1.00 | −1.00 | −1.00 | −0.17 | – | −0.79 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Naafiri's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,68 +189,68 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Naafiri` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Rell (net +2.25)
+#### 1. Rell (net +2.25)
 
 - **0.45** interrupt: Ferromancy: Crash Down's airborne interrupts Naafiri's Hounds' Pursuit (movement channel). Ferromancy: Crash Down must land during the channel. (Rell W Ferromancy: Crash Down → Naafiri R Hounds' Pursuit)
 - **0.45** interrupt: Ferromancy: Mount Up's airborne interrupts Naafiri's Hounds' Pursuit (movement channel). Ferromancy: Mount Up must land during the channel. (Rell W Ferromancy: Mount Up → Naafiri R Hounds' Pursuit)
 - **0.45** interrupt: Full Tilt's stun interrupts Naafiri's Hounds' Pursuit (movement channel). Full Tilt must land during the channel. (Rell E Full Tilt → Naafiri R Hounds' Pursuit)
 
-### 2. Singed (net +1.70)
+#### 2. Singed (net +1.70)
 
 - **0.45** interrupt: Fling's airborne interrupts Naafiri's Hounds' Pursuit (movement channel). Fling must land during the channel. (Singed E Fling → Naafiri R Hounds' Pursuit)
 - **0.44** grounding: Mega Adhesive grounds Naafiri, who then can't cast Hounds' Pursuit. Grounded while in the area; 13 s cooldown. (Singed W Mega Adhesive → Naafiri R Hounds' Pursuit)
 - **0.39** grounding: Mega Adhesive grounds Naafiri, who then can't cast Eviscerate. Grounded while in the area; 13 s cooldown. (Singed W Mega Adhesive → Naafiri E Eviscerate)
 
-### 3. Zac (net +1.64)
+#### 3. Zac (net +1.64)
 
 - **0.45** dash stop: Stretching Strikes's knockdown can stop Naafiri's Hounds' Pursuit mid-dash. Must land during the dash. Fails if the dashing unit is crowd control immune, displacement immune, untargetable or spell shielded. (Zac Q Stretching Strikes → Naafiri R Hounds' Pursuit)
 - **0.45** interrupt: Elastic Slingshot's airborne interrupts Naafiri's Hounds' Pursuit (movement channel). Elastic Slingshot must land during the channel. (Zac E Elastic Slingshot → Naafiri R Hounds' Pursuit)
 - **0.45** interrupt: Stretching Strikes's airborne interrupts Naafiri's Hounds' Pursuit (movement channel). Stretching Strikes must land during the channel. (Zac Q Stretching Strikes → Naafiri R Hounds' Pursuit)
 
-### 4. Camille (net +1.50)
+#### 4. Camille (net +1.50)
 
 - **0.84** untargetable: The Hextech Ultimatum makes Camille untargetable, dodging Naafiri's Hounds' Pursuit. Untargetable for 0.5 s; Hounds' Pursuit takes 0.5 s to land, enough to react. (Camille R The Hextech Ultimatum → Naafiri R Hounds' Pursuit)
 - **0.45** interrupt: Wall Dive's airborne interrupts Naafiri's Hounds' Pursuit (movement channel). Wall Dive must land during the channel. (Camille E Wall Dive → Naafiri R Hounds' Pursuit)
 - **0.42** interrupt: The Hextech Ultimatum's airborne interrupts Naafiri's Hounds' Pursuit (movement channel). The Hextech Ultimatum must land during the channel. (Camille R The Hextech Ultimatum → Naafiri R Hounds' Pursuit)
 
-### 5. Taliyah (net +1.39)
+#### 5. Taliyah (net +1.39)
 
 - **0.45** interrupt: Seismic Shove's airborne interrupts Naafiri's Hounds' Pursuit (movement channel). Seismic Shove must land during the channel. (Taliyah W Seismic Shove → Naafiri R Hounds' Pursuit)
 - **0.45** interrupt: Unraveled Earth's stun interrupts Naafiri's Hounds' Pursuit (movement channel). Unraveled Earth must land during the channel. (Taliyah E Unraveled Earth → Naafiri R Hounds' Pursuit)
 - **0.36** interrupt: Weaver's Wall's airborne interrupts Naafiri's Hounds' Pursuit (movement channel). Weaver's Wall must land during the channel. (Taliyah R Weaver's Wall → Naafiri R Hounds' Pursuit)
 
-### 6. Malzahar (net +1.38)
+#### 6. Malzahar (net +1.38)
 
 - **0.45** dash stop: Nether Grasp's knockdown can stop Naafiri's Hounds' Pursuit mid-dash. Must land during the dash. Fails if the dashing unit is crowd control immune, displacement immune, untargetable or spell shielded. (Malzahar R Nether Grasp → Naafiri R Hounds' Pursuit)
 - **0.45** interrupt: Call of the Void's silence interrupts Naafiri's Hounds' Pursuit (movement channel). Call of the Void must land during the channel. (Malzahar Q Call of the Void → Naafiri R Hounds' Pursuit)
 - **0.45** interrupt: Nether Grasp's suppression interrupts Naafiri's Hounds' Pursuit (movement channel). Nether Grasp must land during the channel. (Malzahar R Nether Grasp → Naafiri R Hounds' Pursuit)
 
-### 7. Lissandra (net +1.37)
+#### 7. Lissandra (net +1.37)
 
 - **0.90** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Naafiri's Hounds' Pursuit. Untargetable for 2.5 s, long enough to use ahead of Hounds' Pursuit. (Lissandra R Frozen Tomb → Naafiri R Hounds' Pursuit)
 - **0.45** dash stop: Frozen Tomb's knockdown can stop Naafiri's Hounds' Pursuit mid-dash. Must land during the dash. Fails if the dashing unit is crowd control immune, displacement immune, untargetable or spell shielded. (Lissandra R Frozen Tomb → Naafiri R Hounds' Pursuit)
 - **0.45** interrupt: Frozen Tomb's stun interrupts Naafiri's Hounds' Pursuit (movement channel). Frozen Tomb must land during the channel. (Lissandra R Frozen Tomb → Naafiri R Hounds' Pursuit)
 
-### 8. Viktor (net +1.36)
+#### 8. Viktor (net +1.36)
 
 - **0.45** dash stop: Gravity Field's knockdown can stop Naafiri's Hounds' Pursuit mid-dash. Must land during the dash. Fails if the dashing unit is crowd control immune, displacement immune, untargetable or spell shielded. (Viktor W Gravity Field → Naafiri R Hounds' Pursuit)
 - **0.45** interrupt: Arcane Storm's disrupt interrupts Naafiri's Hounds' Pursuit (movement channel). Arcane Storm must land during the channel. (Viktor R Arcane Storm → Naafiri R Hounds' Pursuit)
 - **0.45** interrupt: Gravity Field's stun interrupts Naafiri's Hounds' Pursuit (movement channel). Gravity Field must land during the channel. (Viktor W Gravity Field → Naafiri R Hounds' Pursuit)
 
-### 9. Blitzcrank (net +1.35)
+#### 9. Blitzcrank (net +1.35)
 
 - **0.45** interrupt: Power Fist's airborne interrupts Naafiri's Hounds' Pursuit (movement channel). Power Fist must land during the channel. (Blitzcrank E Power Fist → Naafiri R Hounds' Pursuit)
 - **0.45** interrupt: Rocket Grab's airborne interrupts Naafiri's Hounds' Pursuit (movement channel). Rocket Grab must land during the channel. (Blitzcrank Q Rocket Grab → Naafiri R Hounds' Pursuit)
 - **0.45** interrupt: Static Field's silence interrupts Naafiri's Hounds' Pursuit (movement channel). Static Field must land during the channel. (Blitzcrank R Static Field → Naafiri R Hounds' Pursuit)
 
-### 10. Fizz (net +1.35)
+#### 10. Fizz (net +1.35)
 
 - **0.90** untargetable: Playful makes Fizz untargetable, dodging Naafiri's Hounds' Pursuit. Untargetable for 0.75 s; Hounds' Pursuit takes 0.5 s to land, enough to react. (Fizz E Playful → Naafiri R Hounds' Pursuit)
 - **0.45** interrupt: Chum the Waters's airborne interrupts Naafiri's Hounds' Pursuit (movement channel). Chum the Waters must land during the channel. (Fizz R Chum the Waters → Naafiri R Hounds' Pursuit)
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|

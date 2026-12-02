@@ -1,5 +1,186 @@
 # Counters to Sona (patch 26.23)
 
+## Simulated duels
+
+The duel simulator played each of the 172 other champions with a simulator kit against Sona: both at level 20 with 15,000 gold of plain stats, each side's spent against the other's, through six scenarios (PLAN.md §6). Scores run from −1 (Sona wins every time) to +1 (the champion does). Run `npm run duel -- <champion> Sona --log brawl` to watch a fight.
+
+| # | Champion | Score | You engage | Enemy engages | Brawl | Short trade | Spacing | Escape |
+|--:|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | Rengar | +0.89 | +1.00 | +1.00 | +1.00 | +0.48 | +1.00 | +0.30 |
+| 2 | Sylas | +0.86 | +1.00 | +1.00 | +1.00 | +0.32 | +1.00 | +0.32 |
+| 3 | Jarvan IV | +0.86 | +1.00 | +1.00 | +1.00 | +0.17 | +1.00 | +0.61 |
+| 4 | Aurelion Sol | +0.85 | +1.00 | +1.00 | +1.00 | +0.38 | +1.00 | −0.07 |
+| 5 | Kled | +0.84 | +1.00 | +1.00 | +1.00 | +0.16 | +1.00 | +0.35 |
+| 6 | Master Yi | +0.84 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.85 |
+| 7 | Nasus | +0.84 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.90 |
+| 8 | Udyr | +0.84 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.80 |
+| 9 | Camille | +0.84 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.83 |
+| 10 | Yorick | +0.84 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.87 |
+| 11 | Fiora | +0.83 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | +0.75 |
+| 12 | Tahm Kench | +0.83 | +0.97 | +0.97 | +1.00 | +0.26 | +1.00 | +0.13 |
+| 13 | K'Sante | +0.83 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | +0.66 |
+| 14 | Skarner | +0.83 | +1.00 | +1.00 | +1.00 | +0.18 | +1.00 | −0.03 |
+| 15 | Trundle | +0.82 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.87 |
+| 16 | Poppy | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.39 |
+| 17 | Sion | +0.82 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.60 |
+| 18 | Tryndamere | +0.82 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.58 |
+| 19 | Lee Sin | +0.82 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.24 |
+| 20 | Jayce | +0.81 | +1.00 | +1.00 | +1.00 | +0.03 | +1.00 | +0.21 |
+| 21 | Nocturne | +0.81 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | +0.68 |
+| 22 | Jax | +0.81 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | +0.39 |
+| 23 | Zed | +0.81 | +1.00 | +1.00 | +1.00 | −0.15 | +1.00 | +0.73 |
+| 24 | Dr. Mundo | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.28 |
+| 25 | Zeri | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | – | +0.36 |
+| 26 | Shyvana | +0.81 | +1.00 | +1.00 | +1.00 | −0.11 | +1.00 | +0.58 |
+| 27 | Diana | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | −0.04 |
+| 28 | Nilah | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.18 |
+| 29 | Malphite | +0.81 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.21 |
+| 30 | Rammus | +0.81 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | +0.20 |
+| 31 | Rell | +0.81 | +1.00 | +1.00 | +1.00 | +0.09 | +1.00 | −0.05 |
+| 32 | Wukong | +0.81 | +1.00 | +1.00 | +1.00 | −0.13 | +1.00 | +0.57 |
+| 33 | Sejuani | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.17 |
+| 34 | Kassadin | +0.81 | +1.00 | +1.00 | +1.00 | −0.15 | +1.00 | +0.64 |
+| 35 | Shen | +0.81 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.13 |
+| 36 | Volibear | +0.81 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.19 |
+| 37 | Lillia | +0.81 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.06 |
+| 38 | Viego | +0.81 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.30 |
+| 39 | Vayne | +0.80 | +1.00 | +1.00 | +1.00 | +0.02 | – | +0.42 |
+| 40 | Tristana | +0.80 | +1.00 | +1.00 | +1.00 | +0.14 | +1.00 | −0.32 |
+| 41 | Kayn | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | +0.02 |
+| 42 | Gangplank | +0.80 | +1.00 | +1.00 | +1.00 | −0.02 | +1.00 | +0.10 |
+| 43 | Xin Zhao | +0.80 | +1.00 | +1.00 | +1.00 | +0.10 | +1.00 | −0.29 |
+| 44 | Braum | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | +0.04 |
+| 45 | Irelia | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.05 |
+| 46 | Heimerdinger | +0.80 | +1.00 | +1.00 | +1.00 | +0.01 | +1.00 | −0.04 |
+| 47 | Gwen | +0.80 | +0.89 | +1.00 | +1.00 | −0.09 | +1.00 | +0.76 |
+| 48 | Rumble | +0.80 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | +0.17 |
+| 49 | Yasuo | +0.80 | +0.80 | +0.99 | +1.00 | +0.09 | +1.00 | +0.73 |
+| 50 | Annie | +0.80 | +1.00 | +1.00 | +1.00 | +0.06 | – | +0.17 |
+| 51 | Kennen | +0.80 | +1.00 | +1.00 | +1.00 | +0.03 | – | +0.25 |
+| 52 | Alistar | +0.80 | +1.00 | +1.00 | +1.00 | −0.01 | +1.00 | −0.05 |
+| 53 | Mordekaiser | +0.79 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.17 |
+| 54 | Maokai | +0.79 | +1.00 | +1.00 | +1.00 | −0.03 | +1.00 | −0.03 |
+| 55 | Ekko | +0.79 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | +0.07 |
+| 56 | Fizz | +0.79 | +1.00 | +1.00 | +1.00 | −0.07 | +1.00 | +0.11 |
+| 57 | Lucian | +0.79 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.36 |
+| 58 | Sett | +0.79 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.05 |
+| 59 | Corki | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | +0.04 |
+| 60 | Pantheon | +0.79 | +1.00 | +1.00 | +1.00 | −0.09 | +1.00 | +0.03 |
+| 61 | Ashe | +0.79 | +1.00 | +1.00 | +1.00 | +0.01 | – | +0.15 |
+| 62 | Galio | +0.79 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | −0.09 |
+| 63 | Neeko | +0.79 | +1.00 | +1.00 | +1.00 | +0.00 | +1.00 | −0.26 |
+| 64 | Orianna | +0.79 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.20 |
+| 65 | Shaco | +0.79 | +1.00 | +1.00 | +1.00 | −0.08 | +1.00 | −0.04 |
+| 66 | Mel | +0.79 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.00 |
+| 67 | Cho'Gath | +0.79 | +1.00 | +1.00 | +1.00 | −0.05 | +1.00 | −0.15 |
+| 68 | Renekton | +0.78 | +1.00 | +1.00 | +1.00 | −0.04 | +1.00 | −0.20 |
+| 69 | Warwick | +0.78 | +1.00 | +1.00 | +1.00 | −0.14 | +1.00 | +0.05 |
+| 70 | Vi | +0.78 | +1.00 | +1.00 | +1.00 | +0.02 | +1.00 | −0.43 |
+| 71 | Teemo | +0.78 | +1.00 | +1.00 | +1.00 | −0.02 | – | +0.11 |
+| 72 | Aurora | +0.78 | +1.00 | +1.00 | +1.00 | −0.01 | – | +0.06 |
+| 73 | Kayle | +0.78 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.08 |
+| 74 | Xayah | +0.78 | +1.00 | +1.00 | +1.00 | −0.00 | – | +0.01 |
+| 75 | Ziggs | +0.78 | +1.00 | +1.00 | +1.00 | +0.12 | – | −0.36 |
+| 76 | Gragas | +0.78 | +0.95 | +0.95 | +1.00 | −0.03 | +1.00 | +0.16 |
+| 77 | Zaahen | +0.78 | +1.00 | +1.00 | +1.00 | −0.15 | +1.00 | −0.03 |
+| 78 | Miss Fortune | +0.77 | +1.00 | +1.00 | +1.00 | +0.00 | – | −0.09 |
+| 79 | Cassiopeia | +0.77 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.12 |
+| 80 | Azir | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | +0.00 |
+| 81 | Jhin | +0.77 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.14 |
+| 82 | Samira | +0.77 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.22 |
+| 83 | Malzahar | +0.77 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.17 |
+| 84 | Kog'Maw | +0.77 | +1.00 | +1.00 | +1.00 | −0.02 | – | −0.14 |
+| 85 | Akshan | +0.77 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.14 |
+| 86 | Bel'Veth | +0.76 | +1.00 | +1.00 | +1.00 | −0.06 | +1.00 | −0.52 |
+| 87 | Smolder | +0.76 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.40 |
+| 88 | Twisted Fate | +0.76 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.14 |
+| 89 | Yunara | +0.76 | +1.00 | +1.00 | +1.00 | −0.01 | – | −0.23 |
+| 90 | Kalista | +0.76 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.29 |
+| 91 | Lulu | +0.76 | +1.00 | +1.00 | +1.00 | +0.02 | – | −0.31 |
+| 92 | Jinx | +0.76 | +1.00 | +1.00 | +1.00 | +0.04 | – | −0.44 |
+| 93 | Aphelios | +0.76 | +1.00 | +1.00 | +1.00 | +0.05 | – | −0.54 |
+| 94 | Gnar | +0.75 | +1.00 | +1.00 | +1.00 | −0.04 | +0.53 | +0.14 |
+| 95 | Aatrox | +0.75 | +0.97 | +1.00 | +1.00 | −0.11 | +0.98 | −0.42 |
+| 96 | Draven | +0.75 | +1.00 | +1.00 | +1.00 | +0.01 | – | −0.46 |
+| 97 | Kindred | +0.75 | +1.00 | +1.00 | +1.00 | −0.05 | – | −0.31 |
+| 98 | Ivern | +0.75 | +1.00 | +1.00 | +1.00 | −0.07 | – | −0.36 |
+| 99 | Quinn | +0.74 | +1.00 | +1.00 | +1.00 | −0.03 | – | −0.55 |
+| 100 | Kai'Sa | +0.73 | +1.00 | +1.00 | +1.00 | −0.11 | – | −0.44 |
+| 101 | Leona | +0.71 | +0.65 | +1.00 | +1.00 | −0.04 | +1.00 | +0.01 |
+| 102 | Amumu | +0.70 | +0.85 | +0.77 | +1.00 | −0.04 | +0.99 | +0.10 |
+| 103 | Varus | +0.66 | +0.58 | +1.00 | +1.00 | +0.00 | – | −0.12 |
+| 104 | Vel'Koz | +0.62 | +1.00 | +0.96 | +1.00 | +0.22 | −1.00 | −0.03 |
+| 105 | Hecarim | +0.60 | +1.00 | +1.00 | +0.00 | −0.05 | +1.00 | +0.12 |
+| 106 | Twitch | +0.57 | +1.00 | +1.00 | +0.00 | +0.11 | – | −0.11 |
+| 107 | Riven | +0.55 | +1.00 | +0.00 | +1.00 | −0.11 | +1.00 | +0.24 |
+| 108 | Nautilus | +0.41 | +0.23 | +0.14 | +1.00 | +0.07 | +1.00 | +0.17 |
+| 109 | Nidalee | +0.35 | −0.45 | +1.00 | +1.00 | −0.05 | – | −0.26 |
+| 110 | Hwei | +0.34 | −0.29 | +0.77 | +1.00 | −0.02 | – | −0.24 |
+| 111 | Ambessa | +0.33 | −1.00 | +1.00 | +1.00 | +0.02 | +1.00 | +0.47 |
+| 112 | Naafiri | +0.32 | +1.00 | −1.00 | +1.00 | +0.04 | +1.00 | +0.28 |
+| 113 | Darius | +0.31 | +1.00 | −0.84 | +1.00 | −0.13 | +1.00 | −0.10 |
+| 114 | Graves | +0.30 | +0.00 | +0.00 | +1.00 | +0.13 | +1.00 | −0.47 |
+| 115 | Taric | +0.30 | +0.17 | +0.21 | +0.66 | −0.01 | +0.70 | +0.01 |
+| 116 | Anivia | +0.29 | +0.40 | +0.40 | +0.35 | −0.08 | – | +0.01 |
+| 117 | Olaf | +0.28 | −0.03 | −0.03 | +1.00 | −0.18 | +1.00 | +0.55 |
+| 118 | Zac | +0.26 | +0.41 | +0.34 | +0.26 | +0.05 | +0.28 | −0.28 |
+| 119 | Caitlyn | +0.23 | +0.93 | −1.00 | +0.93 | +0.01 | +0.93 | −0.54 |
+| 120 | Garen | +0.23 | +1.00 | −0.50 | +1.00 | +0.07 | −1.00 | −0.11 |
+| 121 | Evelynn | +0.22 | +1.00 | +1.00 | −1.00 | +0.02 | −1.00 | +0.28 |
+| 122 | Karma | +0.19 | −0.04 | −0.05 | +1.00 | +0.00 | – | −0.16 |
+| 123 | Zilean | +0.08 | +0.37 | −0.91 | +1.00 | −0.03 | – | +0.12 |
+| 124 | Rakan | +0.07 | −0.01 | −1.00 | +1.00 | −0.04 | +1.00 | +0.61 |
+| 125 | Katarina | +0.07 | +0.50 | −1.00 | +0.50 | −0.01 | +1.00 | −0.07 |
+| 126 | Ornn | +0.04 | +0.10 | +0.04 | +0.02 | −0.05 | +0.09 | −0.06 |
+| 127 | Urgot | +0.01 | −0.23 | −0.23 | +0.73 | −0.03 | −0.04 | −0.26 |
+| 128 | Briar | +0.00 | +0.06 | +0.06 | +0.06 | −0.27 | +0.09 | −0.12 |
+| 129 | Ahri | −0.06 | −1.00 | −0.02 | +1.00 | −0.03 | – | +0.12 |
+| 130 | Talon | −0.16 | −1.00 | +1.00 | −1.00 | −0.04 | +0.50 | −0.05 |
+| 131 | Singed | −0.20 | −1.00 | −1.00 | +1.00 | −0.04 | +1.00 | +0.07 |
+| 132 | Rek'Sai | −0.21 | −1.00 | −1.00 | +1.00 | −0.04 | +1.00 | +0.00 |
+| 133 | Akali | −0.22 | +0.22 | −0.70 | −0.60 | −0.05 | +0.16 | +0.25 |
+| 134 | Soraka | −0.24 | −0.81 | −0.14 | +0.11 | +0.01 | – | −0.09 |
+| 135 | Yone | −0.25 | −0.53 | −0.53 | +0.13 | −0.16 | +0.13 | −0.03 |
+| 136 | Karthus | −0.27 | −0.40 | −0.31 | −0.32 | +0.01 | −0.25 | −0.09 |
+| 137 | Kha'Zix | −0.33 | −1.00 | −0.89 | +0.00 | −0.01 | +1.00 | +0.77 |
+| 138 | Seraphine | −0.34 | −0.99 | −0.97 | +1.00 | −0.05 | – | −0.18 |
+| 139 | Vex | −0.34 | −1.00 | −1.00 | +1.00 | −0.03 | – | −0.09 |
+| 140 | Elise | −0.36 | −1.00 | −1.00 | +1.00 | −0.03 | – | −0.33 |
+| 141 | Bard | −0.36 | −1.00 | −1.00 | +1.00 | −0.10 | – | −0.14 |
+| 142 | Illaoi | −0.38 | −0.45 | −0.33 | −0.96 | −0.05 | +0.20 | −0.12 |
+| 143 | Qiyana | −0.40 | −1.00 | −1.00 | +1.00 | −0.01 | −1.00 | +0.00 |
+| 144 | Brand | −0.41 | −1.00 | −0.98 | +1.00 | −0.04 | −1.00 | −0.25 |
+| 145 | Ryze | −0.42 | −0.99 | −0.99 | +1.00 | −0.03 | −0.99 | −0.38 |
+| 146 | Swain | −0.49 | −0.73 | −0.25 | −1.00 | +0.06 | – | −0.19 |
+| 147 | Fiddlesticks | −0.51 | −0.95 | +0.00 | −1.00 | −0.04 | – | −0.29 |
+| 148 | Ezreal | −0.55 | −0.98 | −0.95 | −0.03 | −0.02 | – | −0.03 |
+| 149 | Zoe | −0.57 | −1.00 | −0.04 | −1.00 | +0.01 | −1.00 | −0.23 |
+| 150 | Nami | −0.67 | −0.84 | −0.99 | −0.70 | −0.01 | – | −0.11 |
+| 151 | Zyra | −0.71 | −1.00 | −1.00 | −1.00 | +0.03 | −0.04 | −0.12 |
+| 152 | Nunu & Willump | −0.76 | −1.00 | −1.00 | −1.00 | +0.19 | −1.00 | +0.14 |
+| 153 | Milio | −0.77 | −0.96 | −0.96 | −1.00 | +0.12 | – | −0.54 |
+| 154 | Taliyah | −0.77 | −1.00 | −1.00 | −1.00 | +0.08 | – | −0.12 |
+| 155 | Sivir | −0.78 | −1.00 | −1.00 | −1.00 | −0.07 | – | +0.24 |
+| 156 | Lux | −0.79 | −0.99 | −1.00 | −1.00 | +0.02 | – | −0.29 |
+| 157 | Lissandra | −0.79 | −1.00 | −1.00 | −1.00 | −0.06 | – | +0.00 |
+| 158 | Locke | −0.79 | −0.95 | −1.00 | −1.00 | −0.08 | −1.00 | +0.24 |
+| 159 | Senna | −0.79 | −1.00 | −1.00 | −1.00 | +0.01 | – | −0.25 |
+| 160 | Viktor | −0.80 | −1.00 | −1.00 | −1.00 | −0.06 | – | −0.14 |
+| 161 | Syndra | −0.80 | −1.00 | −1.00 | −1.00 | −0.02 | – | −0.29 |
+| 162 | Janna | −0.80 | −1.00 | −1.00 | −1.00 | −0.00 | – | −0.38 |
+| 163 | Xerath | −0.80 | −1.00 | −1.00 | −1.00 | +0.00 | −1.00 | −0.03 |
+| 164 | Renata Glasc | −0.80 | −1.00 | −1.00 | −1.00 | −0.01 | – | −0.46 |
+| 165 | Blitzcrank | −0.81 | −1.00 | −1.00 | −1.00 | +0.02 | −1.00 | −0.22 |
+| 166 | Morgana | −0.81 | −1.00 | −1.00 | −0.97 | −0.05 | −0.99 | −0.23 |
+| 167 | Veigar | −0.81 | −1.00 | −1.00 | −1.00 | −0.05 | −1.00 | −0.13 |
+| 168 | LeBlanc | −0.82 | −1.00 | −1.00 | −1.00 | −0.02 | −1.00 | −0.27 |
+| 169 | Vladimir | −0.83 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | −0.28 |
+| 170 | Yuumi | −0.83 | −1.00 | −1.00 | −1.00 | −0.07 | −1.00 | −0.45 |
+| 171 | Thresh | −0.84 | −1.00 | −1.00 | −1.00 | −0.12 | −1.00 | −0.44 |
+| 172 | Pyke | −0.85 | −1.00 | −1.00 | −1.00 | −0.25 | −1.00 | −0.25 |
+
+## Interaction ledger estimates
+
 Every champion ranked by what its kit does against Sona's, from the interaction ledger: projectile blocks, spell shields,
 parries, dash stops, crowd control and its defenses, range and more (PLAN.md §5). This ranking is **partial**: it weighs the
 interactions but doesn't play the fight out. The duel simulator replaces it as each champion's behavior is verified.
@@ -8,66 +189,66 @@ interactions but doesn't play the fight out. The duel simulator replaces it as e
 A hard counter shuts down part of a kit every time it is used (projectile block, attack dodge, attack block, blind, disarm, attack speed slow, attack reflect, dash stop, grounding, range) with an impact of 0.4 or more (0.5 for range).
 Run `npm run matchup -- <champion> Sona` for the full ledger of a matchup, with sources.
 
-## Top 10
+### Top 10
 
-### 1. Samira (net +1.02)
+#### 1. Samira (net +1.02)
 
 - **0.80** projectile block: Blade Whirl blocks Sona's Crescendo, a projectile. Blade Whirl for 0.75 s; Crescendo takes 0.67 s to land, enough to react. (Samira W Blade Whirl → Sona R Crescendo)
 - **0.35** projectile block: Blade Whirl blocks Sona's basic attacks, which are projectiles. Blade Whirl lasts 0.75 s on a 22 s cooldown. (Samira W Blade Whirl → Sona basic attacks)
 - **0.17** projectile block: Blade Whirl blocks Sona's Hymn of Valor, a projectile. Blade Whirl for 0.75 s; Hymn of Valor lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Samira W Blade Whirl → Sona Q Hymn of Valor)
 
-### 2. Mel (net +1.01)
+#### 2. Mel (net +1.01)
 
 - **0.80** projectile block: Rebuttal blocks Sona's Crescendo, a projectile. Rebuttal for ?; Crescendo takes 0.67 s to land, enough to react. (Mel W Rebuttal → Sona R Crescendo)
 - **0.33** projectile block: Rebuttal blocks Sona's basic attacks, which are projectiles. Rebuttal lasts ? on a 24 s cooldown. (Mel W Rebuttal → Sona basic attacks)
 - **0.16** projectile block: Rebuttal blocks Sona's Hymn of Valor, a projectile. Rebuttal for ?; Hymn of Valor lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Mel W Rebuttal → Sona Q Hymn of Valor)
 
-### 3. Sivir (net +0.95)
+#### 3. Sivir (net +0.95)
 
 - **0.80** spell shield: Spell Shield's spell shield blocks Sona's Crescendo. Spell shield for 1.5 s, long enough to use ahead of Crescendo. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Sona R Crescendo)
 - **0.30** spell shield: Spell Shield's spell shield blocks Sona's Hymn of Valor. Spell shield for 1.5 s, long enough to use ahead of Hymn of Valor. A spell shield blocks only the first enemy ability that reaches it. (Sivir E Spell Shield → Sona Q Hymn of Valor)
 
-### 4. Bard (net +0.91)
+#### 4. Bard (net +0.91)
 
 - **0.80** untargetable: Tempered Fate makes Bard untargetable, dodging Sona's Crescendo. Untargetable for 2.5 s, long enough to use ahead of Crescendo. (Bard R Tempered Fate → Sona R Crescendo)
 - **0.21** untargetable: Tempered Fate makes Bard untargetable, dodging Sona's Hymn of Valor. Untargetable for 2.5 s, long enough to use ahead of Hymn of Valor. (Bard R Tempered Fate → Sona Q Hymn of Valor)
 
-### 5. Lissandra (net +0.91)
+#### 5. Lissandra (net +0.91)
 
 - **0.80** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Sona's Crescendo. Untargetable for 2.5 s, long enough to use ahead of Crescendo. (Lissandra R Frozen Tomb → Sona R Crescendo)
 - **0.21** untargetable: Frozen Tomb makes Lissandra untargetable, dodging Sona's Hymn of Valor. Untargetable for 2.5 s, long enough to use ahead of Hymn of Valor. (Lissandra R Frozen Tomb → Sona Q Hymn of Valor)
 
-### 6. Xayah (net +0.90)
+#### 6. Xayah (net +0.90)
 
 - **0.80** untargetable: Featherstorm makes Xayah untargetable, dodging Sona's Crescendo. Untargetable for 1.5 s, long enough to use ahead of Crescendo. (Xayah R Featherstorm → Sona R Crescendo)
 - **0.20** untargetable: Featherstorm makes Xayah untargetable, dodging Sona's Hymn of Valor. Untargetable for 1.5 s, long enough to use ahead of Hymn of Valor. (Xayah R Featherstorm → Sona Q Hymn of Valor)
 
-### 7. Aurora (net +0.86)
+#### 7. Aurora (net +0.86)
 
 - **0.80** untargetable: Between Worlds makes Aurora untargetable, dodging Sona's Crescendo. Untargetable for 0.4 s; Crescendo takes 0.67 s to land, enough to react. Does not destroy inbound projectiles. (Aurora R Between Worlds → Sona R Crescendo)
 - **0.12** untargetable: Between Worlds makes Aurora untargetable, dodging Sona's Hymn of Valor. Untargetable for 0.4 s; Hymn of Valor lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. Does not destroy inbound projectiles. (Aurora R Between Worlds → Sona Q Hymn of Valor)
 
-### 8. Yasuo (net +0.84)
+#### 8. Yasuo (net +0.84)
 
 - **0.80** projectile block: Wind Wall blocks Sona's Crescendo, a projectile. Wind Wall for 4 s, long enough to use ahead of Crescendo. (Yasuo W Wind Wall → Sona R Crescendo)
 - **0.45** projectile block: Wind Wall blocks Sona's basic attacks, which are projectiles. Wind Wall lasts 4 s on a 17 s cooldown. (Yasuo W Wind Wall → Sona basic attacks)
 - **0.31** projectile block: Wind Wall blocks Sona's Hymn of Valor, a projectile. Wind Wall for 4 s, long enough to use ahead of Hymn of Valor. (Yasuo W Wind Wall → Sona Q Hymn of Valor)
 - Watch out: Sona's basic attacks reach 375 units farther than Yasuo's (550 vs 175 attack range).
 
-### 9. Braum (net +0.79)
+#### 9. Braum (net +0.79)
 
 - **0.80** projectile block: Unbreakable blocks Sona's Crescendo, a projectile. Unbreakable for 4 s, long enough to use ahead of Crescendo. (Braum E Unbreakable → Sona R Crescendo)
 - **0.58** projectile block: Unbreakable blocks Sona's basic attacks, which are projectiles. Unbreakable lasts 4 s on a 8 s cooldown. (Braum E Unbreakable → Sona basic attacks)
 - **0.45** projectile block: Unbreakable blocks Sona's Hymn of Valor, a projectile. Unbreakable for 4 s, long enough to use ahead of Hymn of Valor. (Braum E Unbreakable → Sona Q Hymn of Valor)
 - Watch out: Sona's basic attacks reach 425 units farther than Braum's (550 vs 125 attack range).
 
-### 10. Fizz (net +0.75)
+#### 10. Fizz (net +0.75)
 
 - **0.80** untargetable: Playful makes Fizz untargetable, dodging Sona's Crescendo. Untargetable for 0.75 s; Crescendo takes 0.67 s to land, enough to react. (Fizz E Playful → Sona R Crescendo)
 - **0.27** untargetable: Playful makes Fizz untargetable, dodging Sona's Hymn of Valor. Untargetable for 0.75 s; Hymn of Valor lands within 0 s, faster than a 0.25 s reaction, so it needs prediction. (Fizz E Playful → Sona Q Hymn of Valor)
 - Watch out: Sona's basic attacks reach 375 units farther than Fizz's (550 vs 175 attack range).
 
-## Full ranking
+### Full ranking
 
 | # | Champion | Net | For | Against | Hard counters |
 |--:|---|--:|--:|--:|---|
