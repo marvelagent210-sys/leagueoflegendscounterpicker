@@ -6,7 +6,7 @@ import { flat, innateStat } from "./util";
 
 const nasus: KitModule = {
   champion: "Nasus",
-  options: { siphoningStacks: { label: "Siphoning Strike stacks by level 20", default: 300 } },
+  options: { siphoningStacks: { label: "Siphoning Strike stacks by level 20", default: 600 } },
   build(kit, options) {
     const innate = kit.ability("Soul Eater");
     const q = kit.ability("Siphoning Strike");

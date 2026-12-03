@@ -22,7 +22,7 @@ function grant(ctx: HookContext, count: number, initial: number): void {
 
 const veigar: KitModule = {
   champion: "Veigar",
-  options: { phenomenalEvilStacks: { label: "Phenomenal Evil stacks before the duel (fresh-duel default, not farmed late-game stacks)", default: 0 } },
+  options: { phenomenalEvilStacks: { label: "Phenomenal Evil stacks by level 20 (about 100 every 10 minutes)", default: 350 } },
   build(kit, options) {
     const initial = options.phenomenalEvilStacks ?? 0;
     if (!Number.isFinite(initial) || initial < 0 || !Number.isInteger(initial)) throw new KitDataError("Veigar", "Phenomenal Evil Power", "starting stacks must be a finite nonnegative integer");
@@ -77,7 +77,7 @@ const veigar: KitModule = {
     const rDamage = (self: Unit, enemy: Unit) => Math.min(evaluate(rMaximum, self, enemy), evaluate(rMinimum, self, enemy) * (1 + (damageCap - 1) * Math.min(1, missingShare(enemy) / missingCap)));
     r.quote("If the target becomes untargetable, dies, or is too far away or no longer in sight during the cast time, this ability will cancel but does not go on cooldown nor pay its cost");
 
-    kit.assume("Phenomenal Evil starts at the explicitly chosen stack count (default 0), grants connected-spell AP after that packet's damage, and grants negated-contact AP without increasing the same packet's damage. The stat budget holds starting stacks fixed instead of forecasting duel-dependent growth.");
+    kit.assume("Phenomenal Evil starts at the chosen stack count (default 350, a level-20 full build's, about 100 every 10 minutes), grants connected-spell AP after that packet's damage, and grants negated-contact AP without increasing the same packet's damage. The stat budget holds starting stacks fixed instead of forecasting duel-dependent growth.");
     kit.assume("Baleful Strike uses the first unlabeled range value, 1050 rather than 990. The duel contains one enemy champion, so the two-target bolt and minion/monster farming stacks are not simulated.");
     kit.assume("Enemy-pet limitations: Baleful Strike does not track pet collisions or its two-enemy piercing allowance, and eligible pet kills do not grant Q stacks. Dark Matter's area splash damages eligible enemy pets even after Veigar dies, without granting champion-contact AP or champion-takedown stacks. The cage's traps affect only the opposing champion.");
     kit.assume("Dark Matter cooldown uses discrete 50-stack thresholds: 8 × 0.9^floor(stacks/50), matching every retained sample. The source does not specify behavior between those samples. Newly gained stacks affect subsequent declarations, not an already-running cooldown.");

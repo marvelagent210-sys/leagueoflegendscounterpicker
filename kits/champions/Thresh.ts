@@ -13,7 +13,10 @@ const SOULS = "thresh:souls", CHARGE = "thresh:chargeStart", SHACKLE = "thresh:s
 type Body = { unit: Unit; pet?: Pet };
 const thresh: KitModule = {
   champion: "Thresh",
-  build(kit) {
+  options: { souls: { label: "Souls collected by level 20 (1 ability power and 1 armor each)", default: 150 } },
+  build(kit, options) {
+    const startingSouls = options.souls ?? 150;
+    if (!Number.isInteger(startingSouls) || startingSouls < 0) throw new Error("Thresh: starting souls must be a whole number, 0 or more");
     const p = kit.ability("I"), q = kit.ability("Q"), w = kit.ability("W"), e = kit.ability("E"), r = kit.ability("R");
     const pPath = "Characters/Thresh/Spells/ThreshPassiveSoulsAbility/ThreshPassiveSouls", qPath = "Characters/Thresh/Spells/ThreshQAbility/ThreshQ", qMissile = "Characters/Thresh/Spells/ThreshQAbility/ThreshQMissile", wPath = "Characters/Thresh/Spells/ThreshWAbility/ThreshW", ePath = "Characters/Thresh/Spells/ThreshEAbility/ThreshE", rPath = "Characters/Thresh/Spells/ThreshRPentaAbility/ThreshRPenta";
     const observeRange = p.field("effectRadius"), soulSeconds = p.quoted("drop a Soul for 8 seconds"), statPerSoul = p.quoted("gains 1 ability power"), epicSouls = p.quoted("Epic monsters drop 2 Souls");
@@ -178,7 +181,8 @@ const thresh: KitModule = {
       if (ordinary?.kind === "cast" && ordinary.ability === "R") return view.mode === "hold" ? { kind: "move", direction: 0 } : view.distance <= view.self.spec.attack.range ? { kind: "attack" } : { kind: "move", direction: 1 };
       return ordinary;
     };
-    kit.assume("Damnation starts with zero souls and no invented pre-duel farming. Actual hostile champion deaths (two for Nunu & Willump), explicitly large minions/monsters and epic monsters produce the pinned drops within 1900. Explicit smaller minions/monsters use one-third expected soul quantity; the unpublished dynamic quota history is not invented. Unclassified summons and champion-class clones are not silently promoted to eligible farm or champion deaths. Drops expire after 8 seconds. With no pinned pickup radius, collection is restricted to confirmed gameplay-body overlap or exact overlap with a placed lantern; unsupported near-pickup distances are omitted.");
+    kit.assume(`Damnation starts with ${startingSouls} souls collected by level 20 (default 150, a level-20 full build's), and adds the duel's own drops.`);
+    kit.assume("Damnation's duel drops: Actual hostile champion deaths (two for Nunu & Willump), explicitly large minions/monsters and epic monsters produce the pinned drops within 1900. Explicit smaller minions/monsters use one-third expected soul quantity; the unpublished dynamic quota history is not invented. Unclassified summons and champion-class clones are not silently promoted to eligible farm or champion deaths. Drops expire after 8 seconds. With no pinned pickup radius, collection is restricted to confirmed gameplay-body overlap or exact overlap with a placed lantern; unsupported near-pickup distances are omitted.");
     kit.assume("Flay's passive starts at zero elapsed charge. Its known 0-to-210% AD endpoints over 10 seconds are linearly interpolated as an explicit charge-curve approximation; souls add the primary 1.7 each rather than the unused 1.5 binary field. Connected blocked attacks reset charge, dodge/parry preserve it; the primary leaves blind/reset unresolved, so failed blinded attacks conservatively preserve charge. The bonus is noncritical proc magic, separate from the ordinary critical physical attack, and triggers on actual health-based pets. No structure or ward body is fabricated.");
     kit.assume("Death Sentence uses the first actual body on its 1100 finite 1900 speed flight with 1040 center collision reach, a full 1.5-second mark separate from tenacity-shortened stun, guarded initial 0.4-second airborne and 2-second actual-hit cooldown refund. The recast is immediate for explicit minion/monster bodies and delayed 0.5 seconds otherwise, accepts untargetable marked bodies, and still respects Thresh's root/ground. Q's two 0.1/.7-second guarded tug clocks are retained, but no pull distance/speed is published; their longitudinal displacement is omitted. Deathly Leap tracks actual targets at the primary estimated 1400 speed, freezes the last location across a 2000 jump and fails beyond the estimated 3000-cast distance. Q preserves axial facing until launch; the intermediate 90-degree animation is not representable on the signed duel axis. These source estimates and omitted tugs are limits, not exact server motion.");
     kit.assume("Dark Passage has a real 0.5-second projectile flight and six-second placed lantern. Thresh and at most one actual allied champion-class body receive one four-second shield on sourced 350-radius entry. Moving beyond 1500 leash returns the lantern and grants Thresh's unclaimed shield, except during Deathly Leap. The source does not supply lantern unit health/pathing radius or allied dash speed, and the duel has no ally-click command; no artificial targetable lantern body, collision radius or automatic ally pickup dash is invented. The sourced 150 pickup radius is retained as evidence only. Ordinary budget values only Thresh's own shield, without a free ally or souls.");
@@ -192,7 +196,7 @@ const thresh: KitModule = {
         damage(self) { const d = derive(self), perAttack = chargedAD * d.ad * Math.min(1, 1 / Math.max(EPSILON, d.attackSpeed * chargeSeconds)); return { magic: perAttack * d.attackSpeed }; },
       },
       hooks: {
-        onStart(ctx) { ctx.memory[SOULS] = 0; ctx.memory[CHARGE] = ctx.tick; },
+        onStart(ctx) { ctx.memory[SOULS] = 0; ctx.memory[CHARGE] = ctx.tick; if (startingSouls > 0) addSouls(ctx, startingSouls); },
         onAttackBeforeDamage(ctx) {
           const fraction = charge(ctx.self, ctx.tick), amount = soulDamage * souls(ctx.self) + chargedAD * derive(ctx.self).ad * fraction;
           ctx.memory[CHARGE] = ctx.tick;

@@ -17,7 +17,7 @@ const champion = (target: Unit) => target.spec.targetClass === "champion" || tar
 
 const swain: KitModule = {
   champion: "Swain",
-  options: { souls: { label: "Actual Soul Fragments collected before the duel", default: 0 } },
+  options: { souls: { label: "Soul Fragments collected by level 20", default: 60 } },
   build(kit, options) {
     const p = kit.ability("Ravenous Flock"), q = kit.ability("Death's Hand"), w = kit.ability("Vision of Empire"), e = kit.ability("Nevermove"), r = kit.ability("Demonic Ascension"), nova = kit.ability("Demonflare");
     const initial = options.souls ?? 0;

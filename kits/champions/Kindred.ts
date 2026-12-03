@@ -17,7 +17,7 @@ const MARKS = "kindred:marks", DREAD = "kindred:dread", VIGOR = "kindred:vigor",
 const kindred: KitModule = {
   champion: "Kindred",
   options: {
-    marks: { label: "Marks of the Kindred collected before the duel (explicit farm/takedown history)", default: 0 },
+    marks: { label: "Marks of the Kindred collected by level 20", default: 10 },
     targetMarked: { label: "Enemy champion already hunted before the duel (0/1)", default: 0 },
   },
   build(kit, options) {

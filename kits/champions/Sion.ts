@@ -14,7 +14,7 @@ const FRENZY = "Glory in Death";
 const sion: KitModule = {
   champion: "Sion",
   options: {
-    soulFurnaceHealth: { label: "Soul Furnace bonus health by level 20 (4 per kill, 15 per large kill or champion takedown)", default: 1000 },
+    soulFurnaceHealth: { label: "Soul Furnace bonus health by level 20 (4 per kill, 15 per large kill or champion takedown)", default: 1800 },
   },
   build(kit, options) {
     const glory = kit.ability("Glory in Death");

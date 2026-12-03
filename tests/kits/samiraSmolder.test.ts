@@ -16,7 +16,7 @@ import { standStill } from "../sim/helpers";
 import { fighter } from "../sim/kits";
 
 const samira = compileKit(championData("Samira"), records("Samira"), Samira);
-const smolder = compileKit(championData("Smolder"), records("Smolder"), Smolder);
+const smolder = compileKit(championData("Smolder"), records("Smolder"), Smolder, { dragonPractice: 225 });
 const ability = (spec: FighterSpec, key: string) => spec.abilities.find((a) => a.key === key)!;
 const configured = (count: number) => compileKit(championData("Smolder"), records("Smolder"), Smolder, { dragonPractice: count }).spec;
 function arena(spec: FighterSpec, distance = 300, bonus: FighterSpec["bonus"] = { ad: 100 }) {

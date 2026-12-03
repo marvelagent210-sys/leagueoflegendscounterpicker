@@ -19,7 +19,7 @@ type Body = { target: Unit; pet?: Pet };
 
 const sona: KitModule = {
   champion: "Sona",
-  options: { accelerando: { label: "Accelerando stacks already earned (0–120)", default: 0 } },
+  options: { accelerando: { label: "Accelerando stacks already earned (0–120)", default: 120 } },
   build(kit, options) {
     const p = kit.ability("Power Chord"), q = kit.ability("Hymn of Valor"), w = kit.ability("Aria of Perseverance"), e = kit.ability("Song of Celerity"), r = kit.ability("Crescendo");
     const cap = p.quoted("stacking up to 120 times"), perStack = p.quoted("0.5 basic ability haste"), refund = p.quoted("by 1.5 seconds each time"), chordCap = p.quoted("At 3 stacks"), global = p.quoted("0.5-second global cooldown"), auraTime = p.quoted("a unique aura for 3 seconds");

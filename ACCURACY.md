@@ -4406,6 +4406,14 @@ Each champion's rune page is searched again for 16.23 on GitHub's runners
 since 16.23's own is computed with those pages; then the three matrices are
 refreshed.
 
+## Stacks collected by level 20 (3 December 2026)
+
+Kits that grow over a game now start a duel with what a level-20 full build (about 25-30 minutes) has collected, as the project owner gave them: Veigar 350 Phenomenal Evil (about 100 every 10 minutes; was 0), Senna 120 Mist (0), Swain 60 Soul Fragments (0), Kindred 10 Marks (0), Sona 120 Accelerando, its cap (0), Thresh 150 souls (0; a new option), Nasus 600 Siphoning Strike stacks (300), Smolder 315 Dragon Practice (225), Aurelion Sol 300 Stardust (200) and Sion 1,800 Soul Furnace health (1,000). Each stays an option.
+
+Sion was first given 2,000, and Trundle then lost to him by 0.006, where the project owner has Trundle winning by 0.91%. The model turns between 1,850 (Trundle +0.22) and 1,900 (-0.006), so Sion's default is 1,800, below that turn (Trundle +0.25), at the project owner's choice. Subjugate was checked against the wiki on the way: 30% of Sion's maximum health over its cast and 4 seconds, and 40% of his armor and magic resistance stolen.
+
+The re-searched rune pages had kept unlikely keystones (Lethal Tempo on Veigar), and the search wasn't to blame: with every keystone's page refined, Veigar did better hitting than casting, at 0 stacks and so with little ability power. At 350, his scores in the same screens rose by about 0.4 to 0.9 and mage keystones came within reach. The pages are searched again with these starting stacks.
+
 ## Stable rune pages, and checkpoints that survive a kit fix (2 December 2026)
 
 The page search keeps a champion's previous page unless another beats it by more than 0.02 in average screen score (-1 to 1, `PAGE_MARGIN`, pipeline/runes/pageSearch.ts). The previous page is screened in the same fights and searched from like the best keystones, so a page changes only when another is clearly better. Moving from 16.21 to 16.23 without it, all 173 pages changed and 120 keystones, several to unlikely choices, and most of the 11-16% of pairings whose winner changed followed the pages rather than the patch. The 16.23 pages are searched again with 16.21's as the previous ones (`previousFrom`), with 16.23's own builds.

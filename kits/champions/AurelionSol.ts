@@ -15,7 +15,7 @@ import { fieldAt, ticks } from "./util";
 
 const aurelionSol: KitModule = {
   champion: "AurelionSol",
-  options: { stardust: { label: "Stardust gathered by level 20", default: 200 } },
+  options: { stardust: { label: "Stardust gathered by level 20", default: 300 } },
   build(kit, options) {
     const p = kit.ability("Cosmic Creator");
     const q = kit.ability("Breath of Light");

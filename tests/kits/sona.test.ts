@@ -17,7 +17,7 @@ import { fighter } from "../sim/kits";
 import { championData, kit, records } from "./helpers";
 
 const idle: Behavior = () => undefined;
-const compile = (options: Record<string, number> = {}) => compileKit(championData("Sona"), records("Sona"), Sona, options);
+const compile = (options: Record<string, number> = {}) => compileKit(championData("Sona"), records("Sona"), Sona, { accelerando: 0, ...options });
 const compiled = compile(), spell = (key: string, spec = compiled.spec) => spec.abilities.find(a => a.key === key)!;
 const arena = (distance = 400, bonus: BonusStats = {}, spec: FighterSpec = compiled.spec) => {
   const world = createWorld({ fighters: [{ ...spec, base: { ...spec.base, hpRegen: 0, resourceRegen: 0 }, bonus }, fighter({ base: { hp: 100000, armor: 0, mr: 0, moveSpeed: 0 } })], distance: 0, modes: ["idle", "idle"], settings: { log: true, maxSeconds: 60 } });
