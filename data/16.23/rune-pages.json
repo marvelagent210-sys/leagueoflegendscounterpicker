@@ -285,27 +285,27 @@
   },
   "AurelionSol": {
    "page": {
-    "primaryPathId": 8400,
-    "secondaryPathId": 8100,
+    "primaryPathId": 8200,
+    "secondaryPathId": 8400,
     "primary": [
-     8437,
-     8463,
-     8429,
-     8451
+     8992,
+     8275,
+     8210,
+     8236
     ],
     "secondary": [
-     8139,
-     8106
+     8473,
+     8453
     ],
     "shards": [
-     5008,
-     5001,
-     5001
+     5007,
+     5010,
+     5011
     ]
    },
-   "score": -0.6896,
+   "score": -0.5902,
    "screened": 141,
-   "inputs": "f1f786755fb92ee70fef6fe95ad01979fb1c929c074ec87aea6dcaae75d5f759"
+   "inputs": "577b2bcbfaf44c6a756ed81b9e359687178abedf4aa0dc65ec7ef2c9cf18554e"
   },
   "Aurora": {
    "page": {
@@ -1608,24 +1608,24 @@
     "primaryPathId": 8000,
     "secondaryPathId": 8400,
     "primary": [
-     8008,
+     8010,
      9101,
      9103,
-     8299
+     8014
     ],
     "secondary": [
-     8473,
-     8451
+     8429,
+     8242
     ],
     "shards": [
      5008,
-     5001,
-     5011
+     5008,
+     5013
     ]
    },
-   "score": 0.1159,
+   "score": 0.5168,
    "screened": 141,
-   "inputs": "ae76ded26692c06e5bc17ef5f29a29ba627c654837c2de027eb0d5cdbe5c1bd8"
+   "inputs": "b7a3f1bffd2d79bf815fb2f9e1a5fe5b49355fc23d8e89ab81b94a3932768d86"
   },
   "Kled": {
    "page": {
@@ -2184,10 +2184,10 @@
     "primaryPathId": 8000,
     "secondaryPathId": 8400,
     "primary": [
-     8008,
+     8021,
      9101,
-     9103,
-     8017
+     9105,
+     8014
     ],
     "secondary": [
      8473,
@@ -2195,13 +2195,13 @@
     ],
     "shards": [
      5008,
-     5008,
-     5011
+     5001,
+     5013
     ]
    },
-   "score": 1.1288,
-   "screened": 142,
-   "inputs": "ad27bbaab2d85d1beb96dd39775fb2859854287c9f339c2b9258830f218f9315"
+   "score": 1.1698,
+   "screened": 106,
+   "inputs": "6bd3c5a9d9496b60991aed4548c82fe45dd1e4db4e44f2ffd34f561b3ae49e1a"
   },
   "Nautilus": {
    "page": {
@@ -2830,26 +2830,26 @@
   "Senna": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8400,
     "primary": [
      8010,
      9101,
-     9105,
+     9103,
      8299
     ],
     "secondary": [
-     8234,
-     8237
+     8444,
+     8242
     ],
     "shards": [
-     5008,
+     5005,
      5008,
      5011
     ]
    },
-   "score": -0.0117,
+   "score": 1.0239,
    "screened": 142,
-   "inputs": "8602174dea4e5f65df0204ee2049ea14ba6269da6557a722ce795e7e4c0ed4a8"
+   "inputs": "91d8ed9b82a44590c912fd714395e244add7f6922da9affa0619fca9d69372d2"
   },
   "Seraphine": {
    "page": {
@@ -3001,23 +3001,23 @@
     "secondaryPathId": 8200,
     "primary": [
      8010,
-     9111,
+     9101,
      9103,
-     8014
+     8299
     ],
     "secondary": [
-     8210,
-     8236
+     8275,
+     8210
     ],
     "shards": [
      5005,
-     5001,
+     5008,
      5013
     ]
    },
-   "score": 0.0606,
+   "score": 0.2828,
    "screened": 141,
-   "inputs": "bc6aeec430f5c2c8ada35a4268f56ce201dab26753468b76e227df9135661803"
+   "inputs": "47a5882299c3e2222f7ae2e2dcd77b478ce770818f6976ca5ec51e75da327bd5"
   },
   "Sivir": {
    "page": {
@@ -3069,27 +3069,27 @@
   },
   "Smolder": {
    "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8400,
+    "primaryPathId": 8200,
+    "secondaryPathId": 8000,
     "primary": [
-     8008,
-     9101,
-     9103,
-     8299
+     8230,
+     8275,
+     8210,
+     8236
     ],
     "secondary": [
-     8429,
-     8242
+     9104,
+     8299
     ],
     "shards": [
      5008,
-     5008,
+     5001,
      5011
     ]
    },
-   "score": 0.8967,
-   "screened": 142,
-   "inputs": "8f5bf56442ec062903a6c6a26a3453af3bcd236c3187dc2fce3f70dc0e252881"
+   "score": 0.9976,
+   "screened": 141,
+   "inputs": "9c51215e286608a0a0b048ddcca8f009ae18bea44fc1bd4e296cfd87c69dce6f"
   },
   "Sona": {
    "page": {
@@ -3098,7 +3098,7 @@
     "primary": [
      8008,
      9101,
-     9103,
+     9104,
      8299
     ],
     "secondary": [
@@ -3111,9 +3111,9 @@
      5001
     ]
    },
-   "score": 0.0576,
+   "score": 0.231,
    "screened": 141,
-   "inputs": "2b6457b5f3c78255831be23511000e211425c2025335915f292e10ad4bc2b874"
+   "inputs": "2f085a992e3a9ec319799c080d40581ed8170be2c465f60489b3c9a009b2d687"
   },
   "Soraka": {
    "page": {
@@ -3142,26 +3142,26 @@
   "Swain": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8400,
     "primary": [
      8008,
-     8009,
+     9101,
      9103,
-     8299
+     8014
     ],
     "secondary": [
-     8210,
-     8236
+     8429,
+     8453
     ],
     "shards": [
-     5008,
-     5008,
-     5001
+     5005,
+     5001,
+     5011
     ]
    },
-   "score": 0.0668,
-   "screened": 142,
-   "inputs": "2126bf291ae5bfcdaf7d1bc51cd04ebedef95dd4d1e8d1fee6c879859c710f74"
+   "score": 0.2652,
+   "screened": 141,
+   "inputs": "af0576672c6a180096e0272ddad4cbff243767b55fa2e6291a91f972236b756c"
   },
   "Sylas": {
    "page": {
@@ -3333,27 +3333,27 @@
   },
   "Thresh": {
    "page": {
-    "primaryPathId": 8000,
-    "secondaryPathId": 8100,
+    "primaryPathId": 8400,
+    "secondaryPathId": 8000,
     "primary": [
-     8005,
-     9101,
+     8439,
+     8463,
+     8429,
+     8451
+    ],
+    "secondary": [
      9104,
      8299
     ],
-    "secondary": [
-     8126,
-     8105
-    ],
     "shards": [
+     5005,
      5008,
-     5008,
-     5001
+     5011
     ]
    },
-   "score": -0.9159,
+   "score": 0.2685,
    "screened": 141,
-   "inputs": "b5fe963993ce8da546d207a7d243d127d0f648d761861f630d7b746eed5bf2e6"
+   "inputs": "e7c1d1979e4622928ac09d46fef0a57fffba230313b5dd32470f8a01fae3a5eb"
   },
   "Tristana": {
    "page": {
@@ -3574,26 +3574,26 @@
   "Veigar": {
    "page": {
     "primaryPathId": 8000,
-    "secondaryPathId": 8200,
+    "secondaryPathId": 8400,
     "primary": [
-     8008,
+     8005,
      9101,
      9103,
      8299
     ],
     "secondary": [
-     8210,
-     8236
+     8429,
+     8242
     ],
     "shards": [
-     5007,
+     5008,
      5001,
-     5001
+     5013
     ]
    },
-   "score": 0.2302,
-   "screened": 141,
-   "inputs": "a7d448db0b3c7862683dea5b7d349ac65dc6167150307c361ed436e98356ce7d"
+   "score": 0.6801,
+   "screened": 142,
+   "inputs": "92d50437e267ce2b44638bbcb1a355176950ddae3254ff33cdd07bd0818affaf"
   },
   "Velkoz": {
    "page": {
