@@ -350,7 +350,7 @@ game formula supplies 19-20; "confirmed"/"differs": the wiki defines 19-20 and t
 What the duel simulator fights with (`kits/champions/Sion.ts`): values come from pinned wiki and versioned game-data records at level 20. Interpretations and missing evidence are listed under assumptions. Ratios are fractions of the stat (60% AD is 0.6 × AD).
 
 - Basic attack: range 175, melee.
-- Options: soulFurnaceHealth = 1000.
+- Options: soulFurnaceHealth = 1800.
 
 | Key | Ability | Cooldown (s) | Cast time (s) | Cost | Delivery | On the enemy | On itself |
 |---|---|--:|--:|---|---|---|---|
@@ -366,7 +366,7 @@ Effects marked by a mark or a role are completed by the kit's hooks (see the kit
 
 ### Assumptions
 
-- Soul Furnace bonus health by level 20 (4 per kill, 15 per large kill or champion takedown): 1000.
+- Soul Furnace bonus health by level 20 (4 per kill, 15 per large kill or champion takedown): 1800.
 - Glory in Death counts as Sion's death: if he then kills the enemy, both have died. The frenzy fights on to the end, its health draining from 0.264 s after it rises.
 - Death Surge's 67% movement speed decays evenly to nothing over 2.376 s.
 - Decimating Smash is tapped, charged 1 s or charged the full 2 s: the longest the enemy can't walk out of (its center past 850 units, after reacting), the full charge only on an enemy held or slowed; never while getting away.

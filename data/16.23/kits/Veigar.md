@@ -168,7 +168,7 @@ Cooldowns and costs of each slot's main ability, wiki vs game files:
 What the duel simulator fights with (`kits/champions/Veigar.ts`): values come from pinned wiki and versioned game-data records at level 20. Interpretations and missing evidence are listed under assumptions. Ratios are fractions of the stat (60% AD is 0.6 × AD).
 
 - Basic attack: range 550, missile at 1500/s.
-- Options: phenomenalEvilStacks = 0.
+- Options: phenomenalEvilStacks = 350.
 
 | Key | Ability | Cooldown (s) | Cast time (s) | Cost | Delivery | On the enemy | On itself |
 |---|---|--:|--:|---|---|---|---|
@@ -181,8 +181,8 @@ Effects marked by a mark or a role are completed by the kit's hooks (see the kit
 
 ### Assumptions
 
-- Phenomenal Evil stacks before the duel (fresh-duel default, not farmed late-game stacks): 0.
-- Phenomenal Evil starts at the explicitly chosen stack count (default 0), grants connected-spell AP after that packet's damage, and grants negated-contact AP without increasing the same packet's damage. The stat budget holds starting stacks fixed instead of forecasting duel-dependent growth.
+- Phenomenal Evil stacks by level 20 (about 100 every 10 minutes): 350.
+- Phenomenal Evil starts at the chosen stack count (default 350, a level-20 full build's, about 100 every 10 minutes), grants connected-spell AP after that packet's damage, and grants negated-contact AP without increasing the same packet's damage. The stat budget holds starting stacks fixed instead of forecasting duel-dependent growth.
 - Baleful Strike uses the first unlabeled range value, 1050 rather than 990. The duel contains one enemy champion, so the two-target bolt and minion/monster farming stacks are not simulated.
 - Enemy-pet limitations: Baleful Strike does not track pet collisions or its two-enemy piercing allowance, and eligible pet kills do not grant Q stacks. Dark Matter's area splash damages eligible enemy pets even after Veigar dies, without granting champion-contact AP or champion-takedown stacks. The cage's traps affect only the opposing champion.
 - Dark Matter cooldown uses discrete 50-stack thresholds: 8 × 0.9^floor(stacks/50), matching every retained sample. The source does not specify behavior between those samples. Newly gained stacks affect subsequent declarations, not an already-running cooldown.
@@ -191,7 +191,7 @@ Effects marked by a mark or a role are completed by the kit's hooks (see the kit
 - Primordial Burst uses continuous interpolation between the retained missing-health samples, capped at twice minimum damage at two-thirds missing health, with current AP/HP read at impact. Its missile speed is absent from the pinned record; 1500 units/s is an explicit simulation assumption, retaining homing travel and projectile-blocker counterplay.
 - Takedown AP is recorded once when Veigar's damage kills or triggers a death continuation. Baleful Strike's extra kill stack is credited then but its AP is applied on the next tick; a later last hit of an already-counted death continuation does not grant another Q kill bonus in this model. Credit from a third-party/non-damage death is not simulated.
 - After the simulator's skillshot branch limit, expected-value Q/W contacts grant the same expected fraction of passive AP as their hit share; the resulting fractional expected stacks are a simulation approximation rather than an in-game stack count.
-- The duel policy aims a cage boundary across the rival, follows a lasting stun with Dark Matter, and uses Primordial Burst in all-in/kiting modes from one-third missing health or when lethal. Short trades and return-fire mode retain the simulator's no-ultimate policy; a fleeing Veigar only uses a cage against a nearby pursuer.
+- The duel policy aims a cage boundary across the rival, holds Dark Matter while a cast cage stands and hasn't caught the rival (standing still until it rises), follows a lasting stun with Dark Matter, and uses Primordial Burst in all-in/kiting modes from one-third missing health or when lethal. Short trades and return-fire mode retain the simulator's no-ultimate policy; a fleeing Veigar only uses a cage against a nearby pursuer.
 
 ### Source values read (48)
 

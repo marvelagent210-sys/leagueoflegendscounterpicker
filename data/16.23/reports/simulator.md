@@ -8,179 +8,179 @@ Each champion's average score against the others (−1 to +1).
 
 | # | Champion | Average |
 |--:|---|--:|
-| 1 | Nasus | +0.74 |
-| 2 | Yorick | +0.74 |
+| 1 | Nasus | +0.80 |
+| 2 | Yorick | +0.75 |
 | 3 | Fiora | +0.73 |
-| 4 | Vayne | +0.73 |
-| 5 | K'Sante | +0.72 |
-| 6 | Jax | +0.71 |
-| 7 | Trundle | +0.68 |
-| 8 | Dr. Mundo | +0.66 |
-| 9 | Kog'Maw | +0.64 |
-| 10 | Poppy | +0.61 |
-| 11 | Shyvana | +0.61 |
-| 12 | Aphelios | +0.61 |
-| 13 | Lulu | +0.58 |
-| 14 | Yasuo | +0.54 |
-| 15 | Ashe | +0.52 |
-| 16 | Kayle | +0.52 |
-| 17 | Teemo | +0.51 |
-| 18 | Olaf | +0.50 |
-| 19 | Darius | +0.50 |
-| 20 | Tryndamere | +0.49 |
-| 21 | Zaahen | +0.48 |
-| 22 | Udyr | +0.47 |
-| 23 | Ivern | +0.45 |
-| 24 | Corki | +0.44 |
-| 25 | Braum | +0.43 |
-| 26 | Xayah | +0.41 |
-| 27 | Gwen | +0.40 |
-| 28 | Taric | +0.40 |
-| 29 | Yunara | +0.38 |
-| 30 | Volibear | +0.37 |
-| 31 | Wukong | +0.36 |
-| 32 | Gangplank | +0.35 |
-| 33 | Camille | +0.34 |
-| 34 | Xin Zhao | +0.34 |
-| 35 | Master Yi | +0.34 |
-| 36 | Diana | +0.31 |
-| 37 | Kled | +0.30 |
-| 38 | Kalista | +0.30 |
-| 39 | Bel'Veth | +0.30 |
-| 40 | Warwick | +0.29 |
-| 41 | Sion | +0.29 |
-| 42 | Malphite | +0.29 |
-| 43 | Nocturne | +0.28 |
-| 44 | Quinn | +0.28 |
-| 45 | Sett | +0.28 |
-| 46 | Heimerdinger | +0.27 |
-| 47 | Renekton | +0.27 |
-| 48 | Tahm Kench | +0.27 |
-| 49 | Twisted Fate | +0.26 |
-| 50 | Aatrox | +0.25 |
-| 51 | Mordekaiser | +0.24 |
-| 52 | Gnar | +0.23 |
-| 53 | Lee Sin | +0.23 |
-| 54 | Jayce | +0.21 |
-| 55 | Rammus | +0.21 |
-| 56 | Illaoi | +0.20 |
-| 57 | Kai'Sa | +0.19 |
-| 58 | Pantheon | +0.19 |
-| 59 | Anivia | +0.19 |
-| 60 | Zac | +0.19 |
-| 61 | Orianna | +0.18 |
-| 62 | Zeri | +0.18 |
-| 63 | Neeko | +0.17 |
-| 64 | Nilah | +0.17 |
-| 65 | Tristana | +0.17 |
-| 66 | Annie | +0.17 |
-| 67 | Vi | +0.14 |
-| 68 | Maokai | +0.13 |
-| 69 | Cassiopeia | +0.12 |
-| 70 | Viego | +0.12 |
-| 71 | Cho'Gath | +0.12 |
-| 72 | Karma | +0.11 |
-| 73 | Aurora | +0.09 |
-| 74 | Alistar | +0.09 |
-| 75 | Riven | +0.09 |
-| 76 | Garen | +0.08 |
-| 77 | Yone | +0.07 |
-| 78 | Jhin | +0.05 |
-| 79 | Kennen | +0.05 |
-| 80 | Jinx | +0.04 |
-| 81 | Rumble | +0.04 |
-| 82 | Azir | +0.03 |
-| 83 | Rengar | +0.03 |
-| 84 | Draven | +0.03 |
-| 85 | Irelia | +0.03 |
-| 86 | Zilean | +0.03 |
-| 87 | Milio | +0.02 |
-| 88 | Graves | +0.02 |
-| 89 | Miss Fortune | +0.02 |
-| 90 | Ambessa | +0.00 |
-| 91 | Kayn | −0.02 |
-| 92 | Hwei | −0.02 |
-| 93 | Samira | −0.02 |
-| 94 | Smolder | −0.02 |
-| 95 | Sivir | −0.03 |
-| 96 | Jarvan IV | −0.03 |
-| 97 | Fizz | −0.03 |
-| 98 | Elise | −0.03 |
-| 99 | Vel'Koz | −0.03 |
-| 100 | Lucian | −0.06 |
-| 101 | Rell | −0.07 |
-| 102 | Shen | −0.07 |
-| 103 | Gragas | −0.07 |
-| 104 | Sylas | −0.08 |
-| 105 | Morgana | −0.08 |
-| 106 | Kassadin | −0.08 |
-| 107 | Kindred | −0.10 |
-| 108 | Varus | −0.10 |
-| 109 | Rakan | −0.10 |
-| 110 | Leona | −0.10 |
-| 111 | Brand | −0.11 |
-| 112 | Caitlyn | −0.11 |
-| 113 | Ezreal | −0.12 |
-| 114 | Urgot | −0.12 |
-| 115 | Twitch | −0.12 |
-| 116 | Lillia | −0.14 |
-| 117 | Zed | −0.14 |
-| 118 | Ornn | −0.15 |
-| 119 | Skarner | −0.17 |
-| 120 | Sejuani | −0.18 |
-| 121 | Singed | −0.18 |
-| 122 | Swain | −0.19 |
-| 123 | Galio | −0.19 |
-| 124 | Mel | −0.20 |
+| 4 | Trundle | +0.72 |
+| 5 | Vayne | +0.69 |
+| 6 | K'Sante | +0.66 |
+| 7 | Kayle | +0.66 |
+| 8 | Jax | +0.66 |
+| 9 | Shyvana | +0.63 |
+| 10 | Kog'Maw | +0.61 |
+| 11 | Tryndamere | +0.61 |
+| 12 | Dr. Mundo | +0.61 |
+| 13 | Poppy | +0.56 |
+| 14 | Ashe | +0.50 |
+| 15 | Lulu | +0.50 |
+| 16 | Darius | +0.50 |
+| 17 | Aphelios | +0.49 |
+| 18 | Udyr | +0.48 |
+| 19 | Zaahen | +0.48 |
+| 20 | Teemo | +0.48 |
+| 21 | Ivern | +0.46 |
+| 22 | Volibear | +0.46 |
+| 23 | Olaf | +0.45 |
+| 24 | Nocturne | +0.43 |
+| 25 | Kalista | +0.42 |
+| 26 | Gangplank | +0.41 |
+| 27 | Camille | +0.41 |
+| 28 | Sion | +0.40 |
+| 29 | Yasuo | +0.39 |
+| 30 | Wukong | +0.39 |
+| 31 | Xin Zhao | +0.37 |
+| 32 | Taric | +0.37 |
+| 33 | Warwick | +0.36 |
+| 34 | Corki | +0.36 |
+| 35 | Bel'Veth | +0.36 |
+| 36 | Gwen | +0.35 |
+| 37 | Malphite | +0.35 |
+| 38 | Quinn | +0.35 |
+| 39 | Kled | +0.34 |
+| 40 | Mordekaiser | +0.32 |
+| 41 | Zac | +0.31 |
+| 42 | Orianna | +0.31 |
+| 43 | Braum | +0.31 |
+| 44 | Heimerdinger | +0.30 |
+| 45 | Senna | +0.28 |
+| 46 | Master Yi | +0.27 |
+| 47 | Graves | +0.27 |
+| 48 | Twisted Fate | +0.27 |
+| 49 | Nilah | +0.26 |
+| 50 | Renekton | +0.24 |
+| 51 | Aatrox | +0.23 |
+| 52 | Sett | +0.22 |
+| 53 | Annie | +0.20 |
+| 54 | Kindred | +0.20 |
+| 55 | Gnar | +0.20 |
+| 56 | Irelia | +0.19 |
+| 57 | Tristana | +0.19 |
+| 58 | Xayah | +0.17 |
+| 59 | Zeri | +0.17 |
+| 60 | Illaoi | +0.16 |
+| 61 | Cho'Gath | +0.16 |
+| 62 | Garen | +0.15 |
+| 63 | Rakan | +0.15 |
+| 64 | Varus | +0.14 |
+| 65 | Tahm Kench | +0.13 |
+| 66 | Alistar | +0.12 |
+| 67 | Pantheon | +0.12 |
+| 68 | Viego | +0.12 |
+| 69 | Lee Sin | +0.12 |
+| 70 | Draven | +0.12 |
+| 71 | Riven | +0.11 |
+| 72 | Jayce | +0.10 |
+| 73 | Swain | +0.10 |
+| 74 | Neeko | +0.10 |
+| 75 | Smolder | +0.09 |
+| 76 | Ambessa | +0.08 |
+| 77 | Diana | +0.08 |
+| 78 | Karma | +0.07 |
+| 79 | Yunara | +0.07 |
+| 80 | Sivir | +0.04 |
+| 81 | Kennen | +0.03 |
+| 82 | Aurora | +0.03 |
+| 83 | Milio | +0.03 |
+| 84 | Yone | +0.03 |
+| 85 | Maokai | +0.01 |
+| 86 | Shen | +0.00 |
+| 87 | Anivia | +0.00 |
+| 88 | Azir | +0.00 |
+| 89 | Sylas | −0.01 |
+| 90 | Rengar | −0.02 |
+| 91 | Jinx | −0.02 |
+| 92 | Ezreal | −0.03 |
+| 93 | Jhin | −0.03 |
+| 94 | Elise | −0.03 |
+| 95 | Miss Fortune | −0.03 |
+| 96 | Zilean | −0.04 |
+| 97 | Rammus | −0.04 |
+| 98 | Kai'Sa | −0.05 |
+| 99 | Jarvan IV | −0.05 |
+| 100 | Samira | −0.05 |
+| 101 | Gragas | −0.06 |
+| 102 | Thresh | −0.06 |
+| 103 | Cassiopeia | −0.06 |
+| 104 | Caitlyn | −0.08 |
+| 105 | Rumble | −0.08 |
+| 106 | Fizz | −0.08 |
+| 107 | Kayn | −0.08 |
+| 108 | Vel'Koz | −0.09 |
+| 109 | Rek'Sai | −0.10 |
+| 110 | Hwei | −0.11 |
+| 111 | Leona | −0.11 |
+| 112 | Kassadin | −0.11 |
+| 113 | Morgana | −0.11 |
+| 114 | Mel | −0.11 |
+| 115 | Urgot | −0.12 |
+| 116 | Vi | −0.14 |
+| 117 | Sejuani | −0.14 |
+| 118 | Sona | −0.15 |
+| 119 | Lillia | −0.16 |
+| 120 | Lucian | −0.17 |
+| 121 | Ornn | −0.18 |
+| 122 | Singed | −0.18 |
+| 123 | Brand | −0.20 |
+| 124 | Skarner | −0.21 |
 | 125 | Briar | −0.23 |
-| 126 | Akshan | −0.23 |
-| 127 | Amumu | −0.25 |
-| 128 | Malzahar | −0.25 |
-| 129 | Shaco | −0.27 |
-| 130 | Ziggs | −0.29 |
-| 131 | Bard | −0.29 |
-| 132 | Ekko | −0.30 |
-| 133 | Rek'Sai | −0.31 |
-| 134 | Syndra | −0.34 |
-| 135 | Janna | −0.35 |
-| 136 | Sona | −0.37 |
-| 137 | Ryze | −0.39 |
-| 138 | Lux | −0.40 |
-| 139 | Zoe | −0.40 |
-| 140 | Aurelion Sol | −0.40 |
-| 141 | Nautilus | −0.41 |
-| 142 | Naafiri | −0.41 |
-| 143 | Nidalee | −0.42 |
-| 144 | Fiddlesticks | −0.43 |
-| 145 | Ahri | −0.43 |
-| 146 | Nami | −0.47 |
-| 147 | Soraka | −0.48 |
-| 148 | Zyra | −0.48 |
-| 149 | Hecarim | −0.49 |
-| 150 | Karthus | −0.49 |
-| 151 | Akali | −0.50 |
-| 152 | Viktor | −0.51 |
-| 153 | Kha'Zix | −0.52 |
-| 154 | Talon | −0.53 |
-| 155 | Vex | −0.54 |
-| 156 | Senna | −0.55 |
-| 157 | Seraphine | −0.55 |
-| 158 | Nunu & Willump | −0.56 |
-| 159 | Renata Glasc | −0.57 |
-| 160 | Lissandra | −0.59 |
-| 161 | Blitzcrank | −0.60 |
-| 162 | Xerath | −0.60 |
-| 163 | Evelynn | −0.63 |
-| 164 | LeBlanc | −0.64 |
-| 165 | Veigar | −0.65 |
-| 166 | Locke | −0.68 |
-| 167 | Vladimir | −0.69 |
-| 168 | Qiyana | −0.70 |
-| 169 | Katarina | −0.70 |
-| 170 | Taliyah | −0.73 |
-| 171 | Thresh | −0.76 |
-| 172 | Pyke | −0.78 |
-| 173 | Yuumi | −0.79 |
+| 126 | Zed | −0.23 |
+| 127 | Bard | −0.24 |
+| 128 | Galio | −0.25 |
+| 129 | Ziggs | −0.26 |
+| 130 | Twitch | −0.26 |
+| 131 | Akshan | −0.29 |
+| 132 | Rell | −0.29 |
+| 133 | Malzahar | −0.32 |
+| 134 | Amumu | −0.32 |
+| 135 | Janna | −0.34 |
+| 136 | Lux | −0.34 |
+| 137 | Zoe | −0.35 |
+| 138 | Nautilus | −0.36 |
+| 139 | Aurelion Sol | −0.37 |
+| 140 | Fiddlesticks | −0.38 |
+| 141 | Ekko | −0.39 |
+| 142 | Hecarim | −0.39 |
+| 143 | Veigar | −0.39 |
+| 144 | Syndra | −0.41 |
+| 145 | Akali | −0.43 |
+| 146 | Shaco | −0.43 |
+| 147 | Viktor | −0.46 |
+| 148 | Ryze | −0.49 |
+| 149 | Karthus | −0.49 |
+| 150 | Locke | −0.50 |
+| 151 | Naafiri | −0.51 |
+| 152 | Zyra | −0.51 |
+| 153 | Nidalee | −0.52 |
+| 154 | Nami | −0.53 |
+| 155 | Soraka | −0.54 |
+| 156 | Ahri | −0.55 |
+| 157 | Kha'Zix | −0.56 |
+| 158 | Lissandra | −0.57 |
+| 159 | Nunu & Willump | −0.58 |
+| 160 | Vex | −0.62 |
+| 161 | Seraphine | −0.63 |
+| 162 | Katarina | −0.63 |
+| 163 | Vladimir | −0.64 |
+| 164 | Qiyana | −0.65 |
+| 165 | Xerath | −0.65 |
+| 166 | Evelynn | −0.65 |
+| 167 | Talon | −0.68 |
+| 168 | Renata Glasc | −0.68 |
+| 169 | LeBlanc | −0.70 |
+| 170 | Blitzcrank | −0.72 |
+| 171 | Taliyah | −0.74 |
+| 172 | Pyke | −0.76 |
+| 173 | Yuumi | −0.76 |
 
 ## Golden matchups
 
@@ -188,77 +188,77 @@ Kit-driven expectations (tests/golden/matchups.ts), drafted for review. Margins:
 
 | Expected | Margin | Score | Status | Why |
 |---|---|--:|---|---|
-| Poppy beats Riven | clear | +0.87 | holds | Steadfast Presence stops Broken Wings and Valor, which carry Riven's damage. |
+| Poppy beats Riven | clear | +0.86 | holds | Steadfast Presence stops Broken Wings and Valor, which carry Riven's damage. |
 | Poppy beats Irelia | clear | +0.83 | holds | Steadfast Presence stops Bladesurge. |
-| Poppy beats Yasuo | slight | −0.48 | **fails** | Steadfast Presence stops Sweeping Blade. |
+| Poppy beats Yasuo | slight | +0.37 | holds | Steadfast Presence stops Sweeping Blade. |
 | Poppy beats Yone | slight | +0.83 | holds | Steadfast Presence stops Mortal Steel's third-cast dash. |
-| Poppy beats Camille | slight | +0.87 | holds | Steadfast Presence stops Wall Dive. |
-| Poppy beats Fiora | slight | +0.79 | holds (marked disputed) | Steadfast Presence stops Lunge. *Disputed:* Fiora wins every all-in (-0.74). Poppy's damage is all physical, and with penetration capped the budget answers it with 5,600 gold of armor (406 in all), while Poppy spends hers on damage rather than health: her opening crowd control wears off with Fiora barely scratched. |
-| Poppy beats Kled | clear | +0.84 | holds | Steadfast Presence stops Jousting's dashes and Chaaaaaaaarge!!!'s final dash. |
-| Poppy beats Akali | clear | +0.87 | holds | Steadfast Presence stops Shuriken Flip's dash back in and both of Perfect Execution's dashes. |
-| Poppy beats Gnar | slight | +0.82 | holds | Steadfast Presence stops Hop and Crunch. |
+| Poppy beats Camille | slight | +0.85 | holds | Steadfast Presence stops Wall Dive. |
+| Poppy beats Fiora | slight | +0.80 | holds (marked disputed) | Steadfast Presence stops Lunge. *Disputed:* Fiora wins every all-in (-0.74). Poppy's damage is all physical, and with penetration capped the budget answers it with 5,600 gold of armor (406 in all), while Poppy spends hers on damage rather than health: her opening crowd control wears off with Fiora barely scratched. |
+| Poppy beats Kled | clear | −0.44 | **fails** | Steadfast Presence stops Jousting's dashes and Chaaaaaaaarge!!!'s final dash. |
+| Poppy beats Akali | clear | +0.84 | holds | Steadfast Presence stops Shuriken Flip's dash back in and both of Perfect Execution's dashes. |
+| Poppy beats Gnar | slight | +0.84 | holds | Steadfast Presence stops Hop and Crunch. |
 | Poppy beats Pantheon | slight | +0.86 | holds | Steadfast Presence stops Shield Vault's leap, and with it the stun. |
-| Teemo beats Tryndamere | clear | +0.82 | holds | Blinding Dart stops the crits Tryndamere's damage and Fury come from, and Teemo out-ranges him. |
+| Teemo beats Tryndamere | clear | +0.33 | holds | Blinding Dart stops the crits Tryndamere's damage and Fury come from, and Teemo out-ranges him. |
 | Teemo beats Darius | slight | +0.84 | holds | Blinding Dart stops the attacks that stack Hemorrhage, and Teemo kites him. |
-| Teemo beats Garen | slight | +0.32 | holds | Blinding Dart makes Decisive Strike miss, and Garen's only way in is its haste. |
-| Teemo beats Olaf | slight | +0.50 | holds | Blinding Dart stops Olaf's attacks, and Teemo kites him. |
-| Teemo beats Volibear | slight | +0.85 | holds | Teemo kites him, and a blinded Thundering Smash attack misses, stun included. |
-| Teemo beats Gangplank | clear | +0.62 | holds | Teemo out-ranges Gangplank and shoots his Powder Kegs away, and Blinding Dart makes Trial by Fire's attack miss. |
-| Teemo beats Kled | slight | +0.83 | holds | Teemo kites Kled, and Blinding Dart stops his attacks. |
-| Teemo beats Udyr | slight | +0.38 | holds | Blinding Dart makes Udyr's empowered attacks miss, and Teemo kites him. |
+| Teemo beats Garen | slight | +0.31 | holds | Blinding Dart makes Decisive Strike miss, and Garen's only way in is its haste. |
+| Teemo beats Olaf | slight | +0.47 | holds | Blinding Dart stops Olaf's attacks, and Teemo kites him. |
+| Teemo beats Volibear | slight | −0.71 | **fails** | Teemo kites him, and a blinded Thundering Smash attack misses, stun included. |
+| Teemo beats Gangplank | clear | +0.23 | **fails** | Teemo out-ranges Gangplank and shoots his Powder Kegs away, and Blinding Dart makes Trial by Fire's attack miss. |
+| Teemo beats Kled | slight | +0.31 | holds | Teemo kites Kled, and Blinding Dart stops his attacks. |
+| Teemo beats Udyr | slight | −0.11 | **fails** | Blinding Dart makes Udyr's empowered attacks miss, and Teemo kites him. |
 | Quinn beats Darius | clear | +0.80 | holds | Quinn out-ranges Darius, and Vault knocks him back when he closes in. |
 | Quinn beats Garen | clear | +0.79 | holds | Quinn out-ranges Garen, and Blinding Assault's nearsight and Vault keep him off her. |
-| Kayle beats Darius | slight | +0.46 | holds | By level 20 Kayle attacks from range, and Divine Judgment's invulnerability answers Noxian Guillotine. |
-| Jax beats Tryndamere | slight | +0.81 | holds | Counter Strike dodges Tryndamere's attacks for two seconds, then stuns him. |
-| Jax beats Camille | slight | +0.77 | holds | Counter Strike dodges Precision Protocol's empowered attacks. |
-| Fiora beats Malphite | slight | +0.84 | holds | Riposte parries Unstoppable Force, and Vitals' true damage ignores Malphite's armor. |
-| Fiora beats Volibear | slight | +0.77 | holds | Riposte parries Thundering Smash's stun. |
+| Kayle beats Darius | slight | +0.85 | holds | By level 20 Kayle attacks from range, and Divine Judgment's invulnerability answers Noxian Guillotine. |
+| Jax beats Tryndamere | slight | −0.74 | **fails** | Counter Strike dodges Tryndamere's attacks for two seconds, then stuns him. |
+| Jax beats Camille | slight | +0.53 | holds | Counter Strike dodges Precision Protocol's empowered attacks. |
+| Fiora beats Malphite | slight | +0.60 | holds | Riposte parries Unstoppable Force, and Vitals' true damage ignores Malphite's armor. |
+| Fiora beats Volibear | slight | +0.79 | holds | Riposte parries Thundering Smash's stun. |
 | Fiora beats Darius | slight | +0.15 | holds | Riposte parries Apprehend's pull or Noxian Guillotine. |
-| Fiora beats Sett | slight | +0.53 | holds | Riposte parries Haymaker. |
-| Fiora beats Garen | slight | +0.76 | holds | Riposte parries Decisive Strike's silence or Demacian Justice. |
-| Fiora beats Mordekaiser | slight | +0.89 | holds | Riposte parries Death's Grasp's pull, and Vitals' true damage ignores Mordekaiser's armor. |
-| Fiora beats Aatrox | slight | +0.87 | holds (marked disputed) | Riposte parries a Darkin Blade knock-up. *Disputed:* Aatrox wins both all-ins (-0.25 overall; Fiora wins the brawl). Each hit takes 2 s off Deathbringer Stance's cooldown, so the budget buys Aatrox 312% bonus attack speed: a Deathbringer Stance hit about every 1.2 s, healing double through World Ender. |
+| Fiora beats Sett | slight | +0.79 | holds | Riposte parries Haymaker. |
+| Fiora beats Garen | slight | +0.77 | holds | Riposte parries Decisive Strike's silence or Demacian Justice. |
+| Fiora beats Mordekaiser | slight | +0.90 | holds | Riposte parries Death's Grasp's pull, and Vitals' true damage ignores Mordekaiser's armor. |
+| Fiora beats Aatrox | slight | +0.91 | holds (marked disputed) | Riposte parries a Darkin Blade knock-up. *Disputed:* Aatrox wins both all-ins (-0.25 overall; Fiora wins the brawl). Each hit takes 2 s off Deathbringer Stance's cooldown, so the budget buys Aatrox 312% bonus attack speed: a Deathbringer Stance hit about every 1.2 s, healing double through World Ender. |
 | Jax beats Gangplank | slight | +0.76 | holds | Counter Strike dodges Gangplank's attacks, Trial by Fire's included, then stuns him. |
-| Jax beats Udyr | slight | +0.75 | holds | Counter Strike dodges Udyr's empowered attacks. |
+| Jax beats Udyr | slight | +0.77 | holds | Counter Strike dodges Udyr's empowered attacks. |
 | Fiora beats K'Sante | clear | +0.87 | holds | Vitals deal true damage from maximum health, and Riposte parries Path Maker's stun or All Out's root. |
-| Fiora beats Skarner | slight | +0.82 | holds | Riposte parries Impale's suppression or Ixtal's Impact's stun. |
-| Fiora beats Sion | slight | +0.83 | holds | Riposte parries Decimating Smash's knock-up, and Vitals' true damage ignores Sion's armor. |
-| Fiora beats Ornn | clear | +0.83 | holds | Vitals deal true damage from maximum health, and Riposte parries Ornn's knock-ups. |
-| Fiora beats Dr. Mundo | slight | +0.88 | holds | Vitals deal true damage from maximum health. |
+| Fiora beats Skarner | slight | +0.83 | holds | Riposte parries Impale's suppression or Ixtal's Impact's stun. |
+| Fiora beats Sion | slight | +0.81 | holds | Riposte parries Decimating Smash's knock-up, and Vitals' true damage ignores Sion's armor. |
+| Fiora beats Ornn | clear | +0.85 | holds | Vitals deal true damage from maximum health, and Riposte parries Ornn's knock-ups. |
+| Fiora beats Dr. Mundo | slight | +0.87 | holds | Vitals deal true damage from maximum health. |
 | Fiora beats Shen | slight | +0.89 | holds | Vitals deal true damage from maximum health, and Riposte parries Shadow Dash's taunt. |
-| Gwen beats Dr. Mundo | clear | +0.37 | holds | A Thousand Cuts deals magic damage from maximum health. |
-| Gwen beats Ornn | clear | +0.80 | holds | A Thousand Cuts deals magic damage from maximum health. |
-| Gwen beats Shen | slight | +0.80 | holds | A Thousand Cuts deals magic damage from maximum health. |
-| Gwen beats Malphite | slight | +0.79 | holds | Gwen's damage is magic, so Malphite's armor doesn't help him. |
-| Mordekaiser beats Malphite | slight | +0.74 | holds | Mordekaiser's damage is magic, so Malphite's armor doesn't help him. |
+| Gwen beats Dr. Mundo | clear | +0.84 | holds | A Thousand Cuts deals magic damage from maximum health. |
+| Gwen beats Ornn | clear | +0.77 | holds | A Thousand Cuts deals magic damage from maximum health. |
+| Gwen beats Shen | slight | +0.78 | holds | A Thousand Cuts deals magic damage from maximum health. |
+| Gwen beats Malphite | slight | +0.77 | holds | Gwen's damage is magic, so Malphite's armor doesn't help him. |
+| Mordekaiser beats Malphite | slight | +0.71 | holds | Mordekaiser's damage is magic, so Malphite's armor doesn't help him. |
 | Mordekaiser beats Ornn | slight | +0.77 | holds | Magic damage and Realm of Death's stolen stats against a tank. |
-| Camille beats Ornn | slight | +0.80 | holds | Precision Protocol's second hit is true damage. |
-| Camille beats Shen | slight | +0.79 | holds | Precision Protocol's second hit is true damage. |
-| Urgot beats Ornn | slight | +0.11 | holds (marked disputed) | Echoing Flames' shotgun legs deal damage from maximum health, and Fear Beyond Death executes. *Disputed:* Even (0.00): every all-in runs the full 30 s with both near half health. Urgot's damage is all physical, and Ornn buys 8,500 gold of armor that Living Forge makes worth 30% more (562 armor in all) against Urgot's capped 34% penetration. |
-| Trundle beats Ornn | clear | +0.80 | holds | Subjugate drains 30% of Ornn's maximum health and steals 40% of his armor and magic resistance. |
+| Camille beats Ornn | slight | +0.77 | holds | Precision Protocol's second hit is true damage. |
+| Camille beats Shen | slight | +0.57 | holds | Precision Protocol's second hit is true damage. |
+| Urgot beats Ornn | slight | −0.08 | disputed | Echoing Flames' shotgun legs deal damage from maximum health, and Fear Beyond Death executes. *Disputed:* Even (0.00): every all-in runs the full 30 s with both near half health. Urgot's damage is all physical, and Ornn buys 8,500 gold of armor that Living Forge makes worth 30% more (562 armor in all) against Urgot's capped 34% penetration. |
+| Trundle beats Ornn | clear | +0.81 | holds | Subjugate drains 30% of Ornn's maximum health and steals 40% of his armor and magic resistance. |
 | Trundle beats Cho'Gath | clear | +0.82 | holds | Subjugate drains 30% of Cho'Gath's maximum health, Feast's health included, and steals 40% of his resistances. |
 | Trundle beats Sion | slight | +0.67 | holds | Subjugate drains 30% of Sion's maximum health and steals 40% of his resistances. |
-| Trundle beats Dr. Mundo | clear | −0.77 | disputed | Subjugate drains 30% of Dr. Mundo's maximum health and steals 40% of his resistances. *Disputed:* Dr. Mundo wins every all-in (-0.78). He buys 8,600 gold of health and 5,100 of armor: Subjugate's share of his health comes to about 1,100 after magic resistance, Maximum Dosage heals more than that back, and Trundle's attacks run into the armor. |
-| Gwen beats Cho'Gath | clear | +0.78 | holds | A Thousand Cuts deals magic damage from maximum health, Feast's health included. |
+| Trundle beats Dr. Mundo | clear | −0.17 | disputed | Subjugate drains 30% of Dr. Mundo's maximum health and steals 40% of his resistances. *Disputed:* Dr. Mundo wins every all-in (-0.78). He buys 8,600 gold of health and 5,100 of armor: Subjugate's share of his health comes to about 1,100 after magic resistance, Maximum Dosage heals more than that back, and Trundle's attacks run into the armor. |
+| Gwen beats Cho'Gath | clear | +0.86 | holds | A Thousand Cuts deals magic damage from maximum health, Feast's health included. |
 | Gwen beats Tahm Kench | clear | +0.80 | holds | A Thousand Cuts deals magic damage from maximum health. |
 | Olaf beats Malphite | slight | +0.77 | holds | Ragnarok ignores Unstoppable Force, and Reckless Swing's true damage ignores his armor. |
 | Olaf beats Ornn | slight | +0.78 | holds | Ragnarok ignores Ornn's knock-ups and stuns. |
-| Olaf beats Poppy | slight | +0.82 | holds | Ragnarok ignores Heroic Charge's stun and Keeper's Verdict. |
+| Olaf beats Poppy | slight | +0.80 | holds | Ragnarok ignores Heroic Charge's stun and Keeper's Verdict. |
 | Malphite beats Tryndamere | clear | +0.83 | holds | Ground Slam cuts Tryndamere's attack speed, and Malphite's armor blunts his crits. |
 | Yasuo beats Malphite | slight | +0.77 | holds | After Last Breath, Yasuo's critical strikes ignore 60% of Malphite's bonus armor, adding to his armor penetration, and Intent's doubled crit chance makes every attack crit. |
 | Malphite beats Yone | slight | +0.82 | holds | Armor against crits, and Ground Slam cuts Yone's attack speed. |
 | Malphite beats Riven | slight | +0.83 | holds | All of Riven's damage is physical, into Malphite's armor and Ground Slam. |
-| Malphite beats Irelia | slight | +0.81 | holds | Ground Slam cuts Irelia's attack speed, and her damage is mostly physical. |
-| Olaf beats K'Sante | slight | +0.70 | holds | Ragnarok ignores Path Maker's stun and All Out's root, and Reckless Swing's true damage ignores K'Sante's resistances. |
+| Malphite beats Irelia | slight | +0.62 | holds | Ground Slam cuts Irelia's attack speed, and her damage is mostly physical. |
+| Olaf beats K'Sante | slight | +0.81 | holds | Ragnarok ignores Path Maker's stun and All Out's root, and Reckless Swing's true damage ignores K'Sante's resistances. |
 | Olaf beats Skarner | slight | +0.81 | holds | Ragnarok ignores Impale's suppression and Ixtal's Impact's stun. |
 | Malphite beats Pantheon | slight | +0.83 | holds | Pantheon's damage is all physical, into Malphite's armor. |
-| Malphite beats Gangplank | slight | +0.35 | holds (marked disputed) | Gangplank's attacks, Parrrley and Powder Kegs are physical, into Malphite's armor. *Disputed:* Gangplank wins every all-in (+0.76 for him). Both buy armor (Malphite 7,650 gold, Gangplank 5,300), so Malphite's physical damage stays low, while Trial by Fire's true damage and Cannon Barrage's magic damage carry Gangplank through fights of about 18 seconds. |
-| Yasuo beats Garen | slight | +0.81 | holds | Intent doubles Yasuo's crit chance, and after Last Breath his critical strikes ignore 60% of Garen's bonus armor, adding to his armor penetration; Decisive Strike's silence doesn't turn the fight. |
-| Garen beats Yone | slight | +0.74 | holds | Decisive Strike silences Yone in the middle of his combo. |
-| Garen beats Irelia | slight | +0.79 | holds | Decisive Strike silences Irelia (no Bladesurge resets), and Garen's regeneration outlasts her trades. |
-| Nasus beats Renekton | slight | +0.82 | holds | By level 20 Siphoning Strike has its stacks, and Wither cripples Renekton's attacks. |
+| Malphite beats Gangplank | slight | −0.74 | disputed | Gangplank's attacks, Parrrley and Powder Kegs are physical, into Malphite's armor. *Disputed:* Gangplank wins every all-in (+0.76 for him). Both buy armor (Malphite 7,650 gold, Gangplank 5,300), so Malphite's physical damage stays low, while Trial by Fire's true damage and Cannon Barrage's magic damage carry Gangplank through fights of about 18 seconds. |
+| Yasuo beats Garen | slight | +0.79 | holds | Intent doubles Yasuo's crit chance, and after Last Breath his critical strikes ignore 60% of Garen's bonus armor, adding to his armor penetration; Decisive Strike's silence doesn't turn the fight. |
+| Garen beats Yone | slight | +0.80 | holds | Decisive Strike silences Yone in the middle of his combo. |
+| Garen beats Irelia | slight | +0.81 | holds | Decisive Strike silences Irelia (no Bladesurge resets), and Garen's regeneration outlasts her trades. |
+| Nasus beats Renekton | slight | +0.84 | holds | By level 20 Siphoning Strike has its stacks, and Wither cripples Renekton's attacks. |
 
-67 of 69 expectations hold.
+61 of 69 expectations hold.
 
 ## What the stat budget buys
 
@@ -266,176 +266,176 @@ Average gold each champion spends on each stat across its matchups.
 
 | Champion | ad | ap | as | crit | ah | lethality | armpen | mpenflat | mpen | hp | armor | mr |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| Aatrox | 2047 | 0 | 7621 | 3088 | 0 | 0 | 101 | 0 | 0 | 250 | 1580 | 312 |
-| Ahri | 972 | 2304 | 1024 | 948 | 2559 | 326 | 257 | 0 | 0 | 2705 | 3118 | 786 |
-| Akali | 3455 | 89 | 1432 | 1487 | 857 | 213 | 265 | 135 | 275 | 2648 | 3403 | 743 |
-| Akshan | 2970 | 1171 | 1035 | 2114 | 0 | 668 | 1278 | 246 | 41 | 1511 | 3062 | 905 |
-| Alistar | 1957 | 416 | 3028 | 2615 | 471 | 207 | 1428 | 116 | 43 | 1580 | 2499 | 641 |
-| Ambessa | 5173 | 0 | 2890 | 2624 | 0 | 960 | 1781 | 0 | 0 | 0 | 1312 | 260 |
-| Amumu | 1005 | 1236 | 1354 | 1336 | 31 | 141 | 322 | 298 | 116 | 4258 | 3901 | 1002 |
-| Anivia | 573 | 1348 | 695 | 569 | 14 | 106 | 50 | 279 | 1745 | 4684 | 3880 | 1057 |
-| Annie | 1134 | 2450 | 1290 | 993 | 2463 | 358 | 303 | 357 | 614 | 1530 | 2862 | 646 |
-| Aphelios | 3978 | 0 | 2851 | 3941 | 0 | 37 | 1785 | 0 | 0 | 410 | 1633 | 365 |
-| Ashe | 3767 | 0 | 3019 | 3530 | 0 | 31 | 1786 | 0 | 0 | 874 | 1605 | 386 |
-| Aurelion Sol | 0 | 3224 | 0 | 0 | 0 | 0 | 0 | 23 | 2343 | 4560 | 3761 | 1089 |
-| Aurora | 1708 | 3488 | 1921 | 1670 | 0 | 552 | 813 | 229 | 259 | 1138 | 2633 | 590 |
-| Azir | 662 | 1641 | 5429 | 779 | 0 | 133 | 66 | 6 | 512 | 2101 | 2915 | 754 |
-| Bard | 2873 | 1060 | 3207 | 2779 | 333 | 131 | 1397 | 166 | 22 | 671 | 1807 | 552 |
-| Bel'Veth | 4396 | 0 | 5164 | 1464 | 0 | 3 | 57 | 0 | 0 | 1509 | 2001 | 406 |
-| Blitzcrank | 921 | 2034 | 1296 | 1138 | 0 | 308 | 353 | 484 | 918 | 3379 | 3352 | 816 |
-| Brand | 873 | 415 | 1002 | 900 | 1322 | 256 | 250 | 495 | 1133 | 3643 | 3780 | 930 |
-| Braum | 1539 | 0 | 4297 | 1661 | 0 | 68 | 152 | 19 | 48 | 3186 | 3178 | 851 |
-| Briar | 4266 | 0 | 3507 | 2898 | 0 | 15 | 1784 | 0 | 0 | 698 | 1576 | 257 |
-| Caitlyn | 3225 | 0 | 2693 | 3409 | 0 | 212 | 1786 | 0 | 0 | 1272 | 1900 | 504 |
-| Camille | 3431 | 0 | 3279 | 2903 | 0 | 100 | 1785 | 0 | 0 | 1324 | 1814 | 364 |
-| Cassiopeia | 60 | 4923 | 73 | 58 | 3252 | 20 | 13 | 0 | 2270 | 1335 | 2438 | 559 |
-| Cho'Gath | 648 | 11 | 3405 | 1393 | 1390 | 187 | 289 | 237 | 234 | 2141 | 3982 | 1080 |
-| Corki | 4631 | 0 | 2698 | 2964 | 0 | 0 | 16 | 0 | 0 | 1850 | 2266 | 575 |
-| Darius | 1116 | 0 | 5139 | 1653 | 0 | 1180 | 1783 | 0 | 0 | 1555 | 2065 | 510 |
-| Diana | 1866 | 35 | 3266 | 1931 | 0 | 77 | 308 | 34 | 27 | 3854 | 2930 | 671 |
-| Dr. Mundo | 10 | 0 | 1711 | 9 | 255 | 120 | 621 | 30 | 95 | 8182 | 3144 | 824 |
-| Draven | 5167 | 0 | 1574 | 2409 | 0 | 325 | 1786 | 0 | 0 | 1278 | 1944 | 517 |
-| Ekko | 721 | 3570 | 2752 | 746 | 0 | 187 | 199 | 103 | 138 | 2782 | 3157 | 646 |
-| Elise | 1011 | 2592 | 1335 | 1006 | 67 | 283 | 275 | 572 | 1264 | 2598 | 3197 | 800 |
-| Evelynn | 1113 | 2486 | 1365 | 1186 | 2333 | 351 | 452 | 153 | 462 | 2267 | 2346 | 487 |
-| Ezreal | 1730 | 0 | 143 | 250 | 6996 | 98 | 1407 | 0 | 0 | 1571 | 2268 | 536 |
-| Fiddlesticks | 1569 | 2506 | 1661 | 1454 | 3772 | 522 | 703 | 1 | 414 | 0 | 1938 | 460 |
-| Fiora | 9425 | 0 | 569 | 622 | 0 | 1 | 1 | 0 | 0 | 115 | 3424 | 844 |
-| Fizz | 2668 | 708 | 2416 | 2436 | 205 | 172 | 1446 | 147 | 25 | 1789 | 2417 | 571 |
-| Galio | 2333 | 290 | 3300 | 2671 | 498 | 160 | 99 | 231 | 583 | 963 | 2597 | 1275 |
-| Gangplank | 3108 | 0 | 2282 | 3408 | 0 | 395 | 1786 | 0 | 0 | 1161 | 2324 | 537 |
-| Garen | 3215 | 0 | 1887 | 3326 | 0 | 427 | 1786 | 0 | 0 | 2476 | 1545 | 338 |
-| Gnar | 1369 | 0 | 3118 | 1158 | 0 | 46 | 1218 | 0 | 0 | 4266 | 3038 | 788 |
-| Gragas | 817 | 1115 | 1120 | 1027 | 2703 | 279 | 424 | 581 | 613 | 2580 | 2984 | 757 |
-| Graves | 2971 | 0 | 3747 | 3500 | 0 | 64 | 1786 | 0 | 0 | 861 | 1622 | 449 |
-| Gwen | 640 | 4492 | 4216 | 719 | 0 | 192 | 155 | 61 | 402 | 715 | 2825 | 584 |
-| Hecarim | 4232 | 0 | 3914 | 3694 | 4 | 11 | 1786 | 0 | 0 | 0 | 1116 | 244 |
-| Heimerdinger | 0 | 6096 | 0 | 0 | 0 | 0 | 0 | 4 | 2312 | 2751 | 3027 | 809 |
-| Hwei | 917 | 53 | 1017 | 973 | 2801 | 298 | 378 | 477 | 686 | 3076 | 3439 | 886 |
-| Illaoi | 2775 | 0 | 2899 | 2514 | 0 | 688 | 1786 | 0 | 0 | 1594 | 2216 | 527 |
-| Irelia | 3562 | 0 | 2619 | 2720 | 0 | 150 | 1573 | 0 | 0 | 1527 | 2323 | 527 |
-| Ivern | 1745 | 1365 | 4433 | 1627 | 0 | 196 | 931 | 42 | 4 | 1274 | 2643 | 739 |
-| Janna | 3220 | 392 | 2982 | 2967 | 624 | 98 | 1519 | 87 | 0 | 916 | 1759 | 435 |
-| Jarvan IV | 4237 | 0 | 2485 | 3508 | 0 | 166 | 1786 | 0 | 0 | 654 | 1789 | 374 |
-| Jax | 1650 | 130 | 1936 | 2613 | 0 | 241 | 1495 | 33 | 15 | 3011 | 3116 | 759 |
-| Jayce | 1763 | 0 | 135 | 131 | 3038 | 281 | 1186 | 30 | 19 | 3688 | 3653 | 1075 |
-| Jhin | 4411 | 0 | 0 | 997 | 0 | 905 | 1786 | 0 | 0 | 2885 | 3099 | 918 |
-| Jinx | 4028 | 0 | 1246 | 3455 | 0 | 278 | 1786 | 0 | 0 | 1455 | 2204 | 548 |
-| K'Sante | 0 | 0 | 0 | 0 | 1525 | 504 | 1785 | 0 | 0 | 2739 | 6274 | 2173 |
-| Kai'Sa | 2574 | 1826 | 3940 | 1329 | 0 | 180 | 594 | 222 | 80 | 796 | 2827 | 632 |
-| Kalista | 3116 | 0 | 3922 | 2061 | 0 | 421 | 1786 | 0 | 0 | 1258 | 1872 | 564 |
-| Karma | 1609 | 1092 | 1667 | 1507 | 4845 | 531 | 740 | 1 | 596 | 8 | 1930 | 473 |
-| Karthus | 457 | 2125 | 504 | 432 | 50 | 158 | 85 | 302 | 1972 | 3915 | 3881 | 1120 |
-| Kassadin | 952 | 2480 | 1359 | 1255 | 0 | 346 | 427 | 509 | 1107 | 1944 | 3761 | 861 |
-| Katarina | 2307 | 1117 | 2008 | 1623 | 1869 | 306 | 773 | 346 | 93 | 1687 | 2374 | 497 |
-| Kayle | 3065 | 17 | 4544 | 3447 | 0 | 0 | 23 | 0 | 0 | 1259 | 2138 | 507 |
-| Kayn | 4724 | 0 | 3195 | 3025 | 33 | 106 | 1786 | 0 | 0 | 166 | 1639 | 326 |
-| Kennen | 2416 | 1117 | 2396 | 2062 | 1083 | 54 | 332 | 285 | 132 | 2304 | 2232 | 586 |
-| Kha'Zix | 4211 | 0 | 1872 | 1762 | 932 | 395 | 1786 | 0 | 0 | 1397 | 2191 | 456 |
-| Kindred | 3634 | 0 | 2356 | 3175 | 0 | 179 | 1786 | 0 | 0 | 1416 | 1932 | 522 |
-| Kled | 3904 | 0 | 2806 | 3735 | 0 | 360 | 1786 | 0 | 0 | 247 | 1683 | 480 |
-| Kog'Maw | 2573 | 62 | 3506 | 1824 | 78 | 49 | 128 | 11 | 68 | 2885 | 3055 | 761 |
-| LeBlanc | 1093 | 1184 | 1113 | 919 | 2858 | 322 | 288 | 311 | 999 | 2278 | 2940 | 695 |
-| Lee Sin | 4111 | 0 | 3055 | 3036 | 35 | 341 | 1786 | 0 | 0 | 162 | 2035 | 439 |
-| Leona | 2207 | 126 | 2453 | 2342 | 827 | 122 | 1199 | 166 | 36 | 2096 | 2641 | 784 |
-| Lillia | 518 | 4885 | 596 | 567 | 823 | 205 | 231 | 17 | 0 | 2270 | 3902 | 987 |
-| Lissandra | 1265 | 1894 | 1426 | 1182 | 2157 | 330 | 426 | 323 | 504 | 1950 | 2865 | 677 |
-| Locke | 1763 | 760 | 3990 | 1825 | 2 | 114 | 507 | 155 | 52 | 2316 | 2908 | 607 |
-| Lucian | 3745 | 0 | 2447 | 3201 | 0 | 142 | 1786 | 0 | 0 | 1259 | 1954 | 467 |
-| Lulu | 1944 | 1 | 5532 | 1390 | 0 | 46 | 32 | 3 | 70 | 2484 | 2792 | 706 |
-| Lux | 1066 | 2883 | 1070 | 1126 | 3436 | 370 | 506 | 62 | 286 | 978 | 2594 | 623 |
-| Malphite | 438 | 20 | 2258 | 808 | 1649 | 160 | 1369 | 6 | 0 | 2218 | 4829 | 1244 |
-| Malzahar | 2226 | 0 | 103 | 79 | 3553 | 27 | 12 | 1 | 2238 | 3017 | 2966 | 778 |
-| Maokai | 1736 | 10 | 2097 | 2048 | 1686 | 276 | 1013 | 351 | 162 | 2327 | 2566 | 727 |
-| Master Yi | 4137 | 0 | 4219 | 2895 | 62 | 3 | 1653 | 0 | 0 | 76 | 1637 | 318 |
-| Mel | 1123 | 1695 | 1206 | 1156 | 2367 | 250 | 488 | 534 | 315 | 2163 | 2879 | 823 |
-| Milio | 3561 | 173 | 3306 | 3287 | 133 | 131 | 1661 | 28 | 1 | 478 | 1821 | 419 |
-| Miss Fortune | 4378 | 0 | 1872 | 2917 | 0 | 142 | 1786 | 0 | 0 | 1334 | 2091 | 480 |
-| Wukong | 3067 | 0 | 3472 | 3335 | 1 | 123 | 1786 | 0 | 0 | 1311 | 1541 | 364 |
-| Mordekaiser | 635 | 2774 | 1569 | 704 | 0 | 186 | 110 | 325 | 1294 | 3332 | 3304 | 767 |
-| Morgana | 2287 | 1031 | 3161 | 2585 | 972 | 178 | 1319 | 201 | 37 | 455 | 2232 | 542 |
-| Naafiri | 3876 | 0 | 4373 | 1060 | 0 | 363 | 1786 | 0 | 0 | 989 | 2139 | 415 |
-| Nami | 1411 | 706 | 1519 | 1421 | 2536 | 193 | 629 | 437 | 58 | 2830 | 2537 | 723 |
-| Nasus | 243 | 55 | 1239 | 3266 | 3 | 352 | 1651 | 26 | 40 | 3700 | 3480 | 945 |
-| Nautilus | 1844 | 1115 | 2924 | 2062 | 1097 | 288 | 1037 | 248 | 38 | 1780 | 2103 | 465 |
-| Neeko | 2345 | 364 | 3967 | 1840 | 1 | 82 | 337 | 105 | 44 | 2511 | 2681 | 723 |
-| Nidalee | 2003 | 926 | 1800 | 1854 | 2121 | 371 | 791 | 344 | 85 | 1597 | 2450 | 657 |
-| Nilah | 4849 | 0 | 4118 | 4000 | 0 | 0 | 1154 | 0 | 0 | 0 | 776 | 103 |
-| Nocturne | 3524 | 0 | 3727 | 3331 | 0 | 171 | 1786 | 0 | 0 | 326 | 1749 | 386 |
-| Nunu & Willump | 1280 | 1305 | 1552 | 1368 | 1700 | 102 | 472 | 251 | 17 | 3955 | 2514 | 485 |
-| Olaf | 4089 | 0 | 4034 | 4000 | 1 | 0 | 1606 | 0 | 0 | 0 | 1103 | 167 |
-| Orianna | 2120 | 928 | 4054 | 1642 | 7 | 88 | 322 | 179 | 85 | 1745 | 3081 | 749 |
-| Ornn | 608 | 0 | 1173 | 818 | 892 | 44 | 929 | 51 | 33 | 5155 | 4714 | 1581 |
-| Pantheon | 3524 | 0 | 2834 | 2803 | 0 | 1095 | 1782 | 0 | 0 | 1147 | 1460 | 354 |
-| Poppy | 2902 | 0 | 3184 | 3049 | 0 | 242 | 1786 | 0 | 0 | 1325 | 2000 | 512 |
-| Pyke | 4265 | 0 | 3709 | 3442 | 0 | 65 | 1786 | 0 | 0 | 0 | 1434 | 299 |
-| Qiyana | 3578 | 29 | 3978 | 2798 | 0 | 58 | 1775 | 0 | 0 | 637 | 1809 | 338 |
-| Quinn | 3428 | 0 | 3132 | 3974 | 0 | 37 | 1786 | 0 | 0 | 720 | 1535 | 387 |
-| Rakan | 2425 | 1066 | 3750 | 2898 | 947 | 183 | 1425 | 152 | 2 | 0 | 1779 | 374 |
-| Rammus | 86 | 0 | 3014 | 2894 | 0 | 8 | 1594 | 0 | 0 | 1053 | 4789 | 1562 |
-| Rek'Sai | 3816 | 0 | 3000 | 3212 | 0 | 55 | 1786 | 0 | 0 | 1186 | 1629 | 317 |
-| Rell | 2109 | 54 | 3564 | 2094 | 62 | 50 | 651 | 12 | 3 | 1526 | 3774 | 1101 |
-| Renata Glasc | 3443 | 48 | 3673 | 3218 | 30 | 64 | 1686 | 8 | 1 | 940 | 1530 | 360 |
-| Renekton | 2104 | 0 | 313 | 382 | 0 | 813 | 1574 | 76 | 30 | 4480 | 4027 | 1201 |
-| Rengar | 2883 | 8 | 2938 | 2913 | 191 | 222 | 1786 | 0 | 0 | 1548 | 2095 | 416 |
-| Riven | 5443 | 0 | 2223 | 3459 | 0 | 110 | 1786 | 0 | 0 | 0 | 1673 | 305 |
-| Rumble | 786 | 2459 | 1211 | 922 | 2636 | 339 | 273 | 198 | 1603 | 1129 | 2762 | 679 |
-| Ryze | 1057 | 2548 | 1162 | 1053 | 1684 | 382 | 414 | 306 | 1347 | 1578 | 2787 | 683 |
-| Samira | 3609 | 0 | 1629 | 3480 | 0 | 272 | 1786 | 0 | 0 | 1462 | 2172 | 588 |
-| Sejuani | 916 | 0 | 1733 | 1958 | 0 | 342 | 1786 | 0 | 0 | 4248 | 3075 | 942 |
-| Senna | 6353 | 0 | 2523 | 0 | 0 | 233 | 1786 | 0 | 0 | 1375 | 2211 | 519 |
-| Seraphine | 2468 | 378 | 2592 | 2338 | 997 | 126 | 1210 | 219 | 34 | 1569 | 2426 | 644 |
-| Sett | 4365 | 0 | 1989 | 262 | 0 | 37 | 945 | 0 | 0 | 4440 | 2388 | 574 |
-| Shaco | 1920 | 208 | 1866 | 1463 | 2011 | 219 | 771 | 292 | 46 | 2645 | 2940 | 618 |
-| Shen | 971 | 159 | 912 | 1252 | 0 | 33 | 462 | 61 | 58 | 6540 | 3593 | 959 |
-| Shyvana | 3476 | 0 | 4407 | 2164 | 0 | 6 | 740 | 0 | 0 | 1780 | 2103 | 324 |
-| Singed | 737 | 3746 | 957 | 884 | 0 | 287 | 391 | 441 | 487 | 2993 | 3342 | 735 |
-| Sion | 2705 | 0 | 4055 | 3192 | 63 | 330 | 1786 | 0 | 0 | 66 | 2281 | 521 |
-| Sivir | 4015 | 0 | 3433 | 3478 | 0 | 16 | 1786 | 0 | 0 | 318 | 1617 | 337 |
-| Skarner | 1500 | 0 | 2942 | 1424 | 0 | 396 | 1786 | 0 | 0 | 3595 | 2703 | 654 |
-| Smolder | 4860 | 0 | 722 | 2842 | 67 | 75 | 1718 | 0 | 0 | 1726 | 2446 | 544 |
-| Sona | 2574 | 48 | 2678 | 2402 | 1312 | 81 | 1232 | 218 | 26 | 1583 | 2231 | 615 |
-| Soraka | 1247 | 661 | 1356 | 1176 | 3666 | 206 | 479 | 494 | 137 | 2031 | 2769 | 779 |
-| Swain | 1090 | 846 | 1218 | 1050 | 2438 | 288 | 332 | 411 | 550 | 3034 | 3042 | 699 |
-| Sylas | 1340 | 2976 | 1229 | 1320 | 3446 | 435 | 599 | 146 | 118 | 925 | 2074 | 391 |
-| Syndra | 1069 | 1846 | 1160 | 1029 | 2437 | 292 | 305 | 81 | 220 | 2773 | 3054 | 734 |
-| Tahm Kench | 220 | 2 | 4425 | 244 | 0 | 23 | 30 | 2 | 32 | 7501 | 1982 | 540 |
-| Taliyah | 1089 | 2349 | 1485 | 1214 | 1748 | 330 | 424 | 216 | 432 | 2339 | 2714 | 659 |
-| Talon | 4045 | 0 | 2978 | 2910 | 0 | 243 | 1786 | 0 | 0 | 919 | 1780 | 340 |
-| Taric | 1277 | 0 | 1504 | 1443 | 0 | 297 | 424 | 73 | 273 | 2344 | 6035 | 1331 |
-| Teemo | 2074 | 823 | 4681 | 1840 | 0 | 46 | 520 | 48 | 11 | 1898 | 2473 | 586 |
-| Thresh | 4314 | 0 | 2693 | 2920 | 0 | 181 | 1412 | 0 | 0 | 626 | 2437 | 416 |
-| Tristana | 3550 | 0 | 3008 | 3616 | 0 | 37 | 1786 | 0 | 0 | 801 | 1803 | 399 |
-| Trundle | 2673 | 0 | 3999 | 3794 | 0 | 78 | 1786 | 0 | 0 | 678 | 1644 | 348 |
-| Tryndamere | 2117 | 0 | 4870 | 2500 | 0 | 354 | 1786 | 0 | 0 | 1113 | 1824 | 436 |
-| Twisted Fate | 3931 | 0 | 3233 | 2540 | 0 | 60 | 659 | 0 | 0 | 1582 | 2438 | 558 |
-| Twitch | 1224 | 3582 | 1732 | 1129 | 25 | 438 | 650 | 0 | 0 | 2581 | 2914 | 725 |
-| Udyr | 1489 | 3178 | 1072 | 746 | 1457 | 464 | 651 | 51 | 448 | 1904 | 3000 | 600 |
-| Urgot | 4309 | 0 | 0 | 0 | 0 | 1087 | 1786 | 0 | 0 | 3841 | 3061 | 915 |
-| Varus | 1388 | 2250 | 1503 | 974 | 891 | 175 | 351 | 205 | 266 | 2827 | 3345 | 825 |
-| Vayne | 491 | 0 | 6327 | 99 | 0 | 0 | 7 | 0 | 0 | 3677 | 3448 | 950 |
-| Veigar | 1157 | 1948 | 1182 | 1051 | 2402 | 228 | 412 | 474 | 281 | 2383 | 2761 | 720 |
-| Vel'Koz | 18 | 1626 | 24 | 19 | 4108 | 6 | 1 | 0 | 0 | 4227 | 3865 | 1105 |
-| Vex | 1236 | 1765 | 1470 | 1154 | 2953 | 335 | 411 | 277 | 478 | 1539 | 2740 | 642 |
-| Vi | 3415 | 0 | 3489 | 2373 | 0 | 239 | 1786 | 0 | 0 | 1310 | 1978 | 409 |
-| Viego | 1766 | 0 | 3807 | 4000 | 0 | 415 | 1786 | 0 | 0 | 481 | 2246 | 500 |
-| Viktor | 1608 | 1379 | 1967 | 1408 | 3012 | 318 | 490 | 468 | 609 | 702 | 2491 | 547 |
-| Vladimir | 913 | 381 | 1103 | 907 | 957 | 221 | 180 | 7 | 495 | 6601 | 2557 | 674 |
-| Volibear | 1657 | 2665 | 3767 | 1098 | 0 | 345 | 541 | 21 | 24 | 2203 | 2166 | 513 |
-| Warwick | 5299 | 0 | 5468 | 1695 | 0 | 1 | 92 | 0 | 0 | 0 | 2090 | 355 |
-| Xayah | 3552 | 0 | 1990 | 3797 | 0 | 250 | 1786 | 0 | 0 | 1083 | 2048 | 494 |
-| Xerath | 1510 | 1411 | 1855 | 1504 | 1485 | 173 | 578 | 432 | 176 | 2381 | 2774 | 722 |
-| Xin Zhao | 3335 | 0 | 4529 | 2856 | 0 | 32 | 1786 | 0 | 0 | 627 | 1549 | 286 |
-| Yasuo | 4752 | 0 | 1626 | 2000 | 0 | 514 | 1786 | 0 | 0 | 1638 | 2177 | 507 |
-| Yone | 4991 | 0 | 3464 | 2000 | 0 | 0 | 507 | 0 | 0 | 1501 | 2125 | 412 |
-| Yorick | 698 | 0 | 233 | 112 | 0 | 1151 | 1786 | 0 | 0 | 4828 | 4713 | 1479 |
-| Yunara | 3439 | 19 | 4066 | 3900 | 0 | 1 | 341 | 0 | 0 | 831 | 1974 | 429 |
-| Yuumi | 2809 | 4 | 3620 | 2656 | 322 | 46 | 1480 | 52 | 14 | 1611 | 1889 | 498 |
-| Zaahen | 4175 | 0 | 2848 | 3086 | 0 | 1061 | 1781 | 0 | 0 | 312 | 1424 | 314 |
-| Zac | 950 | 1069 | 1210 | 1098 | 2579 | 247 | 486 | 488 | 317 | 3130 | 2745 | 680 |
-| Zed | 3515 | 0 | 2888 | 3012 | 0 | 161 | 1786 | 0 | 0 | 1425 | 1816 | 398 |
-| Zeri | 2925 | 0 | 2400 | 3135 | 0 | 191 | 1764 | 0 | 0 | 1474 | 2491 | 618 |
-| Ziggs | 943 | 1195 | 1129 | 964 | 2236 | 291 | 296 | 431 | 944 | 2750 | 3082 | 738 |
-| Zilean | 3440 | 59 | 3643 | 3323 | 96 | 99 | 1688 | 14 | 0 | 729 | 1533 | 376 |
-| Zoe | 689 | 122 | 828 | 788 | 2693 | 218 | 184 | 30 | 150 | 4138 | 3992 | 1166 |
-| Zyra | 1321 | 1062 | 1466 | 1355 | 885 | 125 | 354 | 428 | 234 | 3661 | 3245 | 864 |
+| Aatrox | 2042 | 0 | 7624 | 3082 | 0 | 0 | 101 | 0 | 0 | 248 | 1576 | 327 |
+| Ahri | 967 | 2317 | 1019 | 943 | 2572 | 324 | 257 | 0 | 0 | 2696 | 3107 | 798 |
+| Akali | 3456 | 89 | 1432 | 1487 | 862 | 212 | 267 | 139 | 286 | 2634 | 3380 | 755 |
+| Akshan | 2971 | 1177 | 1040 | 2116 | 0 | 662 | 1278 | 245 | 41 | 1504 | 3045 | 920 |
+| Alistar | 1954 | 433 | 3019 | 2609 | 490 | 209 | 1422 | 121 | 42 | 1566 | 2481 | 653 |
+| Ambessa | 5177 | 0 | 2889 | 2623 | 0 | 955 | 1781 | 0 | 0 | 0 | 1307 | 268 |
+| Amumu | 1000 | 1255 | 1346 | 1328 | 33 | 139 | 323 | 297 | 119 | 4254 | 3883 | 1025 |
+| Anivia | 574 | 1360 | 696 | 570 | 14 | 109 | 52 | 281 | 1746 | 4666 | 3855 | 1076 |
+| Annie | 1128 | 2460 | 1283 | 988 | 2470 | 354 | 301 | 360 | 622 | 1523 | 2849 | 660 |
+| Aphelios | 3977 | 0 | 2850 | 3940 | 0 | 37 | 1785 | 0 | 0 | 407 | 1631 | 374 |
+| Ashe | 3767 | 0 | 3020 | 3531 | 0 | 31 | 1786 | 0 | 0 | 869 | 1602 | 395 |
+| Aurelion Sol | 0 | 2517 | 0 | 0 | 0 | 0 | 0 | 36 | 2346 | 4922 | 3983 | 1196 |
+| Aurora | 1703 | 3499 | 1916 | 1666 | 0 | 549 | 810 | 229 | 272 | 1133 | 2621 | 603 |
+| Azir | 661 | 1647 | 5426 | 779 | 0 | 133 | 68 | 6 | 528 | 2087 | 2892 | 772 |
+| Bard | 2857 | 1088 | 3188 | 2763 | 342 | 131 | 1389 | 171 | 22 | 680 | 1804 | 566 |
+| Bel'Veth | 4392 | 0 | 5188 | 1450 | 0 | 3 | 57 | 0 | 0 | 1501 | 1992 | 417 |
+| Blitzcrank | 923 | 2042 | 1297 | 1139 | 0 | 307 | 355 | 480 | 924 | 3365 | 3333 | 835 |
+| Brand | 871 | 420 | 999 | 898 | 1327 | 255 | 251 | 490 | 1143 | 3635 | 3760 | 950 |
+| Braum | 1542 | 0 | 4300 | 1664 | 0 | 68 | 159 | 20 | 48 | 3171 | 3156 | 869 |
+| Briar | 4267 | 0 | 3507 | 2898 | 0 | 14 | 1784 | 0 | 0 | 694 | 1570 | 266 |
+| Caitlyn | 3226 | 0 | 2695 | 3410 | 0 | 209 | 1786 | 0 | 0 | 1266 | 1889 | 519 |
+| Camille | 3433 | 0 | 3278 | 2903 | 0 | 99 | 1785 | 0 | 0 | 1319 | 1809 | 375 |
+| Cassiopeia | 62 | 4922 | 76 | 60 | 3249 | 20 | 13 | 0 | 2268 | 1333 | 2424 | 572 |
+| Cho'Gath | 644 | 11 | 3405 | 1388 | 1396 | 188 | 291 | 232 | 244 | 2137 | 3960 | 1104 |
+| Corki | 4634 | 0 | 2701 | 2964 | 0 | 0 | 16 | 0 | 0 | 1840 | 2258 | 588 |
+| Darius | 1118 | 0 | 5141 | 1656 | 0 | 1180 | 1783 | 0 | 0 | 1547 | 2052 | 523 |
+| Diana | 1869 | 37 | 3266 | 1933 | 0 | 76 | 321 | 38 | 27 | 3841 | 2905 | 686 |
+| Dr. Mundo | 10 | 0 | 1709 | 9 | 266 | 121 | 624 | 34 | 100 | 8163 | 3122 | 842 |
+| Draven | 5170 | 0 | 1579 | 2414 | 0 | 314 | 1786 | 0 | 0 | 1272 | 1938 | 527 |
+| Ekko | 722 | 3575 | 2761 | 747 | 0 | 185 | 200 | 100 | 140 | 2768 | 3144 | 658 |
+| Elise | 1011 | 2603 | 1335 | 1006 | 69 | 281 | 277 | 571 | 1270 | 2580 | 3180 | 817 |
+| Evelynn | 1114 | 2487 | 1366 | 1187 | 2333 | 349 | 455 | 156 | 469 | 2251 | 2335 | 498 |
+| Ezreal | 1733 | 0 | 145 | 252 | 6990 | 98 | 1413 | 0 | 0 | 1564 | 2259 | 548 |
+| Fiddlesticks | 1569 | 2504 | 1661 | 1454 | 3769 | 522 | 703 | 1 | 423 | 0 | 1919 | 475 |
+| Fiora | 9437 | 0 | 559 | 611 | 0 | 1 | 1 | 0 | 0 | 114 | 3414 | 864 |
+| Fizz | 2657 | 730 | 2406 | 2426 | 212 | 173 | 1438 | 151 | 25 | 1787 | 2409 | 585 |
+| Galio | 2334 | 291 | 3302 | 2671 | 498 | 162 | 102 | 230 | 583 | 960 | 2579 | 1288 |
+| Gangplank | 3112 | 0 | 2284 | 3409 | 0 | 386 | 1786 | 0 | 0 | 1163 | 2311 | 549 |
+| Garen | 3220 | 0 | 1892 | 3331 | 0 | 414 | 1786 | 0 | 0 | 2468 | 1539 | 350 |
+| Gnar | 1356 | 0 | 3136 | 1148 | 0 | 46 | 1211 | 0 | 0 | 4265 | 3034 | 803 |
+| Gragas | 821 | 1113 | 1124 | 1031 | 2701 | 278 | 428 | 580 | 628 | 2568 | 2956 | 773 |
+| Graves | 2973 | 0 | 3747 | 3501 | 0 | 63 | 1786 | 0 | 0 | 860 | 1610 | 461 |
+| Gwen | 638 | 4495 | 4203 | 717 | 0 | 191 | 157 | 61 | 421 | 716 | 2801 | 600 |
+| Hecarim | 4232 | 0 | 3913 | 3693 | 4 | 11 | 1786 | 0 | 0 | 0 | 1109 | 252 |
+| Heimerdinger | 0 | 6104 | 0 | 0 | 0 | 0 | 0 | 4 | 2313 | 2742 | 3010 | 827 |
+| Hwei | 918 | 54 | 1017 | 974 | 2803 | 295 | 379 | 472 | 703 | 3063 | 3418 | 904 |
+| Illaoi | 2782 | 0 | 2905 | 2519 | 0 | 672 | 1786 | 0 | 0 | 1590 | 2203 | 542 |
+| Irelia | 3561 | 0 | 2621 | 2718 | 0 | 148 | 1576 | 0 | 0 | 1519 | 2319 | 538 |
+| Ivern | 1739 | 1380 | 4436 | 1621 | 0 | 194 | 931 | 43 | 4 | 1269 | 2630 | 753 |
+| Janna | 3216 | 397 | 2979 | 2964 | 630 | 96 | 1518 | 89 | 0 | 912 | 1755 | 444 |
+| Jarvan IV | 4237 | 0 | 2484 | 3507 | 0 | 162 | 1786 | 0 | 0 | 653 | 1786 | 386 |
+| Jax | 1652 | 138 | 1941 | 2612 | 0 | 240 | 1492 | 35 | 15 | 3002 | 3098 | 775 |
+| Jayce | 1759 | 0 | 138 | 134 | 3050 | 275 | 1186 | 32 | 19 | 3680 | 3629 | 1097 |
+| Jhin | 4419 | 0 | 0 | 1007 | 0 | 894 | 1786 | 0 | 0 | 2872 | 3084 | 938 |
+| Jinx | 4031 | 0 | 1249 | 3457 | 0 | 274 | 1786 | 0 | 0 | 1447 | 2196 | 560 |
+| K'Sante | 0 | 0 | 0 | 0 | 1532 | 499 | 1785 | 0 | 0 | 2729 | 6262 | 2193 |
+| Kai'Sa | 2565 | 1837 | 3941 | 1324 | 0 | 181 | 598 | 220 | 82 | 794 | 2812 | 645 |
+| Kalista | 3124 | 0 | 3929 | 2069 | 0 | 405 | 1786 | 0 | 0 | 1249 | 1860 | 579 |
+| Karma | 1615 | 1086 | 1673 | 1512 | 4827 | 533 | 742 | 1 | 602 | 8 | 1912 | 488 |
+| Karthus | 468 | 2127 | 516 | 442 | 52 | 159 | 89 | 306 | 1964 | 3889 | 3848 | 1142 |
+| Kassadin | 955 | 2485 | 1361 | 1259 | 0 | 347 | 430 | 506 | 1108 | 1933 | 3739 | 876 |
+| Katarina | 2304 | 1122 | 2007 | 1622 | 1875 | 304 | 774 | 347 | 95 | 1679 | 2357 | 514 |
+| Kayle | 3066 | 17 | 4545 | 3448 | 0 | 0 | 23 | 0 | 0 | 1251 | 2133 | 518 |
+| Kayn | 4750 | 0 | 3187 | 3019 | 33 | 102 | 1786 | 0 | 0 | 155 | 1632 | 336 |
+| Kennen | 2415 | 1120 | 2395 | 2061 | 1086 | 55 | 341 | 284 | 134 | 2292 | 2216 | 601 |
+| Kha'Zix | 4238 | 0 | 1684 | 1585 | 1109 | 441 | 1786 | 0 | 0 | 1456 | 2226 | 476 |
+| Kindred | 2583 | 0 | 1279 | 2205 | 0 | 219 | 1613 | 12 | 16 | 3080 | 3067 | 927 |
+| Kled | 3907 | 0 | 2810 | 3735 | 0 | 348 | 1786 | 0 | 0 | 249 | 1676 | 491 |
+| Kog'Maw | 2575 | 61 | 3515 | 1829 | 77 | 49 | 134 | 10 | 67 | 2869 | 3040 | 773 |
+| LeBlanc | 1093 | 1188 | 1112 | 919 | 2862 | 320 | 289 | 310 | 1009 | 2265 | 2926 | 707 |
+| Lee Sin | 4114 | 0 | 3056 | 3038 | 35 | 330 | 1786 | 0 | 0 | 163 | 2024 | 454 |
+| Leona | 2205 | 131 | 2451 | 2341 | 836 | 121 | 1200 | 167 | 37 | 2087 | 2626 | 799 |
+| Lillia | 519 | 4898 | 596 | 567 | 824 | 206 | 231 | 20 | 0 | 2259 | 3884 | 997 |
+| Lissandra | 1268 | 1893 | 1430 | 1185 | 2155 | 328 | 430 | 319 | 513 | 1938 | 2854 | 687 |
+| Locke | 1765 | 762 | 3993 | 1827 | 2 | 112 | 513 | 152 | 52 | 2306 | 2891 | 623 |
+| Lucian | 3747 | 0 | 2449 | 3202 | 0 | 140 | 1786 | 0 | 0 | 1253 | 1945 | 477 |
+| Lulu | 1949 | 1 | 5535 | 1394 | 0 | 47 | 33 | 3 | 70 | 2473 | 2776 | 719 |
+| Lux | 1068 | 2883 | 1072 | 1128 | 3433 | 368 | 508 | 60 | 289 | 972 | 2578 | 639 |
+| Malphite | 442 | 24 | 2256 | 813 | 1657 | 160 | 1370 | 7 | 0 | 2208 | 4798 | 1265 |
+| Malzahar | 2236 | 0 | 109 | 84 | 3549 | 28 | 13 | 1 | 2235 | 3003 | 2947 | 796 |
+| Maokai | 1731 | 10 | 2091 | 2043 | 1700 | 273 | 1010 | 352 | 167 | 2323 | 2553 | 746 |
+| Master Yi | 4138 | 0 | 4219 | 2892 | 62 | 3 | 1654 | 0 | 0 | 76 | 1628 | 328 |
+| Mel | 1121 | 1699 | 1204 | 1154 | 2371 | 249 | 488 | 532 | 322 | 2154 | 2860 | 845 |
+| Milio | 3551 | 186 | 3297 | 3277 | 143 | 130 | 1658 | 30 | 1 | 480 | 1816 | 431 |
+| Miss Fortune | 4379 | 0 | 1874 | 2919 | 0 | 141 | 1786 | 0 | 0 | 1327 | 2082 | 491 |
+| Wukong | 3066 | 0 | 3471 | 3334 | 1 | 121 | 1786 | 0 | 0 | 1308 | 1539 | 374 |
+| Mordekaiser | 628 | 2780 | 1551 | 697 | 0 | 185 | 112 | 328 | 1311 | 3329 | 3290 | 787 |
+| Morgana | 2292 | 1025 | 3168 | 2591 | 966 | 175 | 1324 | 199 | 37 | 455 | 2219 | 549 |
+| Naafiri | 3883 | 0 | 4378 | 1067 | 0 | 348 | 1786 | 0 | 0 | 986 | 2128 | 425 |
+| Nami | 1408 | 718 | 1516 | 1419 | 2546 | 192 | 629 | 436 | 59 | 2817 | 2520 | 741 |
+| Nasus | 73 | 7 | 881 | 3854 | 1 | 726 | 1781 | 3 | 8 | 3462 | 3271 | 933 |
+| Nautilus | 1842 | 1122 | 2921 | 2060 | 1104 | 285 | 1038 | 248 | 38 | 1771 | 2092 | 477 |
+| Neeko | 2346 | 367 | 3967 | 1841 | 1 | 82 | 345 | 105 | 45 | 2500 | 2661 | 742 |
+| Nidalee | 1999 | 934 | 1799 | 1853 | 2130 | 366 | 793 | 345 | 86 | 1589 | 2430 | 676 |
+| Nilah | 4845 | 0 | 4114 | 4000 | 0 | 0 | 1162 | 0 | 0 | 0 | 769 | 110 |
+| Nocturne | 3524 | 0 | 3728 | 3332 | 0 | 166 | 1786 | 0 | 0 | 325 | 1742 | 396 |
+| Nunu & Willump | 1280 | 1315 | 1553 | 1368 | 1705 | 101 | 477 | 250 | 17 | 3940 | 2498 | 496 |
+| Olaf | 4086 | 0 | 4031 | 4000 | 1 | 0 | 1610 | 0 | 0 | 0 | 1095 | 176 |
+| Orianna | 2121 | 931 | 4054 | 1643 | 7 | 88 | 329 | 178 | 87 | 1736 | 3063 | 763 |
+| Ornn | 607 | 0 | 1168 | 816 | 906 | 44 | 922 | 54 | 33 | 5148 | 4701 | 1601 |
+| Pantheon | 3524 | 0 | 2834 | 2803 | 0 | 1094 | 1782 | 0 | 0 | 1144 | 1453 | 365 |
+| Poppy | 2900 | 0 | 3182 | 3046 | 0 | 240 | 1786 | 0 | 0 | 1325 | 1991 | 529 |
+| Pyke | 4264 | 0 | 3708 | 3441 | 0 | 62 | 1786 | 0 | 0 | 0 | 1432 | 309 |
+| Qiyana | 3578 | 29 | 3978 | 2796 | 0 | 58 | 1775 | 0 | 0 | 634 | 1803 | 348 |
+| Quinn | 3430 | 0 | 3134 | 3973 | 0 | 36 | 1786 | 0 | 0 | 712 | 1530 | 399 |
+| Rakan | 2414 | 1087 | 3732 | 2885 | 967 | 181 | 1419 | 156 | 2 | 0 | 1774 | 384 |
+| Rammus | 88 | 0 | 3016 | 2896 | 0 | 9 | 1599 | 0 | 0 | 1044 | 4768 | 1579 |
+| Rek'Sai | 3817 | 0 | 3000 | 3212 | 0 | 54 | 1786 | 0 | 0 | 1180 | 1621 | 329 |
+| Rell | 2107 | 54 | 3563 | 2092 | 62 | 50 | 659 | 12 | 3 | 1523 | 3759 | 1117 |
+| Renata Glasc | 3443 | 48 | 3673 | 3217 | 30 | 64 | 1688 | 8 | 1 | 935 | 1525 | 369 |
+| Renekton | 2110 | 0 | 319 | 389 | 0 | 804 | 1577 | 78 | 32 | 4462 | 4003 | 1227 |
+| Rengar | 2880 | 8 | 2933 | 2908 | 200 | 216 | 1786 | 0 | 0 | 1545 | 2092 | 432 |
+| Riven | 5444 | 0 | 2224 | 3460 | 0 | 103 | 1786 | 0 | 0 | 0 | 1668 | 315 |
+| Rumble | 782 | 2462 | 1205 | 917 | 2650 | 334 | 270 | 191 | 1610 | 1130 | 2749 | 701 |
+| Ryze | 1052 | 2559 | 1157 | 1048 | 1692 | 378 | 412 | 304 | 1353 | 1572 | 2772 | 700 |
+| Samira | 3612 | 0 | 1633 | 3481 | 0 | 270 | 1786 | 0 | 0 | 1455 | 2161 | 601 |
+| Sejuani | 918 | 0 | 1736 | 1959 | 0 | 341 | 1786 | 0 | 0 | 4241 | 3057 | 963 |
+| Senna | 4243 | 0 | 3618 | 0 | 0 | 542 | 1786 | 0 | 0 | 1702 | 2472 | 637 |
+| Seraphine | 2476 | 380 | 2600 | 2345 | 992 | 124 | 1218 | 217 | 33 | 1552 | 2409 | 652 |
+| Sett | 4370 | 0 | 1984 | 270 | 0 | 39 | 940 | 0 | 0 | 4430 | 2379 | 590 |
+| Shaco | 1920 | 214 | 1866 | 1463 | 2018 | 216 | 774 | 291 | 47 | 2635 | 2922 | 633 |
+| Shen | 969 | 165 | 910 | 1249 | 0 | 34 | 471 | 62 | 58 | 6530 | 3574 | 977 |
+| Shyvana | 3480 | 0 | 4409 | 2158 | 0 | 6 | 743 | 0 | 0 | 1773 | 2094 | 339 |
+| Singed | 738 | 3749 | 958 | 885 | 0 | 285 | 392 | 441 | 502 | 2981 | 3319 | 749 |
+| Sion | 2718 | 0 | 4069 | 3206 | 73 | 321 | 1786 | 0 | 0 | 7 | 2247 | 573 |
+| Sivir | 4015 | 0 | 3433 | 3478 | 0 | 16 | 1786 | 0 | 0 | 317 | 1610 | 346 |
+| Skarner | 1492 | 0 | 2939 | 1416 | 0 | 397 | 1786 | 0 | 0 | 3600 | 2695 | 677 |
+| Smolder | 4619 | 0 | 467 | 2903 | 219 | 49 | 1540 | 0 | 0 | 1985 | 2599 | 619 |
+| Sona | 2315 | 118 | 2428 | 2125 | 644 | 119 | 996 | 154 | 52 | 2348 | 2909 | 791 |
+| Soraka | 1240 | 671 | 1350 | 1170 | 3682 | 204 | 477 | 495 | 139 | 2022 | 2750 | 798 |
+| Swain | 1189 | 1209 | 1318 | 1149 | 2739 | 361 | 491 | 569 | 947 | 1226 | 3056 | 746 |
+| Sylas | 1343 | 2977 | 1233 | 1324 | 3445 | 433 | 602 | 145 | 117 | 914 | 2066 | 401 |
+| Syndra | 1074 | 1843 | 1166 | 1034 | 2433 | 291 | 307 | 82 | 227 | 2761 | 3036 | 746 |
+| Tahm Kench | 227 | 2 | 4430 | 251 | 0 | 24 | 31 | 2 | 32 | 7483 | 1966 | 553 |
+| Taliyah | 1094 | 2344 | 1492 | 1220 | 1744 | 329 | 428 | 216 | 438 | 2324 | 2701 | 669 |
+| Talon | 4048 | 0 | 2981 | 2913 | 0 | 233 | 1786 | 0 | 0 | 915 | 1772 | 352 |
+| Taric | 1282 | 0 | 1504 | 1448 | 0 | 296 | 430 | 75 | 282 | 2331 | 6006 | 1348 |
+| Teemo | 2071 | 829 | 4681 | 1840 | 0 | 46 | 529 | 49 | 11 | 1883 | 2463 | 598 |
+| Thresh | 4323 | 0 | 2703 | 2929 | 0 | 177 | 1420 | 0 | 0 | 629 | 2395 | 424 |
+| Tristana | 3551 | 0 | 3008 | 3616 | 0 | 36 | 1786 | 0 | 0 | 797 | 1797 | 408 |
+| Trundle | 2672 | 0 | 3998 | 3793 | 0 | 76 | 1786 | 0 | 0 | 675 | 1642 | 359 |
+| Tryndamere | 2125 | 0 | 4878 | 2500 | 0 | 342 | 1786 | 0 | 0 | 1111 | 1813 | 446 |
+| Twisted Fate | 3930 | 0 | 3232 | 2541 | 0 | 58 | 673 | 0 | 0 | 1572 | 2426 | 568 |
+| Twitch | 1228 | 3581 | 1735 | 1133 | 25 | 439 | 651 | 0 | 0 | 2569 | 2891 | 748 |
+| Udyr | 1545 | 3108 | 1112 | 780 | 1387 | 475 | 687 | 54 | 447 | 1890 | 2954 | 623 |
+| Urgot | 4317 | 0 | 0 | 0 | 0 | 1079 | 1786 | 0 | 0 | 3837 | 3043 | 938 |
+| Varus | 1375 | 2261 | 1486 | 968 | 898 | 177 | 356 | 202 | 281 | 2820 | 3335 | 841 |
+| Vayne | 485 | 0 | 6337 | 98 | 0 | 0 | 7 | 0 | 0 | 3667 | 3436 | 969 |
+| Veigar | 63 | 21 | 63 | 58 | 3914 | 20 | 20 | 45 | 2298 | 3862 | 3522 | 1115 |
+| Vel'Koz | 18 | 1632 | 24 | 19 | 4114 | 6 | 1 | 0 | 0 | 4219 | 3847 | 1120 |
+| Vex | 1238 | 1767 | 1472 | 1155 | 2953 | 332 | 413 | 276 | 485 | 1529 | 2728 | 652 |
+| Vi | 3416 | 0 | 3493 | 2368 | 0 | 235 | 1786 | 0 | 0 | 1305 | 1975 | 421 |
+| Viego | 1758 | 0 | 3811 | 4000 | 0 | 406 | 1786 | 0 | 0 | 485 | 2238 | 514 |
+| Viktor | 1604 | 1382 | 1963 | 1406 | 3019 | 317 | 491 | 467 | 616 | 698 | 2477 | 559 |
+| Vladimir | 914 | 396 | 1103 | 907 | 962 | 223 | 184 | 7 | 500 | 6577 | 2541 | 685 |
+| Volibear | 1656 | 2671 | 3766 | 1099 | 0 | 343 | 550 | 21 | 24 | 2190 | 2155 | 526 |
+| Warwick | 5299 | 0 | 5467 | 1696 | 0 | 1 | 93 | 0 | 0 | 0 | 2078 | 366 |
+| Xayah | 3557 | 0 | 1995 | 3798 | 0 | 243 | 1786 | 0 | 0 | 1078 | 2040 | 503 |
+| Xerath | 1515 | 1410 | 1860 | 1508 | 1484 | 172 | 583 | 430 | 178 | 2367 | 2754 | 738 |
+| Xin Zhao | 3335 | 0 | 4528 | 2855 | 0 | 32 | 1786 | 0 | 0 | 623 | 1547 | 295 |
+| Yasuo | 4761 | 0 | 1634 | 2000 | 0 | 501 | 1786 | 0 | 0 | 1634 | 2163 | 521 |
+| Yone | 4990 | 0 | 3462 | 2000 | 0 | 0 | 518 | 0 | 0 | 1493 | 2115 | 423 |
+| Yorick | 704 | 0 | 238 | 113 | 0 | 1150 | 1786 | 0 | 0 | 4818 | 4692 | 1499 |
+| Yunara | 3439 | 19 | 4067 | 3898 | 0 | 1 | 346 | 0 | 0 | 826 | 1966 | 438 |
+| Yuumi | 2803 | 4 | 3611 | 2650 | 334 | 47 | 1475 | 54 | 15 | 1609 | 1886 | 511 |
+| Zaahen | 4175 | 0 | 2848 | 3086 | 0 | 1054 | 1781 | 0 | 0 | 313 | 1420 | 324 |
+| Zac | 946 | 1080 | 1205 | 1094 | 2589 | 247 | 485 | 485 | 328 | 3116 | 2732 | 694 |
+| Zed | 3517 | 0 | 2889 | 3014 | 0 | 158 | 1786 | 0 | 0 | 1420 | 1808 | 409 |
+| Zeri | 2924 | 0 | 2400 | 3134 | 0 | 189 | 1765 | 0 | 0 | 1471 | 2482 | 635 |
+| Ziggs | 947 | 1197 | 1134 | 968 | 2236 | 289 | 298 | 429 | 952 | 2734 | 3064 | 753 |
+| Zilean | 3439 | 59 | 3643 | 3323 | 96 | 98 | 1690 | 14 | 0 | 726 | 1525 | 388 |
+| Zoe | 689 | 128 | 827 | 788 | 2703 | 218 | 185 | 32 | 156 | 4123 | 3968 | 1185 |
+| Zyra | 1324 | 1064 | 1468 | 1357 | 887 | 125 | 360 | 428 | 238 | 3646 | 3223 | 879 |

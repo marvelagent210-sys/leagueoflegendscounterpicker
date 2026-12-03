@@ -206,7 +206,7 @@ Cooldowns and costs of each slot's main ability, wiki vs game files:
 What the duel simulator fights with (`kits/champions/Smolder.ts`): values come from pinned wiki and versioned game-data records at level 20. Interpretations and missing evidence are listed under assumptions. Ratios are fractions of the stat (60% AD is 0.6 × AD).
 
 - Basic attack: range 550, missile at 1600/s.
-- Options: dragonPractice = 225.
+- Options: dragonPractice = 315.
 
 | Key | Ability | Cooldown (s) | Cast time (s) | Cost | Delivery | On the enemy | On itself |
 |---|---|--:|--:|---|---|---|---|
@@ -224,7 +224,7 @@ Effects marked by a mark or a role are completed by the kit's hooks (see the kit
 
 ### Assumptions
 
-- Dragon Practice stacks collected before the duel: 225.
+- Dragon Practice stacks collected by level 20: 315.
 - Dragon Practice defaults to 225 pre-duel stacks, an explicit changeable farming assumption that unlocks all three Q tiers. It gains one stack per real champion ability contact, with W and E limited to one per cast; ordinary attacks and generic summon damage do not grant hit stacks. Q kills on source-classified minion summons count as minion kills; champion clones and unknown classes do not. No free ambient farming occurs during the duel. The pinned wiki parser loses critical-damage template percentages in the passive text, so separately attributed game calculations supply Q magic 0.25×stacks×[1+1.4×critChance×(critDamage−1)], W magic 0.55×stacks, and E magic 0.08×stacks×[1+0.75×critChance×(critDamage−1)].
 - Q uses the current rounded basic-attack windup and current edge attack range, travels as a 1800-speed targeted projectile, applies one full on-hit packet and 50% life steal only to its physical portion. Its physical critical modifier is 1+0.75×critChance×(critDamage−1); passive magic shares Q damage modifiers but grants no life steal. Block/dodge/spell shield deny the complete packet, including burn; blind does not stop this spell. Actual nearby summons receive the 285-radius tier-one explosion. Each actual target is contacted at most once per cast, even if a later bolt/explosion intersects it again. Q upgrades are fixed from the stack count at cast completion, while damage stats and passive stack damage are read at impact.
 - At 125 stacks the extra arc has ceil(2+0.008×stacks) sourced bolts. The arena represents one forward 900-speed 500-unit corridor with a 150-radius terminal explosion and half physical/passive-magic damage, because it has no lateral coordinates. It neither multiplies damage by the number of bolts nor repeats damage on the primary target. Exact angular coverage, minion-primary targeted Q orders and cone-edge trajectories remain limitations. One cast refunds 15 mana at most once when it actually kills a target. If the initial target dies during flight, its pending Q gains the documented stack when that flight is discarded; extra bolts do not grant this special stack.

@@ -232,7 +232,7 @@ All 1 level-based formulas in the game files (1 linked to wiki values above):
 What the duel simulator fights with (`kits/champions/Kindred.ts`): values come from pinned wiki and versioned game-data records at level 20. Interpretations and missing evidence are listed under assumptions. Ratios are fractions of the stat (60% AD is 0.6 × AD).
 
 - Basic attack: range 500, missile at 2000/s.
-- Options: marks = 0, targetMarked = 0.
+- Options: marks = 10, targetMarked = 0.
 
 | Key | Ability | Cooldown (s) | Cast time (s) | Cost | Delivery | On the enemy | On itself |
 |---|---|--:|--:|---|---|---|---|
@@ -248,7 +248,7 @@ Effects marked by a mark or a role are completed by the kit's hooks (see the kit
 
 ### Assumptions
 
-- Marks of the Kindred collected before the duel (explicit farm/takedown history): 0.
+- Marks of the Kindred collected by level 20: 10.
 - Enemy champion already hunted before the duel (0/1): 0.
 - Before-duel marks and an already-hunted opponent are explicit options, both zero by default. Selecting a hunt is an actual non-cast HUD action with its 75-second selection clock and 8-second arming delay, permitted only after 6 seconds out of champion combat. Only killing the genuinely hunted champion adds one mark; no jungle, farm kills or allied takedowns are created. Range follows the pinned 4/7/.../25-mark breakpoints and caps at 250.
 - Dance of Arrows dashes up to 300 units using the wiki's estimated 500 + 100% movement-speed travel rate, grants 35% + 5% per-mark AS for 4 seconds and resets attacks at declaration. Each of at most three distinct visible nearby real targets gets one 1600-speed homing area arrow after the dash; an isolated champion receives exactly one arrow. Current basic target is preferred. The wiki's 400-unit wall extension has no automatic endpoint search in the one-dimensional terrain model. Q inside a real Wolf territory uses a 2-second static cooldown; W only lowers an existing longer Q cooldown to 2 seconds.
