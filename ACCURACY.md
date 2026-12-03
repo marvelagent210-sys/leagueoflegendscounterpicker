@@ -4406,6 +4406,14 @@ Each champion's rune page is searched again for 16.23 on GitHub's runners
 since 16.23's own is computed with those pages; then the three matrices are
 refreshed.
 
+## The 16.23 refresh with level-20 stacks (3 December 2026)
+
+Dataset 16.23 is refreshed again in full on GitHub Actions ([run 47070695145](https://github.com/marvelagent210-sys/leagueoflegendscounterpicker/actions/runs/47070695145)), 7 hours 16 minutes from start to commit, with the level-20 stacks, Sion's 1,800 Soul Furnace health, Veigar's cage-then-meteor fix and the pages searched again with the 0.02 margin (only 10 pages changed from the morning's 16.23 pages: Thresh Aftershock, Nasus Fleet Footwork, Smolder Stormraider's Surge, Veigar Lethal Tempo, Kindred Conqueror, Aurelion Sol Deathfire Touch, and four without a keystone change).
+
+Against the previous 16.23 results, the mean change of a pairing's score is 0.19 (plain stats), 0.27 (six items) and 0.26 (five items and boots), and the winner changed in 12.4%, 16.6% and 16.7% of pairings. The champions whose starting stacks rose move most: Senna's average score +0.83 (plain stats) and +0.77 (five items and boots), Thresh +0.70 and +0.61, Kindred +0.30 and +0.28, Swain +0.29, Veigar +0.26 and +0.34 (-0.23 to +0.11 with five items and boots). The rest move as their opponents do, by at most about 0.3 on average.
+
+The builds stay where the fights put them: Guardian Angel in 80% of six-item and 83% of five-items-and-boots sides, Terminus 69% and 72%. Veigar's routes, chosen by the quick estimate, still hold Terminus, Guardian Angel and Nashor's Tooth in most of his pairings; a mage build that fights better against some opponents (Luden's Echo, Rabadon's Deathcap, Void Staff) isn't among the routes the fights compare.
+
 ## Why Precision keystones and Guardian Angel lead (3 December 2026)
 
 With the level-20 stacks, the 16.23 page search still gave 136 of 173 champions a Precision keystone (Lethal Tempo 64, Conqueror 38, Press the Attack 34) and none Electrocute, Dark Harvest or Summon Aery, and the build matrix gives Guardian Angel to 83% of sides, Terminus to 73% and Yun Tal Wildarrows to 57% (16.21 the same). Investigated before the refresh:
