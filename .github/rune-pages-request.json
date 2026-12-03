@@ -1,5 +1,5 @@
 {
-  "note": "Search 16.23's rune pages again with the stacks collected by level 20 (Veigar 350, Senna 120, Swain 60, Kindred 10, Sona 120, Thresh 150, Nasus 600, Smolder 315, Aurelion Sol 300, Sion 1800 bonus health), keeping a page unless another is clearly better (PAGE_MARGIN), from 16.21's pages.",
+  "note": "Search 16.23's rune pages again after Veigar's cage-then-meteor fix (pages whose sample has Veigar), keeping a page unless another is clearly better (PAGE_MARGIN), from 16.21's pages.",
   "dataset": "16.23",
   "previousFrom": "16.21"
 }

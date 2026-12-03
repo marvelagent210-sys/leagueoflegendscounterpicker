@@ -86,7 +86,7 @@ const veigar: KitModule = {
     kit.assume("Primordial Burst uses continuous interpolation between the retained missing-health samples, capped at twice minimum damage at two-thirds missing health, with current AP/HP read at impact. Its missile speed is absent from the pinned record; 1500 units/s is an explicit simulation assumption, retaining homing travel and projectile-blocker counterplay.");
     kit.assume("Takedown AP is recorded once when Veigar's damage kills or triggers a death continuation. Baleful Strike's extra kill stack is credited then but its AP is applied on the next tick; a later last hit of an already-counted death continuation does not grant another Q kill bonus in this model. Credit from a third-party/non-damage death is not simulated.");
     kit.assume("After the simulator's skillshot branch limit, expected-value Q/W contacts grant the same expected fraction of passive AP as their hit share; the resulting fractional expected stacks are a simulation approximation rather than an in-game stack count.");
-    kit.assume("The duel policy aims a cage boundary across the rival, follows a lasting stun with Dark Matter, and uses Primordial Burst in all-in/kiting modes from one-third missing health or when lethal. Short trades and return-fire mode retain the simulator's no-ultimate policy; a fleeing Veigar only uses a cage against a nearby pursuer.");
+    kit.assume("The duel policy aims a cage boundary across the rival, holds Dark Matter while a cast cage stands and hasn't caught the rival (standing still until it rises), follows a lasting stun with Dark Matter, and uses Primordial Burst in all-in/kiting modes from one-third missing health or when lethal. Short trades and return-fire mode retain the simulator's no-ultimate policy; a fleeing Veigar only uses a cage against a nearby pursuer.");
 
     const abilities: AbilitySpec[] = [
       {
@@ -133,6 +133,15 @@ const veigar: KitModule = {
       // Drop the meteor while the ring's stun guarantees the target cannot sidestep it.
       if (view.enemy.statuses.some((status) => status.kind === "cc" && status.key === "stun" && status.endTick >= view.world.tick + ticks(wDelay)) && canCast(view.world, view.self, meteor) && inReach(meteor, view.self, view.enemy)) return { kind: "cast", ability: "W" };
       if ((view.mode === "fight" || view.mode === "kite") && missingShare(view.enemy) >= missingCap / 2 && canCast(view.world, view.self, burst)) return { kind: "cast", ability: "R" };
+      // While a cast cage stands and hasn't caught the rival, the meteor waits for its stun rather
+      // than falling where the rival can still walk out of it; and until the cage rises Veigar
+      // stands still, so that his spacing doesn't draw the rival into its safe interior.
+      const cageCast = Number(view.self.memory.eventHorizonSeenTick ?? Number.NEGATIVE_INFINITY);
+      const cageStands = view.world.tick <= cageCast + ticks(cage.castTime + cageDelay + cageSeconds);
+      const caught = Number(view.self.memory.eventHorizonCaughtTick ?? Number.NEGATIVE_INFINITY) >= cageCast;
+      const cageRising = view.world.tick <= cageCast + ticks(cage.castTime + cageDelay);
+      if (!caught && cageRising && command?.kind !== "cast") return { kind: "move", direction: 0 };
+      if (command?.kind === "cast" && command.ability === "W" && cageStands && !caught) return cageRising || view.distance > attackRange(view.self, view.enemy) ? { kind: "move", direction: 0 } : { kind: "attack" };
       return command;
     };
 
@@ -162,6 +171,7 @@ const veigar: KitModule = {
             const consumed = `eventHorizonConsumed:${tag.value ?? 0}`;
             if (ctx.memory[consumed]) return [];
             ctx.memory[consumed] = true;
+            ctx.memory.eventHorizonCaughtTick = ctx.tick;
             // A fresh cast is still a qualifying ability contact when the rival's
             // cross-cast cage protection negates its effects.
             grant(ctx, ctx.scale, initial);
