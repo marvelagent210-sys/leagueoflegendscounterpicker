@@ -9,7 +9,19 @@
  * 2. A beam search fills the build slot by slot. It keeps the best builds overall and the best
  *    of each profile (AD, crit, attack speed, AP, tank), so that it doesn't settle on one
  *    route, and one-item swaps then polish each route's best build.
- * 3. The sides answer each other's best build for a few rounds.
+ * 3. The sides answer each other's best build for a few rounds. Each side then adds a route of
+ *    the kind its champion's damage calls for, which the estimate doesn't propose though players
+ *    build it: crit for a physical champion, ability power without attack speed for a magic one
+ *    (archetypeFor, searchArchetype). The estimate's best builds hold attack speed and Guardian
+ *    Angel, and its profiles by gold never make a crit route of Infinity Edge, whose attack damage
+ *    outweighs its critical strike chance; in our own fights, players' builds beat the model's by
+ *    more than 0.1 for 15% of sides, mostly crit and ability-power builds (ACCURACY.md, "Real
+ *    builds and pages in our own fights"). The other side's routes answer the rounds' best builds,
+ *    not that route, which unanswered looks better than it is: Tryndamere's crit route beat
+ *    Malphite's routes by +0.72, and answered it scores -0.83. So a side that takes it (steps 4
+ *    and 7) is answered: the other side adds its best answer to it by the estimate, and the sides
+ *    choose again. The search takes a tenth to a third longer than without these routes;
+ *    answering every one, taken or not, took three fifths longer for the same corrections.
  * 4. Each side's route builds fight the other's, and each side takes the build that does best
  *    against the other's best answer: the rule Udyr's rank splits use (bestMatchup). The route
  *    fights are a screen, the all-in scenarios with one branch each (screenScore); the pair
@@ -98,6 +110,8 @@ export interface SearchOptions {
   reconsider?: boolean;
   /** Items each side's builds leave out, by name (a rune page's adaptive review: pipeline/runes/matrixPages.ts). */
   excluded?: [readonly string[], readonly string[]];
+  /** Each side's archetype route (archetypeFor) fights too, besides the routes, answered when a side takes it; the default. */
+  archetypes?: boolean;
 }
 
 /**
@@ -108,7 +122,37 @@ export interface SearchOptions {
  */
 export const FIGHT_CHECKED: readonly string[] = ["Mercurial Scimitar"];
 
-const DEFAULTS: Required<Omit<SearchOptions, "loadouts" | "excluded">> = { reconsider: true, format: "sixItems", width: 8, perProfile: 1, rounds: 4, routes: 3, stacked: true, calibrate: true, screen: true, fightChecked: FIGHT_CHECKED };
+const DEFAULTS: Required<Omit<SearchOptions, "loadouts" | "excluded">> = { reconsider: true, format: "sixItems", width: 8, perProfile: 1, rounds: 4, routes: 3, stacked: true, calibrate: true, screen: true, fightChecked: FIGHT_CHECKED, archetypes: true };
+
+/**
+ * A kind of build the estimate doesn't propose though players build it: its route is the
+ * estimate's best build of the kind, and fights decide whether a side takes it.
+ */
+export interface Archetype {
+  id: "crit" | "ap";
+  /** The items it is made of, never boots. */
+  counts: (item: Candidate) => boolean;
+  /** How many of them a build holds at least. */
+  least: number;
+  /** Items a build of the kind leaves out. */
+  excludes?: (item: Candidate) => boolean;
+}
+
+/** Whether an item gives its holder a stat, from its shop stats or its passives (Yun Tal Wildarrows' critical strike chance). */
+const grants = (item: Candidate, stat: "critChance" | "ap" | "attackSpeed") => (item.parts.bonus[stat] ?? 0) > 0;
+
+export const ARCHETYPES: Readonly<Record<Archetype["id"], Archetype>> = {
+  // Half the build or more with critical strike chance: Infinity Edge, Yun Tal Wildarrows, Lord Dominik's Regards and the like.
+  crit: { id: "crit", counts: (item) => !item.boots && grants(item, "critChance"), least: 3 },
+  // Half the build or more with ability power and none with attack speed: Luden's Echo, Shadowflame,
+  // Rabadon's Deathcap and the like, without Nashor's Tooth, Guinsoo's Rageblade or Terminus.
+  ap: { id: "ap", counts: (item) => !item.boots && grants(item, "ap"), least: 3, excludes: (item) => grants(item, "attackSpeed") },
+};
+
+/** The archetype a champion's extra route is of: crit for a physical champion, ability power for a magic one (its champion record's adaptive type). */
+export function archetypeFor(spec: FighterSpec): Archetype | undefined {
+  return spec.adaptiveType === "Physical" ? ARCHETYPES.crit : spec.adaptiveType === "Magic" ? ARCHETYPES.ap : undefined;
+}
 
 /**
  * The build with `item` in place of the item whose loss the estimate (`value`) feels least, when
@@ -208,6 +252,41 @@ export function searchSide(you: FighterSpec, candidates: readonly Candidate[], e
   return [...best.values()];
 }
 
+/**
+ * The estimate's best full build of `archetype` against the enemy side, or undefined when the
+ * champion's items can't make one: a beam search like searchSide's among the builds that can
+ * still hold enough of the archetype's items, polished by swaps that keep it one.
+ */
+export function searchArchetype(you: FighterSpec, candidates: readonly Candidate[], enemy: EstimateSide, archetype: Archetype, options: SearchOptions = {}): Build | undefined {
+  const o = { ...DEFAULTS, ...options };
+  const limits = BUILD_FORMATS[o.format];
+  const score = (items: Candidate[]): Build => ({ items, value: estimateAgainst(you, items.map((item) => item.parts), enemy) });
+  const bare = score([]).value;
+  const pool = candidates.filter((item) => !archetype.excludes?.(item));
+  // As in searchSide, items that add nothing alone aren't worth a slot unless too few do; the archetype's own always are.
+  const helping = pool.filter((item) => archetype.counts(item) || score([item]).value > bare + 1e-12);
+  const useful = helping.length >= 2 * BUILD_SLOTS ? helping : pool;
+  const held = (items: readonly Candidate[]) => items.filter(archetype.counts).length;
+  // The finished slots left can still take the archetype's items it lacks.
+  const open = (items: readonly Candidate[]) => archetype.least - held(items) <= limits.finished - items.filter((item) => !item.boots).length;
+  let beam: Build[] = [{ items: [], value: bare }];
+  for (let slot = 0; slot < BUILD_SLOTS; slot++) {
+    const next = new Map<string, Build>();
+    for (const build of beam) {
+      for (const item of useful) {
+        if (!fits(build.items, item, o.format)) continue;
+        const items = [...build.items, item];
+        if (!open(items)) continue;
+        const key = keyOf(items);
+        if (!next.has(key)) next.set(key, score(items));
+      }
+    }
+    beam = [...next.values()].sort((a, b) => b.value - a.value).slice(0, o.width);
+  }
+  const best = beam.find((build) => build.items.length === BUILD_SLOTS && held(build.items) >= archetype.least);
+  return best && polish(best, useful, score, o.format, (items) => held(items) >= archetype.least);
+}
+
 /** The best `width` builds, and the best `perProfile` of each profile. */
 function keep(builds: Build[], width: number, perProfile: number): Build[] {
   builds.sort((a, b) => b.value - a.value);
@@ -223,9 +302,13 @@ function keep(builds: Build[], width: number, perProfile: number): Build[] {
   return [...kept].sort((a, b) => b.value - a.value);
 }
 
-/** Swaps one item at a time for a better one while any swap helps, keeping the build's profile so that routes stay apart. */
-function polish(build: Build, candidates: readonly Candidate[], score: (items: Candidate[]) => Build, format: BuildFormat): Build {
+/**
+ * Swaps one item at a time for a better one while any swap helps, keeping the build's profile so
+ * that routes stay apart, or whatever `keeps` asks of the build.
+ */
+function polish(build: Build, candidates: readonly Candidate[], score: (items: Candidate[]) => Build, format: BuildFormat, keeps?: (items: Candidate[]) => boolean): Build {
   const profile = profileOf(build.items);
+  const kept = keeps ?? ((items: Candidate[]) => profileOf(items) === profile);
   let current = build;
   for (let pass = 0; pass < 5; pass++) {
     let best = current;
@@ -234,7 +317,7 @@ function polish(build: Build, candidates: readonly Candidate[], score: (items: C
       for (const item of candidates) {
         if (!fits(rest, item, format)) continue;
         const items = [...rest.slice(0, i), item, ...rest.slice(i)];
-        if (profileOf(items) !== profile) continue;
+        if (!kept(items)) continue;
         const swapped = score(items);
         if (swapped.value > best.value + 1e-12) best = swapped;
       }
@@ -246,9 +329,16 @@ function polish(build: Build, candidates: readonly Candidate[], score: (items: C
 }
 
 export interface SearchedMatchup {
-  /** Each side's route builds, best by the estimate first, against the other's best. */
+  /** Each side's route builds, best by the estimate first, against the other's best, then its archetype route, then its answer to the other's when that was taken. */
   routes: [Build[], Build[]];
-  /** Fight scores, yours, of each of your routes (rows) against each of theirs (columns): screens, or every scenario. */
+  /** Where each side's archetype route is among its routes; -1 without one. */
+  archetypes: [number, number];
+  /** Where each side's best answer to the other's archetype route is among its routes: -1 unless the other side took that route. */
+  answers: [number, number];
+  /**
+   * Fight scores, yours, of each of your routes (rows) against each of theirs (columns): screens,
+   * or every scenario. An answer that only the second choice adds (step 7) has no row or column.
+   */
   scores: number[][];
   /** The routes each side takes by Udyr's rule. */
   chosen: [number, number];
@@ -302,21 +392,59 @@ export function searchMatchup(you: FighterSpec, enemy: FighterSpec, catalog: Ite
     }
     bests.push(pair);
   }
+  // Each side's archetype route, against the other side's best answer.
+  const kinds = [archetypeFor(you), archetypeFor(enemy)] as const;
+  const extras = o.archetypes ? [
+    kinds[0] && searchArchetype(mySpec, mineCandidates, estimateSide(theirSpec, partsOf(theirs[0]), 1), kinds[0], o),
+    kinds[1] && searchArchetype(theirSpec, theirCandidates, estimateSide(mySpec, partsOf(mine[0]), 1), kinds[1], o),
+  ] : [undefined, undefined];
   const searched = performance.now();
-  // The last round's routes, with the cycle's other best answers first, so that fights see them.
+  // The last round's routes, with the cycle's other best answers first, so that fights see them;
+  // then the archetype route, if it isn't one of them.
   const routes: [Build[], Build[]] = [withCycle(mine, cycle.map(([a]) => a), o.routes), withCycle(theirs, cycle.map(([, b]) => b), o.routes)];
-  const build = { stacked: o.stacked };
-  const equippedMine = routes[0].map((b) => equipBuild(you, names(b), catalog, build));
-  const equippedTheirs = routes[1].map((b) => equipBuild(enemy, names(b), catalog, build));
-  const scores = equippedMine.map((a) => equippedTheirs.map((b) => (o.screen ? screenScore(...matchupSpecs(a, b)) : runScenarios(...matchupSpecs(a, b)).score)));
-  const [row, column] = chooseRoutes(scores);
-  let taken: [EquippedFighter, EquippedFighter] = [equippedMine[row]!, equippedTheirs[column]!];
-  const builds: [Build, Build] = [routes[0][row]!, routes[1][column]!];
-  const swapped: [string | undefined, string | undefined] = [undefined, undefined];
-  // Each side in turn tries the fight-checked items in its build, against the other's build as it stands.
+  const placed = (side: 0 | 1, extra: Build | undefined): number => {
+    if (!extra) return -1;
+    const at = routes[side].findIndex((route) => keyOf(route.items) === keyOf(extra.items));
+    return at >= 0 ? at : routes[side].push(extra) - 1;
+  };
+  const archetypes: [number, number] = [placed(0, extras[0]), placed(1, extras[1])];
   const specs = [mySpec, theirSpec] as const;
   const champions = [you, enemy] as const;
   const candidates = [mineCandidates, theirCandidates] as const;
+  // The other side's routes answer the rounds' best builds, not the archetype route, which
+  // unanswered looks better than it is. A side that takes it is answered: the other side's best
+  // answer to it by the estimate joins that side's routes (true when it is new), and the sides
+  // choose again. Once a side, at most.
+  const answers: [number, number] = [-1, -1];
+  const answer = (side: 0 | 1, taken: Build): boolean => {
+    const other = (1 - side) as 0 | 1;
+    if (archetypes[side] <= 0 || answers[other] >= 0 || keyOf(taken.items) !== keyOf(routes[side][archetypes[side]]!.items)) return false;
+    const count = routes[other].length;
+    answers[other] = placed(other, searchSide(specs[other], candidates[other], estimateSide(specs[side], partsOf(taken), 1), o)[0]);
+    return routes[other].length > count;
+  };
+  const answered = (mine: Build, theirs: Build) => [answer(0, mine), answer(1, theirs)].some(Boolean);
+  const build = { stacked: o.stacked };
+  const equipped: [EquippedFighter[], EquippedFighter[]] = [[], []];
+  const scores: number[][] = [];
+  // Each route's fight against each of the other side's, those not played yet: rows yours, columns theirs.
+  const fill = () => {
+    for (const side of [0, 1] as const) for (let i = equipped[side].length; i < routes[side].length; i++) equipped[side].push(equipBuild(champions[side], names(routes[side][i]!), catalog, build));
+    equipped[0].forEach((a, i) => {
+      const line = (scores[i] ??= []);
+      for (let j = line.length; j < equipped[1].length; j++) line.push(o.screen ? screenScore(...matchupSpecs(a, equipped[1][j]!)) : runScenarios(...matchupSpecs(a, equipped[1][j]!)).score);
+    });
+  };
+  fill();
+  let [row, column] = chooseRoutes(scores);
+  while (answered(routes[0][row]!, routes[1][column]!)) {
+    fill();
+    [row, column] = chooseRoutes(scores);
+  }
+  let taken: [EquippedFighter, EquippedFighter] = [equipped[0][row]!, equipped[1][column]!];
+  const builds: [Build, Build] = [routes[0][row]!, routes[1][column]!];
+  const swapped: [string | undefined, string | undefined] = [undefined, undefined];
+  // Each side in turn tries the fight-checked items in its build, against the other's build as it stands.
   for (const side of [0, 1] as const) {
     const other = (1 - side) as 0 | 1;
     const against = estimateSide(specs[other], partsOf(builds[other]), 1);
@@ -346,13 +474,35 @@ export function searchMatchup(you: FighterSpec, enemy: FighterSpec, catalog: Ite
     loadouts = searchLoadouts([sides[0], sides[1]], catalogs, settings);
     taken = [equipLoadout(sides[0], loadouts.loadouts[0], catalogs), equipLoadout(sides[1], loadouts.loadouts[1], catalogs)];
     if (o.reconsider) {
-      // The routes again, every scenario played, each side holding the spells it chose.
-      const options = builds.map((b, s) => [b, ...routes[s as 0 | 1]].filter((x, i, all) => all.findIndex((y) => keyOf(y.items) === keyOf(x.items)) === i));
-      const held = options.map((list, s) => list.map((b) => equipLoadout({ spec: champions[s as 0 | 1], build: names(b) }, loadouts!.loadouts[s as 0 | 1], catalogs)));
-      const [r, c] = settleRoutes(held[0]!.length, held[1]!.length, (i, j) => runScenarios(...matchupSpecs(held[0]![i]!, held[1]![j]!)).score);
+      // The routes again, every scenario played, each side holding the spells it chose. An
+      // archetype route they settle on is answered as above, and they settle again.
+      const options: [Build[], Build[]] = [[], []];
+      const held: [EquippedFighter[], EquippedFighter[]] = [[], []];
+      const offer = () => {
+        for (const s of [0, 1] as const) {
+          for (const b of [builds[s], ...routes[s]]) {
+            if (options[s].some((x) => keyOf(x.items) === keyOf(b.items))) continue;
+            options[s].push(b);
+            held[s].push(equipLoadout({ spec: champions[s], build: names(b) }, loadouts!.loadouts[s], catalogs));
+          }
+        }
+      };
+      offer();
+      const played = new Map<number, number>();
+      // Options only grow at the end, so a pair's index stays its own.
+      const fight = (i: number, j: number) => {
+        const key = i * 1024 + j;
+        if (!played.has(key)) played.set(key, runScenarios(...matchupSpecs(held[0][i]!, held[1][j]!)).score);
+        return played.get(key)!;
+      };
+      let [r, c] = settleRoutes(held[0].length, held[1].length, fight);
+      while (answered(options[0][r]!, options[1][c]!)) {
+        offer();
+        [r, c] = settleRoutes(held[0].length, held[1].length, fight);
+      }
       if (r !== 0 || c !== 0) {
-        builds[0] = options[0]![r]!;
-        builds[1] = options[1]![c]!;
+        builds[0] = options[0][r]!;
+        builds[1] = options[1][c]!;
         reconsidered = true;
         const next = [{ spec: you, build: names(builds[0]) }, { spec: enemy, build: names(builds[1]) }] as const;
         const before = loadouts.seconds;
@@ -367,6 +517,8 @@ export function searchMatchup(you: FighterSpec, enemy: FighterSpec, catalog: Ite
   const loadoutSeconds = loadouts?.seconds;
   return {
     routes,
+    archetypes,
+    answers,
     scores,
     chosen: [row, column],
     builds,

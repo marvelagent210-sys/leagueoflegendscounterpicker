@@ -8,7 +8,9 @@ import { DATA_DIR } from "../../pipeline/config";
 import { latestDataset } from "../../pipeline/datasets";
 import { equipBuild, equipOptions, findItem, loadItemCatalog } from "../../pipeline/itemData";
 import { REVIEWED_GROUPS, buildProblems } from "../../pipeline/items/rules";
-import { type Build, type Candidate, FIGHT_CHECKED, candidatesFor, chooseRoutes, fightCheckedSwap, settleRoutes, fits, names, profileOf, screenScore, searchSide, withCycle } from "../../pipeline/items/search";
+import {
+  ARCHETYPES, type Build, type Candidate, FIGHT_CHECKED, archetypeFor, candidatesFor, chooseRoutes, fightCheckedSwap, settleRoutes, fits, names, profileOf, screenScore, searchArchetype, searchSide, withCycle,
+} from "../../pipeline/items/search";
 import { loadSimData } from "../../pipeline/simData";
 import { kit } from "../kits/helpers";
 
@@ -120,6 +122,61 @@ describe("a side's search", () => {
       }
     }
     expect(enemy.unit.spec.id).toBe(garen.id);
+  });
+});
+
+describe("the archetype routes", () => {
+  const holding = (build: Build, counts: (item: Candidate) => boolean) => build.items.filter(counts).length;
+
+  it("crit for a physical champion, ability power for a magic one (the champion record's adaptive type)", () => {
+    expect(archetypeFor(darius)).toBe(ARCHETYPES.crit);
+    expect(archetypeFor(ahri)).toBe(ARCHETYPES.ap);
+    expect(archetypeFor({ ...darius, adaptiveType: undefined })).toBeUndefined();
+  });
+
+  it("count the items whose shop stats or passives give the stat, never boots", () => {
+    const five = candidatesFor(vayne, catalog, equip, prices, "fiveItemsWithBoots");
+    const counted = (archetype: typeof ARCHETYPES.crit) => five.filter(archetype.counts).map((item) => item.record.name);
+    // Yun Tal Wildarrows' critical strike chance comes from its passive.
+    expect(counted(ARCHETYPES.crit)).toEqual(expect.arrayContaining(["Infinity Edge", "Lord Dominik's Regards", "Yun Tal Wildarrows"]));
+    expect(counted(ARCHETYPES.crit)).not.toContain("Terminus");
+    expect(counted(ARCHETYPES.ap)).toEqual(expect.arrayContaining(["Rabadon's Deathcap", "Luden's Echo", "Nashor's Tooth"]));
+    // Ability power without attack speed: Nashor's Tooth, Guinsoo's Rageblade and Berserker's Greaves are left out.
+    const left = five.filter(ARCHETYPES.ap.excludes!).map((item) => item.record.name);
+    expect(left).toEqual(expect.arrayContaining(["Nashor's Tooth", "Guinsoo's Rageblade", "Terminus", "Berserker's Greaves"]));
+    expect(left).not.toContain("Rabadon's Deathcap");
+    expect(five.filter((item) => item.boots).some((item) => ARCHETYPES.crit.counts(item) || ARCHETYPES.ap.counts(item))).toBe(false);
+  });
+
+  it("is a legal full build of three of the archetype's items or more, which no swap that keeps it one improves by the estimate", () => {
+    for (const format of ["fiveItemsWithBoots", "sixItems"] as const) {
+      for (const [spec, enemy] of [[darius, garen], [ahri, garen]] as const) {
+        const archetype = archetypeFor(spec)!;
+        const candidates = candidatesFor(spec, catalog, equip, prices, format);
+        const against = estimateSide(enemy, [], 1);
+        const route = searchArchetype(spec, candidates, against, archetype, { format })!;
+        expect(route.items).toHaveLength(6);
+        expect(buildProblems(route.items.map((c) => c.record), REVIEWED_GROUPS, format)).toEqual([]);
+        expect(holding(route, archetype.counts)).toBeGreaterThanOrEqual(3);
+        expect(route.items.some((item) => archetype.excludes?.(item) ?? false)).toBe(false);
+        expect(route.value).toBeCloseTo(estimate(spec, route.items.map((c) => c.parts), enemy, []), 9);
+        // No single swap that keeps it an archetype build improves it.
+        for (let i = 0; i < route.items.length; i++) {
+          const rest = route.items.filter((_, j) => j !== i);
+          for (const candidate of candidates) {
+            if (!fits(rest, candidate, format) || archetype.excludes?.(candidate)) continue;
+            const swapped = [...rest, candidate];
+            if (holding({ items: swapped, value: 0 }, archetype.counts) < 3) continue;
+            expect(estimate(spec, swapped.map((c) => c.parts), enemy, [])).toBeLessThanOrEqual(route.value + 1e-9);
+          }
+        }
+      }
+    }
+  });
+
+  it("none when the items can't make one", () => {
+    const fewCrit = candidatesFor(darius, catalog, equip, prices, "fiveItemsWithBoots").filter((item) => !ARCHETYPES.crit.counts(item) || item.record.name === "Infinity Edge");
+    expect(searchArchetype(darius, fewCrit, estimateSide(garen, [], 1), ARCHETYPES.crit, { format: "fiveItemsWithBoots" })).toBeUndefined();
   });
 });
 
