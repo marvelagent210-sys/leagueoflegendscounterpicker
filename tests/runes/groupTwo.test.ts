@@ -86,6 +86,20 @@ describe("Jack of All Trades", () => {
     expect(() => equipRuneEffects(fighter(), [8316], catalog, rules)).toThrow(/held items/);
     expect(() => equipRuneEffects(fighter(), [8316], catalog, rules, { heldItems: held("Infinity Edge", "Thornmail"), adaptiveType: "Physical" })).toThrow(/reviewed fixed build/);
   });
+
+  it("takes the fighter's own adaptive type (its champion record's) when the options give none", () => {
+    const five = held("Infinity Edge", "Thornmail");
+    const adaptiveKey = (w: ReturnType<typeof started>) => w.units[0].statuses.find((s) => s.memoKey === "rune:jack:adaptive")?.key;
+    // Equal purchased AD and AP (none of either): the adaptive type decides.
+    const own = (type: "Physical" | "Magic") => started(equipRuneEffects({ ...fighter(), adaptiveType: type }, [8316], catalog, rules, { heldItems: five, reviewedAdaptiveBuild: true }).spec);
+    expect(adaptiveKey(own("Physical"))).toBe("AD");
+    expect(adaptiveKey(own("Magic"))).toBe("AP");
+    // The options' type still wins when they give one.
+    expect(adaptiveKey(started(equipRuneEffects({ ...fighter(), adaptiveType: "Magic" }, [8316], catalog, rules, { heldItems: five, adaptiveType: "Physical", reviewedAdaptiveBuild: true }).spec))).toBe("AD");
+    // With neither, it still asks for one.
+    expect(() => equipRuneEffects(fighter(), [8316], catalog, rules, { heldItems: five, reviewedAdaptiveBuild: true })).toThrow(/adaptive type/);
+    expect(() => equipRuneEffects(fighter(), [8316], catalog, rules, { heldItems: "build", reviewedAdaptiveBuild: true })).toThrow(/adaptive type/);
+  });
 });
 
 describe("the build equipped after the page (\"build\")", () => {

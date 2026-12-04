@@ -20,7 +20,7 @@ export interface RuneEquipOptions {
    * search equip a page before the build they search.
    */
   heldItems?: readonly HeldItem[] | "build";
-  /** The champion's adaptive type, for Jack of All Trades' adaptive force. */
+  /** The champion's adaptive type, for Jack of All Trades' adaptive force; the fighter's own (FighterSpec.adaptiveType, from its champion record) by default. */
   adaptiveType?: "Physical" | "Magic";
   /** The held build passed the adaptive shard's fixed-build review (pipeline/runes/itemEligibility.ts). */
   reviewedAdaptiveBuild?: boolean;

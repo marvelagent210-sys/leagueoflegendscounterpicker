@@ -5,9 +5,16 @@
  *
  * - A page is legal by the source layout (runes/pages.ts) and holds only runes with a duel
  *   implementation or none (runes/effectIds.ts); Guardian, which has neither, is never chosen.
- *   Jack of All Trades and Magical Footwear read the build being searched, so they're left out.
- * - The search is greedy: every keystone with its path's first runes, then the best few
- *   keystones' rows one by one, the secondary path and its two runes, and the shards slot by slot.
+ *   Jack of All Trades and Magical Footwear read the build each side holds when the fight
+ *   starts (runes/pageState.ts), Jack with the champion's adaptive type.
+ * - The search is greedy. Every keystone is screened first, with its path's first runes that have
+ *   a duel effect (startingRunes) and the secondary path that does best with the path's first
+ *   keystone, each secondary with its first pair of runes with duel effects (startingPair). Then
+ *   the best few keystones' rows are searched one by one, then the secondary path and its two
+ *   runes, and the shards slot by slot. The first screen starts every path with runes that work,
+ *   so that it ranks the keystones rather than the rows around them: with each row's first rune,
+ *   Domination started with four runes without a duel effect and Precision with five that work
+ *   (ACCURACY.md, "Real builds and pages in our own fights").
  * - A screen is the loadout search's (pipeline/loadouts/search.ts): the all-in scenarios with one
  *   branch each, one fight each, with health margins, averaged over the sample. The opponents
  *   fight without runes on this first pass.
@@ -70,10 +77,31 @@ export interface PageFighter {
   eligibility: AdaptiveItemEligibility | undefined;
 }
 
-/** Runes a page may hold: implemented in duels or without a duel effect, and not reading the build. */
+/** Runes a page may hold: implemented in duels or without a duel effect. */
 export function pageCandidate(id: number): boolean {
   // Jack of All Trades and Magical Footwear read the build equipped after the page (runes/pageState.ts).
   return (MANUAL_COMBAT_RUNE_IDS as readonly number[]).includes(id) || NO_DUEL_EFFECT_RUNE_IDS.includes(id);
+}
+
+/** Whether a rune does anything in a duel: it isn't one of the runes without a duel effect. */
+export function hasDuelEffect(id: number): boolean {
+  return !NO_DUEL_EFFECT_RUNE_IDS.includes(id);
+}
+
+/**
+ * A primary path's runes for the keystones' first screen, keystone row first: each row's first
+ * rune with a duel effect, or its first rune where none has one (Domination's second row). Undefined
+ * when a row has no candidate.
+ */
+export function startingRunes(rows: readonly (readonly number[])[]): number[] | undefined {
+  const runes = rows.map((row) => row.find(hasDuelEffect) ?? row[0]);
+  return runes.length === 4 && runes.every((id) => id !== undefined) ? (runes as number[]) : undefined;
+}
+
+/** A secondary path's pair for the first screen: its first legal pair of runes with duel effects, or its first pair. */
+export function startingPair(rows: readonly (readonly number[])[]): [number, number] | undefined {
+  const pairs = secondaryPairs(rows);
+  return pairs.find(([x, y]) => hasDuelEffect(x) && hasDuelEffect(y)) ?? pairs[0];
 }
 
 /** A side with its page (none: no runes or shards) equipped, before items. */
@@ -120,10 +148,10 @@ export function screen(mine: LoadoutFighter, theirs: LoadoutFighter): number {
 
 /** Runes on a page without a duel effect: on an exact tie, the page with fewer of them wins. */
 function idle(page: RunePage): number {
-  return pageRunes(page).filter((id) => NO_DUEL_EFFECT_RUNE_IDS.includes(id)).length;
+  return pageRunes(page).filter((id) => !hasDuelEffect(id)).length;
 }
 
-/** The pages the greedy search starts from, one per keystone: each row's first candidate. */
+/** Each path's candidate runes by row, its allowed secondary paths, and the shard slots. */
 interface Layout {
   paths: Map<number, number[][]>;
   secondaries: Map<number, number[]>;
@@ -140,8 +168,8 @@ function layoutOf(catalog: RuneCatalog): Layout {
   return { paths, secondaries, shardSlots: catalog.shardSlots.map((row) => [...row]) };
 }
 
-/** The first legal pair of the secondary path's rows 1-3 (two different rows). */
-function secondaryPairs(rows: number[][]): Array<[number, number]> {
+/** The legal pairs of a secondary path's rows 1-3 (two different rows), in order. */
+function secondaryPairs(rows: readonly (readonly number[])[]): Array<[number, number]> {
   const pairs: Array<[number, number]> = [];
   for (let i = 1; i < 4; i++) for (let j = i + 1; j < 4; j++) for (const x of rows[i]!) for (const y of rows[j]!) pairs.push([x, y]);
   return pairs;
@@ -224,15 +252,26 @@ export function searchPage(sample: ReadonlyArray<[PageFighter, PageFighter]>, ca
   // Where a sampled build can't take the adaptive shard, the starting pages hold each row's first other shard.
   const unreviewed = sample.some(([mine]) => mine.build.length > 0 && !mine.eligibility);
   const defaultShards = layout.shardSlots.map((row) => (unreviewed ? row.find((id) => id !== 5008) : row[0])!) as [number, number, number];
-  // Every keystone, its path's first runes, its first secondary path's first pair.
+  // Every keystone, with its path's starting runes and the secondary path that does best with the
+  // path's first keystone that can be equipped, each secondary with its starting pair.
   const starts: RunePage[] = [];
   for (const [pathId, rows] of layout.paths) {
-    const secondaryId = layout.secondaries.get(pathId)![0]!;
-    const pair = secondaryPairs(layout.paths.get(secondaryId)!)[0];
-    if (!pair || rows.slice(1).some((row) => row.length === 0)) continue;
+    const runes = startingRunes(rows);
+    if (!runes) continue;
+    const startOf = (keystone: number, secondaryPathId: number, secondary: [number, number]): RunePage => ({
+      primaryPathId: pathId, secondaryPathId, primary: [keystone, runes[1]!, runes[2]!, runes[3]!], secondary, shards: defaultShards,
+    });
+    const secondaries = layout.secondaries.get(pathId)!.flatMap((secondaryId) => {
+      const pair = startingPair(layout.paths.get(secondaryId)!);
+      return pair ? [[secondaryId, pair] as const] : [];
+    });
+    let secondary: RunePage | undefined;
     for (const keystone of rows[0]!) {
-      starts.push({ primaryPathId: pathId, secondaryPathId: secondaryId, primary: [keystone, rows[1]![0]!, rows[2]![0]!, rows[3]![0]!], secondary: pair, shards: defaultShards });
+      secondary = bestOf(secondaries.map(([secondaryId, pair]) => startOf(keystone, secondaryId, pair)))?.page;
+      if (secondary) break;
     }
+    if (!secondary) continue;
+    for (const keystone of rows[0]!) starts.push(startOf(keystone, secondary.secondaryPathId, secondary.secondary as [number, number]));
   }
   const ranked = starts.map((page) => ({ page, score: value(page) })).filter((entry) => Number.isFinite(entry.score)).sort((a, b) => b.score - a.score);
   if (ranked.length === 0) throw new Error("No rune page could be equipped for this champion");
@@ -246,9 +285,9 @@ export function searchPage(sample: ReadonlyArray<[PageFighter, PageFighter]>, ca
     for (const row of [1, 2, 3] as const) {
       current = bestOf(rows[row]!.map((id) => ({ ...current.page, primary: current.page.primary.map((x, i) => (i === row ? id : x)) as RunePage["primary"] }))) ?? current;
     }
-    // The secondary path, each with its first pair; then that path's pairs.
+    // The secondary path, each with its starting pair; then that path's pairs.
     current = bestOf(layout.secondaries.get(current.page.primaryPathId)!.flatMap((secondaryId) => {
-      const pair = secondaryPairs(layout.paths.get(secondaryId)!)[0];
+      const pair = startingPair(layout.paths.get(secondaryId)!);
       return pair ? [{ ...current.page, secondaryPathId: secondaryId, secondary: pair }] : [];
     })) ?? current;
     current = bestOf(secondaryPairs(layout.paths.get(current.page.secondaryPathId)!).map((pair) => ({ ...current.page, secondary: pair }))) ?? current;

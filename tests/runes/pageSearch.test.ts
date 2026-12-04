@@ -8,7 +8,8 @@ import { loadRuneCatalog } from "../../pipeline/runes/catalog";
 import { loadCombatRuneRules } from "../../pipeline/runes/effects";
 import { reviewAdaptiveItemBuild } from "../../pipeline/runes/itemEligibility";
 import {
-  loadStoredPages, type PageCatalogs, type PageFighter, SAMPLE_SIZE, equipPage, pageCandidate, pageNeedsReview, pageRunes, pageSample, pagedFighters, searchPage,
+  loadStoredPages, type PageCatalogs, type PageFighter, SAMPLE_SIZE, equipPage, hasDuelEffect, pageCandidate, pageNeedsReview, pageRunes, pageSample, pagedFighters, searchPage,
+  startingPair, startingRunes,
 } from "../../pipeline/runes/pageSearch";
 import { loadShardRules } from "../../pipeline/runes/shardRules";
 import { findChampion, loadSimData } from "../../pipeline/simData";
@@ -79,6 +80,23 @@ describe("the per-champion page search", () => {
     expect(pageCandidate(8316)).toBe(true);
   });
 
+  it("starts every path with runes that work in a duel, so that the first screen ranks the keystones on even terms", () => {
+    const rows = (pathId: number) => catalogs.runes.paths.find((path) => path.id === pathId)!.slots.map((row) => row.filter(pageCandidate));
+    // Domination: Cheap Shot and Relentless Hunter, not Treasure Hunter; its second row has nothing
+    // that works in a duel, so Sixth Sense stays.
+    expect(startingRunes(rows(8100))).toEqual([8112, 8126, 8137, 8105]);
+    expect([8137, 8140, 8141, 8135].some(hasDuelEffect)).toBe(false);
+    // Precision's first runes all work: Absorb Life, Legend: Alacrity, Coup de Grace.
+    expect(startingRunes(rows(8000))).toEqual([8005, 9101, 9104, 8014]);
+    // Inspiration as a secondary: Magical Footwear and Biscuit Delivery, not Hextech Flashtraption and Time Warp Tonic.
+    expect(startingPair(rows(8300))).toEqual([8304, 8345]);
+    expect(startingPair(rows(8200))).toEqual([8224, 8210]);
+    for (const path of catalogs.runes.paths) {
+      const runes = startingRunes(rows(path.id))!;
+      runes.forEach((id, row) => expect(hasDuelEffect(id) || !rows(path.id)[row]!.some(hasDuelEffect)).toBe(true));
+    }
+  });
+
   it("equips a whole page on both sides with items and spells", async () => {
     expect(validateRunePage(catalogs.runes, DOMINATION).valid).toBe(true);
     const darius = await fighterFor("Darius", ["Black Cleaver", "Sterak's Gage", "Plated Steelcaps"]);
@@ -109,6 +127,21 @@ describe("the per-champion page search", () => {
     expect(found.screens.some((screen) => screen.score === found.score)).toBe(true);
     expect(Math.max(...found.screens.map((screen) => screen.score))).toBeGreaterThanOrEqual(found.score);
     expect(found.fights).toBe(found.screens.length);
+    // The first screens: each path's first keystone with every allowed secondary path, then every
+    // keystone with its path's starting runes and the secondary that did best with the first.
+    const rows = (pathId: number) => catalogs.runes.paths.find((path) => path.id === pathId)!.slots.map((row) => row.filter(pageCandidate));
+    for (const path of catalogs.runes.paths) {
+      const [first, ...others] = rows(path.id)[0]!;
+      const probes = found.screens.filter((screen) => screen.page.primary[0] === first && path.allowedSecondaryPathIds.includes(screen.page.secondaryPathId)
+        && JSON.stringify(screen.page.secondary) === JSON.stringify(startingPair(rows(screen.page.secondaryPathId))) && JSON.stringify(screen.page.primary) === JSON.stringify([first, ...startingRunes(rows(path.id))!.slice(1)]));
+      expect(probes.length).toBe(path.allowedSecondaryPathIds.length);
+      const best = probes.reduce((a, b) => (b.score > a.score ? b : a));
+      for (const keystone of others) {
+        const start = found.screens.find((screen) => screen.page.primary[0] === keystone)!.page;
+        expect(start.primary).toEqual([keystone, ...startingRunes(rows(path.id))!.slice(1)]);
+        expect([start.secondaryPathId, start.secondary]).toEqual([best.page.secondaryPathId, best.page.secondary]);
+      }
+    }
   }, 300_000);
 
   it("keeps the previous page unless another beats it by more than the margin", async () => {
