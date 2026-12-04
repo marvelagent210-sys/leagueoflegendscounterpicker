@@ -5,12 +5,15 @@
 # page before (the dataset's own stored one, else the previous dataset's, or "previousFrom"'s)
 # unless another is clearly better (pipeline/runes/pageSearch.ts PAGE_MARGIN).
 #
-# Start it by pushing a change to .github/rune-pages-request.json (any branch), or from the
-# Actions tab.
+# Start it by pushing a change to .github/rune-pages-request.json (any branch but main), or from
+# the Actions tab. A merge brings the request to main with the pages it asked for, and a run there
+# would search them again against main's newer builds and commit pages its results weren't
+# computed with.
 name: Rune pages
 
 on:
   push:
+    branches-ignore: [main]
     paths: [.github/rune-pages-request.json]
   workflow_dispatch:
     inputs:

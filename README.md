@@ -268,7 +268,7 @@ Within a shard, the four threads take pairings from one shared queue (`pipeline/
 
 ### Sharded refreshes
 
-The [refresh workflow](.github/workflows/refresh.yml) runs a refresh on GitHub's runners, split into shards that run side by side. Push a change to [`.github/refresh-request.json`](.github/refresh-request.json) on a branch, or start the workflow from the Actions tab:
+The [refresh workflow](.github/workflows/refresh.yml) runs a refresh on GitHub's runners, split into shards that run side by side. Push a change to [`.github/refresh-request.json`](.github/refresh-request.json) on a branch other than main, or start the workflow from the Actions tab:
 
 ```json
 { "dataset": "16.23", "matrices": ["sim", "builds", "boots"], "recompute": [], "shards": { "builds": 20 } }
@@ -278,7 +278,7 @@ Every field is optional: the newest dataset, all three matrices (plain stats, si
 
 ### Rune pages on GitHub's runners
 
-Each champion's rune page takes about ten minutes to search, so a new patch's pages are searched by the [rune pages workflow](.github/workflows/rune-pages.yml) in 20 parts side by side, then merged into `data/<dataset>/rune-pages.json` and committed to the branch. Push a change to [`.github/rune-pages-request.json`](.github/rune-pages-request.json), or start it from the Actions tab:
+Each champion's rune page takes about ten minutes to search, so a new patch's pages are searched by the [rune pages workflow](.github/workflows/rune-pages.yml) in 20 parts side by side, then merged into `data/<dataset>/rune-pages.json` and committed to the branch. Push a change to [`.github/rune-pages-request.json`](.github/rune-pages-request.json) on a branch other than main, or start it from the Actions tab. Neither workflow starts on main: a merge brings the request there with the results it asked for, and a page search run on main would search again against the merged, newer builds and commit pages the merged results weren't computed with (it did after pull request #62's merge, 2 December 2026).
 
 ```json
 { "dataset": "16.23", "buildsFrom": "16.21" }
