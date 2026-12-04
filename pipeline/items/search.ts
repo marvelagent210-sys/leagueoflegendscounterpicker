@@ -20,8 +20,9 @@
  *    not that route, which unanswered looks better than it is: Tryndamere's crit route beat
  *    Malphite's routes by +0.72, and answered it scores -0.83. So a side that takes it (steps 4
  *    and 7) is answered: the other side adds its best answer to it by the estimate, and the sides
- *    choose again. The search takes a tenth to a third longer than without these routes;
- *    answering every one, taken or not, took three fifths longer for the same corrections.
+ *    choose again. The search takes about two fifths longer than without these routes, more
+ *    than twice as long for a few pairings; answering every one, taken or not, took three
+ *    quarters longer for the same corrections.
  * 4. Each side's route builds fight the other's, and each side takes the build that does best
  *    against the other's best answer: the rule Udyr's rank splits use (bestMatchup). The route
  *    fights are a screen, the all-in scenarios with one branch each (screenScore); the pair
