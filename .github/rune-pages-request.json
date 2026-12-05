@@ -1,4 +1,4 @@
 {
-  "note": "Search 16.23's rune pages again against 16.23's current builds, with every keystone first screened with runes that work and Jack of All Trades equippable from stored pages, keeping each champion's stored page unless another is clearly better (PAGE_MARGIN).",
+  "note": "Search 16.23's rune pages again against the builds of the 5 December refresh, which the build search's crit and ability-power routes changed, keeping each champion's stored page unless another is clearly better (PAGE_MARGIN).",
   "dataset": "16.23"
 }
