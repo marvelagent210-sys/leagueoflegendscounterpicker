@@ -343,7 +343,7 @@ All 2 level-based formulas in the game files (2 linked to wiki values above):
 What the duel simulator fights with (`kits/champions/Sona.ts`): values come from pinned wiki and versioned game-data records at level 20. Interpretations and missing evidence are listed under assumptions. Ratios are fractions of the stat (60% AD is 0.6 × AD).
 
 - Basic attack: range 550, missile at 1500/s.
-- Options: accelerando = 0.
+- Options: accelerando = 120.
 
 | Key | Ability | Cooldown (s) | Cast time (s) | Cost | Delivery | On the enemy | On itself |
 |---|---|--:|--:|---|---|---|---|
@@ -362,7 +362,7 @@ Effects marked by a mark or a role are completed by the kit's hooks (see the kit
 
 ### Assumptions
 
-- Accelerando stacks already earned (0–120): 0.
+- Accelerando stacks already earned (0–120): 120.
 - Accelerando is explicit permanent preduel history, defaulting to zero and capped at 120. Only actual accepted Q hits on Champion-class bodies and actual W healing or threshold shield absorption on another eligible allied Champion-class body earn stacks; self healing and shielding do not invent ally credit. Each actual shield grant credits at most one threshold event. Reaching 120 grants 60 basic-only haste; later events refund 1.5 seconds of R's current cooldown without arming a future refund. The shield threshold is the primary rank value 105 and excludes its AP scaling. Purchased haste and basic-only haste add before Q/W/E cooldown calculation, while R receives only purchased haste.
 - Power Chord starts empty, stacks completed basic casts to three and resets the attack timer on first becoming ready. A real empowered basic declaration consumes the stacks and captures the last completed Q/W/E identity on that attack, so a later cast cannot recolor its missile. The windup is uncancellable except shared polymorph/death rules; blindness, dodge, parry and attack blocks deny the proc. The spell-shield flag applies to the separate bonus chord packet while ordinary basic damage and Melody remain separate. Primary level continuation gives 270 normal and 405 Staccato base damage at 20. Stacks persist through resurrection. Ward/jungle-plant exceptions require real targeting metadata absent from this arena and are not inferred from unrelated summons. Diminuendo's 8% visual size change has no pinned generic gameplay/pathing-radius conversion; damage reduction is implemented without guessing size geometry.
 - Each basic cast replaces the active three-second aura and imposes an unhasted 0.5-second floor on the other basic cooldown deadlines. Self and each real eligible ally can be tagged once per aura, including allies entering later; tagged benefits keep their own 5/1.5/3-second clocks after the aura changes or the body leaves. The 400 aura is explicitly center-to-edge. No allied body is fabricated. Q Melody snapshots Sona's AP at grant; ally procs use the actual attack actor and its available penetration metadata rather than another champion's action or resource state.

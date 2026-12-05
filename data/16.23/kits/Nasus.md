@@ -188,11 +188,11 @@ All 1 level-based formulas in the game files (0 linked to wiki values above):
 What the duel simulator fights with (`kits/champions/Nasus.ts`): values come from pinned wiki and versioned game-data records at level 20. Interpretations and missing evidence are listed under assumptions. Ratios are fractions of the stat (60% AD is 0.6 × AD).
 
 - Basic attack: range 125, melee.
-- Options: siphoningStacks = 300.
+- Options: siphoningStacks = 600.
 
 | Key | Ability | Cooldown (s) | Cast time (s) | Cost | Delivery | On the enemy | On itself |
 |---|---|--:|--:|---|---|---|---|
-| Q | Siphoning Strike | 3.5 (starts after the empowered attacks) | 0 | 20 | self | – | next 1 attack within 10 s: 410 physical damage, can crit (+50 range, resets the attack timer, uncancellable) |
+| Q | Siphoning Strike | 3.5 (starts after the empowered attacks) | 0 | 20 | self | – | next 1 attack within 10 s: 710 physical damage, can crit (+50 range, resets the attack timer, uncancellable) |
 | W | Wither | 11 | 0.25 | 80 | targeted, 700 range | slow 35% for 5 s; cripple 26.25% for 5 s; after 1 s: slow 50% for 4 s; cripple 37.5% for 4 s; after 2 s: slow 65% for 3 s; cripple 48.75% for 3 s; after 3 s: slow 80% for 2 s; cripple 60% for 2 s; after 4 s: slow 95% for 1 s; cripple 71.25% for 1 s | – |
 | E | Spirit Fire | 12 | 0.25 | 100 | circle of 400 radius up to 650 away, lands after 0.264 s | 170 + 60% AP magic damage; 340 + 120% AP magic damage over 5 s; armorReductionPercent 0.5 for 5 s | – |
 | R | Fury of the Sands | 80 | 0.2 | 100 | self | – | health 600 for 15 s; armor 70 for 15 s; MR 70 for 15 s; attackRange 50 for 15 s |
@@ -201,7 +201,7 @@ Effects marked by a mark or a role are completed by the kit's hooks (see the kit
 
 ### Assumptions
 
-- Siphoning Strike stacks by level 20: 300.
+- Siphoning Strike stacks by level 20: 600.
 - Spirit Fire's enemy stays in the fire for its full 5 seconds.
 
 ### Source values read (39)

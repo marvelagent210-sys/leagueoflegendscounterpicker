@@ -248,11 +248,13 @@ async function main(): Promise<void> {
   const all: Array<[string, string]> = ids.flatMap((you, i) => ids.slice(i + 1).map((enemy): [string, string] => [you, enemy]));
   const smoke = args.includes("--smoke");
   const pairs = smoke ? ids.slice(0, -1).map((id, i): [string, string] => [id, ids[i + 1]!]) : all;
-  const checkpoint: BuildsCheckpointContext = { directory: path.join(REPO_ROOT, ".cache", "builds", data.dataset, format, provenance.fingerprint), fingerprint: provenance.fingerprint, format };
   log(`[builds] Dataset ${data.dataset}: ${ids.length} kits, ${pairs.length} pairings${smoke ? " (smoke: each kit against the next)" : ""}, ${threads} workers, inputs ${provenance.fingerprint.slice(0, 8)}${shard ? `, shard ${shard.index + 1} of ${shard.count}` : ""}`);
   const started = Date.now();
   // Pairings computed before from the same inputs stand; the rest are this run's to compute.
   const inputs = await pairInputs(data.dataset, "builds", format);
+  // Checkpoints by the pairings' inputs (pairKeys.ts): the shared key names the directory, and each
+  // holds both kits' keys, so a kit changed mid-run recomputes only that kit's pairings.
+  const checkpoint: BuildsCheckpointContext = { directory: path.join(REPO_ROOT, ".cache", "builds", data.dataset, format, inputs.shared), fingerprint: inputs.shared, format, kits: inputs.kits };
   const reuse = reusable(pairs, inputs, await buildsStores(data.dataset, format, files.matrix), parseRecompute(value("--recompute"), ids));
   const toCompute = pairs.map((_, index) => index).filter((index) => !reuse.results.has(index));
   if (plan) {

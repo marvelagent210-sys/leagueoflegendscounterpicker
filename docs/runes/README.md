@@ -1687,12 +1687,22 @@ under its assumptions. `npm run duel -- <you> <enemy> --page [--enemy-page]` pla
 - **Candidates**: pages legal by the source layout, holding runes with a duel implementation or
   none (a rune with no duel effect stands in its row when nothing there screened strictly better).
   Guardian, which needs allies, has no duel effect. Jack of All Trades and Magical Footwear read the
-  build equipped after the page when the fight starts. A page with a purchased-stat adaptive rune or the adaptive shard needs every
-  sampled build to pass the adaptive review.
-- **Greedy search**: every keystone with its path's first runes; then the best two keystones'
-  rows one by one, the secondary path (each with its first pair), that path's pairs, and the
-  shards slot by slot. About 95 pages a champion, each screened against all 12 opponents
-  (about 1,100 pairings, six scenarios each).
+  build equipped after the page when the fight starts, Jack with the champion's adaptive type (until
+  4 December a page holding Jack threw for want of it, so the search never chose one). A page with a
+  purchased-stat adaptive rune or the adaptive shard needs every sampled build to pass the adaptive
+  review.
+- **Greedy search**: every keystone first, with its path's first rune with a duel effect in each
+  row (the first rune where a row has none) and the secondary path that does best with the path's
+  first keystone, each secondary with its first pair of runes with duel effects. Then the best two
+  keystones' pages and the champion's previous page (the dataset's own stored one, else the
+  previous dataset's) are searched further: their rows one by one, the secondary path (each with
+  that pair), that path's pairs, and the shards slot by slot. The previous page stays unless
+  another screens better by more than 0.02 (`PAGE_MARGIN`). About 155 pages a champion, each
+  screened against all 12 opponents (about 1,850 pairings, six scenarios each). Before 4 December
+  every keystone started with its path's first runes and its first allowed secondary's first pair
+  (about 140 pages a champion), so Domination started with four runes without a duel effect and
+  Precision with five that work, and the first screen ranked the rows around the keystones more
+  than the keystones ([accuracy log](../../ACCURACY.md#real-builds-and-pages-in-our-own-fights-4-december-2026)).
 - **Screens**: every scenario the rankings play, one branch each, weighted as the rankings
   weigh them; the all-ins add each fight's health margin. Averaged over the sample. On an exact
   tie, the page with fewer runes without a duel effect wins.

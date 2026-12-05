@@ -306,7 +306,7 @@ All 3 level-based formulas in the game files (0 linked to wiki values above):
 What the duel simulator fights with (`kits/champions/Senna.ts`): values come from pinned wiki and versioned game-data records at level 20. Interpretations and missing evidence are listed under assumptions. Ratios are fractions of the stat (60% AD is 0.6 × AD).
 
 - Basic attack: range 600, melee.
-- Options: mist = 0.
+- Options: mist = 120.
 
 | Key | Ability | Cooldown (s) | Cast time (s) | Cost | Delivery | On the enemy | On itself |
 |---|---|--:|--:|---|---|---|---|
@@ -321,7 +321,7 @@ Effects marked by a mark or a role are completed by the kit's hooks (see the kit
 
 ### Assumptions
 
-- Mist stacks collected before the duel (explicit scenario assumption): 0.
+- Mist stacks collected by level 20: 120.
 - Basic Attack: "base attack windup is reduced to 31.25 – 21.875 (based on level)%" has no value past level 18; its level-18 value is used at 20.
 - Absolution: "1 – 10 (based on level)% of the target's current health" has no value past level 10; its level-10 value is used at 20.
 - Preduel Mist is an explicit nonnegative whole-stack option, default zero. No lane farm, allied champions, gold, quest rewards or corpse pickups are invented. Actual champions and pets explicitly classified as Champion by their pinned summon source share target-local extraction; minion/monster/unknown pets do not. Two-hit extraction adds real in-duel Mist; its return path is checked immediately against projectile walls because the pinned source does not supply a travel speed. Fractional fallback extraction uses the lesser of the first mark weight and second hit weight for both proc damage and Mist; that bounded scalar approximation consumes the whole mark and starts ordinary target-local immunity without inventing residual branches. Permanent Mist grants 0.75 AD per stack and 20-range/10% crit per 20; excess purchased-plus-Mist crit converts to 35% life steal per unit excess chance.

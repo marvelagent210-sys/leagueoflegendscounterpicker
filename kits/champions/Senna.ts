@@ -15,7 +15,7 @@ import { CRIT_DAMAGE } from "../../engine/rules/defense";
 const MARK = "senna:weakenedSoul", IMMUNE = "senna:soulImmunity", SOULS = "senna:mist", MIST = "senna:blackMist", CAMO = "senna:camouflage";
 const senna: KitModule = {
   champion: "Senna",
-  options: { mist: { label: "Mist stacks collected before the duel (explicit scenario assumption)", default: 0 } },
+  options: { mist: { label: "Mist stacks collected by level 20", default: 120 } },
   build(kit, options) {
     const a = kit.ability("Basic Attack"), p = kit.ability("I"), q = kit.ability("Q"), w = kit.ability("W"), e = kit.ability("E"), r = kit.ability("R");
     a.quote("non-projectile beam"); const critical = a.quoted("critical strikes deal only 160% AD") / 100;

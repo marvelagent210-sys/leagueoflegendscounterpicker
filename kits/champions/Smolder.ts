@@ -28,7 +28,7 @@ function values(ability: AbilityData, object: string): (name: string) => number 
 
 const smolder: KitModule = {
   champion: "Smolder",
-  options: { dragonPractice: { label: "Dragon Practice stacks collected before the duel", default: 225 } },
+  options: { dragonPractice: { label: "Dragon Practice stacks collected by level 20", default: 315 } },
   build(kit, options) {
     const p = kit.ability("I"), q = kit.ability("Q"), w = kit.ability("W"), e = kit.ability("E"), r = kit.ability("R");
     p.quote("each time he hits an enemy champion with an ability"); p.quote("whenever Super Scorcher Breath kills a minion or monster"); p.quote("Achooo! can only grant a stack"); p.quote("Flap, Flap, Flap can only grant one stack"); p.quote("target dies while the initial missile is in flight");

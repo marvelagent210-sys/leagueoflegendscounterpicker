@@ -47,14 +47,14 @@ describe("the uncertain game-state assumptions a matchup is tested under", () =>
   it("give both sides' cases, from the values as set", () => {
     const cases = assumptionCases("Nasus", "Garen", DEFAULT_APP_SETTINGS);
     expect(cases).toEqual([
-      expect.objectContaining({ side: 0, champion: "Nasus", key: "siphoningStacks", from: 300, to: 150 }),
-      expect.objectContaining({ side: 0, champion: "Nasus", key: "siphoningStacks", from: 300, to: 600 }),
+      expect.objectContaining({ side: 0, champion: "Nasus", key: "siphoningStacks", from: 600, to: 300 }),
+      expect.objectContaining({ side: 0, champion: "Nasus", key: "siphoningStacks", from: 600, to: 1200 }),
       expect.objectContaining({ side: 1, champion: "Garen", key: "courageStacks", from: 150, to: 75 }),
     ]);
     // A value the visitor set is the one compared from, and isn't tried again.
-    const set = { ...DEFAULT_APP_SETTINGS, kitOptions: { Nasus: { siphoningStacks: 600 } } };
-    expect(assumptionCases("Nasus", "Darius", set).map((c) => [c.from, c.to])).toEqual([[600, 150]]);
-    expect(caseSettings(set, assumptionCases("Nasus", "Darius", set)[0]!).kitOptions.Nasus).toEqual({ siphoningStacks: 150 });
+    const set = { ...DEFAULT_APP_SETTINGS, kitOptions: { Nasus: { siphoningStacks: 1200 } } };
+    expect(assumptionCases("Nasus", "Darius", set).map((c) => [c.from, c.to])).toEqual([[1200, 300]]);
+    expect(caseSettings(set, assumptionCases("Nasus", "Darius", set)[0]!).kitOptions.Nasus).toEqual({ siphoningStacks: 300 });
     expect(assumptionCases("Darius", "Fiora", DEFAULT_APP_SETTINGS)).toEqual([]);
   });
 });

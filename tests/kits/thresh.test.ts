@@ -16,7 +16,8 @@ import Thresh from "../../kits/champions/Thresh";
 import { fighter } from "../sim/kits";
 import { championData, kit, pets, records, runes } from "./helpers";
 
-const compiled = () => compileKit(championData("Thresh"), records("Thresh"), Thresh, {}, pets("Thresh"), runes());
+// The soul mechanics from a clean start; the level-20 default (150 souls) is tested on its own.
+const compiled = () => compileKit(championData("Thresh"), records("Thresh"), Thresh, { souls: 0 }, pets("Thresh"), runes());
 const current = compiled(), idle: Behavior = () => undefined;
 const ability = (key: string) => current.spec.abilities.find(value => value.key === key)!;
 const subject = (bonus: FighterSpec["bonus"] = {}) => ({ ...current.spec, bonus, base: { ...current.spec.base, hpRegen: 0, resourceRegen: 0 } });

@@ -146,7 +146,7 @@ A simulator kit is implemented coverage, not a certification of every mechanic. 
 | Talon | Talon | 89 | 6 |
 | Taric | Taric | 62 | 6 |
 | Teemo | Teemo | 30 | 2 |
-| Thresh | Thresh | 106 | 6 |
+| Thresh | Thresh | 106 | 8 |
 | Tristana | Tristana | 54 | 6 |
 | Trundle | Trundle | 43 | 3 |
 | Tryndamere | Tryndamere | 34 | 3 |

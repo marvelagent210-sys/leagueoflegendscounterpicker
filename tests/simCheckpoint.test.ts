@@ -96,3 +96,25 @@ describe("persistent simulation checkpoints", () => {
     expect(await readdir(context.directory)).toEqual([]);
   });
 });
+
+describe("checkpoints keyed by each pairing's inputs", () => {
+  const kits = { Aatrox: "aatrox-1", Darius: "darius-1", Garen: "garen-1" };
+  it("count while both kits' keys are unchanged, and a change to one kit drops only its pairings", async () => {
+    const keyed: CheckpointContext = { ...context, kits };
+    await writeCheckpoint(keyed, dataset, gold, pair, result());
+    await writeCheckpoint(keyed, dataset, gold, ["Garen", "Darius"], result());
+    expect(await readCheckpoint(keyed, dataset, gold, pair)).toEqual(result());
+    // Aatrox's kit changed: Aatrox vs Darius is computed again; Garen vs Darius stands.
+    const fixed: CheckpointContext = { ...context, kits: { ...kits, Aatrox: "aatrox-2" } };
+    expect(await readCheckpoint(fixed, dataset, gold, pair)).toBeUndefined();
+    expect(await readCheckpoint(fixed, dataset, gold, ["Garen", "Darius"])).toEqual(result());
+    // A checkpoint without kit keys doesn't count for a run that keys them, nor the other way round.
+    expect(await readCheckpoint(context, dataset, gold, pair)).toBeUndefined();
+    await writeCheckpoint(context, dataset, gold, ["Darius", "Garen"], result());
+    expect(await readCheckpoint(keyed, dataset, gold, ["Darius", "Garen"])).toBeUndefined();
+  });
+
+  it("refuses a pairing whose kit has no key", async () => {
+    await expect(writeCheckpoint({ ...context, kits }, dataset, gold, ["Aatrox", "Zed"], result())).rejects.toThrow(/No kit key for Zed/);
+  });
+});

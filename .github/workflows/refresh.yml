@@ -4,7 +4,8 @@
 # job reads every shard's checkpoints back, writes the outputs, checks them, commits them to the
 # branch it ran on, and runs the tests.
 #
-# Start it by pushing a change to .github/refresh-request.json (any branch), or from the Actions
+# Start it by pushing a change to .github/refresh-request.json (any branch but main: a merge brings
+# the request to main with the results it asked for), or from the Actions
 # tab. A shard stops starting pairings after SHARD_BUDGET minutes and uploads what it finished,
 # so a run that is too long for its shards fails without losing work; a request's "resume" (an
 # earlier run's id) then starts every shard and the merge from that run's checkpoints. Results are computed by the same Node.js version as local refreshes, so that both give the
@@ -13,6 +14,7 @@ name: Refresh
 
 on:
   push:
+    branches-ignore: [main]
     paths: [.github/refresh-request.json]
   workflow_dispatch:
     inputs:

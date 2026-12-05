@@ -32,6 +32,12 @@ export interface BuildsCheckpointContext {
   directory: string;
   fingerprint: string;
   format: string;
+  /**
+   * Each kit's key (pairKeys.ts), when the fingerprint is the pairings' shared key: a checkpoint
+   * holds both sides' keys and counts only while they are unchanged, so a change to one kit
+   * recomputes that kit's pairings and keeps the rest.
+   */
+  kits?: Readonly<Record<string, string>>;
 }
 
 interface Checkpoint {
@@ -40,8 +46,24 @@ interface Checkpoint {
   dataset: string;
   format: string;
   pair: [string, string];
+  kits?: [string, string];
   result: BuildsPairResult;
 }
+
+/** Both sides' kit keys, as a checkpoint records them; undefined without kit keys in the context. */
+function kitPair(context: { kits?: Readonly<Record<string, string>> }, pair: [string, string]): [string, string] | undefined {
+  if (!context.kits) return undefined;
+  const [a, b] = [context.kits[pair[0]], context.kits[pair[1]]];
+  if (!a || !b) throw new TypeError(`No kit key for ${a ? pair[1] : pair[0]}`);
+  return [a, b];
+}
+
+/** Whether a checkpoint's kit keys are the current ones (none recorded and none expected also counts). */
+function sameKits(saved: unknown, current: [string, string] | undefined): boolean {
+  if (current === undefined) return saved === undefined;
+  return Array.isArray(saved) && saved.length === 2 && saved[0] === current[0] && saved[1] === current[1];
+}
+
 
 const record = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === "object" && !Array.isArray(value);
 const finite = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
@@ -90,7 +112,8 @@ export async function writeBuildsCheckpoint(context: BuildsCheckpointContext, da
   if (!context.fingerprint || !dataset || !context.format || !validBuildsResult(result)) throw new TypeError("Invalid build matrix checkpoint metadata or result");
   const file = filename(context, pair);
   const temporary = `${file}.${process.pid}.${randomUUID()}.tmp`;
-  const checkpoint: Checkpoint = { schema: 2, fingerprint: context.fingerprint, dataset, format: context.format, pair, result };
+  const kits = kitPair(context, pair);
+  const checkpoint: Checkpoint = { schema: 2, fingerprint: context.fingerprint, dataset, format: context.format, pair, ...(kits ? { kits } : {}), result };
   await mkdir(context.directory, { recursive: true });
   try {
     await writeFile(temporary, JSON.stringify(checkpoint), { encoding: "utf8", flag: "wx" });
@@ -116,6 +139,6 @@ export async function readBuildsCheckpoint(context: BuildsCheckpointContext, dat
     if (error instanceof SyntaxError) return undefined;
     throw error;
   }
-  if (!record(checkpoint) || checkpoint.schema !== 2 || checkpoint.fingerprint !== context.fingerprint || checkpoint.dataset !== dataset || checkpoint.format !== context.format || !Array.isArray(checkpoint.pair) || checkpoint.pair.length !== 2 || checkpoint.pair[0] !== pair[0] || checkpoint.pair[1] !== pair[1] || !validBuildsResult(checkpoint.result)) return undefined;
+  if (!record(checkpoint) || checkpoint.schema !== 2 || checkpoint.fingerprint !== context.fingerprint || checkpoint.dataset !== dataset || checkpoint.format !== context.format || !Array.isArray(checkpoint.pair) || checkpoint.pair.length !== 2 || checkpoint.pair[0] !== pair[0] || checkpoint.pair[1] !== pair[1] || !sameKits(checkpoint.kits, kitPair(context, pair)) || !validBuildsResult(checkpoint.result)) return undefined;
   return checkpoint.result;
 }

@@ -5,6 +5,10 @@
  * --builds-from 16.21 takes the builds and summoner spells from another dataset's build matrix:
  * a new patch's pages are searched before its own build matrix exists.
  *
+ * Each champion keeps its page before (the most recent stored one, or --previous-from 16.21's)
+ * unless another page beats it by more than PAGE_MARGIN (pipeline/runes/pageSearch.ts): near-equal
+ * pages don't trade places from one search to the next.
+ *
  * Searches each champion's rune page (pipeline/runes/pageSearch.ts) against a fixed sample of
  * opponents, with the builds and summoner spells of the committed build matrix, and writes the
  * pages; --merge joins parts into data/<dataset>/rune-pages.json.
@@ -91,6 +95,13 @@ async function main(): Promise<void> {
     const file = JSON.parse(await readFile(path.join(datasetDir(name), "rune-pages.json"), "utf8")) as PagesFile;
     if (file.schema === 1 && file.method.sampleSize === SAMPLE_SIZE && JSON.stringify(file.method.state) === JSON.stringify(STORED_STATE_NOTES)) stored.push(file.pages);
   }
+  // Each champion's page before, which the search keeps unless another is clearly better
+  // (pageSearch.ts PAGE_MARGIN): the most recent stored one, or --previous-from's.
+  const previousFrom = option(args, "--previous-from");
+  const previousPages: PagesFile["pages"] | undefined = previousFrom
+    ? (JSON.parse(await readFile(path.join(datasetDir(previousFrom), "rune-pages.json"), "utf8")) as PagesFile).pages
+    : undefined;
+  const previousOf = (id: string) => (previousPages ? previousPages[id] : stored.map((file) => file[id]).find((entry) => entry !== undefined))?.page;
   const pages: PagesFile["pages"] = {};
   const out = option(args, "--out") ?? target;
   // Written after each champion, so a long run keeps what it has found.
@@ -110,10 +121,11 @@ async function main(): Promise<void> {
         await save();
         continue;
       }
-      const found = searchPage(sample, catalogs);
+      const previous = previousOf(id);
+      const found = searchPage(sample, catalogs, previous ? { previous } : {});
       pages[id] = { page: found.page, score: Number(found.score.toFixed(4)), screened: found.screens.length, inputs: key };
       const names = [...found.page.primary, ...found.page.secondary, ...found.page.shards].map((rune) => runes.runes.find((r) => r.id === rune)?.name ?? runes.shards.find((s) => s.id === rune)?.name ?? rune);
-      console.log(`${id}: ${names.join(", ")} (${found.score.toFixed(3)}; ${found.screens.length} pages, ${found.fights} fights, ${found.seconds.toFixed(0)} s)`);
+      console.log(`${id}: ${names.join(", ")} (${found.score.toFixed(3)}; ${found.kept === undefined ? "no previous page" : found.kept ? "previous page kept" : "a clearly better page"}; ${found.screens.length} pages, ${found.fights} fights, ${found.seconds.toFixed(0)} s)`);
       await save();
     } catch (error) {
       failed++;

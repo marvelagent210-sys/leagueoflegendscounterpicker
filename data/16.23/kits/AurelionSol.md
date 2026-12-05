@@ -256,21 +256,21 @@ All 5 level-based formulas in the game files (2 linked to wiki values above):
 What the duel simulator fights with (`kits/champions/AurelionSol.ts`): values come from pinned wiki and versioned game-data records at level 20. Interpretations and missing evidence are listed under assumptions. Ratios are fractions of the stat (60% AD is 0.6 × AD).
 
 - Basic attack: range 550, missile at 4000/s.
-- Options: stardust = 200.
+- Options: stardust = 300.
 
 | Key | Ability | Cooldown (s) | Cast time (s) | Cost | Delivery | On the enemy | On itself |
 |---|---|--:|--:|---|---|---|---|
 | Q | Breath of Light | 3 (starts after the channel) | 0 | 0 | self; channel 160 s, pulses every 0.125 s | each pulse: 13.125 + 6.875% AP magic damage (Breath of Light) | – |
-| W | Astral Flight | 14 | 0.4 | 70 | dash away 0–3000 units at 340/s (adjusted by current stats) | – | – |
-| E | Singularity | 12 | 0.2 | 90 | circle of 364.623 radius up to 940 away, lands after 0.5 s | – | – |
-| R | The Skies Descend | 100 | 0 | 100 | circle of 496.725 radius up to 1250 away, lands after 2 s | 437.5 + 93.75% AP magic damage; knock up over 1 s | – |
+| W | Astral Flight | 14 | 0.4 | 70 | dash away 0–3750 units at 340/s (adjusted by current stats) | – | – |
+| E | Singularity | 12 | 0.2 | 90 | circle of 402.011 radius up to 940 away, lands after 0.5 s | – | – |
+| R | The Skies Descend | 100 | 0 | 100 | circle of 542.658 radius up to 1250 away, lands after 2 s | 437.5 + 93.75% AP magic damage; knock up over 1 s | – |
 
 Effects marked by a mark or a role are completed by the kit's hooks (see the kit's source).
 
 ### Assumptions
 
-- Stardust gathered by level 20: 200.
-- Aurelion Sol has gathered 200 Stardust by level 20 (the Stardust setting); what a duel adds is left out.
+- Stardust gathered by level 20: 300.
+- Aurelion Sol has gathered 300 Stardust by level 20 (the Stardust setting); what a duel adds is left out.
 - Breath of Light costs 50 mana per second of its channel. Aurelion Sol stands still to channel it: by the wiki's channel table, moving, attacking or casting an ability ends it. He ends it himself when the enemy has been out of reach for a second.
 - Astral Flight is an escape here; its reset of Breath of Light and its boost to it during the flight are left out.
 - Singularity's drag toward its center is left out: an enemy caught in it is executed only if it stays in the center.

@@ -24,12 +24,13 @@ describe("game-stage presets at level 20", () => {
     }
   });
 
-  it("an earlier stage sets less gold and scales the farmed stacks down, leaving zero defaults at zero", () => {
+  it("an earlier stage sets less gold and scales the farmed stacks down", () => {
     const mid = withStage(DEFAULT_APP_SETTINGS, "mid");
     expect(mid.gold).toBe(STAGES.mid.gold);
-    expect(mid.kitOptions.Nasus).toEqual({ siphoningStacks: 150 });
+    expect(mid.kitOptions.Nasus).toEqual({ siphoningStacks: 300 });
     expect(mid.kitOptions.Garen).toEqual({ courageStacks: 75 });
-    expect(mid.kitOptions.Veigar).toBeUndefined();
+    expect(mid.kitOptions.Veigar).toEqual({ phenomenalEvilStacks: 175 });
+    expect(mid.kitOptions.Thresh).toEqual({ souls: 75 });
     expect(fightKey(mid)).not.toBe(fightKey(DEFAULT_APP_SETTINGS));
     // Back to late game restores the defaults, keeping a choice the stages don't touch.
     const custom = { ...mid, kitOptions: { ...mid.kitOptions, Ziggs: { innerMineRadius: 120 } } };

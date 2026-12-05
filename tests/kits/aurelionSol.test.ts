@@ -10,7 +10,7 @@ import type { Aim, World } from "../../engine/sim/state";
 import { fighter } from "../sim/kits";
 import { kit } from "./helpers";
 
-const compiled = kit("AurelionSol");
+const compiled = kit("AurelionSol", { stardust: 200 });
 const idle: [Behavior, Behavior] = [() => undefined, () => undefined];
 const HP = 20000;
 const worldFor = (distance = 600, bonus: BonusStats = {}, stardust?: number): World => {

@@ -1,5 +1,5 @@
 {
-  "note": "Patch 26.23: refresh dataset 16.23 (all three matrices) in full with the Mordekaiser fix. Run 46794255733's checkpoints can't be resumed: they are keyed by a fingerprint of every input, kits included, and the fix changed it.",
+  "note": "Refresh dataset 16.23 (all three matrices) in full with the rune pages searched again against the builds of the 5 December refresh.",
   "dataset": "16.23",
   "matrices": [
     "sim",

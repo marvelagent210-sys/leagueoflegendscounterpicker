@@ -1,5 +1,4 @@
 {
-  "note": "Search every champion's rune page for patch 26.23 (dataset 16.23) with the 26.21 build matrix's builds and summoner spells, since 16.23's own build matrix is computed with these pages.",
-  "dataset": "16.23",
-  "buildsFrom": "16.21"
+  "note": "Search 16.23's rune pages again against the builds of the 5 December refresh, which the build search's crit and ability-power routes changed, keeping each champion's stored page unless another is clearly better (PAGE_MARGIN).",
+  "dataset": "16.23"
 }

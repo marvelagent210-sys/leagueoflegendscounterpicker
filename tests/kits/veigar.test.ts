@@ -608,6 +608,32 @@ describe("Veigar ordinary duel policy and reflection", () => {
     expect(result.hp.every(Number.isFinite)).toBe(true);
   });
 
+  it("holds Dark Matter for a rising cage's stun, standing still until it rises", () => {
+    const world = worldFor(350);
+    world.modes[0] = "fight";
+    world.units[1].x = 300;
+    const self = world.units[0];
+    startCast(world, self, ability(self.spec, "E"), { direction: -1, distance: 50 });
+    self.action = undefined;
+    self.cooldownReady = { ...self.cooldownReady, Q: Infinity, R: Infinity };
+    // The cage hasn't risen nor caught the rival: no meteor, and no step toward the rival either.
+    expect(veigar.spec.behavior!(perceive(world, 0))).toEqual({ kind: "move", direction: 0 });
+    // Once it has caught the rival, the stun brings the meteor.
+    self.memory.eventHorizonCaughtTick = world.tick;
+    applyEffect(world, self, world.units[1], { type: "cc", cc: "stun", duration: 2.5 }, { scale: 1 });
+    expect(veigar.spec.behavior!(perceive(world, 0))).toEqual({ kind: "cast", ability: "W" });
+  });
+
+  it("from melee range, the cage stuns a rival walking in and Dark Matter falls on it", () => {
+    const self = { ...veigar.spec, bonus: { ap: 600, hp: 2000 } };
+    const rival = { ...dummy(), base: { ...dummy().base, moveSpeed: 350, ad: 150, range: 125 } };
+    const result = fairFight({ fighters: [self, rival], distance: 0, modes: ["fight", "fight"], settings: { log: true, maxSeconds: 4, maxBranches: 1 } });
+    const at = (text: string) => result.timeline.find((entry) => entry.side === 0 && entry.text.startsWith(text))?.tick;
+    expect(at("inflicts stun")).toBeDefined();
+    expect(at("casts Dark Matter")).toBeGreaterThanOrEqual(at("inflicts stun")!);
+    expect(at("Dark Matter deals")).toBeDefined();
+  });
+
   it("preserves win chances, HP and damage when a realistic opponent is swapped", () => {
     const self = { ...compile(150).spec, bonus: { ap: 300, hp: 1500 } };
     const rival = { ...kit("Garen").spec, bonus: { ad: 100, hp: 1000 } };

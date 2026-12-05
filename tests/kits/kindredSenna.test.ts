@@ -13,10 +13,10 @@ import Kindred from "../../kits/champions/Kindred";
 import { championData, records } from "./helpers";
 import { standStill } from "../sim/helpers";
 import { fighter } from "../sim/kits";
-const kindred = compileKit(championData("Kindred"), records("Kindred"), Kindred);
+const kindred = compileKit(championData("Kindred"), records("Kindred"), Kindred, { marks: 0 });
 const kspell = (world: World, key: string) => world.units[0].spec.abilities.find((spell) => spell.key === key)!;
 function karena(options: Record<string, number> = {}, distance = 300, bonus: FighterSpec["bonus"] = {}) {
-  const spec = Object.keys(options).length ? compileKit(championData("Kindred"), records("Kindred"), Kindred, options).spec : kindred.spec;
+  const spec = Object.keys(options).length ? compileKit(championData("Kindred"), records("Kindred"), Kindred, { marks: 0, ...options }).spec : kindred.spec;
   const world = createWorld({ fighters: [{ ...spec, base: { ...spec.base, hpRegen: 0, resourceRegen: 0 }, bonus }, fighter({ base: { hp: 100000, armor: 0, mr: 0, moveSpeed: 0, hpRegen: 0 } })], distance: 0, modes: ["idle", "idle"], settings: { maxSeconds: 30, log: true, maxBranches: 1 } });
   world.units[0].x = 0; world.units[1].x = distance; return world;
 }
@@ -97,7 +97,7 @@ describe("Kindred's branch, reference-budget and normal combat contracts", () =>
 
 // Senna's larger contact/timing coverage is merged here from the focused implementation suite.
 import Senna from "../../kits/champions/Senna";
-const sennaGeneral = compileKit(championData("Senna"), records("Senna"), Senna);
+const sennaGeneral = compileKit(championData("Senna"), records("Senna"), Senna, { mist: 0 });
 
 describe("Senna's reference, policy and isolated branch worlds", () => {
   it("keeps level20 natural attack speed before purchased bonuses", () => { const world = createWorld({ fighters: [sennaGeneral.spec, fighter()], distance: 400, modes: ["idle", "idle"] }); expect(derive(world.units[0]).attackSpeed).toBeCloseTo(.829516); });

@@ -12,7 +12,7 @@ import Senna from "../../kits/champions/Senna";
 import { championData, records, pets as petRecords } from "./helpers";
 import { standStill } from "../sim/helpers";
 import { fighter } from "../sim/kits";
-const senna = compileKit(championData("Senna"), records("Senna"), Senna);
+const senna = compileKit(championData("Senna"), records("Senna"), Senna, { mist: 0 });
 const spell = (spec: FighterSpec, key: string) => spec.abilities.find((a) => a.key === key)!;
 function arena(distance = 300, bonus: FighterSpec["bonus"] = {}, mist = 0) {
   const spec = mist ? compileKit(championData("Senna"), records("Senna"), Senna, { mist }).spec : senna.spec;

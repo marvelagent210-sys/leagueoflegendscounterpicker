@@ -49,7 +49,8 @@ export const STAGES: Readonly<Record<StageId, Stage>> = {
 /** The kit options that count farmed history, scaled with the stage. */
 export const FARMED_STACKS: ReadonlyArray<[champion: string, key: string]> = [
   ["AurelionSol", "stardust"], ["Bard", "chimes"], ["Belveth", "lavender"], ["Chogath", "feastStacks"], ["Garen", "courageStacks"],
-  ["Nasus", "siphoningStacks"], ["Shyvana", "scalemail"], ["Sion", "soulFurnaceHealth"], ["Smolder", "dragonPractice"],
+  ["Kindred", "marks"], ["Nasus", "siphoningStacks"], ["Senna", "mist"], ["Shyvana", "scalemail"], ["Sion", "soulFurnaceHealth"],
+  ["Smolder", "dragonPractice"], ["Sona", "accelerando"], ["Swain", "souls"], ["Thresh", "souls"], ["Veigar", "phenomenalEvilStacks"],
 ];
 
 export function stageOf(settings: AppSettings): Stage {

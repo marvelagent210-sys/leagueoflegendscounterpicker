@@ -810,7 +810,7 @@ describe("wave-2 kits read the wiki at level 20", () => {
     const frenzy = kit("Sion").spec.forms?.["Glory in Death"];
     expect(frenzy?.base.attackSpeed).toEqual({ base: 1.75, ratio: 0, bonus: 0 });
     expect(frenzy?.attack.onHit).toEqual([{ type: "damage", damageType: "physical", amount: { base: 0, ratios: { targetMaxHP: 0.1 } }, label: "Glory in Death", noLifeSteal: true }]);
-    expect(kit("Sion").spec.start).toEqual([{ type: "stat", stat: "health", amount: { base: 1000 }, duration: Number.POSITIVE_INFINITY }]);
+    expect(kit("Sion").spec.start).toEqual([{ type: "stat", stat: "health", amount: { base: 1800 }, duration: Number.POSITIVE_INFINITY }]);
   });
 
   it("Sion fights: Glory in Death's stasis, then a frenzy whose health drains faster and faster", () => {
