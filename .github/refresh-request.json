@@ -1,5 +1,5 @@
 {
-  "note": "Refresh dataset 16.23 (all three matrices) in full with the level-20 stacks, Sion's 1,800 Soul Furnace health, Veigar's cage-then-meteor fix and the re-searched rune pages.",
+  "note": "Refresh dataset 16.23 (all three matrices) in full with the rune pages searched again (every keystone first screened with runes that work, Jack of All Trades from stored pages) and the build search's crit and ability-power routes, answered when a side takes one.",
   "dataset": "16.23",
   "matrices": [
     "sim",
