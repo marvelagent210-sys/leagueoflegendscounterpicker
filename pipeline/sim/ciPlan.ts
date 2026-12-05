@@ -24,12 +24,14 @@ export type Matrix = "sim" | "builds" | "boots";
 export const MATRICES: readonly Matrix[] = ["sim", "builds", "boots"];
 
 /**
- * Processor-seconds a pairing takes on average, as measured on the 16.23 refresh (2 December 2026,
- * run 46794255733: the means over its finished shards, each shard's time on four threads over its
- * pairings). The build matrices search rune pages and summoner spells with the builds since 26.20,
- * which made their pairings 2.5 times dearer than 26.20's measurement (21.8 and 22.9 s).
+ * Processor-seconds a pairing takes on average, as measured on the 16.23 refresh of 5 December
+ * 2026 (run 47465003431: the means over its shards, each shard's time on four threads over its
+ * pairings). The build matrices' pairings cost half as much again as on 3 December (59.0 and
+ * 60.3 s), with the build search's crit and ability-power routes (search.ts) and the pages searched
+ * again (plain stats took 15% longer too); those cost about two and a half times 26.20's (21.8 and
+ * 22.9 s), before the build search chose rune pages and summoner spells.
  */
-export const SECONDS_PER_PAIRING: Readonly<Record<Matrix, number>> = { sim: 5.3, builds: 55.3, boots: 61.8 };
+export const SECONDS_PER_PAIRING: Readonly<Record<Matrix, number>> = { sim: 6.1, builds: 89.3, boots: 89.5 };
 /** Threads per shard: GitHub's standard Linux runner for a public repository has four cores. */
 export const THREADS = 4;
 /**
@@ -46,7 +48,8 @@ export const RUNNERS = 20;
  * Shards by default, all matrices together. More than RUNNERS: a queued shard waits only for the
  * first of the running ones to finish, which with TARGET_SECONDS shards is minutes (26.21's 25
  * hour-and-more shards made five wait up to 48 minutes). The bound keeps each job's few minutes
- * of setup a small share of its computing.
+ * of setup a small share of its computing. A full refresh of all three matrices reaches it, with
+ * shards of about 57 minutes.
  */
 export const MAX_SHARDS = 200;
 /** GitHub runs at most 256 jobs from one matrix. */
